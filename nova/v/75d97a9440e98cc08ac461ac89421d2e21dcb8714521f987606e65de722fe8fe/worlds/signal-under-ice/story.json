@@ -1,0 +1,297 @@
+{
+  "id": "signal-under-ice",
+  "symbol": "audio-lines",
+  "location": "Trace",
+  "reward": "Echo field plate",
+  "collection": "traces captured",
+  "action": "Send the pulse",
+  "wave": "pulse",
+  "melody": [
+    330,
+    494,
+    740,
+    659,
+    587,
+    494,
+    392,
+    330
+  ],
+  "chapters": [
+    {
+      "heading": "The night watch",
+      "text": "Three knocks came from the ice. Malik tapped the deck. Three more answered. Sami hit Record.",
+      "readerText": "Three knocks came up through the ice. My brother tapped once on the deck. Before he could lift his hand, the ice answered.\n\nDiary, first version: Malik and I have made contact.\n\nWe were spending our school break at Mum's research station. My job was to make a sound diary for our class. So far I had recorded a zipper, a windy microphone and Malik telling me to stop recording him.\n\nNow the station speaker had given us the best sound in the world. I pressed Record and saved the last minute of the station feed.\n\nI marked the place with a paper flag. On the screen, each knock stood up out of the soft fuzz of background noise like a tower. Between two groups of towers stood one lopsided little shed. That was Malik. I could already picture the whole class leaning forward to listen. For once I was glad my brother had come along.",
+      "begin": "Play it back",
+      "earned": "A strange reply",
+      "close": "The ice seemed to be answering Malik.",
+      "description": "Sami and Malik watch a bright trace under the polar station.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "A very good headline",
+      "text": "Sami had a headline for his class. Mum asked what the ice did when nobody knocked.",
+      "readerText": "My headline filled half the page: SOMETHING UNDER THE ICE IS TALKING TO US. Malik said to put his name first since he had done the talking.\n\nI left a space for his name, in letters about the size of ants. He reached for the pencil. That was when Mum came in, carrying a mug with a crack in the handle and our timetable for the afternoon.\n\nMum read it twice. “Can I hear what happened yesterday?”\n\n“We didn't knock yesterday.”\n\n“That's why I'm asking.”\n\nThe archive kept everything from the instruments, even in the middle of the night when no one sat at the desk. We pulled up yesterday's signal. There was a group of three tall marks, a tiny scratch and a space.\n\nI held the edge of my paper against the marks and made a dot for each one.",
+      "begin": "Check the archive",
+      "earned": "An older file",
+      "close": "There was a recording from the day before.",
+      "description": "Sami shows a sound recording to the station team.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "Before the answer",
+      "text": "Yesterday the deck had been empty. The same second set of knocks was there.",
+      "readerText": "Diary, second version: Something under the ice is talking to itself.\n\nI let yesterday's recording run. Knock, knock, knock. A gap. Knock, knock, knock. The deck camera showed a lonely row of orange safety cones.\n\nI slid my paper along the screen. Every dot landed on a peak. Yesterday's knocks were spaced exactly like today's, right down to the tiny scratch. Only the little shed was missing. I played the two recordings together. For a second it sounded like a person knocking with both hands.\n\n“We don't have to use that bit,” said Malik. “It's your sound diary. Yesterday was yesterday.”\n\nI cut it out. Our story instantly became much better. I put the piece back. Now I wanted to know what the little scratch was doing there.",
+      "begin": "Compare the traces",
+      "earned": "A surprise",
+      "close": "Whatever made the second sound didn't need a reply.",
+      "description": "Two similar patterns appear on a monitor beside the brothers.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "The quiet station",
+      "text": "The team suspected a pump. There was a recording from a time when the equipment was off.",
+      "readerText": "The team suspected a pump. On Tuesday the crew had switched off a noisy pump for maintenance. Our recording of that hour was full of tiny sounds we'd never noticed before. The squeal of a chair. Somebody snapping a biscuit. Three knocks and their mysterious twins.\n\nThe station had a plan of the bay with a light for each instrument. I made a copy on tracing paper and gave Malik the job of marking the first sound at each spot. He put down his pencil. “Do I get my name the same size as yours?”\n\n“If you can find us another clue.”\n\nWe listened to the ice sensors one at a time. A sensor near the far ridge had picked up the knocks before the one under our feet.\n\n“That's a long way for a biscuit,” Malik said. I wrote it down. It was the first thing we'd agreed on all morning.",
+      "begin": "Find the quiet hour",
+      "earned": "Beyond the base",
+      "close": "The knocks continued. A distant sensor heard them first.",
+      "description": "An isolated station sits above a line of distant sensors.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "The hole in the data",
+      "text": "One recorder showed seven blank minutes. Had the sound stopped there?",
+      "readerText": "For seven minutes the line from the west station lay perfectly flat. Outside its camera window the snow was blowing sideways.\n\nI wrote: The sound stops in a storm.\n\nThere was a beautiful space in my diary where I could draw a great curly arrow from the blowing snow to the empty line. I had already picked out a blue pen when Malik laid the open book over my drawing.\n\nMalik had been reading the maintenance log. He pointed to a note about a loose connection. A technician had unplugged that recorder while checking the cable.\n\n“So what was happening out there?” I asked.\n\n“We don't know.”\n\nI crossed out my sentence. Seven minutes of silence would have been a clue. Seven missing minutes were just missing.\n\nI gave him half the space on the front cover. He drew a question mark in it.",
+      "begin": "Read the log",
+      "earned": "A missing record",
+      "close": "The recorder was unplugged. Nobody knew what it would have heard.",
+      "description": "Sami and his brother inspect an instrument in blowing snow.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Something moving",
+      "text": "In the daylight pictures a dark seam shifted slightly. Each movement matched a first knock.",
+      "readerText": "One camera took pictures of the same dark seam all day. Flick through them quickly and it looked as though the ice were breathing. A narrow line opened a little, caught the light and settled back.\n\nWe made a little film by running the pictures together. For the sound track we used the nearest sensor. Malik had to remind me twice that we couldn't just slide the best knock along until it fit. The clocks had to agree first.\n\nWe laid the times under the sounds. The first set of knocks lined up with the movement. The second set didn't. No new movement at all.\n\nThen Malik put a finger under the tiny scratch I'd noticed. “You missed one,” he said. There was a second scratch too, fainter than the first.\n\nHe folded my tracing paper until the two scratches lay one on top of the other.",
+      "begin": "Line up the pictures",
+      "earned": "A moving seam",
+      "close": "The second set of knocks had no matching movement.",
+      "description": "A narrow seam opens across the bright blue ice.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "Two trips for one sound",
+      "text": "The team found a second path for the sound. Even a tiny scrape came back twice.",
+      "readerText": "The team tested an idea against the next recording. One copy of the sound had come straight to the sensor. Another had traveled farther, bouncing off a submerged rock face. If that was right, each sensor should hear its copy after a slightly different delay.\n\nBefore we played anything new, Mum asked us to put our guesses in ink. I drew two paths in different colors. Malik put a small cross where each second sound should appear. I could see why she wanted ink. It was terribly tempting to move the crosses afterward.\n\nWe waited through lunch. At two, the seam shifted again. The delays came out where the team had marked them. Even the little scrape came along for the ride.\n\nMalik had knocked between a sound and its echo. “Quite good timing,” I told him.\n\n“Excellent timing,” he said, and handed me my blue pen.",
+      "begin": "Trace the echo",
+      "earned": "One event, two paths",
+      "close": "The second sound was a reflection. Malik's tap had fallen in the gap.",
+      "description": "Sami compares traces on a monitor.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "On the air",
+      "text": "It was time to broadcast. Would Sami leave in the part where they got it wrong?",
+      "readerText": "The day of our call home I wanted to start with the answer. Malik suggested we give the class a chance to be just as wrong as we'd been. I left the first headline on the desk, in all its enormous letters, where the camera could see it.\n\n“Ready?” asked Mum. I slid the microphone halfway toward my brother.\n\nWe played everything. First the three knocks. Then a fourth, rather small and hollow. Then the reply. We let the class vote on who had made the fourth knock. The most popular answer was a scientific instrument.\n\n“That,” Malik said into the microphone, “was my left mitten.”\n\nWe showed both paths on the display and played it once more. Our last headline went on air: WE HEARD A LANDSCAPE TWICE. This time both names fitted underneath.\n\nAfter the call I found my first paper flag stuck to his mitten. I left it there.",
+      "begin": "Go on air",
+      "earned": "Heard twice",
+      "close": "They played the whole recording and showed both paths.",
+      "description": "The brothers present a recording with two visible sound paths.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "Listen again",
+    "text": "That night a recording arrived from a younger class. Somebody had taken a microphone into a tall stairwell. A small voice said, “I know what this is. But listen to how strange it sounds.”\n\nOne clap became a whole flight of footsteps. Malik and I listened three times. On the fourth I stopped trying to count them, closed my eyes and let the school stairs rise up around me.",
+    "description": "The brothers listen to the recording in headphones.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "The Kitchen Echo",
+      "text": "In the kitchen Malik tapped a metal bowl. Everyone leaned closer. Mum quietly moved the soup to a different bowl.",
+      "description": "The brothers listen to a mixing bowl in the station kitchen.",
+      "image": "finale-1",
+      "after": "We passed the bowl around. The sound changed with every pair of hands that held it. By the time the soup was cold we had a new recording, a mountain of questions and a very good reason to wash up."
+    },
+    {
+      "heading": "Two Signatures",
+      "text": "The brothers signed the label together. Below the date they added one important credit: left mitten, played by Malik.",
+      "description": "The brothers trace the pattern together on a display.",
+      "image": "finale-2",
+      "after": "At the bottom of the label Sami drew the row of towers with the little shed between them. Malik added a chimney. They stuck it on the recording box and sent a second copy home, addressed to their class, with the headline folded out of sight."
+    },
+    {
+      "heading": "The Listening Room",
+      "text": "Their class laid two trails of string across the gym. One student took the long route and arrived just in time to be the echo.",
+      "description": "Children follow two colored traces along the gym floor.",
+      "image": "finale-3",
+      "after": "The second time round the class sent a runner along each path, carrying the same whispered message. Both messages reached the microphone perfectly. When the brothers played them back at the station, Malik had to admit that “Please send biscuits” sounded even better the second time."
+    },
+    {
+      "heading": "A New Station",
+      "text": "A team across the bay sent its strangest sound. Sami opened a new page and deliberately left the headline blank.",
+      "description": "A second station sends a signal from across the ice.",
+      "image": "finale-4",
+      "after": "Malik pulled up a chair and divided the page down the middle. At the top of one column he wrote WHAT WE HEARD. At the top of the other he wrote WHAT WE THINK. They filled the first column before starting on the second."
+    },
+    {
+      "heading": "The Ice Cinema",
+      "text": "The team stretched the picture across the observation wall. One thin line traveled out into the blue and returned to a room full of held breaths.",
+      "description": "An enormous returning trace lights the station wall.",
+      "image": "finale-5",
+      "after": "In the dark glass Sami could see the faces of the people who had helped draw it, reflected over the bay. For a second there were two research stations, two brothers and two left mittens. Malik lifted his hand. The other boy waved back."
+    }
+  ],
+  "route": [
+    [
+      26,
+      21
+    ],
+    [
+      23,
+      46
+    ],
+    [
+      33,
+      69
+    ],
+    [
+      52,
+      78
+    ],
+    [
+      73,
+      79
+    ],
+    [
+      88,
+      57
+    ],
+    [
+      67,
+      37
+    ],
+    [
+      49,
+      24
+    ]
+  ],
+  "mapAlt": "A trace of light travels through blue ice below a polar station.",
+  "fr": {
+    "location": "Tracé",
+    "reward": "Plaque des échos",
+    "collection": "tracés recueillis",
+    "action": "Envoie l’impulsion",
+    "mapAlt": "Un trait de lumière traverse la glace bleue sous une station polaire.",
+    "chapters": [
+      {
+        "heading": "Trois coups",
+        "text": "Trois coups ont résonné sous la glace. Mon frère a frappé une fois sur la plateforme. Il n’avait pas encore relevé la main que la glace lui répondait déjà.",
+        "readerText": "Trois coups ont résonné sous la glace. Mon frère a frappé une fois sur la plateforme. Il n’avait pas encore relevé la main que la glace lui répondait déjà.\n\nJournal, première version : Malik et moi avons établi le contact.\n\nOn passait les vacances à la station de recherche de Maman. J’étais chargé de réaliser un journal sonore pour la classe. Jusque-là, j’avais enregistré une fermeture éclair, du vent dans le micro et Malik en train de me dire d’arrêter de l’enregistrer.\n\nEt voilà que le haut-parleur de la station venait de nous offrir le meilleur son du monde. J’ai appuyé sur le bouton « Enregistrer » pour garder les soixante dernières secondes de son.\n\nJ’ai marqué le passage d’un petit drapeau en papier. Sur l’écran, chaque coup se dressait comme une tour au-dessus de la ligne un peu floue du bruit de fond. Entre deux groupes de tours se tenait une petite cabane de travers. Ça, c’était Malik.\n\nJe voyais déjà toute la classe se pencher pour écouter. Pour une fois, j’étais content que mon frère soit venu.",
+        "begin": "Repère les coups",
+        "earned": "La petite cabane",
+        "close": "Tout se passait comme si la glace répondait à Malik.",
+        "description": "Sami et Malik observent un tracé lumineux sous la station polaire."
+      },
+      {
+        "heading": "Et hier ?",
+        "text": "Mon titre occupait la moitié de la page : QUELQUE CHOSE SOUS LA GLACE NOUS PARLE. Malik voulait son nom en premier puisque c’était lui qui avait fait la conversation.",
+        "readerText": "Mon titre occupait la moitié de la page : QUELQUE CHOSE SOUS LA GLACE NOUS PARLE. Malik voulait son nom en premier puisque c’était lui qui avait fait la conversation.\n\nJ’ai laissé une place pour son nom, en lettres de la taille de fourmis. Il a essayé de me prendre le crayon. C’est là que Maman est entrée, avec une tasse dont l’anse était fêlée et notre programme de l’après-midi.\n\nMaman a lu deux fois. « Je peux entendre ce qui s’est passé hier ?\n\n— Hier, on n’a pas frappé.\n\n— C’est pour ça que je demande. »\n\nLa station gardait en mémoire tout ce que les instruments enregistraient, même en pleine nuit, quand il n’y avait personne au bureau. On a affiché le signal de la veille. Un groupe de trois grandes marques, une petite griffure et un espace.\n\nJ’ai posé le bord de ma feuille contre les marques et fait un point pour chacune.",
+        "begin": "Ouvre les archives",
+        "earned": "La trace de la veille",
+        "close": "Les archives contenaient aussi un enregistrement de la veille.",
+        "description": "Sami présente un enregistrement sonore à l’équipe de la station."
+      },
+      {
+        "heading": "La version qui plaît",
+        "text": "Journal, deuxième version : sous la glace, quelqu’un fait les questions et les réponses.",
+        "readerText": "Journal, deuxième version : sous la glace, quelqu’un fait les questions et les réponses.\n\nJ’ai laissé tourner l’enregistrement d’hier. Toc, toc, toc. Un blanc. Toc, toc, toc. Sur la caméra de la plateforme, rien qu’une rangée de plots orange bien solitaires.\n\nJ’ai fait glisser ma feuille le long de l’écran. Chaque point tombait sur un pic. Les coups d’hier étaient espacés exactement comme ceux d’aujourd’hui. Même la petite griffure tombait au même endroit. Seule manquait la cabane. J’ai lancé les deux enregistrements en même temps. Un instant, on aurait dit quelqu’un qui frappait des deux mains.\n\n« Tu n’es pas obligé de garder ce passage, a dit Malik. C’est ton journal. Hier, c’était hier. »\n\nJe l’ai coupé. Notre histoire est aussitôt devenue bien meilleure.\n\nJ’ai remis le passage. Maintenant, je voulais savoir ce que cette petite griffure faisait là.",
+        "begin": "Compare les tracés",
+        "earned": "Les mêmes intervalles",
+        "close": "Les coups se répétaient même quand personne ne répondait.",
+        "description": "Deux motifs semblables apparaissent sur l’écran près des frères."
+      },
+      {
+        "heading": "Le biscuit",
+        "text": "L’équipe soupçonnait une pompe. Mardi, on avait arrêté une pompe bruyante pour l’entretenir. Sur l’enregistrement de cette heure-là, on entendait mille petits sons jamais remarqués.",
+        "readerText": "L’équipe soupçonnait une pompe. Mardi, on avait arrêté une pompe bruyante pour l’entretenir. Sur l’enregistrement de cette heure-là, on entendait mille petits sons jamais remarqués.\n\nLe grincement d’une chaise. Quelqu’un qui cassait un biscuit. Trois coups et leurs mystérieux jumeaux.\n\nLa station avait un plan de la baie avec un voyant par instrument. Je l’ai copié sur du papier calque et j’ai chargé Malik de marquer le premier son à chaque endroit. Il a posé son crayon. « Mon nom sera aussi gros que le tien ?\n\n— Si tu nous trouves un autre indice. »\n\nOn a écouté les capteurs de la glace un à un. Le capteur situé là-bas, près de la crête, avait enregistré les coups avant celui qui se trouvait sous nos pieds.\n\n« Ça fait loin pour un biscuit », a dit Malik. Je l’ai noté. Pour la première fois de la matinée, nous étions d’accord.",
+        "begin": "Écoute les capteurs",
+        "earned": "Un son venu de loin",
+        "close": "Même avec la pompe arrêtée, les coups continuaient. Un capteur lointain les entendait en premier.",
+        "description": "Une rangée de capteurs s’éloigne de la station isolée."
+      },
+      {
+        "heading": "Sept minutes",
+        "text": "Pendant sept minutes, le tracé de la station ouest était parfaitement plat. Devant sa caméra, la neige volait à l’horizontale.",
+        "readerText": "Pendant sept minutes, le tracé de la station ouest était parfaitement plat. Devant sa caméra, la neige volait à l’horizontale.\n\nJ’ai écrit : le son s’arrête pendant les tempêtes.\n\nDans mon journal, j’avais juste la place de tracer une magnifique flèche en boucle de la neige à la ligne vide. J’avais déjà choisi un stylo bleu quand Malik a posé un livre ouvert sur mon dessin.\n\nIl lisait le registre d’entretien. Il m’a montré une note sur un mauvais contact. Le temps de vérifier le câble, une technicienne avait débranché l’enregistreur.\n\n« Alors, qu’est-ce qui se passait là-bas ?\n\n— On ne sait pas. »\n\nJ’ai barré ma phrase. Sept minutes de silence auraient été un indice. Sept minutes manquantes, c’était juste sept minutes qui manquaient.\n\nJe lui ai réservé la moitié de la couverture du journal. Il y a dessiné un point d’interrogation.",
+        "begin": "Consulte le registre",
+        "earned": "Un trou dans les données",
+        "close": "L’enregistreur était débranché. Personne ne savait ce qu’il aurait entendu.",
+        "description": "Sami et Malik examinent un instrument dans la neige soufflée par le vent."
+      },
+      {
+        "heading": "La glace respire",
+        "text": "Une caméra photographiait la même ligne sombre toute la journée. En faisant défiler les images très vite, on voyait la glace respirer. Une fente s’ouvrait un peu, prenait la lumière et se refermait.",
+        "readerText": "Une caméra photographiait la même ligne sombre toute la journée. En faisant défiler les images très vite, on voyait la glace respirer. Une fente s’ouvrait un peu, prenait la lumière et se refermait.\n\nOn a assemblé les images en un petit film. Pour le son, on a choisi le capteur le plus proche. Malik a dû me rappeler deux fois qu’on ne pouvait pas simplement décaler le son le plus net pour le faire coïncider avec l’image. Il fallait d’abord mettre les horloges d’accord.\n\nOn a inscrit les heures sous les sons. Le premier groupe de coups correspondait au mouvement. Le deuxième, non. Pas le moindre nouveau mouvement.\n\nPuis Malik a posé un doigt sous la petite griffure que j’avais remarquée. « Tu en as raté une. » Il y en avait une deuxième, plus faible que la première.\n\nIl a plié mon calque jusqu’à ce que les deux griffures se superposent.",
+        "begin": "Aligne les heures",
+        "earned": "La deuxième griffure",
+        "close": "Au deuxième groupe de coups, la glace n’avait pas bougé.",
+        "description": "Une fente étroite s’ouvre dans la glace bleu vif."
+      },
+      {
+        "heading": "À l’encre",
+        "text": "L’équipe avait une idée à tester sur le prochain enregistrement. Le son aurait atteint le capteur par deux chemins : une première fois en ligne droite, puis une seconde fois après avoir rebondi sur une paroi rocheuse sous l’eau.",
+        "readerText": "L’équipe avait une idée à tester sur le prochain enregistrement. Le son aurait atteint le capteur par deux chemins : une première fois en ligne droite, puis une seconde fois après avoir rebondi sur une paroi rocheuse sous l’eau.\n\nSi c’était vrai, le second son devait arriver avec un retard un peu différent à chaque capteur. Avant d’écouter quoi que ce soit de nouveau, Maman nous a demandé d’écrire nos prévisions à l’encre.\n\nJ’ai tracé deux chemins de couleurs différentes. Malik a mis une petite croix à chaque endroit où le second son devait apparaître. Je comprenais l’intérêt de l’encre. C’était terriblement tentant de déplacer les croix après coup.\n\nOn a attendu tout le déjeuner. À deux heures, la fente a encore bougé. Les retards correspondaient aux marques de l’équipe. Même la petite griffure avait fait le voyage.\n\nMalik avait frappé entre un bruit et son écho. « Plutôt bien choisi, le moment !\n\n— Parfaitement choisi », a-t-il dit en me rendant mon stylo bleu.",
+        "begin": "Prévois les retards",
+        "earned": "Entre le son et son écho",
+        "close": "Le deuxième son était un écho. Malik avait frappé juste entre le son et son retour.",
+        "description": "Sami compare les tracés sur un écran."
+      },
+      {
+        "heading": "En direct",
+        "text": "Le jour de l’appel à la classe, je voulais commencer par la réponse. Malik a proposé de laisser aux autres la chance de se tromper autant que nous.",
+        "readerText": "Le jour de l’appel à la classe, je voulais commencer par la réponse. Malik a proposé de laisser aux autres la chance de se tromper autant que nous.\n\nJ’ai laissé mon premier titre sur le bureau, en lettres énormes, bien en vue de la caméra.\n\n« Prêts ? » a demandé Maman. J’ai fait glisser le micro entre mon frère et moi.\n\nOn a tout passé. D’abord les trois coups. Puis un quatrième, plutôt faible et creux. Puis la réponse. La classe a voté pour deviner qui avait produit le quatrième coup. Réponse la plus populaire : un instrument scientifique.\n\n« Ça, a dit Malik dans le micro, c’était ma moufle gauche. »\n\nOn a montré les deux chemins et repassé le son. Notre dernier titre est passé à l’antenne : NOUS AVONS ENTENDU DEUX FOIS UN PAYSAGE. Cette fois, nos deux noms tenaient dessous.\n\nAprès l’appel, j’ai retrouvé mon premier petit drapeau en papier collé à sa moufle. Je l’ai laissé là.",
+        "begin": "Lance le journal",
+        "earned": "Deux signatures",
+        "close": "Les frères ont fait entendre l’enregistrement entier et montré les deux trajets du son.",
+        "description": "Les frères présentent l’enregistrement avec les deux trajets du son à l’écran."
+      }
+    ],
+    "ending": {
+      "heading": "L’escalier",
+      "text": "Le soir, nous avons reçu un enregistrement. Des élèves plus jeunes que nous l’avaient réalisé dans la grande cage d’escalier de leur école. « Je sais ce que c’est. Mais écoutez comme c’est étrange. » Un claquement de mains est devenu toute une volée de pas. Malik et moi l’avons écouté trois fois. À la quatrième, j’ai cessé de compter les pas, fermé les yeux et laissé l’escalier de l’école monter autour de moi.",
+      "description": "Les frères écoutent le son d’une autre classe."
+    },
+    "finales": [
+      {
+        "heading": "Un bol musical",
+        "text": "À la cuisine, Malik a tapé sur un bol en métal. Tout le monde s’est penché. Discrètement, Maman a versé la soupe dans un autre bol.",
+        "after": "On s’est passé le bol. Le son changeait chaque fois que le bol passait d’une paire de mains à l’autre. Le temps que la soupe refroidisse, on avait un nouvel enregistrement, une montagne de questions et une excellente raison de faire la vaisselle.",
+        "description": "Un bol en métal réunit les curieux."
+      },
+      {
+        "heading": "Au générique",
+        "text": "On a signé l’étiquette tous les deux. Sous la date, on a ajouté une mention importante : à la moufle gauche, Malik.",
+        "after": "Au bas de l’étiquette, j’ai dessiné les tours et la petite cabane entre les deux. Malik a ajouté une cheminée. On a collé l’étiquette sur la boîte et envoyé une deuxième copie à notre classe, le titre bien caché dans un pli.",
+        "description": "Les deux frères signent l’étiquette."
+      },
+      {
+        "heading": "Un message en double",
+        "text": "Dans le gymnase, notre classe a tracé deux parcours avec de la ficelle. Un élève a pris le plus long. Il est arrivé juste à temps pour jouer le rôle de l’écho.",
+        "after": "Au deuxième essai, deux coureurs ont pris chacun un chemin pour aller chuchoter le même message au micro. En les écoutant à la station, Malik a dû admettre que « Envoyez des biscuits, s’il vous plaît » sonnait encore mieux la deuxième fois.",
+        "description": "Des chemins de ficelle traversent le gymnase."
+      },
+      {
+        "heading": "Deux colonnes",
+        "text": "Une équipe de l’autre côté de la baie nous a envoyé son enregistrement le plus étrange. J’ai tourné la page du journal et laissé exprès un espace vide pour le titre.",
+        "after": "Malik a approché une chaise et partagé la page en deux. En haut d’une colonne, il a écrit CE QU’ON A ENTENDU. En haut de l’autre, CE QU’ON EN PENSE. On a rempli la première avant de commencer la seconde.",
+        "description": "Les frères ouvrent une nouvelle page du journal."
+      },
+      {
+        "heading": "Le reflet de la baie",
+        "text": "L’équipe a projeté l’image sur tout le mur de la salle d’observation. Une ligne fine s’est élancée dans le bleu et a fait demi-tour. Dans la salle, on retenait notre souffle.",
+        "after": "Dans la vitre, j’ai vu se refléter, par-dessus la baie, les visages de tous ceux qui avaient aidé à tracer la ligne. Un instant, il y a eu deux stations, deux frères et deux moufles gauches. Malik a levé la main. L’autre garçon lui a répondu.",
+        "description": "Un grand tracé lumineux se reflète sur la baie."
+      }
+    ]
+  }
+}

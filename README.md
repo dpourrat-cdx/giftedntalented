@@ -1,6 +1,6 @@
-# Captain Nova's Rocket Mission
+# Nova Quest
 
-A story-driven gifted practice app for children. The child takes on the role of an explorer helping Captain Nova rebuild a rocket across 8 mission chambers - each containing a challenge that unlocks the next rocket part.
+Choose a grade (1-5) for Quick Practice or five illustrated adventures. The 25 stories and books are available in English and French; questions and explanations are in English. Full Adventure has eight chapters, 64 puzzles and five endings. Finish both opening stories, then each next adventure to unlock the following one.
 
 **Live app:** `https://dpourrat-cdx.github.io/giftedntalented/`
 **Backend health:** `https://giftedntalented.onrender.com/api/v1/health`
@@ -13,7 +13,9 @@ A story-driven gifted practice app for children. The child takes on the role of 
 | Backend | Node.js 22 + Express 5 + TypeScript | Render - `backend/` |
 | Database | Supabase (Postgres) | Managed service |
 
-The backend owns question selection, answer validation, and score persistence. The frontend is a static app that drives story and UI.
+Nova Quest is a static guest game. It reads its versioned assets and question bank from the same origin, and never calls the Classic API. Scores and answers stay in memory. The browser can retain language, completed titles and the latest illustrated ending. The Parents reading code opens books only for this document. It is a convenience feature, not authentication; the public content and answers are downloadable. Do not put codes or private materials in this repository.
+
+The original backend, its stored records and regression fixtures are separate. The older technical documents below describe Classic unless explicitly marked Nova Quest.
 
 ## Quick Start
 
@@ -25,16 +27,16 @@ npm ci
 npm run check
 npm test
 npm run dev
-npm run smoke:live
 ```
 
 ### Frontend
 
 ```bash
-npx serve . -l 3000
+node scripts/render-static-build.mjs
+npx serve render-static -l 3000
 ```
 
-The frontend points at the production Render backend by default. No URL swap is needed for UI-only changes.
+GitHub Pages uses the project root. Render serves the same static game from the generated directory. The Classic HTML is retained as a regression fixture, not the home page. Do not run a live backend write as a frontend test.
 
 ## Key Docs
 

@@ -1,0 +1,10 @@
+body[data-world="signal-under-ice"]{--ink:#102843;--paper:#EEF9FE;--accent:#A33715;--rim:#005579;--foil:#FF8646;--entry:folio-scan;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:16px 2px}
+body[data-world="signal-under-ice"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-scan{from{clip-path:inset(0 0 99%)}to{clip-path:inset(0)}}
+.connection{height:9px;border-radius:2px}
+.connection:nth-child(even){height:19px}
+.connection:nth-child(3n){height:14px}
+.story-route{stroke-dasharray:9 6}
+.trail li{border-radius:5px}
+.chapter-label{font-family:monospace}
+.configure .cover{object-position:36% 23%}

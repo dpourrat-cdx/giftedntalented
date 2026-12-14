@@ -1,0 +1,297 @@
+{
+  "id": "sunday-vanishing",
+  "symbol": "search",
+  "location": "View",
+  "reward": "Park lens",
+  "collection": "views found",
+  "action": "Look again",
+  "wave": "sine",
+  "melody": [
+    494,
+    587,
+    740,
+    659,
+    784,
+    988,
+    880,
+    587
+  ],
+  "chapters": [
+    {
+      "heading": "A very long Sunday",
+      "text": "For 112 years Luc and Remy had stood beside a lemonade cart. Today only Remy's hat was there.",
+      "readerText": "My brother had been standing beside the lemonade cart for a hundred and twelve years. On Sunday, his hat was still there. He wasn't.\n\nUsually, when a visitor came near, Remy would whisper a guess about the contents of the visitor's pockets. After a century of practice he could tell a wrapped sweet from a loose button by the sound it made. Now a whole school party went past without a word.\n\nWe lived in a painting called A Fine Afternoon. It was always twenty past three in our park, but the gallery clock had just struck five. In an hour the guard would turn the lights off.\n\nBeside me, where Remy's jacket should have been, was a little patch of naked canvas. I'd never seen what was underneath us before.\n\nI picked up his hat. It was still warm.",
+      "begin": "Step into the park",
+      "earned": "A white space",
+      "close": "Luc saw the shape his brother had left behind.",
+      "description": "Luc lifts a parasol and sees an empty outline in the park.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "The witnesses",
+      "text": "The lemonade seller pointed to the bandstand. A lady under a parasol pointed toward the river.",
+      "readerText": "“Bandstand,” said the lemonade seller. “Saw him go myself.” He could describe every brass button on the conductor's jacket. He had been looking at those buttons since the day the paint dried.\n\n“River,” said the woman with the red parasol. She knew every ripple, every boat and exactly which duck had its head under the water.\n\n“Could you turn around and show me?” I asked.\n\nThey looked horrified. I realized that neither of them had ever tried.\n\nI tried it myself. There was a faint crackling at the back of my collar. A dozen specks of yellow landed on my sleeve. Then the world swung round, and there was a silver path running from the bandstand all the way to the river. From where I stood, it looked no wider than a thread.",
+      "begin": "Ask the witnesses",
+      "earned": "Two directions",
+      "close": "Both witnesses had watched the same path from very different places.",
+      "description": "Luc questions two people beside the busy park path.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "The blue trail",
+      "text": "There were specks of jacket blue in the grass. Luc followed them to a bench.",
+      "readerText": "Remy had often asked if we could move. I'd always said no. What if somebody noticed? What if we made a hole?\n\nIt had been one of our longest arguments. We started it on a rainy afternoon when the gallery was empty and kept it going through two changes of wallpaper. My last words to him this morning had been, “You've seen one tree, you've seen them all.”\n\nNow a row of tiny blue dots ran away from the hole and through the grass. I followed them on my hands and knees. At the bench, the dots spread out and became a great pool of shade.\n\n“Remy?” I whispered. My voice came back off the bottom of the seat. Nobody answered.\n\nA small blue speck clung to my knee.",
+      "begin": "Follow the blue",
+      "earned": "A deep shadow",
+      "close": "Remy's blue disappeared into the shade.",
+      "description": "Blue specks lead through golden grass to a shaded bench.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "Too close",
+      "text": "Up close, even the bench came apart into spots of color.",
+      "readerText": "The wooden seat broke up into a thousand brown spots. I put out a hand. There were yellow dots at the ends of my fingers, purple ones between them and a flash of green from the grass. Then I couldn't see my fingers at all.\n\nFor the first time I understood a very small visitor who had once stood with her nose almost against our glass. “Mum,” she'd said, “where do all the people go when I come near?”\n\nI had wanted to tell her that we were right there. Now, with my nose almost in the grass, I wasn't so sure. A shadow might be a hundred little bits of my brother. A whole boy might be lost inside the blue of a single flower.\n\nI scrambled backward until my hands belonged to me again.",
+      "begin": "Look closer",
+      "earned": "Dots of paint",
+      "close": "Luc could no longer see where his fingers ended.",
+      "description": "Luc's outstretched fingers break into spots of yellow and violet.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "The guard's habit",
+      "text": "Every evening the guard stood in the doorway to look at the whole painting. Luc needed that view.",
+      "readerText": "Our guard, Miss Bell, did the same thing every evening. She counted the visitors out, checked the windows and stood in the doorway to enjoy our picture. From there she could see much more of the park than we could.\n\nI glanced up at the clock. Ten minutes to six. The last visitor was pulling on a glove with a maddening number of fingers. Beyond the visitor I saw a flash of my own yellow sleeve. It was coming from the other side of the gallery.\n\nAcross the room stood a glass case full of silver spoons. When Miss Bell opened the gallery door, it blocked the light on the glass. For just a moment the whole painting appeared in it, small enough to hold in two hands.\n\nIf I could only keep her there.",
+      "begin": "Find the doorway",
+      "earned": "A familiar face",
+      "close": "The guard was coming. Luc had one chance to get her attention.",
+      "description": "Luc looks beyond the park toward the gallery guard.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Borrowed eyes",
+      "text": "Luc raised his hat for the first time in a century. Miss Bell took a step back.",
+      "readerText": "Taking my hat off was harder than it sounds. A spot of pale blue sky had dried against its brim. I eased it loose and waved.\n\nMiss Bell stopped. She took one careful step backward through the doorway, holding the door wide. The spoons disappeared. There was the bandstand, the cart, the silver path, the river.\n\nAnd there, under a tree the size of my thumbnail, was one new patch of blue.\n\nA tiny blue arm was going up and down. I waved back. In the glass, Miss Bell appeared to be waving too, though she might simply have been testing the air. Then she let the door swing shut. The spoons came back and I knew exactly where to go.",
+      "begin": "Lift the hat",
+      "earned": "A reflection",
+      "close": "In the glass case, the whole park came into focus.",
+      "description": "A reflection in a glass case shows the entire painted park.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "The other bank",
+      "text": "The path passed the bandstand on its way to the river. Across the bridge sat a small boy in blue.",
+      "readerText": "Both witnesses were right. I ran past the bandstand and over the footbridge. The blue patch turned into a small boy with grass on his elbows.\n\n“Before you say anything,” Remy said, “sit down.”\n\nI had a speech ready about bare canvas, and another about hats. Instead I sat. A breeze moved through the leaves overhead. On our side of the park the band had always sounded rather thin. Here I could feel the low notes of the tuba through the seat of my trousers.\n\nFrom here I could see what the musicians saw. The white boats looked like little hats. The cart was no bigger than a lemon. Two boys beside us were looking longingly at that lemon.\n\n“You should see it up close,” I told them.",
+      "begin": "Cross the bridge",
+      "earned": "Found him",
+      "close": "Remy wanted to see the park from the musicians' side.",
+      "description": "A blue jacket stands out among picnickers across the river.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "A new pose",
+      "text": "Luc could call Remy back or try something new. Two picnickers had always wanted a closer look at the cart.",
+      "readerText": "We helped the boys find the two spaces beside the lemonade cart. The taller one needed to bend his knee a little. I lent him my hat. Remy's was already there.\n\nThen we ran back to the picnic. At six, Miss Bell turned off the gallery lights. My brother leaned against my shoulder. For the first time since I'd known him, I could see the other side of his face.\n\nThere was a freckle just under his ear.\n\n“What else can you see, Luc?” he asked.\n\nI looked up at the branches. One tree was made almost entirely of little pink commas. The next was a cloud of green and blue. I took my time answering. We had at least until the gallery opened in the morning, and possibly another hundred years.",
+      "begin": "Trade places",
+      "earned": "Four new views",
+      "close": "The boys exchanged places before the lights went out.",
+      "description": "The brothers sit together at a picnic beside the river.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "A sharp eye",
+    "text": "On Monday a class came into the gallery. One girl frowned. She took a postcard out of her pocket and compared it with the painting.\n\n“That boy by the cart,” she said. “He's wearing the wrong hat.”\n\nMiss Bell came close. “You have a very good eye,” she said. Then she looked across the river, directly at us, and touched the brim of her cap.",
+    "description": "A visitor points to a hat as the guard looks toward Luc.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "The Hat Exchange",
+      "text": "The boys sent the hats back across the bridge. By the time they reached the cart again, everyone had tried on all four.",
+      "description": "Four straw hats change hands on the bridge.",
+      "image": "finale-1",
+      "after": "There was a button in the lining of Luc's hat. Remy heard it from across the water. Luc held up a finger for him to guess. “Mother-of-pearl,” he called. It was. Luc had missed that voice very much."
+    },
+    {
+      "heading": "A Better Seat",
+      "text": "The lemonade seller finally turned around. He liked the band so much that he moved his cart over beside the drums.",
+      "description": "The seller turns toward the musicians.",
+      "image": "finale-2",
+      "after": "At every beat a little yellow drop jumped out of a glass. By closing time the grass beneath the bandstand was bright with lemons. Miss Bell spent a long time looking at them the next morning. She brought a straw on Monday."
+    },
+    {
+      "heading": "The Picnic",
+      "text": "After 112 years beside the lemonade, the brothers split a pear. It tasted remarkably like sunshine.",
+      "description": "Luc and Remy share a pear on the grass.",
+      "image": "finale-3",
+      "after": "Luc kept the seeds. On the back of a picnic napkin Remy drew a plan of the park. Each Sunday they'd plant one in a different patch of shade. He promised to introduce Luc to every single tree."
+    },
+    {
+      "heading": "The Reflection",
+      "text": "The river painted a second picture of the boys. One ripple gave Luc an enormously long nose.",
+      "description": "The boys see their upside-down reflections in moving water.",
+      "image": "finale-4",
+      "after": "Remy leaned so far over the bank to laugh that the next ripple gave him a chin down to his knees. Neither brother could keep still long enough to put the picture back the way it had been."
+    },
+    {
+      "heading": "A Different Sunday",
+      "text": "As the guard closed the doors, the whole park changed places. Even the duck came up to see what had happened.",
+      "description": "The Sunday crowd crosses the park in many directions.",
+      "image": "finale-5",
+      "after": "The next morning a small visitor pressed her nose to the glass. Then she stepped all the way back to the doorway. “There you are,” she said. Across the room, very quietly, Miss Bell said exactly the same thing."
+    }
+  ],
+  "route": [
+    [
+      19,
+      74
+    ],
+    [
+      41,
+      84
+    ],
+    [
+      64,
+      72
+    ],
+    [
+      86,
+      57
+    ],
+    [
+      75,
+      33
+    ],
+    [
+      56,
+      17
+    ],
+    [
+      34,
+      31
+    ],
+    [
+      14,
+      44
+    ]
+  ],
+  "mapAlt": "From a distance the bridge, river, bandstand and lemonade umbrellas fit into one view.",
+  "fr": {
+    "location": "Vue",
+    "reward": "Loupe du parc",
+    "collection": "vues retrouvées",
+    "action": "Regarde encore",
+    "mapAlt": "Avec du recul, le pont, la rivière, le kiosque et les parasols du marchand de limonade tiennent dans le même paysage.",
+    "chapters": [
+      {
+        "heading": "Cent douze ans",
+        "text": "Mon frère se tenait à côté de la charrette du marchand de limonade depuis cent douze ans. Dimanche, son chapeau y était encore. Lui, non.",
+        "readerText": "Mon frère se tenait à côté de la charrette du marchand de limonade depuis cent douze ans. Dimanche, son chapeau y était encore. Lui, non.\n\nD’ordinaire, dès qu’un visiteur approchait, Rémy tendait l’oreille pour deviner ce qu’il avait dans les poches. Puis il me soufflait sa réponse. Après un siècle d’entraînement, il savait distinguer au bruit un bonbon enveloppé dans son papier d’un bouton tombé au fond d’une poche. Là, toute une classe venait de passer. Pas un mot.\n\nNous habitions un tableau qui s’appelait « Un bel après-midi ». Dans notre parc, il était toujours trois heures vingt. Mais l’horloge du musée venait de sonner cinq heures. Dans une heure, la gardienne éteindrait les lumières.\n\nÀ ma droite, à la place de la veste de Rémy, un bout de toile nue. Je n’avais jamais vu ce qu’il y avait sous nous.\n\nJ’ai ramassé son chapeau. Il était encore chaud.",
+        "begin": "Soulève le parasol",
+        "earned": "La toile nue",
+        "close": "À la place de son frère, Luc a découvert un bout de toile nue.",
+        "description": "Luc soulève un parasol et découvre un contour vide dans le parc."
+      },
+      {
+        "heading": "Deux témoins",
+        "text": "« Le kiosque à musique, a dit le marchand. Je l’ai vu y aller. » Il connaissait chaque bouton en cuivre du chef d’orchestre. Il les regardait depuis le jour où la peinture avait séché.",
+        "readerText": "« Le kiosque à musique, a dit le marchand. Je l’ai vu y aller. » Il connaissait chaque bouton en cuivre du chef d’orchestre. Il les regardait depuis le jour où la peinture avait séché.\n\n« La rivière », a dit la dame à l’ombrelle rouge. Elle connaissait chaque ride sur l’eau, chaque barque et même le canard qui avait la tête sous l’eau.\n\n« Vous pourriez vous retourner pour me montrer ? »\n\nIls ont pris un air horrifié. J’ai compris qu’ils n’avaient jamais essayé.\n\nJ’ai essayé, moi. Un petit craquement derrière mon col. Une douzaine de grains jaunes sur ma manche. Puis le monde a pivoté.\n\nUn sentier d’argent reliait le kiosque à la rivière. D’ici, il n’avait pas l’air plus large qu’un fil.",
+        "begin": "Tourne-toi",
+        "earned": "Le sentier d’argent",
+        "close": "Les deux témoins regardaient le même sentier depuis des endroits très différents.",
+        "description": "Luc interroge deux personnes au bord de l’allée animée."
+      },
+      {
+        "heading": "Des points bleus",
+        "text": "Rémy m’avait souvent demandé si on pouvait bouger. J’avais toujours dit non. Et si quelqu’un s’en apercevait ? Et si on faisait un trou ?",
+        "readerText": "Rémy m’avait souvent demandé si on pouvait bouger. J’avais toujours dit non. Et si quelqu’un s’en apercevait ? Et si on faisait un trou ?\n\nC’était l’une de nos plus longues disputes. Elle avait commencé un après-midi de pluie, dans une salle vide. Depuis, on avait eu le temps de changer deux fois le papier peint. Mes derniers mots ce matin ? « Quand on a vu un arbre, on les a tous vus. »\n\nUne piste de minuscules points bleus partait du trou et traversait l’herbe. Je l’ai suivie à quatre pattes. Au pied du banc, les points s’étalaient en une grande flaque d’ombre.\n\n« Rémy ? » Ma voix m’est revenue de dessous le siège. Pas de réponse.\n\nUn petit grain bleu collait à mon genou.",
+        "begin": "Suis les points",
+        "earned": "L’ombre du banc",
+        "close": "Le bleu de Rémy se perdait dans l’ombre du banc.",
+        "description": "Des grains bleus traversent l’herbe dorée jusqu’à un banc à l’ombre."
+      },
+      {
+        "heading": "Où vont les gens ?",
+        "text": "Le bois du banc s’est défait en mille taches brunes. J’ai tendu la main. Des points jaunes au bout des doigts, du violet entre eux, un éclair vert d’herbe. Puis plus de doigts du tout.",
+        "readerText": "Le bois du banc s’est défait en mille taches brunes. J’ai tendu la main. Des points jaunes au bout des doigts, du violet entre eux, un éclair vert d’herbe. Puis plus de doigts du tout.\n\nPour la première fois, j’ai compris une toute petite visiteuse qui, le nez presque contre la vitre, avait demandé un jour : « Maman, où vont les gens quand je m’approche ? »\n\nJ’avais voulu lui dire qu’on était là, juste là. Maintenant, le nez presque dans l’herbe, je n’en étais plus si sûr. Une ombre pouvait contenir cent petits bouts de mon frère. Un garçon entier pouvait se perdre dans le bleu d’une seule fleur.\n\nJ’ai reculé à toute allure jusqu’à ce que mes mains soient de nouveau à moi.",
+        "begin": "Prends du recul",
+        "earned": "Mes doigts retrouvés",
+        "close": "De si près, Luc ne voyait même plus où finissaient ses doigts.",
+        "description": "Les doigts tendus de Luc se décomposent en taches jaunes et violettes."
+      },
+      {
+        "heading": "Dix minutes",
+        "text": "Chaque soir, notre gardienne, madame Bell, comptait les visiteurs à la sortie, vérifiait les fenêtres et s’arrêtait dans l’encadrement de la porte pour admirer notre tableau.",
+        "readerText": "Chaque soir, notre gardienne, madame Bell, comptait les visiteurs à la sortie, vérifiait les fenêtres et s’arrêtait dans l’encadrement de la porte pour admirer notre tableau.\n\nDe là, elle voyait une bien plus grande partie du parc que nous. J’ai regardé l’heure. Six heures moins dix. Le dernier visiteur enfilait un gant qui avait un nombre de doigts exaspérant. Derrière lui, j’ai vu briller ma propre manche jaune. De l’autre côté de la salle !\n\nEn face, une vitrine abritait des cuillères en argent. Quand madame Bell ouvrait la porte, celle-ci faisait de l’ombre sur le verre. Un instant, tout le tableau s’y reflétait, assez petit pour tenir entre deux mains.\n\nSi seulement je pouvais la retenir là…",
+        "begin": "Regarde hors du cadre",
+        "earned": "La vitrine aux cuillères",
+        "close": "La gardienne approchait. Luc n’aurait qu’une occasion d’attirer son attention.",
+        "description": "Luc regarde au-delà du parc vers la gardienne du musée."
+      },
+      {
+        "heading": "Un signe",
+        "text": "Enlever mon chapeau, c’est plus compliqué qu’on ne croit. Un morceau de ciel bleu pâle avait séché contre le bord. Je l’ai détaché doucement et j’ai fait un grand signe.",
+        "readerText": "Enlever mon chapeau, c’est plus compliqué qu’on ne croit. Un morceau de ciel bleu pâle avait séché contre le bord. Je l’ai détaché doucement et j’ai fait un grand signe.\n\nMadame Bell s’est arrêtée. Prudemment, elle a reculé d’un pas dans l’encadrement, tenant la porte grande ouverte. Les cuillères ont disparu. À leur place sont apparus le kiosque, la charrette, le sentier d’argent, la rivière.\n\nEt là, sous un arbre grand comme l’ongle de mon pouce, une nouvelle tache bleue.\n\nUn tout petit bras bleu montait et descendait. J’ai répondu. Dans la vitre, madame Bell semblait faire coucou elle aussi. À moins qu’elle n’ait simplement voulu vérifier s’il y avait un courant d’air.\n\nElle a lâché la porte. Les cuillères sont revenues. Je savais où aller.",
+        "begin": "Fais signe",
+        "earned": "Un bras dans le reflet",
+        "close": "Tout le parc est apparu dans le reflet de la vitrine. Sous un arbre, un bras bleu s’agitait.",
+        "description": "La vitrine reflète tout le parc peint."
+      },
+      {
+        "heading": "L’autre rive",
+        "text": "Les deux témoins avaient raison. J’ai dépassé le kiosque et traversé la passerelle. La tache bleue est devenue un petit garçon avec des brins d’herbe collés aux coudes.",
+        "readerText": "Les deux témoins avaient raison. J’ai dépassé le kiosque et traversé la passerelle. La tache bleue est devenue un petit garçon avec des brins d’herbe collés aux coudes.\n\n« Avant de dire quoi que ce soit, assieds-toi », a dit Rémy.\n\nJ’avais préparé un discours sur la toile nue et un autre sur les chapeaux. Je me suis assis. Une brise a traversé les feuilles. De chez nous, le son de l’orchestre m’avait toujours paru un peu faible. Ici, je sentais les notes graves du tuba à travers le fond de mon pantalon.\n\nD’ici, je voyais ce que voyaient les musiciens. Les barques blanches ressemblaient à des chapeaux. La charrette n’était pas plus grosse qu’un citron. Deux garçons près de nous regardaient ce citron avec envie.\n\n« Vous devriez le voir de près », leur ai-je dit.",
+        "begin": "Traverse la passerelle",
+        "earned": "Rémy retrouvé",
+        "close": "Rémy voulait voir le parc du côté des musiciens.",
+        "description": "Une veste bleue se détache parmi les gens qui pique-niquent sur l’autre rive."
+      },
+      {
+        "heading": "Une tache de rousseur",
+        "text": "On a aidé les deux garçons à prendre nos places près de la limonade. Le grand a dû plier un peu le genou. Je lui ai prêté mon chapeau. J’avais remis celui de Rémy à sa place.",
+        "readerText": "On a aidé les deux garçons à prendre nos places près de la limonade. Le grand a dû plier un peu le genou. Je lui ai prêté mon chapeau. J’avais remis celui de Rémy à sa place.\n\nOn a couru rejoindre le pique-nique. À six heures, madame Bell a éteint les lumières. Mon frère a posé la tête contre mon épaule. Pour la première fois depuis que je le connaissais, je voyais l’autre côté de son visage.\n\nUne tache de rousseur juste sous l’oreille.\n\n« Qu’est-ce que tu vois d’autre, Luc ? »\n\nJ’ai levé les yeux. Un arbre était presque entièrement fait de virgules roses. Son voisin était un nuage de vert et de bleu.\n\nJ’ai pris mon temps pour répondre. On avait au moins jusqu’à l’ouverture le lendemain. Et peut-être encore cent ans.",
+        "begin": "Rejoins le pique-nique",
+        "earned": "Un autre regard",
+        "close": "Les garçons ont échangé leurs places avant que les lumières s’éteignent.",
+        "description": "Les frères sont assis ensemble pour un pique-nique au bord de l’eau."
+      }
+    ],
+    "ending": {
+      "heading": "La carte postale",
+      "text": "Lundi, une écolière a comparé sa carte postale au tableau. « Ce garçon près de la limonade porte le mauvais chapeau ! » Madame Bell s’est approchée. « Tu as l’œil ! » Puis elle nous a regardés droit dans les yeux, sur l’autre rive, et a touché le bord de sa casquette.",
+      "description": "Une jeune visiteuse compare le tableau à une carte."
+    },
+    "finales": [
+      {
+        "heading": "Le bouton",
+        "text": "Les garçons ont renvoyé les chapeaux par le pont. Le temps que les chapeaux reviennent à la charrette, chacun avait essayé les quatre.",
+        "after": "Il y avait un bouton dans la doublure du mien. Rémy l’a entendu depuis l’autre rive. J’ai levé un doigt pour l’inviter à deviner. « En nacre ! » Exact. Comme sa voix m’avait manqué !",
+        "description": "Les chapeaux traversent la passerelle."
+      },
+      {
+        "heading": "Le marchand se retourne",
+        "text": "Le marchand de limonade a fini par se retourner. L’orchestre lui a tellement plu qu’il a installé sa charrette juste à côté des tambours.",
+        "after": "À chaque coup, une goutte jaune sautait d’un verre. À la fermeture, l’herbe sous le kiosque brillait de citrons. Le lendemain, madame Bell les a longuement examinés. Le lundi suivant, elle a apporté une paille.",
+        "description": "Le marchand s’installe près des tambours."
+      },
+      {
+        "heading": "Les pépins",
+        "text": "Après cent douze ans près de la limonade, Rémy et moi avons partagé une poire. Elle avait un étonnant goût de soleil.",
+        "after": "J’ai gardé les pépins. Au dos d’une serviette, Rémy a tracé un plan du parc. Chaque dimanche, on en planterait un dans un nouveau coin d’ombre. Rémy a promis de me présenter chaque arbre.",
+        "description": "Les frères partagent une poire au pique-nique."
+      },
+      {
+        "heading": "Un autre portrait",
+        "text": "La rivière a peint notre portrait à son tour. Une ride sur l’eau m’a donné un nez démesuré.",
+        "after": "Rémy s’est penché si loin pour en rire que la ride suivante lui a fait un menton jusqu’aux genoux. Aucun de nous deux n’a réussi à rester tranquille assez longtemps pour remettre le portrait en état.",
+        "description": "Les reflets des garçons s’allongent dans la rivière."
+      },
+      {
+        "heading": "Tout le parc",
+        "text": "Quand la gardienne a fermé les portes, tout le parc a changé de place. Même le canard a sorti la tête pour voir ce qui se passait.",
+        "after": "Le lendemain, une petite visiteuse a collé le nez contre la vitre. Puis elle a reculé jusqu’à la porte. « Ah, vous voilà ! » De l’autre côté de la salle, tout doucement, madame Bell a dit exactement la même chose.",
+        "description": "Le parc entier se met en mouvement."
+      }
+    ]
+  }
+}

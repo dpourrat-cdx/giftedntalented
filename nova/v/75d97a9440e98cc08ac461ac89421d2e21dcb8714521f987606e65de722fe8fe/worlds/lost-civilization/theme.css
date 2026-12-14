@@ -1,0 +1,75 @@
+body[data-world="lost-civilization"]{--ink:#103f3c;--accent:#9c3223;--paper:#f8fff9;--navy:#093d38;--rim:#11654e;color:var(--ink);background:#8cd5f7}
+body[data-world="lost-civilization"]::before{background:#8cd5f7 url("images/map.webp") 50% 30% / cover;box-shadow:inset 0 0 0 100vmax #0639328a}
+body[data-world="lost-civilization"]:has(.journey)::before{background-image:url("images/cover.webp");box-shadow:inset 0 0 0 100vmax #063932bb}
+.configure,.spread,.journey,.puzzle,.results{border-radius:7px;border:4px solid #06483b;background:var(--paper);box-shadow:0 0 0 4px #fae596,0 0 0 7px #13765b,0 8px 0 7px #053832,0 24px 46px #00322688}
+.configure .cover{object-position:29% 29%}
+.narrative,.map-copy{min-width:0}
+.configure,.spread,.journey{animation:lay-stone .34s ease-out}
+@keyframes lay-stone{from{transform:translateY(-16px) scale(.98);opacity:.68}75%{transform:translateY(3px)}}
+
+.chapter-label{color:#095743}
+.narrative h1,.map-copy h1,.config-body h1{font-family:Nunito,sans-serif;font-weight:1000;line-height:1.11;color:#074f3f}
+.narrative::before,.map-copy::before,.config-body::before,.scene-strip::after{
+  content:"";display:block;height:12px;
+  background:repeating-linear-gradient(90deg,#14735c 0 12px,transparent 12px 14px,#62c9db 14px 26px,transparent 26px 28px,#bb4431 28px 40px,transparent 40px 42px,#eeb844 42px 54px,transparent 54px 56px)
+}
+.finale .narrative::before{display:none}
+.primary{background:#b33c28;color:white;box-shadow:0 4px #6f2418,0 6px #043c35}
+.primary,.secondary,.answer,.letter,.mode,.level{border-radius:5px}
+.mode,.level,.answer{border-color:#30755d}
+.mode:enabled:hover,.level:has(:checked),.answer:enabled:hover{background:#d8fbec;border-color:#09462f}
+.guide,.prize img{border:3px solid #13765b;box-shadow:0 3px #06392c;border-radius:45% 45% 8% 8%}
+.progress-band{color:#06463d}
+.route-progress{width:min(308px,100%);gap:3px}
+.connection{position:relative;flex:1;max-width:36px;height:19px;background:#d5dfcf;border:2px solid #355b4b;box-shadow:0 3px #355b4b;border-radius:3px}
+.connection::before{content:"";position:absolute;inset:22% -2px;background:#769386;border-block:1px solid #21503e}
+.connection.done{background:#54ba87}
+.connection.done::before{background:#8cedff;box-shadow:inset 0 -2px #1ba1cf}
+.connection.done:not(:has(+.done))::before{animation:fill-channel .52s ease-in-out;transform-origin:left}
+.connection.pending{background:#ffcd5e}
+@keyframes fill-channel{from{transform:scaleX(0)}}
+.trail li{background:#103c35;border-radius:6px;box-shadow:0 3px 0 2px #103129}
+.trail li.reached{background:#9ceaf7;border-color:#064d55;color:#09383d}
+.trail li[aria-current]{background:#ffdd63;box-shadow:0 0 0 9px #782316}
+.trail li:nth-child(1){left:27%;top:32%}
+.trail li:nth-child(2){left:50%;top:13%}
+.trail li:nth-child(3){left:15%;top:54%}
+.trail li:nth-child(4){left:73%;top:32%}
+.trail li:nth-child(5){left:85%;top:54%}
+.trail li:nth-child(6){left:36%;top:57%}
+.trail li:nth-child(7){left:64%;top:57%}
+.trail li:nth-child(8){left:50%;top:81%}
+@media(min-width:761px){
+ .puzzle{display:flex;flex-direction:column;max-width:820px}
+ .scene-strip{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;background:#074a3e}
+ .scene-strip img{width:112px;height:94px;min-height:0;position:static;object-position:center 36%}
+ .scene-strip span{margin:0;background:none;font-family:Nunito,sans-serif;font-weight:950}
+ .scene-strip::after{grid-column:1/-1;height:9px}
+ .puzzle-copy{padding-top:18px}
+}
+@media(min-width:941px){
+ .journey{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+ .journey .map-art{order:1}
+}
+@media(max-width:940px){
+ .narrative::before,.map-copy::before,.config-body::before{height:7px}
+}
+@media(max-width:760px){
+ .connection{height:14px}
+ .route-progress{max-width:245px}
+}
+@media(max-width:760px){
+ .progress-band{padding:12px;background:#06473e;border-bottom:7px double #69ccbc;column-gap:12px}
+ .progress-band .guide{width:53px;height:53px;border:2px solid #f9dc81}
+ .progress-band .play-meta,.progress-band .chapter-label{color:white}
+ .progress-band .connection{height:17px;background:#82a99c;border-color:#d1ece3;box-shadow:none}
+ .progress-band .connection.done{background:#fcd466;border-color:#fcd466}
+ .progress-band .connection.done::before{background:#73f0ff}
+ .answer .letter{background:#d2f2e8;color:#073e35;border-radius:3px;border-bottom:3px solid #94cbbd}
+}
+@media(max-width:679px){
+ .spread.finale .scene{width:min(100%,36svh);justify-self:center;outline:3px solid #fae596}
+ .spread.finale{background:repeating-linear-gradient(45deg,#15765b 0 10px,#07513d 10px 20px)}
+ .finale .narrative{background:var(--paper)}
+}
+@media(forced-colors:active){.connection::before{display:none}}

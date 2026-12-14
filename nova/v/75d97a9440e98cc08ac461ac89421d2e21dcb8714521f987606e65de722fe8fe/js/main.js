@@ -1,0 +1,620 @@
+import { routeFor } from "./router.js";
+import { gradeByWorld, prerequisites, forGrades } from "./core/catalog.js";
+import { icon, button, tool, el, readJson, asset } from "./views/dom.js";
+import { libraryShelf } from "./views/books.js";
+import { openDialog, parents } from "./views/dialog.js";
+import { grades, stories, refreshShelf, modeMenu, setReaderAccess, setup } from "./views/setup.js";
+import { spread, puzzle, journey, results, updateClock, memoryPage } from "./views/play.js";
+import { play, playCue, stopSound } from "./sound.js";
+import { stopNarration } from "./narration.js";
+import { savedLanguage, languagePicker, soundButton, withDeadline, setTheme, bookmarkReader } from "./reader.js";
+
+const main = document.querySelector("main");
+// The optional root document and the nested entry always share one release pointer.
+const mount = new URL(document.documentElement.dataset.novaMount==="nova"?"nova/":"./",document.baseURI);
+const header = document.querySelector("header");
+const modal = document.querySelector("dialog");
+const notice = document.querySelector(".route-notice");
+const recent = new Set();
+// Reading access is per document. Never make it part of completed() or canPlay().
+let reading=false;
+const readingBar=el("div","reading-return");
+readingBar.hidden=true;
+header.after(readingBar);
+
+function switchReading(active) {
+  const grade=routeFor(location.hash,worlds).grade ?? world?.grade;
+  reading=active;
+  document.body.toggleAttribute("data-reading",reading);
+  go(grade && location.hash!=="#/grades" && location.hash ? "grade/"+grade : "grades",true);
+}
+
+function mayOpenBook(id) {
+  return reading || (canPlay(id) && canRead(id));
+}
+// Legacy "1" unlocks have no recorded finale. Keep the neutral ending until replay.
+const tabBooks=new Map();
+const bookKey=id=>"nova-quest:reader:v1:"+id;
+function earnedEnding(id) {
+  if(!config.digest)return null;
+  if(config.allStories || tabBooks.has(id))return tabBooks.get(id)??null;
+  try {
+    const value=localStorage.getItem(bookKey(id));
+    return value==="1" || /^finale-[1-5]$/.test(value) ? value : null;
+  } catch { return null; }
+}
+
+function completed(id) {
+  return Boolean(earnedEnding(id));
+}
+
+function canRead(id) {
+  return !config.digest || config.allStories || completed(id);
+}
+
+function canPlay(id) {
+  return prerequisites(id).every(canRead);
+}
+
+function unlockBook(id,image) {
+  // Test endings last only in this document, never in the normal progress store.
+  if(config.allStories){tabBooks.set(id,image);return;}
+  try {
+    localStorage.setItem(bookKey(id),image);
+    tabBooks.delete(id);
+  } catch { tabBooks.set(id,image); }
+}
+
+let config, worlds=[], world, run, engine;
+let navigation, currentHash="", timer, lastTick;
+const pauseReasons=new Set();
+let loadingTimer;
+let lastTap, touchPoint;
+
+let language=savedLanguage(), registry=[], original, readerPage;
+
+function localize(entry) {
+  return language==="fr" ? {...entry,...entry.fr,lang:"fr"} : entry;
+}
+
+function localizedStory(data,entry) {
+  const {fr,...story}=data;
+  if(language==="en")return {...story,...entry};
+  // Never carry an English recording into a French scene.
+  const translated=({image,speaker},copy)=>({image,speaker,...copy});
+  return {...story,...entry,...fr,
+    chapters:story.chapters.map((chapter,i)=>translated(chapter,fr.chapters[i])),
+    ending:translated(story.ending,fr.ending),
+    finales:story.finales?.map((ending,i)=>translated(ending,fr.finales[i])),
+  };
+}
+
+async function changeLanguage(value) {
+  language=value;
+  worlds=registry.map(localize);
+  const challenge=main.querySelector("input[name=challenge]:checked")?.value;
+  const timed=main.querySelector(".clock input")?.checked;
+  const review=main.querySelector("details.review")?.open;
+  if(run || (main.querySelector(".book-page") && mayOpenBook(world.id))){
+    world=localizedStory(original,worlds.find(w=>w.id===world.id));
+    if(run){
+      countTime();
+      if(run.opened)run={...run,opened:worlds.find(w=>w.id===run.opened.id)};
+      showRun(true);
+      if(review)main.querySelector("details.review").open=true;
+    }else{
+      drawHeader(reading?"grade/"+world.grade:"story/"+world.id);
+      showReader(readerPage,true);
+    }
+  }else{
+    await render();
+    for(const radio of main.querySelectorAll("input[name=challenge]")){
+      if(radio.value===challenge)radio.checked=true;
+    }
+    const clock=main.querySelector(".clock input");
+    if(clock)clock.checked=Boolean(timed);
+  }
+  header.querySelector(".story-language")?.focus({preventScroll:true});
+}
+
+// Native tabbing can stop as soon as one edge of a tall control is visible.
+main.addEventListener("focusin",({target})=>{
+  if(!target.matches("button:focus-visible,input:focus-visible,summary:focus-visible"))return;
+  (target.closest("label")||target).scrollIntoView({block:"nearest",inline:"nearest"});
+});
+
+// WebKit can move a touch-generated click onto a nearby control. Compare the
+// physical points, even when the touch ended just outside the new button.
+document.addEventListener("pointerup",event=>{
+  touchPoint=event.isPrimary && event.pointerType==="touch" ?
+    {clientX:event.clientX,clientY:event.clientY,timeStamp:event.timeStamp} : null;
+},true);
+
+// On short screens an answer can replace a navigation button under the fingertip.
+// Guard only a repeated pointer click across views, never keyboard activation.
+main.addEventListener("click",event=>{
+  const point=touchPoint;
+  touchPoint=null;
+  const target=event.target.closest("button:enabled");
+  if(!event.detail || !target || (!run && !target.matches(".configure .primary"))){
+    lastTap=null;
+    return;
+  }
+  const age=point && event.timeStamp-point.timeStamp;
+  const {clientX:x,clientY:y,timeStamp:time}=point && age>=0 && age<500 ? point : event;
+  const prior=lastTap;
+  if(prior?.changed && time>=prior.time && time-prior.time<300 && Math.hypot(x-prior.x,y-prior.y)<=18){
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+  lastTap={x,y,time,changed:false};
+},true);
+
+// Keep the previous view still during a fetch. Only the header may change course.
+function loading(message) {
+  clearTimeout(loadingTimer);
+  main.inert=Boolean(message);
+  const picker=header.querySelector(".story-language");
+  if(picker)picker.disabled=Boolean(message);
+  const parent=header.querySelector(".parents");
+  if(parent)parent.disabled=Boolean(message);
+  if (!message) {
+    main.removeAttribute("aria-busy");
+    if(notice.dataset.loading){
+      notice.textContent="";
+      notice.hidden=true;
+      delete notice.dataset.loading;
+    }
+    return;
+  }
+  main.setAttribute("aria-busy","true");
+  loadingTimer=setTimeout(()=>{
+    if(!notice.hidden)return;
+    notice.lang=language;
+    notice.dataset.loading="true";
+    notice.hidden=false;
+    notice.textContent=message;
+  },250);
+}
+
+function committed(view) {
+  loading();
+  stopNarration();
+  if(lastTap)lastTap.changed=true;
+  main.lang=run?.mode==="quick"||view.classList.contains("practice-setup")?"en":language;
+  main.replaceChildren(view);
+  const heading=main.querySelector("h1");
+  document.title=(heading?.textContent ?? "Adventure")+" | Nova Quest";
+  window.scrollTo(0,0);
+  const focus=main.querySelector(".feedback h2") || heading || main;
+  focus.focus({preventScroll:true});
+  if (focus.closest(".feedback")) focus.parentElement.scrollIntoView({block:"nearest"});
+}
+
+function drawHeader(back) {
+  const children=[];
+  const fr=language==="fr";
+  readingBar.hidden=!reading;
+  readingBar.replaceChildren();
+  if(reading)readingBar.append(button("pill",()=>switchReading(false),icon("arrow-left"),fr?"Retour au jeu":"Back to game"));
+  if (config.rehearsal && !back && !run) children.push(el("small","local-notice","Local preview"));
+  if (back) {
+    const label=fr?"Retour":"Back";
+    const btn=button("pill back",()=>go(back),icon("arrow-left"),el("span","",label));
+    btn.setAttribute("aria-label",label);
+    btn.lang=language;
+    children.push(btn);
+  }
+  if ((back && back!=="grades") || run) children.push(tool("house",fr?"Choisir le niveau":"Choose grade",()=>go("grades")));
+  children.push(el("span","push"));
+  if(run?.mode!=="quick" && !location.hash.startsWith("#/practice/") && !location.hash.endsWith("/quick"))children.push(languagePicker(language,changeLanguage));
+  if (run && run.state!=="results") {
+    children.push(tool("pause","Pause",()=>pauseMenu()));
+  } else {
+    const label=fr?"Parents":"For parents";
+    const parent=button("pill parents",()=>{
+      stopNarration();
+      stopSound();
+      const books=config.readingHash && !reading ? {hash:config.readingHash,open:()=>switchReading(true)} : null;
+      parents(Boolean(config.digest),tabBooks.size>0,language,config.allStories,books);
+    },icon("users-round"),el("span","",label));
+    parent.title=label;
+    parent.setAttribute("aria-label",label);
+    children.push(parent);
+  }
+  if (window.AudioContext) children.push(soundButton(language));
+  header.lang=language;
+  header.replaceChildren(...children);
+}
+
+function setPause(reason, paused) {
+  if (paused) {
+    if (!pauseReasons.size) countTime();
+    // Checking elapsed time can finish the run before a requested dialog opens.
+    if (reason==="dialog" && run?.state==="results") return false;
+    pauseReasons.add(reason);
+    stopNarration();
+    stopSound();
+  } else {
+    pauseReasons.delete(reason);
+    lastTick=performance.now();
+  }
+  return true;
+}
+
+function pauseMenu(destination) {
+  if (!setPause("dialog",true)) return;
+  const quick=run.mode==="quick";
+  const fr=language==="fr" && !quick;
+  const name=quick?"practice":"adventure";
+  const exit=button("secondary",()=>{
+    modal.close();
+    endRun();
+    go(destination || (world.id?"story/"+world.id:"grade/"+world.grade),true);
+  },fr?"Quitter l’aventure":"Leave "+name);
+  if(fr)return openDialog(destination?"Quitter cette aventure ?":"Aventure en pause",
+    el("div","copy",el("p","","Si tu quittes la partie, tes réponses ne seront pas conservées."),exit),
+    ()=>setPause("dialog",false),"Reprendre l’aventure","fr");
+  openDialog(destination?"Leave this "+name+"?":quick?"Practice paused":"Adventure paused",el("div","copy",
+    el("p","","Leaving will end this run. Your guest answers won't be saved."),exit),
+    ()=>setPause("dialog",false),"Back to "+name);
+}
+
+function endRun() {
+  lastTap=null;
+  clearInterval(timer);
+  stopNarration();
+  stopSound();
+  pauseReasons.delete("dialog");
+  if(run) {
+    main.replaceChildren();
+    header.replaceChildren();
+  }
+  run=null;
+}
+
+function countTime() {
+  if (run?.state!=="question" || pauseReasons.size || !run.timed) return;
+  const now=performance.now();
+  run=engine.transition(run,{type:"tick",runId:run.id,slot:run.slot,ms:now-lastTick});
+  lastTick=now;
+  if(run.state==="results") showRun();
+  else updateClock(run);
+}
+
+function go(path,replace=false) {
+  const hash="#/"+path;
+  if (run && run.state!=="results") return pauseMenu(path);
+  if (run) endRun();
+  if (replace || location.hash===hash) history.replaceState(null,"",hash);
+  else history.pushState(null,"",hash);
+  render();
+}
+
+function setupState({worldId,grade,mode}) {
+  return {setup:worldId?"#/setup/"+worldId+"/"+mode:"#/practice/"+grade};
+}
+
+function resolveRoute() {
+  const expired = ["#/play","#/results"].includes(currentHash);
+  // Only the public setup path can survive reload. Never persist a run or answers.
+  const prior = expired && typeof history.state?.setup==="string" && routeFor(history.state.setup,worlds);
+  let route = routeFor(currentHash,worlds);
+  if (prior?.page==="setup" || prior?.page==="practice") route={...prior,fallback:history.state.setup.slice(2)};
+  if (route.page==="practice" && !config.digest) route={page:"grade",grade:route.grade,fallback:"grade/"+route.grade};
+  if(reading && !["grades","grade","read"].includes(route.page)){
+    const grade=route.grade ?? route.world?.grade;
+    route=grade?{page:"grade",grade,fallback:"grade/"+grade}:{page:"grades",fallback:"grades"};
+  }
+  const unavailable=route.world && !reading && !canPlay(route.world.id);
+  if(unavailable) {
+    const grade=route.world.grade;
+    route={page:"grade",grade,fallback:"grade/"+grade};
+  }
+  const locked=route.page==="read" && !mayOpenBook(route.world.id);
+  if (locked || (route.page==="setup" && !config.digest)) {
+    route={page:"story",world:route.world,fallback:"story/"+route.world.id};
+  }
+  notice.hidden = !route.fallback;
+  notice.textContent = "";
+  if (route.fallback) {
+    currentHash="#/"+route.fallback;
+    history.replaceState(null,"",currentHash);
+    notice.lang=language;
+    notice.textContent = language==="fr" ? (
+      unavailable ? "Termine les aventures précédentes pour débloquer cette histoire." :
+      locked ? "Termine l’aventure complète pour débloquer ce livre." :
+      expired ? "Cette partie est terminée. Commence une nouvelle partie." :
+      "Cette page est indisponible. Choisis une aventure ici."
+    ) : unavailable ? "Finish the earlier Full Adventures to unlock this story." :
+      locked ? "Finish this story's Full Adventure to unlock Story Only." :
+      expired ? "That guest run has ended. Start a new one." :
+      "That page isn't available. Choose an adventure here.";
+  }
+  return route;
+}
+
+function failure() {
+  drawHeader("grades");
+  const heading=el("h1","","This adventure couldn't load");
+  committed(el("section","results",heading,el("p","","Choose another adventure or try again."),
+    button("primary",()=>go("grades",true),"Choose grade")));
+}
+
+async function render() {
+  stopNarration();
+  navigation?.abort();
+  loading();
+  navigation=new AbortController();
+  const {signal}=navigation;
+  currentHash=location.hash;
+  stopSound();
+  const route=resolveRoute();
+  setTheme(route.mode==="quick"?null:route.world);
+  try {
+    if (route.page==="grades") {
+      drawHeader();
+      committed(grades(worlds,go));
+    } else if (route.page==="grade") {
+      drawHeader("grades");
+      committed(reading?libraryShelf(route.grade,worlds,go):
+        stories(route.grade,worlds,go,Boolean(config.digest),completed,canRead));
+    } else if (route.mode==="quick") {
+      // Practice needs only a grade. Keep the originating menu for Back and reload.
+      world=route.world??{grade:route.grade,id:null};
+      drawHeader(world.id?"story/"+world.id:"grade/"+world.grade);
+      committed(setup(world,"quick",launch));
+    } else {
+      const w=route.world;
+      if(!header.childElementCount)drawHeader("grade/"+w.grade);
+      loading(language==="fr"?"Chargement de l’histoire…":"Loading story...");
+      const data=await withDeadline(request=>readJson("worlds/"+w.id+"/story.json",request),signal);
+      if(signal.aborted) return;
+      if (route.page==="read" ? !mayOpenBook(w.id) : !canPlay(w.id))return render();
+      if (data.id!==w.id || data.chapters.length!==8 || (config.digest && data.finales?.length!==5)) throw new Error("Story mismatch");
+      if (route.page==="read" && data.chapters.some(c=>typeof c.readerText!=="string" || !c.readerText.trim())) {
+        throw new Error("Incomplete reader");
+      }
+      original=data;
+      world=localizedStory(data,w);
+      if (route.page==="story") {
+        drawHeader("grade/"+w.grade);
+        committed(modeMenu(world,go,Boolean(config.digest),canRead(w.id)));
+      } else if (route.page==="setup" && config.digest) {
+        drawHeader("story/"+w.id);
+        committed(setup(world,route.mode,launch));
+      } else if (route.page==="read") {
+        drawHeader(reading?"grade/"+w.grade:"story/"+w.id);
+        showReader(route.chapter);
+      } else go("story/"+w.id,true);
+    }
+  } catch {
+    if (!signal.aborted) failure();
+  }
+}
+
+function showReader(i,refresh=false) {
+  readerPage=i;
+  if(i===8 && !refresh)playCue(world,8);
+  const page=(n,restart=false)=>{
+    bookmarkReader("#/read/"+world.id+"/"+(n+1),restart,navigation.signal,hash=>{currentHash=hash;});
+    showReader(n);
+  };
+  const ending=i===8;
+  const image=ending && earnedEnding(world.id);
+  committed(spread(world,i,{
+    previous:i>0?()=>page(i-1):null,ending,
+    tier:ending ? world.finales?.findIndex(f=>f.image===image) : undefined,
+    next:()=>{play(world.melody.slice(i,i+1),.2,world.wave);if(i===7) showReader(8);else page(i+1);},
+    again:()=>page(0,true),exit:()=>go("grade/"+world.grade),
+  }));
+}
+
+async function launch(options) {
+  if(reading || main.inert || options.worldId!==world?.id || options.grade!==world?.grade || !config.digest)return;
+  if(options.worldId && !canPlay(options.worldId))return render();
+  loading("Loading puzzles...");
+  const signal=navigation.signal;
+  const previous=run;
+  try {
+    const {bank,session}=await withDeadline(async request=>{
+      const [{loadBank},session]=await Promise.all([import("./core/bank.js"),import("./core/session.js")]);
+      return {bank:await loadBank(config,request,mount),session};
+    },signal);
+    if (signal.aborted || previous!==run) return;
+    if(options.worldId && !canPlay(options.worldId))return render();
+    engine=session;
+    run=engine.startRun({...options,releaseId:config.releaseId,seen:recent},bank);
+    run.questions.forEach(q=>recent.add(q.familyId));
+    notice.hidden=true;
+    currentHash="#/play";
+    history.replaceState(setupState(options),"",currentHash);
+    showRun();
+  } catch {
+    if(!signal.aborted) {
+      loading();
+      if (run!==previous) endRun();
+      openDialog("Puzzles unavailable",el("p","","Check your connection and try again. If the puzzles have changed, refresh before your next run."),null,"Back");
+    }
+  }
+}
+
+function send({id,slot,state},type,choiceId) {
+  if (run?.id!==id || run.slot!==slot || run.state!==state || pauseReasons.size) return;
+  countTime();
+  if (!run || run.state!==state) return;
+  const completed=type==="continue" && (state==="chapter" || state==="feedback") && engine.closesChapter(run);
+  const next=engine.transition(run,{type,choiceId,runId:run.id,slot:run.slot});
+  if (run===next) return;
+  run=next;
+  if (type==="answer") play(run.answers.at(-1).correct?[523,659,784]:[392,440],.13,world.wave);
+  if (completed && !world.route) {
+    const count=engine.chapter(run)+(run.state==="ending"?1:0);
+    play(world.melody.slice(0,count),.11,world.wave);
+  }
+  showRun();
+}
+
+function showRun(refresh=false) {
+  clearInterval(timer);
+  drawHeader();
+  const i=engine.chapter(run);
+  const dispatch=send.bind(null,run);
+  const next=()=>dispatch("continue");
+  switch (run.state) {
+    case "intro":
+      committed(spread(world,i,{next:()=>{stopSound();dispatch("begin");},intro:true}));
+      if(!refresh)playCue(world,i);
+      break;
+    case "question":
+    case "feedback":
+      committed(puzzle(world,run,dispatch,i,engine.closesChapter(run)));
+      lastTick=performance.now();
+      if(run.timed && run.state==="question") timer=setInterval(countTime,200);
+      break;
+    case "chapter":
+      committed(journey(world,i,next,index=>{
+        stopSound();
+        openDialog(world.chapters[index].heading,memoryPage(world,index),null,language==="fr"?"Retour à l’aventure":undefined,language);
+      },()=>dispatch("return")));
+      break;
+    case "ending": {
+      // Only a completed Full Adventure can earn or replace a book ending.
+      const tier=engine.endingIndex(run);
+      if(!refresh){
+        const nextStory=!canRead(run.worldId) && worlds.find(w=>w.grade===world.grade && !canPlay(w.id));
+        unlockBook(run.worldId,world.finales[tier].image);
+        if(nextStory && canPlay(nextStory.id))run={...run,opened:nextStory};
+        playCue(world,8);
+      }
+      committed(spread(world,i,{ending:true,report:next,tier}));
+      break;
+    }
+    case "results": {
+      if(world.route)stopSound();
+      currentHash="#/results";
+      history.replaceState(setupState(run),"",currentHash);
+      const replay=async btn=>{
+        btn.disabled=true;
+        const {worldId,grade,challenge,mode,timed}=run;
+        await launch({worldId,grade,challenge,mode,timed});
+        btn.disabled=false;
+      };
+      const scores=engine.result(run);
+      const read=run.mode==="full" && scores.unanswered===0 ? ()=>go("read/"+world.id+"/1") : null;
+      const nextStory=run.opened && canPlay(run.opened.id) ? ()=>go("story/"+run.opened.id) : null;
+      committed(results(world,run,replay,()=>go("grade/"+world.grade),scores,engine.endingIndex(run),read,nextStory));
+      break;
+    }
+  }
+}
+
+// Reconcile the visible screen when another tab earns or clears a book.
+window.addEventListener("storage",event=>{
+  if(!config?.digest || main.inert || run || reading)return;
+  const changed=event.key===null || worlds.some(w=>bookKey(w.id)===event.key);
+  if(!changed)return;
+  const shelf=main.querySelector(".stories");
+  if(shelf){
+    const grade=gradeByWorld[shelf.firstElementChild.dataset.world];
+    refreshShelf(shelf,worlds.filter(w=>w.grade===grade),completed,canRead);
+    return;
+  }
+  if(!world?.id || !main.querySelector(".configure,.spread"))return;
+  if(!canPlay(world.id) || (main.querySelector(".spread") && !canRead(world.id)))return render();
+  const btn=main.querySelector(".mode.reader");
+  if(!btn || main.inert)return;
+  const unlocked=canRead(world.id);
+  if(btn.disabled===unlocked){
+    setReaderAccess(btn,unlocked);
+    notice.hidden=false;
+    notice.lang=language;
+    notice.textContent=language==="fr" ? (unlocked?"Lecture débloquée !":"Termine l’aventure complète pour débloquer ce livre.") :
+      unlocked?"Story Only unlocked!":"Finish Full Adventure to unlock Story Only.";
+  }
+});
+
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();main.focus();});
+window.addEventListener("hashchange",()=>{
+  if (!config) return;
+  if (run && run.state!=="results") {
+    const destination=location.hash.slice(2)||"grades";
+    history.pushState(setupState(run),"",currentHash);
+    if(!modal.open) pauseMenu(destination);
+    return;
+  }
+  if (modal.open) modal.close();
+  endRun();
+  render();
+});
+window.addEventListener("beforeunload",event=>{
+  if (run && run.state!=="results") {event.preventDefault();event.returnValue=true;}
+});
+// Native print shortcuts and the toolbar must include missed puzzles, even when folded.
+window.addEventListener("beforeprint",()=>{
+  const review=main.querySelector(".results details.review:not([open])");
+  if (!review) return;
+  review.open=true;
+  window.addEventListener("afterprint",()=>{review.open=false;},{once:true});
+});
+document.addEventListener("visibilitychange",()=>setPause("visibility",document.hidden));
+window.addEventListener("pagehide",()=>{
+  reading=false;
+  document.body.removeAttribute("data-reading");
+  navigation?.abort();
+  if(modal.open)modal.close();
+  loading();
+  endRun();
+});
+window.addEventListener("pageshow",e=>{if(e.persisted) config?render():init();});
+
+async function init() {
+  navigation=new AbortController();
+  const {signal}=navigation;
+  loading(language==="fr"?"Chargement…":"Loading adventures...");
+  try {
+    const [entries,settings]=await withDeadline(request=>Promise.all([
+      readJson("data/worlds.json",request),readJson(new URL("data/catalog.json",mount),request),
+    ]),signal);
+    if(signal.aborted)return;
+    const versioned=asset("")!==mount.href;
+    if (versioned && (!/^[a-f0-9]{64}$/.test(settings.assetId) ||
+        asset("")!==new URL("v/"+settings.assetId+"/",mount).href)) throw new Error();
+    const {grades,digest,releaseId,rehearsal}=settings;
+    if(typeof releaseId!=="string"||!Array.isArray(grades)||!grades.length||new Set(grades).size!==grades.length||
+        grades.some(g=>!Number.isInteger(g)||g<1||g>5)||typeof rehearsal!=="boolean")throw new Error();
+    const family=releaseId==="family-2026-12";
+    if(family ? (rehearsal || !/^[a-f0-9]{64}$/.test(settings.readingHash) ||
+        digest!=="fb04676ff0ac7e838eae08ed16c3f25ffa7bab1eef89c4cf597804df38bede1a") : settings.readingHash!==undefined)throw new Error();
+    if(settings.allStories!==undefined && (settings.allStories!==true || !rehearsal ||
+       mount.pathname!=="/adult/nova/" || location.hostname!=="127.0.0.1"))throw new Error();
+    if(rehearsal){
+      if(versioned||releaseId!=="local-rehearsal"||!["localhost","127.0.0.1","[::1]"].includes(location.hostname))throw new Error();
+    }else if(digest===null){
+      if(releaseId!=="reader-pilot")throw new Error();
+    }else{
+      const scope={"grade3-pilot":"3","all-grades":"1,2,3,4,5","family-2026-12":"1,2,3,4,5"};
+      if(!versioned||!Object.hasOwn(scope,releaseId)||grades.join(",")!==scope[releaseId])throw new Error();
+    }
+    if((rehearsal||digest!==null)&&(typeof digest!=="string"||!/^[a-f0-9]{64}$/.test(digest)))throw new Error();
+    // A reader-only exhibit has no way to earn expansions. Keep it to the originals.
+    const expected=forGrades(grades,Boolean(digest));
+    const available=entries.filter(w=>grades.includes(w.grade) && (digest || !prerequisites(w.id).length));
+    if (available.length!==expected.length ||
+        available.some((w,i)=>expected[i]!==w.id || gradeByWorld[w.id]!==w.grade)) throw new Error();
+    config=settings;
+    registry=available;
+    worlds=registry.map(localize);
+    if (config.rehearsal) document.body.dataset.preview="true";
+    await render();
+  } catch {
+    if(signal.aborted)return;
+    config=null;
+    worlds=[];
+    const fr=language==="fr";
+    committed(el("section","results",el("h1","",fr?"Impossible d’ouvrir Nova Quest":"Nova Quest couldn't load"),
+      button("primary",()=>location.reload(),fr?"Réessayer":"Try again")));
+  }
+}
+init();

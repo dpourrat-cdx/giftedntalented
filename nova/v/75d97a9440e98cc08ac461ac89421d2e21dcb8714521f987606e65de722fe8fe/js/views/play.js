@@ -1,0 +1,290 @@
+import { button, el, icon, image, title, tool, guide } from "./dom.js";
+import { levels, modes } from "../core/catalog.js";
+import { bookPage, progressText, scene } from "./books.js";
+import { narration } from "../narration.js";
+
+const names = { "▲":"filled triangle", "●":"filled circle", "■":"filled square", "◆":"filled diamond",
+  "△":"outline triangle", "○":"outline circle", "□":"outline square", "◇":"outline diamond",
+  "←":"left arrow", "→":"right arrow", "↓":"down arrow", "↑":"up arrow", "★":"star", "?":"missing" };
+
+export function shapeText(text) {
+  return Array.from(text.replaceAll(/ {3,}(?=[▲■●△□○])/g,", next group, ")).map(c=>names[c] ? " "+names[c]+" " : c).join("")
+    .replaceAll(/ +/g," ").replaceAll(" ,",",").replaceAll(/ *\n */g,", next row, ").trim();
+}
+
+// A colon separates paired values in a diagram, but separates hours and
+// minutes in a clock question. Use the same reading on every assessment surface.
+function readNotation(text, row) {
+  if (/\bcode\b/i.test(row.prompt)) text=text.replaceAll(/\b[A-Z]{2,}\b/g,word=>[...word].join(" "));
+  if (text.includes(":")) {
+    const paired=row.stimulus?.includes(":")&&!/\b(?:clock|time|minutes?)\b/i.test(row.prompt);
+    text=text.replaceAll(/(\d+):(\d+|\?)/g,(_,a,b)=>{
+      if(paired||b.length!==2)return a+" to "+b;
+      if(b==="00")return a+" o'clock";
+      return a+(b.startsWith("0")?" oh ":" ")+Number(b);
+    }).replaceAll(" : "," to ");
+  }
+  return text.replaceAll(/_{3,}/g,"blank")
+    .replaceAll(/\b(\d+) (\d+)\/(\d+)\b/g,"$1 and $2 over $3")
+    .replaceAll(/(\d+)\/(\d+)/g,"$1 over $2")
+    .replaceAll(" + "," plus ").replaceAll(" - "," minus ").replaceAll(" = "," equals ")
+    .replaceAll(/\((\d+(?: plus \d+)+)\)/g,"open parenthesis $1 close parenthesis");
+}
+
+function questionTitle(row, index) {
+  const node=index===undefined?title(row.prompt):el("h3","",(index+1)+". "+row.prompt);
+  const spoken=readNotation(node.textContent,row);
+  if(spoken!==node.textContent)node.setAttribute("aria-label",spoken);
+  return node;
+}
+
+// Some fonts join two filled squares into a single bar. Preserve the source
+// string and spoken alternative, but give every mark its own visible cell.
+function printedText(text, grid) {
+  const printed=el("span","",text);
+  printed.setAttribute("aria-hidden","true");
+  if(!/[▲△■□○●◇◆←→↑↓★]/.test(text))return printed;
+  const parts=grid?text.split(/(\n| +)/):text.split(/([▲△■□○●◇◆←→↑↓★?]+)/);
+  printed.replaceChildren(...parts.map(part=>{
+    if(grid && /^ +$/.test(part))return el("span","mark-space",part);
+    if(!part||part==="\n"||(!grid&&!Object.hasOwn(names,part[0])))return part;
+    return el("span","mark-run",...[...part].map(c=>el("span","mark",c)));
+  }));
+  return printed;
+}
+
+function accessibleText(tag, cls, text, row) {
+  if (!text) return null;
+  const visual=el(tag,cls,text);
+  let spoken;
+  if(tag==="pre" && /^[\d A-Z?:]+$/.test(text)){
+    spoken=text.split(/ +/).map(word=>readNotation(word,row)
+      .replace(/\?(?=\d)/,"missing digit followed by ").replaceAll("?","missing")).join(", ");
+    visual.classList.add("sequence");
+  }else if(Object.keys(names).some(glyph=>glyph!=="?" && text.includes(glyph)) || text.includes("\n")){
+    spoken=/^[\d \n]+$/.test(text)?text.split("\n").map(line=>line.split(/ +/).join(", ")).join(", next row, "):shapeText(text);
+    visual.classList.add("visual");
+    if(text.includes("\n"))visual.classList.add("grid-letters");
+    else if(tag==="pre")visual.classList.add("sequence");
+  }else spoken=readNotation(text,row);
+  if(spoken!==text){
+    visual.replaceChildren(printedText(text,visual.classList.contains("grid-letters")),el("span","sr",spoken));
+  }
+  return visual;
+}
+
+const reefNotes=["shell","bell","drum","gem","audio-waveform","mic-vocal","music","music-2"];
+
+function collection(world, complete, pending=false) {
+  const track=el("div","route-progress");
+  track.setAttribute("role","img");
+  track.setAttribute("aria-label",complete+(world.lang==="fr"?" sur 8 ":" of 8 ")+world.collection);
+  for(let i=0;i<8;i++) {
+    const status=i<complete?" done":i===complete&&pending?" pending":"";
+    const token=world.id==="underwater-kingdom"?reefNotes[i]:world.id==="pirate-treasure"?"flag":null;
+    track.append(el("span","connection"+status,i<complete&&token?icon(token):null));
+  }
+  return track;
+}
+
+export function spread(world, i, {previous, next, intro=false, ending=false, report, tier, again, exit}) {
+  const fr=world.lang==="fr";
+  const beat=report?world.finales[tier]:ending?(world.finales?.[tier]??world.ending):world.chapters[i];
+  if(!intro && !report)return bookPage(world,ending?8:i,{previous,next,again,exit},beat);
+  const controls=el("div","actions",report?
+    button("primary",report,fr?"Voir les résultats":"See results",icon("arrow-right")):
+    button("primary",next,beat.begin,icon("arrow-right")));
+  const mark=ending ? el("div","chapter-label",icon("flag"),fr?"Fin":"The end") : progressText(world,i);
+  const prize=report && el("strong","prize",image("worlds/"+world.id+"/images/reward.webp"),world.reward);
+  const copy=el("div","narrative",mark,collection(world,report?8:i),title(beat.heading),
+    el("p","",beat.text),narration(world,beat,false),prize,controls);
+  return el("article","spread"+(ending?" finale":""),scene(world,beat),copy);
+}
+
+function timeLabel(ms) {
+  const seconds=Math.ceil(ms/1000);
+  return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+}
+
+export function updateClock(run) {
+  const clock=document.querySelector("time");
+  if (clock) clock.textContent=timeLabel(run.remaining);
+}
+
+function choicesFor(row, selected, submit) {
+  const grid=el("div","answers");
+  row.choices.forEach((choice,index)=>{
+    const letters="ABCD";
+    const btn=button("answer",()=>submit(choice.id),el("span","letter",letters[index]),
+      accessibleText("span","answer-label",choice.text,row));
+    if (selected) {
+      btn.disabled=true;
+      const correct=choice.id===row.answerId;
+      if (correct || selected.choiceId===choice.id) {
+        btn.classList.add(correct?"right":"wrong");
+        btn.append(icon(correct?"circle-check":"circle-x"));
+      }
+    }
+    grid.append(btn);
+  });
+  return grid;
+}
+
+export function puzzle(world, run, send, part=0, milestone=false) {
+  const row=run.questions[run.slot];
+  const accepted=run.answers[run.slot];
+  const total=run.questions.length;
+  const quick=run.mode==="quick";
+  const bar=el("progress");
+  bar.max=total;
+  bar.value=run.answers.length;
+  bar.setAttribute("aria-label","Questions answered");
+  const number=el("span","","Puzzle "+(run.slot+1)+" of "+total);
+  const meta=el("div","play-meta",quick?el("strong","practice-name",icon("zap"),modes.quick):progressText(world,part),
+    el("span","skill",row.skill),run.timed && el("time","",timeLabel(run.remaining)),number);
+  const status=quick?meta:el("div","progress-band",guide(world,"thinking"),meta,collection(world,part));
+  const copy=el("div","puzzle-copy",status,bar,questionTitle(row),
+    accessibleText("pre","stimulus",row.stimulus,row),choicesFor(row,accepted,id=>send("answer",id)));
+  if (accepted) {
+    const verdict=el("h2","",icon(accepted.correct?"circle-check":"lightbulb"),
+      accepted.correct?"That's right!":"Let's work it out");
+    verdict.tabIndex=-1;
+    const detail=accepted.correct? "Answer: "+accepted.solution :
+      "You chose "+accepted.chosen+". The answer is "+accepted.solution+".";
+    const last=run.slot+1===total;
+    const label=world.lang==="fr" && !quick ? (milestone?(last?"Voir la fin":"Chapitre suivant"):"Continuer") : quick ? (last?"See results":"Next puzzle") : milestone ? (last?"See the ending":"Next chapter") : "Continue";
+    const go=button("primary",()=>send("continue"),label,icon("arrow-right"));
+    verdict.addEventListener("keydown",event=>{
+      if (event.key==="Tab" && !event.shiftKey && !event.altKey && !event.metaKey && !event.ctrlKey) {
+        event.preventDefault();
+        go.focus();
+      }
+    });
+    const feedback=el("div","feedback",verdict,accessibleText("strong","",detail,row),accessibleText("p","",row.explanation,row));
+    if(milestone){
+      const beat=world.chapters[part];
+      feedback.append(el("div","chapter-close",el("strong","",icon(world.symbol),beat.earned),el("p","",beat.close)),
+        el("div","actions",go,button("secondary",()=>send("map"),icon("map"),world.lang==="fr"?"Carte":"Map")));
+    }else feedback.append(go);
+    copy.append(feedback);
+  }
+  if(quick)return el("section","puzzle practice",copy);
+  // The assessment and its explanation always retain their reviewed language.
+  copy.lang="en";
+  for(const item of copy.querySelectorAll(".chapter-label,.route-progress,.chapter-close,.feedback button")){
+    item.lang=world.lang||"en";
+  }
+  return el("section","puzzle",el("aside","scene-strip",scene(world,world.chapters[part]),
+    el("span","",world.chapters[part].heading)),copy);
+}
+
+// Follow the reef's dive, loop and ascent in the same coordinate space as its stops.
+function reefStaff() {
+  const ns="http://www.w3.org/2000/svg";
+  const staff=document.createElementNS(ns,"svg");
+  staff.setAttribute("class","staff");
+  staff.setAttribute("viewBox","0 0 120 100");
+  staff.setAttribute("aria-hidden","true");
+  for(let i=-2;i<=2;i++){
+    const line=document.createElementNS(ns,"path");
+    line.setAttribute("d","M13 12 C42 14 55 31 41 32 S-3 46 16 56 S24 74 41 79 S57 90 70 86 S115 86 98 72 S56 60 74 46 S100 37 102 21");
+    line.setAttribute("transform","translate(0 "+(i*1.6)+")");
+    staff.append(line);
+  }
+  return staff;
+}
+
+function tracedRoute(points) {
+  const ns="http://www.w3.org/2000/svg";
+  const path=document.createElementNS(ns,"svg");
+  path.setAttribute("class","story-route");
+  path.setAttribute("viewBox","0 0 480 400");
+  path.setAttribute("aria-hidden","true");
+  const line=document.createElementNS(ns,"polyline");
+  line.setAttribute("points",points.map(([x,y])=>[4.8*x,4*y].join(",")).join(" "));
+  path.append(line);
+  return path;
+}
+
+export function journey(world, index, travel, recall, back) {
+  const list=el("ol","trail");
+  world.chapters.forEach((beat,i)=>{
+    const label=i<index?icon("check"):String(i+1);
+    const marker=el("li",i<=index?"reached":"");
+    if(world.route){
+      const [x,y]=world.route[i];
+      marker.style.left=x+"%";
+      marker.style.top=y+"%";
+    }
+    if(i<=index) {
+      const action=button("station",i===index?travel:()=>recall(i),label);
+      action.dataset.station=String(i+1);
+      action.title=world.location+" "+(i+1)+": "+(i===index?world.action:(world.lang==="fr"?"Revoir : ":"Revisit ")+beat.heading);
+      action.setAttribute("aria-label",action.title);
+      marker.append(action);
+    }else{
+      marker.append(label);
+      marker.setAttribute("aria-label",world.location+" "+(i+1));
+    }
+    if (index===i)marker.setAttribute("aria-current","step");
+    list.append(marker);
+  });
+  const scene=el("div","map-art",image("worlds/"+world.id+"/images/map.webp",world.mapAlt),
+    world.route && tracedRoute(world.route),
+    world.id==="underwater-kingdom"&&reefStaff(),list);
+  return el("section","journey",scene,el("div","map-copy",progressText(world,index),collection(world,index,true),
+    title(world.chapters[index].earned),el("p","",world.chapters[index].close),
+    button("primary",travel,icon(world.symbol),world.action),
+    back&&button("secondary",back,icon("arrow-left"),world.lang==="fr"?"Retour à la réponse":"Back to feedback")));
+}
+
+export function memoryPage(world,index){
+  const beat=world.chapters[index];
+  return el("div","copy memory",scene(world,beat),el("p","",beat.text),el("p","",beat.close));
+}
+
+function reviewQuestion(row,a,i) {
+  const prompt=questionTitle(row,i);
+  const chosen=a?"Your choice: "+a.chosen:"Unanswered";
+  const answer=row.choices.find(c=>c.id===row.answerId).text;
+  return el("article","review-row",prompt,accessibleText("pre","stimulus",row.stimulus,row),
+    accessibleText("p","",chosen,row),accessibleText("strong","","Answer: "+answer,row),
+    accessibleText("p","",row.explanation,row));
+}
+
+export function results(world, run, replay, change, scores, tier, read, nextStory) {
+  const quick=run.mode==="quick";
+  const fr=!quick && world.lang==="fr";
+  const summary = el("section",quick?"results practice-results":"results",
+    el("div","config-top",el("div","kicker",icon(quick?"zap":"star"),fr?"Niveau "+world.grade+" / Aventure complète / "+({standard:"Standard",advanced:"Avancé","gifted-challenge":"Grand défi"})[run.challenge]:"Grade "+world.grade+" / "+modes[run.mode]+" / "+levels[run.challenge]),
+      !quick&&guide(world,"cheer")),
+    title(fr?"Résultat : "+scores.correct+" sur "+scores.total:scores.correct+" out of "+scores.total+" correct"),
+    !quick && el("p","",world.title),
+    el("p","counts",fr?"Réponses : "+scores.answered+" / Sans réponse : "+scores.unanswered:scores.answered+" answered, "+scores.unanswered+" unanswered"));
+  if (run.mode==="full") {
+    if(run.timed && run.remaining===0){
+      const end=world.finales[tier];
+      summary.append(el("div","time-ending",scene(world,end),
+        el("div","",el("strong","kicker",fr?"Temps écoulé":"Time's up"),el("h2","",end.heading),el("p","",end.text))));
+    }
+    const skills=el("ul","summary-grid");
+    for (const [name,s] of Object.entries(scores.bySkill)) {
+      skills.append(el("li","",name,el("strong","",s.correct+"/"+s.total)));
+    }
+    skills.lang="en";
+    summary.append(skills);
+  }
+  summary.append(el("div","actions",
+    nextStory && button("next-story",nextStory,icon("sparkles"),
+      el("span","",el("small","",fr?"Nouvelle aventure débloquée":"New adventure unlocked"),run.opened.title),icon("arrow-right")),
+    read && button("read-story",read,icon("book-open"),el("span","",el("small","",fr?"Lecture débloquée":"Story Only unlocked"),fr?"Lire l’histoire":"Read the story"),icon("arrow-right")),
+    button("primary",replay,fr?"Rejouer":"Play again",icon("rotate-ccw")),
+    button("secondary",change,quick?"Choose activity":fr?"Changer d’histoire":"Change story"),tool("printer",fr?"Imprimer":"Print results",()=>window.print())));
+  if (scores.correct<scores.total) {
+    const review=el("details","review",el("summary","","Review missed puzzles ("+(scores.total-scores.correct)+")"));
+    run.questions.forEach((q,i)=>{if(!run.answers[i]?.correct)review.append(reviewQuestion(q,run.answers[i],i));});
+    review.lang="en";
+    summary.append(review);
+  }
+  return summary;
+}
