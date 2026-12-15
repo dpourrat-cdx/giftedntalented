@@ -1,7 +1,7 @@
 import { it, expect, describe } from "vitest";
-import { skills, levels } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/catalog.js";
-import { routeFor } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/router.js";
-import { startRun, transition, result, endingIndex } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/session.js";
+import { skills, levels } from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/core/catalog.js";
+import { routeFor } from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/router.js";
+import { startRun, transition, result, endingIndex } from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/core/session.js";
 import { sample } from "./nova-fixture";
 const grade=3;
 const worlds=[{id:"space-mission",grade},{id:"egyptian-pyramid",grade}];
