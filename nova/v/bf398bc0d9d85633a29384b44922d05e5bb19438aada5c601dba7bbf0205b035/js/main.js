@@ -66,6 +66,53 @@ function unlockBook(id,image) {
 }
 
 let config, worlds=[], world, run, engine;
+let progress, scoreViews, saved, requested;
+const canSave=()=>Boolean(progress && !reading);
+function games(){
+  if(!canSave())return [];
+  return progress.savedGames(config).filter(g=>!g.worldId || canPlay(g.worldId));
+}
+
+function save(){
+  if(!canSave() || !run || saved===null)return;
+  saved=progress.saveRun(config,run,saved);
+  if(!saved){
+    notice.hidden=false;
+    notice.lang=language;
+    notice.textContent=language==="fr"?"Enregistrement impossible. Garde cet onglet ouvert.":
+      "Could not save your game. Keep this tab open.";
+  }
+}
+
+function requestResume(game){
+  if(!canSave() || run)return;
+  requested=game;
+  go(game.mode==="quick"?"practice/"+game.grade:"setup/"+game.worldId+"/full");
+}
+
+function showSetup(mode){
+  const view=setup(world,mode,launch);
+  const section=view.querySelector(".config-body");
+  const fr=language==="fr" && mode==="full";
+  const matching=games().filter(g=>g.mode===mode && g.grade===world.grade &&
+    (mode==="quick" || g.worldId===world.id) && g.pending);
+  if(canSave()){
+    const warning=view.querySelector(".warning");
+    warning.textContent=fr?"Questions en anglais. Progression enregistrée dans ce navigateur.":
+      "Progress saves in this browser.";
+    if(matching.length){
+      const actions=matching.map(g=>scoreViews.resumeButton(g,fr,()=>launch(g,g)));
+      section.querySelector("fieldset").before(...actions);
+      warning.textContent=fr?"Une nouvelle partie remplace la partie en cours de même difficulté.":
+        "A new game replaces your saved game at that difficulty.";
+      notice.hidden=true;
+    }
+  }
+  committed(view);
+  const resume=matching.find(g=>g.version===requested?.version);
+  requested=undefined;
+  if(resume)void launch(resume,resume);
+}
 let navigation, currentHash="", timer, lastTick;
 const pauseReasons=new Set();
 let loadingTimer;
@@ -198,6 +245,14 @@ function drawHeader(back) {
   readingBar.hidden=!reading;
   readingBar.replaceChildren();
   if(reading)readingBar.append(button("pill",()=>switchReading(false),icon("arrow-left"),fr?"Retour au jeu":"Back to game"));
+  if(canSave() && !back && !run){
+    const label=fr?"Mes scores":"My scores";
+    const scores=button("pill scores",()=>scoreViews.showScores(games(),worlds,language,requestResume),
+      icon("trophy"),el("span","",label));
+    scores.title=label;
+    scores.setAttribute("aria-label",label);
+    children.push(scores);
+  }
   if (config.rehearsal && !back && !run) children.push(el("small","local-notice","Local preview"));
   if (back) {
     const label=fr?"Retour":"Back";
@@ -217,7 +272,12 @@ function drawHeader(back) {
       stopNarration();
       stopSound();
       const books=config.readingHash && !reading ? {hash:config.readingHash,open:()=>switchReading(true)} : null;
-      parents(Boolean(config.digest),tabBooks.size>0,language,config.allStories,books);
+      const reset=canSave() && scoreViews.resetControl(fr,()=>{
+        if(!progress.forgetGames())return false;
+        if(!run)void render();
+        return true;
+      });
+      parents(Boolean(config.digest),tabBooks.size>0,language,config.allStories,books,reset);
     },icon("users-round"),el("span","",label));
     parent.title=label;
     parent.setAttribute("aria-label",label);
@@ -233,6 +293,7 @@ function setPause(reason, paused) {
     if (!pauseReasons.size) countTime();
     // Checking elapsed time can finish the run before a requested dialog opens.
     if (reason==="dialog" && run?.state==="results") return false;
+    if(run && !pauseReasons.size && run.state!=="results")save();
     pauseReasons.add(reason);
     stopNarration();
     stopSound();
@@ -248,16 +309,19 @@ function pauseMenu(destination) {
   const quick=run.mode==="quick";
   const fr=language==="fr" && !quick;
   const name=quick?"practice":"adventure";
+  const kept=canSave() && saved;
+  const en=kept?"Your progress is saved on this device.":"Leaving will end this run. Your guest answers won't be saved.";
+  const message=kept?"Ta partie est enregistrée sur cet appareil.":"Si tu quittes la partie, tes réponses ne seront pas conservées.";
   const exit=button("secondary",()=>{
     modal.close();
     endRun();
     go(destination || (world.id?"story/"+world.id:"grade/"+world.grade),true);
   },fr?"Quitter l’aventure":"Leave "+name);
   if(fr)return openDialog(destination?"Quitter cette aventure ?":"Aventure en pause",
-    el("div","copy",el("p","","Si tu quittes la partie, tes réponses ne seront pas conservées."),exit),
+    el("div","copy",el("p","",message),exit),
     ()=>setPause("dialog",false),"Reprendre l’aventure","fr");
   openDialog(destination?"Leave this "+name+"?":quick?"Practice paused":"Adventure paused",el("div","copy",
-    el("p","","Leaving will end this run. Your guest answers won't be saved."),exit),
+    el("p","",en),exit),
     ()=>setPause("dialog",false),"Back to "+name);
 }
 
@@ -289,7 +353,7 @@ function go(path,replace=false) {
   if (run) endRun();
   if (replace || location.hash===hash) history.replaceState(null,"",hash);
   else history.pushState(null,"",hash);
-  render();
+  void render();
 }
 
 function setupState({worldId,grade,mode}) {
@@ -298,7 +362,7 @@ function setupState({worldId,grade,mode}) {
 
 function resolveRoute() {
   const expired = ["#/play","#/results"].includes(currentHash);
-  // Only the public setup path can survive reload. Never persist a run or answers.
+  // History only holds a setup path. Resuming requires a separate local checkpoint.
   const prior = expired && typeof history.state?.setup==="string" && routeFor(history.state.setup,worlds);
   let route = routeFor(currentHash,worlds);
   if (prior?.page==="setup" || prior?.page==="practice") route={...prior,fallback:history.state.setup.slice(2)};
@@ -350,9 +414,9 @@ async function render() {
   const {signal}=navigation;
   currentHash=location.hash;
   stopSound();
-  const route=resolveRoute();
-  setTheme(route.mode==="quick"?null:route.world);
   try {
+    const route=resolveRoute();
+    setTheme(route.mode==="quick"?null:route.world);
     if (route.page==="grades") {
       drawHeader();
       committed(grades(worlds,go));
@@ -364,7 +428,7 @@ async function render() {
       // Practice needs only a grade. Keep the originating menu for Back and reload.
       world=route.world??{grade:route.grade,id:null};
       drawHeader(world.id?"story/"+world.id:"grade/"+world.grade);
-      committed(setup(world,"quick",launch));
+      showSetup("quick");
     } else {
       const w=route.world;
       if(!header.childElementCount)drawHeader("grade/"+w.grade);
@@ -383,7 +447,7 @@ async function render() {
         committed(modeMenu(world,go,Boolean(config.digest),canRead(w.id)));
       } else if (route.page==="setup" && config.digest) {
         drawHeader("story/"+w.id);
-        committed(setup(world,route.mode,launch));
+        showSetup(route.mode);
       } else if (route.page==="read") {
         drawHeader(reading?"grade/"+w.grade:"story/"+w.id);
         showReader(route.chapter);
@@ -411,8 +475,9 @@ function showReader(i,refresh=false) {
   }));
 }
 
-async function launch(options) {
-  if(reading || main.inert || options.worldId!==world?.id || options.grade!==world?.grade || !config.digest)return;
+async function launch(options,resume) {
+  if(reading || main.inert || options.grade!==world?.grade || !config.digest)return;
+  if(options.worldId!==world?.id && !(resume && options.mode==="quick" && options.worldId===null))return;
   if(options.worldId && !canPlay(options.worldId))return render();
   loading("Loading puzzles...");
   const signal=navigation.signal;
@@ -425,7 +490,11 @@ async function launch(options) {
     if (signal.aborted || previous!==run) return;
     if(options.worldId && !canPlay(options.worldId))return render();
     engine=session;
-    run=engine.startRun({...options,releaseId:config.releaseId,seen:recent},bank);
+    if(resume && !games().some(g=>g.version===resume.version))return render();
+    run=resume ? progress.restoreRun(resume,bank) :
+      engine.startRun({...options,releaseId:config.releaseId,seen:recent},bank);
+    if(resume && options.mode==="quick")world={id:null,grade:options.grade};
+    saved=resume;
     run.questions.forEach(q=>recent.add(q.familyId));
     notice.hidden=true;
     currentHash="#/play";
@@ -458,6 +527,7 @@ function send({id,slot,state},type,choiceId) {
 
 function showRun(refresh=false) {
   clearInterval(timer);
+  if(!refresh && (run.state!=="results" || saved?.pending))save();
   drawHeader();
   const i=engine.chapter(run);
   const dispatch=send.bind(null,run);
@@ -546,10 +616,10 @@ window.addEventListener("hashchange",()=>{
   }
   if (modal.open) modal.close();
   endRun();
-  render();
+  void render();
 });
 window.addEventListener("beforeunload",event=>{
-  if (run && run.state!=="results") {event.preventDefault();event.returnValue=true;}
+  if (run && run.state!=="results" && !saved) {event.preventDefault();event.returnValue=true;}
 });
 // Native print shortcuts and the toolbar must include missed puzzles, even when folded.
 window.addEventListener("beforeprint",()=>{
@@ -560,6 +630,7 @@ window.addEventListener("beforeprint",()=>{
 });
 document.addEventListener("visibilitychange",()=>setPause("visibility",document.hidden));
 window.addEventListener("pagehide",()=>{
+  if(run && !pauseReasons.size && run.state==="question"){countTime();save();}
   reading=false;
   document.body.removeAttribute("data-reading");
   navigation?.abort();
@@ -567,7 +638,7 @@ window.addEventListener("pagehide",()=>{
   loading();
   endRun();
 });
-window.addEventListener("pageshow",e=>{if(e.persisted) config?render():init();});
+window.addEventListener("pageshow",e=>{if(e.persisted)void (config?render():init());});
 
 async function init() {
   navigation=new AbortController();
@@ -603,6 +674,10 @@ async function init() {
     const available=entries.filter(w=>grades.includes(w.grade) && (digest || !prerequisites(w.id).length));
     if (available.length!==expected.length ||
         available.some((w,i)=>expected[i]!==w.id || gradeByWorld[w.id]!==w.grade)) throw new Error();
+    if(family){
+      [progress,scoreViews]=await Promise.all([import("./core/progress.js"),import("./views/scores.js")]);
+      if(signal.aborted)return;
+    }
     config=settings;
     registry=available;
     worlds=registry.map(localize);
@@ -617,4 +692,5 @@ async function init() {
       button("primary",()=>location.reload(),fr?"Réessayer":"Try again")));
   }
 }
-init();
+if(window.self===window.top)void init();
+else document.body.replaceChildren();

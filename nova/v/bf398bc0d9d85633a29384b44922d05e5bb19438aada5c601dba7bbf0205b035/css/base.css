@@ -341,3 +341,22 @@ body[data-reading] .shelf-top{justify-content:center;text-align:center}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* A separate score sheet keeps the story shelf available for choosing a world. */
+header .scores{background:#ffe167}
+.score-list{list-style:none;padding:0;margin:0}
+.saved-game{border-top:2px solid #d6e7f4;padding:15px 0;color:#152750}
+.score-heading,.score-pair,.score-pair strong{display:flex;align-items:center;gap:10px}
+.score-heading img{width:64px;height:60px;border-radius:8px;object-fit:cover;border:2px solid #152750}
+.score-heading small,.resume-game small{font:800 .83rem/1.35 Nunito,sans-serif;display:block}
+.score-heading h3{font-size:1.12rem;margin-top:4px}
+.score-pair{justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:.93rem}
+.score-pair strong{gap:4px;color:#094b5e}
+.score-pair .icon{fill:#ffe167;width:20px}
+.resume-game{width:100%;background:#d6f8f6;border:2px solid #136578;color:#102c46;padding:10px 12px;
+  text-align:left;border-radius:14px;margin-top:12px;font-size:1rem;box-shadow:0 3px #136578}
+.resume-game span{flex:1}
+.resume-game small{margin-top:4px}
+.resume-game:hover{background:#a3f0eb}
+.score-reset button{padding-block:9px;margin:6px 6px 0 0}
+@media(max-width:580px){header .scores span{display:none}}

@@ -59,7 +59,7 @@ export function title(text) {
 }
 
 export async function readJson(path,signal) {
-  const url=path==="data/catalog.json"?new URL(path,document.baseURI):asset(path);
+  const url=path instanceof URL ? path : asset(path);
   const res=await fetch(url,{signal,cache:"no-store"});
   if (!res.ok) throw new Error("Asset unavailable");
   return res.json();

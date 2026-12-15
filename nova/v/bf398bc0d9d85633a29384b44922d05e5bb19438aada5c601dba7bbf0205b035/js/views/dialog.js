@@ -10,7 +10,7 @@ export function openDialog(heading,body,done,label="Back to adventure",language=
 function readingAccess({hash,open},fr) {
   const input=el("input");
   input.type="password";
-  input.autoComplete="off";
+  input.autocomplete="off";
   input.maxLength=100;
   input.autocapitalize="none";
   input.spellcheck=false;
@@ -55,7 +55,7 @@ function readingAccess({hash,open},fr) {
     input,status,unlock);
 }
 
-export function parents(playable, temporary, language="en", allStories=false, reading=null) {
+export function parents(playable, temporary, language="en", allStories=false, reading=null, reset=null) {
   if(language==="fr"){
     openDialog("Pour les parents",el("div","copy",
       reading && readingAccess(reading,true),
@@ -68,7 +68,8 @@ export function parents(playable, temporary, language="en", allStories=false, re
       playable && el("p","",allStories?"Les fins obtenues pendant le test sont oubliées à la fermeture ou à l’actualisation de cet onglet.":temporary?
         "Le navigateur ne peut pas enregistrer la progression. Si vous actualisez la page ou fermez cet onglet, les livres risquent de se verrouiller à nouveau.":
         "Les personnes qui utilisent le même profil de navigateur ont accès aux mêmes livres débloqués et à la dernière fin obtenue pour chacun. Effacer les données du site supprime cette progression."),
-      el("p","","Si ses réglages le permettent, votre navigateur mémorise la langue choisie. Aucun nom n’est demandé. Les réponses et le résultat exact restent en mémoire dans cet onglet. Actualiser la page met fin à la partie. Les résultats servent à s’entraîner, pas à évaluer les capacités.")),
+      reset,
+      el("p","",reset?"Ce navigateur conserve les scores et les réponses des parties en cours pour tous les utilisateurs de ce profil. Les réponses sont effacées à la fin de chaque partie. Aucun nom n’est demandé.":"Si ses réglages le permettent, votre navigateur mémorise la langue choisie. Aucun nom n’est demandé. Les réponses et le résultat exact restent en mémoire dans cet onglet. Actualiser la page met fin à la partie. Les résultats servent à s’entraîner, pas à évaluer les capacités.")),
       null,"Retour","fr");
     return;
   }
@@ -83,5 +84,6 @@ export function parents(playable, temporary, language="en", allStories=false, re
     playable && el("p","",allStories?"Test endings are forgotten when this tab is refreshed or closed.":temporary?
       "Storage is unavailable. New books may only stay unlocked until you refresh or close this tab.":
       "This browser remembers unlocked stories and their latest endings for everyone using this profile. Clearing site data resets them."),
-    el("p","","This browser remembers your language choice when possible. No player name is needed. Answers and scores stay in this tab's memory. Refreshing ends the run. Results are for practice, not a rating of ability.")));
+    reset,
+    el("p","",reset?"This browser saves scores and unfinished games for everyone using this profile. Individual answers are removed when a game ends. No name is needed. Scores are for practice only.":"This browser remembers your language choice when possible. No player name is needed. Answers and scores stay in this tab's memory. Refreshing ends the run. Results are for practice, not a rating of ability.")));
 }

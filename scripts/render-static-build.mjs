@@ -9,7 +9,7 @@ const roots = ["index.html", "404.html", "nova"];
 const sha = data => createHash("sha256").update(data).digest("hex");
 
 // Pin the complete game, not the private authoring inputs or the Classic client.
-const expected = "1b4a18d3a73838b7de4a52a5f3a091534010dcdaeab19a547fedb644286c75d8";
+const expected = "d2efb8c2e88b0bad30d331ef77023c0181dcdf3aab2d67d4f94b22e0dd9546d8";
 const inventory = {};
 async function inspect(relative) {
   const absolute = path.join(repoRoot, relative);

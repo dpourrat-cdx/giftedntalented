@@ -3,12 +3,12 @@ import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 import { resolve } from "node:path";
-import registry from "../../nova/v/75d97a9440e98cc08ac461ac89421d2e21dcb8714521f987606e65de722fe8fe/data/worlds.json";
-import space from "../../nova/v/75d97a9440e98cc08ac461ac89421d2e21dcb8714521f987606e65de722fe8fe/worlds/space-mission/story.json";
-import pyramid from "../../nova/v/75d97a9440e98cc08ac461ac89421d2e21dcb8714521f987606e65de722fe8fe/worlds/egyptian-pyramid/story.json";
-import sky from "../../nova/v/75d97a9440e98cc08ac461ac89421d2e21dcb8714521f987606e65de722fe8fe/worlds/sky-buffalo/story.json";
+import registry from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/data/worlds.json";
+import space from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/worlds/space-mission/story.json";
+import pyramid from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/worlds/egyptian-pyramid/story.json";
+import sky from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/worlds/sky-buffalo/story.json";
 
-vi.mock("../../nova/v/75d97a9440e98cc08ac461ac89421d2e21dcb8714521f987606e65de722fe8fe/js/views/dom.js",async original=>({
+vi.mock("../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/views/dom.js",async original=>({
   ...await original(),asset:(name:string)=>new URL("v/"+config.assetId+"/"+name,document.baseURI).href,
 }));
 const root=resolve(import.meta.dirname,"../..");
@@ -53,10 +53,11 @@ beforeAll(async()=>{
   HTMLElement.prototype.scrollIntoView=vi.fn();
   dialog().showModal=()=>dialog().open=true;
   dialog().close=()=>{dialog().open=false;dialog().dispatchEvent(new Event("close"));};
-  await import("../../nova/v/75d97a9440e98cc08ac461ac89421d2e21dcb8714521f987606e65de722fe8fe/js/main.js");
+  await import("../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/main.js");
   await until(".grade");
 });
-afterEach(()=>localStorage.removeItem(bookKey));
+const practiceKey="nova-quest:game:v1:3:practice:standard";
+afterEach(()=>localStorage.clear());
 afterAll(()=>{window.dispatchEvent(new Event("pagehide"));vi.unstubAllGlobals();});
 
 it("restores focus after parent information and safely handles unavailable audio",()=>{
@@ -229,7 +230,8 @@ it("protects the active guest run and resumes after Back without charging a dupl
   expect(by(".feedback")).toBeNull();
   const unload=new Event("beforeunload",{cancelable:true});
   window.dispatchEvent(unload);
-  expect(unload.defaultPrevented).toBe(true);
+  expect(unload.defaultPrevented).toBe(false);
+  expect(JSON.parse(localStorage.getItem(practiceKey)!).pending.picks).toEqual([]);
   navigate("#/grades");
   expect(dialog().open).toBe(true);
   click("dialog .primary");
@@ -252,7 +254,9 @@ it("protects the active guest run and resumes after Back without charging a dupl
   expect(location.hash).toBe("#/results");
   expect(by(".counts").textContent).toBe("8 answered, 0 unanswered");
   expect(by(".read-story")).toBeNull();
-  expect(localStorage.length).toBe(0);
+  expect(Object.keys(localStorage)).toEqual([practiceKey]);
+  const points=parseInt(by("h1").textContent!,10);
+  expect(JSON.parse(localStorage.getItem(practiceKey)!)).toMatchObject({last:points,best:points,pending:null});
   click(".results .primary");
   await until(".answer");
   click("[title='Choose grade']");
@@ -300,7 +304,8 @@ it("allows a grade to practice even when story requests fail, then returns to th
     window.dispatchEvent(new PageTransitionEvent("pageshow",{persisted:true}));
     await until(".level");
     expect(location.hash).toBe("#/practice/3");
-    expect(by(".route-notice").textContent).toMatch(/ended/);
+    expect(by(".route-notice").hidden).toBe(true);
+    expect(by(".resume-game")).toBeTruthy();
   } finally { failedAsset=""; }
 });
 
@@ -416,7 +421,10 @@ it("advances Full, revisits feedback on the map and unlocks only the completed s
   const points=Number(by("h1").textContent!.split(" ")[0]);
   const ending=space.finales[[39,48,55,61,65].findIndex(n=>points<n)];
   expect(title).toBe(ending.heading);
-  expect(Object.entries(localStorage)).toEqual([[bookKey,ending.image]]);
+  const gameKey="nova-quest:game:v1:3:space-mission:standard";
+  expect(Object.keys(localStorage).sort()).toEqual([gameKey,bookKey]);
+  expect(localStorage.getItem(bookKey)).toBe(ending.image);
+  expect(JSON.parse(localStorage.getItem(gameKey)!)).toMatchObject({last:points,best:points,pending:null});
   const before=log.length;
   expect(tap(".read-story",900)).toBe(true);
   await until(".spread");
@@ -595,7 +603,8 @@ it("clears paused content and dismisses the dialog across a page cache restorati
   await until(".level");
   expect(dialog().open).toBe(false);
   expect(location.hash).toBe("#/setup/space-mission/quick");
-  expect(by(".route-notice").textContent).toMatch(/ended/);
+  expect(by(".route-notice").hidden).toBe(true);
+  expect(by(".resume-game")).toBeTruthy();
 });
 
 it("uses the same earned page across language changes and restores normal locks after a failed parent code",async()=>{

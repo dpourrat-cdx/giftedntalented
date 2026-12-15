@@ -108,7 +108,7 @@ export function openDialog(heading, body, done, label="Close",language="en") {
   dialog.onkeydown = e => {
     if (e.key !== "Tab") return;
     const controls = [...dialog.querySelectorAll("button:not(:disabled),a[href],input:not(:disabled)")];
-    const first = controls[0], last = controls.at(-1);
+    const first = controls[0], last = controls[controls.length-1];
     if (e.shiftKey && document.activeElement === first) {e.preventDefault(); last.focus();}
     if (!e.shiftKey && document.activeElement === last) {e.preventDefault(); first.focus();}
   };
