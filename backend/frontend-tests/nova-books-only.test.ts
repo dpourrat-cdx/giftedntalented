@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { webcrypto,createHash } from "node:crypto";
-import { parents } from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/views/dialog.js";
+import { parents } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/views/dialog.js";
 
 const code="example-test-only";
 const hash=createHash("sha256").update("nova-story-only:v1:"+code).digest("hex");
@@ -20,14 +20,14 @@ beforeEach(()=>{
 afterEach(()=>vi.unstubAllGlobals());
 
 it("offers no password in regular help or the private invitation shell",()=>{
-  parents(true,false,"en",false);
+  parents(true,false,"en");
   expect(by("input")).toBeNull();
   expect(by(".reading-access")).toBeNull();
 });
 it.each(["en","fr"])("accepts a local reading code only inside the %s parent dialog",async language=>{
-  parents(true,false,language,false,{hash,open});
+  parents(true,false,language,{hash,open});
   expect(field().type).toBe("password");
-  expect(field().getAttribute("autocomplete")).toBe("off");
+  expect(field().getAttribute("autocomplete")).toBe("new-password");
   expect(field().labels![0].textContent).toContain(language==="fr"?"Code de lecture":"Reading code");
   field().value="wrong";
   submit();
@@ -42,11 +42,11 @@ it.each(["en","fr"])("accepts a local reading code only inside the %s parent dia
   expect(localStorage.length+sessionStorage.length).toEqual(0);
 });
 it("does not turn on reading after a dismissed request",async()=>{
-  parents(true,false,"en",false,{hash,open});
+  parents(true,false,"en",{hash,open});
   field().value=code;
   submit();
   document.querySelector("dialog")!.close();
-  parents(true,false,"en",false,{hash,open});
+  parents(true,false,"en",{hash,open});
   await new Promise(resolve=>setTimeout(resolve,15));
   expect(open).not.toHaveBeenCalled();
 });

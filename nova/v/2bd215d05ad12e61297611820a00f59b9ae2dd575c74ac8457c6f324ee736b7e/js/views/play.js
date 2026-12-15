@@ -22,7 +22,9 @@ function readNotation(text, row) {
   if (/\bcode\b/i.test(row.prompt)) text=text.replaceAll(/\b[A-Z]{2,}\b/g,word=>[...word].join(" "));
   if (text.includes(":")) {
     const paired=row.stimulus?.includes(":")&&!/\b(?:clock|time|minutes?)\b/i.test(row.prompt);
-    text=text.replaceAll(/(?<!\d)(\d+):(\d+|\?)/g,(_,a,b)=>{
+    // Consume whole digit runs even without a separator, without requiring lookbehind.
+    text=text.replaceAll(/(\d+)(?::(\d+|\?))?/g,(match,a,b)=>{
+      if(!b)return match;
       if(paired||b.length!==2)return a+" to "+b;
       if(b==="00")return a+" o'clock";
       return a+(b.startsWith("0")?" oh ":" ")+Number(b);
@@ -30,7 +32,7 @@ function readNotation(text, row) {
   }
   return text.replaceAll(/_{3,}/g,"blank")
     .replaceAll(/\b(\d+) (\d+)\/(\d+)\b/g,"$1 and $2 over $3")
-    .replaceAll(/(?<!\d)(\d+)\/(\d+)/g,"$1 over $2")
+    .replaceAll(/(\d+)(?:\/(\d+))?/g,(match,a,b)=>b?a+" over "+b:match)
     .replaceAll(" + "," plus ").replaceAll(" - "," minus ").replaceAll(" = "," equals ")
     .replaceAll(/\((\d+(?: plus \d+)+)\)/g,"open parenthesis $1 close parenthesis");
 }

@@ -3,12 +3,12 @@ import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 import { resolve } from "node:path";
-import registry from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/data/worlds.json";
-import space from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/worlds/space-mission/story.json";
-import pyramid from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/worlds/egyptian-pyramid/story.json";
-import sky from "../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/worlds/sky-buffalo/story.json";
+import registry from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/data/worlds.json";
+import space from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/space-mission/story.json";
+import pyramid from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/egyptian-pyramid/story.json";
+import sky from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/sky-buffalo/story.json";
 
-vi.mock("../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/views/dom.js",async original=>({
+vi.mock("../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/views/dom.js",async original=>({
   ...await original(),asset:(name:string)=>new URL("v/"+config.assetId+"/"+name,document.baseURI).href,
 }));
 const root=resolve(import.meta.dirname,"../..");
@@ -53,7 +53,7 @@ beforeAll(async()=>{
   HTMLElement.prototype.scrollIntoView=vi.fn();
   dialog().showModal=()=>dialog().open=true;
   dialog().close=()=>{dialog().open=false;dialog().dispatchEvent(new Event("close"));};
-  await import("../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/main.js");
+  await import("../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/main.js");
   await until(".grade");
 });
 const practiceKey="nova-quest:game:v1:3:practice:standard";
@@ -671,4 +671,114 @@ it("reconciles the shelf when sibling tabs earn or remove books",async()=>{
     expect(location.hash).toBe("#/grade/3");
     expect(by("[data-world=sky-buffalo]").matches(":disabled")).toBe(true);
   }finally{localStorage.removeItem(second);}
+});
+
+async function practiceSetup(){
+  navigate("#/practice/3");
+  await until(".practice-setup");
+}
+async function leaveGame(next:string){
+  click("[title=Pause]");
+  click("dialog .secondary");
+  await until(next);
+}
+
+it("keeps scores on Cancel and clears scores and resume controls without removing books on confirmation",async()=>{
+  localStorage.setItem(bookKey,"finale-2");
+  await practiceSetup();
+  click(".configure .primary");
+  await until(".answer");
+  for(let i=0;i<8;i++){
+    click(".answer");
+    click(".feedback .primary");
+  }
+  const points=parseInt(by("h1").textContent!,10);
+  click(".results .primary");
+  await until(".answer");
+  click(".answer");
+  await leaveGame(".story");
+  navigate("#/grades");
+  click(".scores");
+  expect(by(".score-pair span").textContent).toBe("Last: "+points+"/8");
+  expect(by(".score-pair strong").textContent).toContain("Best: "+points+"/8");
+  click("dialog .primary");
+  await practiceSetup();
+  await until(".resume-game");
+  const before=localStorage.getItem(practiceKey);
+  click(".parents");
+  expect(dialog().textContent).toContain("Safari");
+  click(".score-reset button");
+  click(".score-reset button:first-of-type");
+  expect(localStorage.getItem(practiceKey)).toBe(before);
+  expect(by(".resume-game")).toBeTruthy();
+  click(".score-reset button");
+  click(".score-reset button:last-of-type");
+  expect(localStorage.getItem(practiceKey)).toBeNull();
+  expect(localStorage.getItem(bookKey)).toBe("finale-2");
+  expect(by(".resume-game")).toBeNull();
+  click("dialog .primary");
+  navigate("#/grades");
+  click(".scores");
+  expect(dialog().textContent).toContain("No scores");
+  click("dialog .primary");
+});
+
+it("resumes the same timed question, choice order and feedback from My scores",async()=>{
+  navigate("#/setup/space-mission/full");
+  await until(".clock");
+  click(".clock input");
+  click(".configure .primary");
+  await until(".spread .primary");
+  const clock=vi.spyOn(performance,"now").mockReturnValue(1000);
+  try{
+    click(".spread .primary");
+    clock.mockReturnValue(12000);
+    click(".answer");
+    const snapshot=()=>({
+      question:by(".puzzle h1").textContent,
+      choices:Array.from(document.querySelectorAll(".answer"),item=>item.textContent),
+      feedback:by(".feedback").textContent,
+      time:by("time").textContent,
+    });
+    const before=snapshot();
+    expect(before.time).toBe("31:49");
+    await leaveGame(".mode");
+    navigate("#/grades");
+    click(".scores");
+    click("dialog .resume-game");
+    await until(".feedback");
+    expect(snapshot()).toEqual(before);
+    expect(document.querySelectorAll(".answer:disabled")).toHaveLength(4);
+    await leaveGame(".mode");
+  }finally{clock.mockRestore();}
+});
+
+it("stops saving immediately when another tab clears scores, even after a new game starts there",async()=>{
+  await practiceSetup();
+  click(".configure .primary");
+  await until(".answer");
+  const oldValue=localStorage.getItem(practiceKey);
+  expect(oldValue).toBeTruthy();
+  localStorage.removeItem(practiceKey);
+  window.dispatchEvent(new StorageEvent("storage",{key:practiceKey,oldValue,storageArea:localStorage}));
+  expect(by(".route-notice").hidden).toBe(false);
+  expect(by(".route-notice").textContent).toContain("Scores were cleared");
+  click(".answer");
+  expect(localStorage.getItem(practiceKey)).toBeNull();
+  localStorage.setItem(practiceKey,oldValue!);
+  await leaveGame(".story");
+  expect(localStorage.getItem(practiceKey)).toBe(oldValue);
+});
+
+it("shows a save error instead of a reset message when storage is full",async()=>{
+  await practiceSetup();
+  const write=vi.spyOn(Storage.prototype,"setItem").mockImplementation(()=>{throw new Error("quota");});
+  try{
+    click(".configure .primary");
+    await until(".answer");
+    expect(by(".route-notice").hidden).toBe(false);
+    expect(by(".route-notice").textContent).toContain("Could not save");
+    expect(window.dispatchEvent(new Event("beforeunload",{cancelable:true}))).toBe(false);
+  }finally{write.mockRestore();}
+  await leaveGame(".story");
 });

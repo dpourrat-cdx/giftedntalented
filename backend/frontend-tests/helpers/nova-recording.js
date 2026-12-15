@@ -1,4 +1,4 @@
-import { asset, el, tool, icon } from "../../../nova/v/5668bfe25cb3e30be1b182ce75d606e7de48bf57b212beefb597ff66313407da/js/views/dom.js";
+import { asset, el, tool, icon } from "../../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/views/dom.js";
 
 let current;
 export function stopNarration() {

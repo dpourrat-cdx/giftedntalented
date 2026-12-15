@@ -51,13 +51,12 @@ export async function withDeadline(work,signal) {
 }
 
 let muted=true;
-export function soundButton(language,voice) {
+export function soundButton(language) {
   const labels=language==="fr"?["Activer le son","Couper le son"]:["Turn sound on","Mute sound"];
   return tool(muted?"volume-x":"volume-2",labels[muted?0:1],btn=>{
     muted=!toggleSound();
-    if(muted)voice?.stopNarration();
     play([523,659]);
-    const replacement=soundButton(language,voice);
+    const replacement=soundButton(language);
     btn.replaceWith(replacement);
     replacement.focus({preventScroll:true});
   });

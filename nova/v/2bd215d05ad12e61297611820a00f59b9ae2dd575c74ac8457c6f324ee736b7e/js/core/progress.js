@@ -45,6 +45,11 @@ export function savedGames(config){
   }catch{return [];}
 }
 
+export function wasCleared(game){
+  try{return localStorage.getItem(keyFor(game))===null;}
+  catch{return false;}
+}
+
 export function forgetGames(){
   try{
     for(const key of keys())localStorage.removeItem(key);

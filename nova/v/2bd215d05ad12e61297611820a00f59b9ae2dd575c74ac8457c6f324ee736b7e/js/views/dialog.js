@@ -10,7 +10,7 @@ export function openDialog(heading,body,done,label="Back to adventure",language=
 function readingAccess({hash,open},fr) {
   const input=el("input");
   input.type="password";
-  input.autocomplete="off";
+  input.autocomplete="new-password";
   input.maxLength=100;
   input.autocapitalize="none";
   input.spellcheck=false;
@@ -57,29 +57,29 @@ function readingAccess({hash,open},fr) {
 
 const information={
   fr:{
-    pace:{preview:"Dans cet aperçu privé, les 25 aventures et leurs livres sont accessibles dès le départ.",
+    pace:{
       normal:"L’entraînement comprend huit questions sans histoire. L’aventure complète propose huit questions par chapitre et un chronomètre facultatif de 32 minutes. Le score détermine laquelle des cinq fins sera proposée. Terminer les huit chapitres débloque la lecture du livre, quelle que soit la difficulté. Les deux premières aventures se jouent dans l’ordre de votre choix. Les suivantes se débloquent une à une.",
       alternate:"Cet aperçu de lecture ne contient ni questions ni résultats."},
-    privacy:{preview:"Les fins obtenues pendant le test sont oubliées à la fermeture ou à l’actualisation de cet onglet.",
+    privacy:{
       normal:"Les personnes qui utilisent le même profil de navigateur ont accès aux mêmes livres débloqués et à la dernière fin obtenue pour chacun. Effacer les données du site supprime cette progression.",
       alternate:"Le navigateur ne peut pas enregistrer la progression. Si vous actualisez la page ou fermez cet onglet, les livres risquent de se verrouiller à nouveau."},
   },
   en:{
-    pace:{preview:"All 25 adventures and books are open from the start in this private preview.",
+    pace:{
       normal:"Quick Practice has eight puzzles without a story. Full Adventure has eight puzzles per chapter and an optional 32-minute timer. Your score selects one of five endings. Finish all eight chapters at any difficulty to unlock that book in Story Only. Finish the first two adventures in a grade in either order. Then each new adventure opens the next.",
       alternate:"This reading preview has no puzzles or scores."},
-    privacy:{preview:"Test endings are forgotten when this tab is refreshed or closed.",
+    privacy:{
       normal:"This browser remembers unlocked stories and their latest endings for everyone using this profile. Clearing site data resets them.",
       alternate:"Storage is unavailable. New books may only stay unlocked until you refresh or close this tab."},
   },
 };
 
-export function parents(playable, temporary, language="en", allStories=false, reading=null, reset=null) {
+export function parents(playable, temporary, language="en",  reading=null, reset=null) {
   const messages=information[language];
   const paceMode=playable?"normal":"alternate";
-  const pace=allStories?messages.pace.preview:messages.pace[paceMode];
+  const pace=messages.pace[paceMode];
   const storageMode=temporary?"alternate":"normal";
-  const privacy=allStories?messages.privacy.preview:messages.privacy[storageMode];
+  const privacy=messages.privacy[storageMode];
   if(language==="fr"){
     openDialog("Pour les parents",el("div","copy",
       reading && readingAccess(reading,true),
@@ -89,7 +89,7 @@ export function parents(playable, temporary, language="en", allStories=false, re
       el("h3","","Confidentialité et progression"),
       playable && el("p","",privacy),
       reset,
-      el("p","",reset?"Ce navigateur conserve les scores et les réponses des parties en cours pour tous les utilisateurs de ce profil. Les réponses sont effacées à la fin de chaque partie. Aucun nom n’est demandé.":"Si ses réglages le permettent, votre navigateur mémorise la langue choisie. Aucun nom n’est demandé. Les réponses et le résultat exact restent en mémoire dans cet onglet. Actualiser la page met fin à la partie. Les résultats servent à s’entraîner, pas à évaluer les capacités.")),
+      el("p","",reset?"Ce navigateur conserve les scores et les réponses des parties en cours pour tous les utilisateurs de ce profil. Les réponses sont effacées à la fin de chaque partie. Aucun nom n’est demandé. Après sept jours d’utilisation de Safari sans interaction avec ce site, Safari peut effacer les scores, les parties en cours et les livres débloqués.":"Si ses réglages le permettent, votre navigateur mémorise la langue choisie. Aucun nom n’est demandé. Les réponses et le résultat exact restent en mémoire dans cet onglet. Actualiser la page met fin à la partie. Les résultats servent à s’entraîner, pas à évaluer les capacités.")),
       null,"Retour","fr");
     return;
   }
@@ -101,5 +101,5 @@ export function parents(playable, temporary, language="en", allStories=false, re
     el("h3","","Privacy and progress"),
     playable && el("p","",privacy),
     reset,
-    el("p","",reset?"This browser saves scores and unfinished games for everyone using this profile. Individual answers are removed when a game ends. No name is needed. Scores are for practice only.":"This browser remembers your language choice when possible. No player name is needed. Answers and scores stay in this tab's memory. Refreshing ends the run. Results are for practice, not a rating of ability.")));
+    el("p","",reset?"This browser saves scores and unfinished games for everyone using this profile. Individual answers are removed when a game ends. No name is needed. Scores are for practice only. After seven days of Safari use without interaction with this site, Safari may clear scores, unfinished games and unlocked books.":"This browser remembers your language choice when possible. No player name is needed. Answers and scores stay in this tab's memory. Refreshing ends the run. Results are for practice, not a rating of ability.")));
 }

@@ -38,6 +38,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [x] Cover PR #163 follow-up: guard against Safari-incompatible lookbehind, test framed startup and verify score recovery and cross-tab resets.
+
 - [x] PR #163: verify Nova Quest guest scores across browser restarts, isolate the public game from preview releases and cover the Render build in CI.
 - [ ] After publication, verify both entry points, missing-page recovery and returning scores on each host.
 - [ ] Expand question variety separately: at the same grade and difficulty, all five Full Adventures use the same 64 questions in a different order. Preserve earned totals and review new questions before updating the bank.

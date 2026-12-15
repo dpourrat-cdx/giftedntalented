@@ -37,7 +37,7 @@ const tabBooks=new Map();
 const bookKey=id=>"nova-quest:reader:v1:"+id;
 function earnedEnding(id) {
   if(!config.digest)return null;
-  if(features.previewBooks || tabBooks.has(id))return tabBooks.get(id)??null;
+  if(tabBooks.has(id))return tabBooks.get(id)??null;
   try {
     const value=localStorage.getItem(bookKey(id));
     return value==="1" || /^finale-[1-5]$/.test(value) ? value : null;
@@ -49,7 +49,7 @@ function completed(id) {
 }
 
 function canRead(id) {
-  return !config.digest || features.previewBooks || completed(id);
+  return !config.digest || completed(id);
 }
 
 function canPlay(id) {
@@ -57,8 +57,6 @@ function canPlay(id) {
 }
 
 function unlockBook(id,image) {
-  // Test endings last only in this document, never in the normal progress store.
-  if(features.previewBooks){tabBooks.set(id,image);return;}
   try {
     localStorage.setItem(bookKey(id),image);
     tabBooks.delete(id);
@@ -73,16 +71,33 @@ function games(){
   return progress.savedGames(config).filter(g=>!g.worldId || canPlay(g.worldId));
 }
 
+function saveNotice(cleared){
+  const fr=language==="fr";
+  notice.hidden=false;
+  notice.lang=language;
+  if(cleared){
+    notice.textContent=fr?"Les scores ont été effacés sur cet appareil. Cette partie ne sera pas enregistrée.":
+      "Scores were cleared on this device. This game won't be saved.";
+    return;
+  }
+  notice.textContent=fr?"Enregistrement impossible. Garde cet onglet ouvert.":
+    "Could not save your game. Keep this tab open.";
+}
+
 function save(){
   if(!canSave() || !run || saved===null)return;
-  saved=progress.saveRun(config,run,saved);
-  if(!saved){
-    notice.hidden=false;
-    notice.lang=language;
-    notice.textContent=language==="fr"?"Enregistrement impossible. Garde cet onglet ouvert.":
-      "Could not save your game. Keep this tab open.";
-  }
+  const previous=saved;
+  saved=progress.saveRun(config,run,previous);
+  if(!saved)saveNotice(previous && progress.wasCleared(previous));
 }
+
+// A queued event may refer to an older game. Check the live slot before detaching.
+window.addEventListener("storage",event=>{
+  if(run && saved?.pending && event.newValue===null && progress.wasCleared(saved)){
+    saved=null;
+    saveNotice(true);
+  }
+});
 
 function requestResume(game){
   if(!canSave() || run)return;
@@ -231,7 +246,6 @@ function loading(message) {
 
 function committed(view) {
   loading();
-  features.voice?.stopNarration();
   if(lastTap)lastTap.changed=true;
   main.lang=run?.mode==="quick"||view.classList.contains("practice-setup")?"en":language;
   main.replaceChildren(view);
@@ -246,7 +260,6 @@ function committed(view) {
 function parentControl(fr){
   const label=fr?"Parents":"For parents";
   const parent=button("pill parents",()=>{
-    features.voice?.stopNarration();
     stopSound();
     const books=config.readingHash && !reading ? {hash:config.readingHash,open:()=>switchReading(true)} : null;
     const reset=canSave() && scoreViews.resetControl(fr,()=>{
@@ -254,7 +267,7 @@ function parentControl(fr){
       if(!run)void render();
       return true;
     });
-    parents(Boolean(config.digest),tabBooks.size>0,language,features.previewBooks,books,reset);
+    parents(Boolean(config.digest),tabBooks.size>0,language,books,reset);
   },icon("users-round"),el("span","",label));
   parent.title=label;
   parent.setAttribute("aria-label",label);
@@ -270,7 +283,6 @@ function addNavigation(children,back,fr){
     scores.setAttribute("aria-label",label);
     children.push(scores);
   }
-  if (features.preview && !back && !run) children.push(el("small","local-notice","Local preview"));
   if (back) {
     const label=fr?"Retour":"Back";
     const btn=button("pill back",()=>go(back),icon("arrow-left"),el("span","",label));
@@ -295,7 +307,7 @@ function drawHeader(back) {
   } else {
     children.push(parentControl(fr));
   }
-  if (window.AudioContext) children.push(soundButton(language,features.voice));
+  if (window.AudioContext) children.push(soundButton(language));
   header.lang=language;
   header.replaceChildren(...children);
 }
@@ -307,7 +319,6 @@ function setPause(reason, paused) {
     if (reason==="dialog" && run?.state==="results") return false;
     if(run && !pauseReasons.size && run.state!=="results")save();
     pauseReasons.add(reason);
-    features.voice?.stopNarration();
     stopSound();
   } else {
     pauseReasons.delete(reason);
@@ -341,7 +352,6 @@ function pauseMenu(destination) {
 function endRun() {
   lastTap=null;
   clearInterval(timer);
-  features.voice?.stopNarration();
   stopSound();
   pauseReasons.delete("dialog");
   if(run) {
@@ -454,7 +464,6 @@ async function renderStory(route,signal){
 }
 
 async function render() {
-  features.voice?.stopNarration();
   navigation?.abort();
   loading();
   navigation=new AbortController();
@@ -493,7 +502,7 @@ function showReader(i,refresh=false) {
   };
   const ending=i===8;
   const image=ending && earnedEnding(world.id);
-  committed(spread(world,i,{voice:features.voice,
+  committed(spread(world,i,{
     previous:i>0?()=>page(i-1):null,ending,
     tier:ending ? world.finales?.findIndex(f=>f.image===image) : undefined,
     next:()=>{play(world.melody.slice(i,i+1),.2,world.wave);if(i===7) showReader(8);else page(i+1);},
@@ -568,7 +577,7 @@ function showEnding(i,next,refresh){
     if(nextStory && canPlay(nextStory.id))run={...run,opened:nextStory};
     playCue(world,8);
   }
-  committed(spread(world,i,{voice:features.voice,ending:true,report:next,tier}));
+  committed(spread(world,i,{ending:true,report:next,tier}));
 }
 
 function showResults(){
@@ -596,7 +605,7 @@ function showRun(refresh=false) {
   const next=()=>dispatch("continue");
   switch (run.state) {
     case "intro":
-      committed(spread(world,i,{voice:features.voice,next:()=>{stopSound();dispatch("begin");},intro:true}));
+      committed(spread(world,i,{next:()=>{stopSound();dispatch("begin");},intro:true}));
       if(!refresh)playCue(world,i);
       break;
     case "question":
@@ -723,7 +732,6 @@ async function init() {
     config=settings;
     registry=available;
     worlds=registry.map(localize);
-    if (features.preview) document.body.dataset.preview="true";
     await render();
   } catch {
     if(signal.aborted)return;
