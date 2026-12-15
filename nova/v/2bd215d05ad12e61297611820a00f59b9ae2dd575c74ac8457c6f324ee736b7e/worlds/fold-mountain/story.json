@@ -1,0 +1,305 @@
+{
+  "id": "fold-mountain",
+  "symbol": "origami",
+  "location": "Fold",
+  "reward": "Twin peaks",
+  "collection": "folds opened",
+  "action": "Open a fold",
+  "wave": "harp",
+  "melody": [
+    440,
+    523,
+    659,
+    784,
+    659,
+    587,
+    494,
+    440
+  ],
+  "chapters": [
+    {
+      "heading": "The summit promise",
+      "text": "Ravi and Tara wanted to reach the summit together. Ravi saw a quicker path.",
+      "readerText": "My sister was six inches away. The trouble was, those six inches went straight through a mountain.\n\nEarlier that day we'd stood on a square of paper so big that we could barely see its corners. We'd each colored half of one corner green. That way we could always find our way back.\n\n“Together at the top,” Tara said. I agreed. Then I saw a way to get there first.\n\nA new ridge shot up beside my knee. I leaped onto it. The paper tipped like a seesaw, and a sharp white peak sprang up between us. I reached back for Tara. My fingers brushed a smooth cold wall.",
+      "begin": "Take the ridge",
+      "earned": "One step ahead",
+      "close": "He leaped onto a sharp new fold.",
+      "description": "Ravi climbs an orange paper peak above his twin Tara.",
+      "image": "chapter-1",
+      "speaker": "Ravi"
+    },
+    {
+      "heading": "The crease",
+      "text": "The fold tipped like a seesaw. Tara slipped onto the pale side of the mountain.",
+      "readerText": "Ravi thinks I fell for miles. I slid about the length of a bed and landed sitting down on a white shelf. There was no sky. There was only more paper.\n\nThe shelf had a little spring to it. When I pressed down with one foot, a whole row of white points bent politely toward me. I took my foot off. They stood up again.\n\n“Tara!” came a very loud voice from right behind my ear.\n\n“I'm here,” I said.\n\n“Where?”\n\nI gave the paper a gentle tap. On the other side Ravi yelped.",
+      "begin": "Call to Tara",
+      "earned": "A reply",
+      "close": "Tara was safe on a wide white ledge below.",
+      "description": "Tara sits on a shelf as the folded ridge changes shape.",
+      "image": "chapter-2",
+      "speaker": "Tara"
+    },
+    {
+      "heading": "The shortest rope",
+      "text": "Ravi lowered a rope into the deep crease. He waited for a tug.",
+      "readerText": "I lowered our rope until I felt it bump something. Then I saw a rope coming up beside my left boot. I pulled. It pulled back.\n\nI braced my heels against a bump and leaned back. The other climber was awfully strong. Luckily I knew exactly when the next tug would come. I gave a mighty heave.\n\n“Got you!” I cried.\n\n“No,” said Tara, “you haven't.”\n\nI had dropped the rope into a fold like the inside of a shirt pocket. I'd been having a tug of war with myself.\n\nI hoped she hadn't been able to see that.",
+      "begin": "Drop the rope",
+      "earned": "A pocket",
+      "close": "The end of the rope came out beside his own boots.",
+      "description": "Ravi feeds a rope into a deep folded pocket.",
+      "image": "chapter-3",
+      "speaker": "Ravi"
+    },
+    {
+      "heading": "The green corner",
+      "text": "A spot of green gleamed at the edge. Could they both see it?",
+      "readerText": "On my side I could see something green. Not a lot. Just the little hook I'd drawn at the end of my half of the mark.\n\nI had made that hook with my left hand because Ravi was busy leaning on my right one. It curled round like the tail of a question mark. I could reach it if I stretched.\n\n“Can you see your green?” I called.\n\n“Yes!” Ravi sounded much too pleased. I know that voice. It usually comes just before he does something that begins with the word Watch.",
+      "begin": "Find the mark",
+      "earned": "One corner",
+      "close": "Each twin saw half of their green patch.",
+      "description": "The twins see their shared green corner in the folded sheet.",
+      "image": "chapter-4",
+      "speaker": "Tara"
+    },
+    {
+      "heading": "A terrible shortcut",
+      "text": "Ravi pulled the pocket open. Tara felt her safe ledge shrink.",
+      "readerText": "“Watch this!” I pulled the lip of the pocket toward me. Surely, if I flattened it, we could meet in the middle.\n\nThere was a brisk crackling sound. The green patch rushed toward me. All I had to do was give one more good pull.\n\n“Stop!”\n\nI froze. Somewhere on the other side of the paper, Tara took a long breath.\n\n“My shelf just got as narrow as my shoe.”\n\nI eased the paper back until I heard her say, “There. That's better.”\n\nI sat down. “Can you tell me what you see?” It seemed a very good question. I wished I'd asked it sooner.",
+      "begin": "Hold still",
+      "earned": "A new question",
+      "close": "Ravi stopped pulling. “What do you see?” he asked.",
+      "description": "Ravi pauses with his hand on a lifting pleat.",
+      "image": "chapter-5",
+      "speaker": "Ravi"
+    },
+    {
+      "heading": "Your valley, my peak",
+      "text": "Tara described a narrow valley. On Ravi's side it was a ridge.",
+      "readerText": "“A valley,” I told him. “It runs all the way to the green corner.”\n\nI traced it with my finger. He could feel me tapping under the highest part of his ridge.\n\n“That's a mountain up here,” he said.\n\n“Good. You keep to the very top of your mountain. I'll keep to the very bottom of my valley.”\n\nMy brother is very good at walking along high, narrow things. For once I was glad.\n\nSo we walked. Every few steps I tapped once with my heel. He tapped twice in reply. My shelf grew broad enough for two again. For the first time all afternoon, I could hear Ravi waiting.",
+      "begin": "Follow the crease",
+      "earned": "In step",
+      "close": "They walked the same line on opposite faces.",
+      "description": "Tara follows a valley as her brother runs along a ridge.",
+      "image": "chapter-6",
+      "speaker": "Tara"
+    },
+    {
+      "heading": "Out to the edge",
+      "text": "The green halves met where the paper curled around. Ravi held the edge steady.",
+      "readerText": "At the edge I could see the tips of Tara's fingers. I wanted to grab them and pull. Instead I asked her what she needed.\n\n“Hold that curl still.”\n\nA curl of paper kept unrolling and rolling back like a wave on the beach. Each time it rolled back, the edge of her path tucked itself away. I caught it on the way out.\n\nI planted both feet. Tara took three very ordinary steps around the outside of the page. All at once we were on the same side. Her hair was full of paper dust. She said mine was worse.\n\nFor the record, I disagree.",
+      "begin": "Brace the curl",
+      "earned": "Together",
+      "close": "Tara stepped around the corner and into the light.",
+      "description": "Tara steps around a curved green edge toward Ravi.",
+      "image": "chapter-7",
+      "speaker": "Ravi"
+    },
+    {
+      "heading": "The low summit",
+      "text": "The twins opened all but one small fold. They joined the halves of their flag.",
+      "readerText": "We knelt at opposite corners and eased open one mountain after another. The big one made a noise like a book closing. The last fold stood just high enough to sit on.\n\nOur green marks met again. The little hook on my side joined a long straight line on his. Together they made a fine flagpole. Each of us tore a triangle from the edge of our map.\n\nWe fitted the halves of our flag together and planted it right there.\n\n“Made it,” said Ravi. He didn't mention who had got there first. Neither did I.\n\nWe sat there swinging our feet.",
+      "begin": "Plant the flag",
+      "earned": "Our summit",
+      "close": "They sat together on the last ridge.",
+      "description": "Ravi and Tara sit together beside a two-colored flag.",
+      "image": "chapter-8",
+      "speaker": "Tara"
+    }
+  ],
+  "ending": {
+    "heading": "Two wishes",
+    "text": "Inside our flag we'd each written a secret wish. We unfolded it in the sun.\n\nMine said, “I hope we get to the top first.” So did Ravi's, right down to the funny way we both write a capital I.\n\nWe borrowed each other's pencils. At the same time, we crossed out the same last word.",
+    "description": "The twins open the flag together on the low ridge.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "The Paper Tent",
+      "text": "A single pleat made a tent just big enough for two. This time they checked both sides before they went inside.",
+      "description": "The twins shelter beneath a triangular paper tent.",
+      "image": "finale-1",
+      "after": "Inside it was quiet except for a little tapping. Once on the left, twice on the right. With a whole tent to talk in, the twins had chosen their favorite way to say good night."
+    },
+    {
+      "heading": "The Other Side",
+      "text": "They turned the mountain over. Two dusty handprints lay palm to palm on the same crease.",
+      "description": "Matching prints lie on either side of a pale fold.",
+      "image": "finale-2",
+      "after": "They held the page up to the sun. One print showed through the other. There, between two fingers, was a tiny place where the dust had rubbed away. That was where Tara had tapped."
+    },
+    {
+      "heading": "The Long Picnic",
+      "text": "Their lunch cloth stretched as far as the old summit. Ravi sent a sandwich sliding down the last crease.",
+      "description": "The mountain unfolds into a very long picnic cloth.",
+      "image": "finale-3",
+      "after": "Tara caught it on her plate and sent an apple back. It made a lovely rolling noise. By the time lunch was over, even the crumbs had made a trip across the mountains."
+    },
+    {
+      "heading": "Twin Peaks",
+      "text": "They raised two peaks with a saddle between them. Tara proposed a race. This time she gave Ravi a head start.",
+      "description": "Two colored peaks stand joined in the middle.",
+      "image": "finale-4",
+      "after": "Halfway up the first peak he stopped to let her catch up. “What can you see?” he called.\n\n“Your back,” she said, and raced past him. He laughed all the way to the top."
+    },
+    {
+      "heading": "Flight Home",
+      "text": "Together they lifted the corners into wings. Their flag flew at the nose of a glider big enough to carry them both home.",
+      "description": "The twins ride a broad folded glider.",
+      "image": "finale-5",
+      "after": "On the first turn Ravi felt a tap under his heel. He tapped twice. The green corner dipped, both wings filled with wind, and the mountain flew over their house just in time for tea."
+    }
+  ],
+  "route": [
+    [
+      12,
+      62
+    ],
+    [
+      25,
+      39
+    ],
+    [
+      34,
+      63
+    ],
+    [
+      48,
+      39
+    ],
+    [
+      60,
+      17
+    ],
+    [
+      71,
+      40
+    ],
+    [
+      84,
+      62
+    ],
+    [
+      64,
+      78
+    ]
+  ],
+  "mapAlt": "A mountain ridge zigzags across an orange and ivory sheet with a green corner.",
+  "fr": {
+    "location": "Pli",
+    "reward": "Sommets jumeaux",
+    "collection": "plis ouverts",
+    "action": "Ouvre un pli",
+    "mapAlt": "Une crête court en zigzag sur une feuille orange et ivoire au coin vert.",
+    "chapters": [
+      {
+        "heading": "La course au sommet",
+        "text": "Ma sœur était à quinze centimètres de moi. L’ennui, c’est que ces quinze centimètres traversaient une montagne.",
+        "readerText": "Ma sœur était à quinze centimètres de moi. L’ennui, c’est que ces quinze centimètres traversaient une montagne.\n\nLe matin, nous étions debout sur un carré de papier si grand qu’on distinguait à peine ses coins. On avait colorié un coin en vert, chacun sa moitié. Comme ça, on retrouverait toujours notre chemin.\n\n« Ensemble au sommet ! » avait dit Tara. J’étais d’accord. Puis j’ai vu un moyen d’arriver le premier.\n\nUne crête s’est dressée près de mon genou. J’ai sauté dessus. Le papier a basculé comme une balançoire. Un pic blanc a jailli entre nous.\n\nJ’ai tendu la main vers Tara. Mes doigts ont frôlé un mur lisse et froid.",
+        "begin": "Grimpe sur la crête",
+        "earned": "Un mur de papier",
+        "close": "Ravi sauta sur un nouveau pli et un sommet blanc le sépara de Tara.",
+        "description": "Ravi gravit un sommet orange au-dessus de sa jumelle Tara."
+      },
+      {
+        "heading": "L’autre versant",
+        "text": "Ravi croit que j’ai fait une chute de plusieurs kilomètres. En réalité, j’ai glissé sur deux mètres à peine, la longueur d’un lit. J’ai atterri assise sur un rebord blanc.",
+        "readerText": "Ravi croit que j’ai fait une chute de plusieurs kilomètres. En réalité, j’ai glissé sur deux mètres à peine, la longueur d’un lit. J’ai atterri assise sur un rebord blanc.\n\nJ’ai sorti ma carte. Elle indiquait le sommet, le coin vert et même comment la replier. Pas un mot sur ce rebord.\n\nPas de ciel. Encore du papier. Et ce rebord avait du ressort. Quand j’appuyais du pied, des dizaines de pointes blanches s’inclinaient poliment devant moi. Je levais le pied. Elles se redressaient.\n\n« Tara ! » a hurlé une voix juste derrière mon oreille.\n\n« Je suis là.\n\n— Où ? »\n\nJ’ai tapé doucement sur le papier. De l’autre côté, Ravi a poussé un petit cri.",
+        "begin": "Teste le rebord",
+        "earned": "Tout près",
+        "close": "Tara était saine et sauve sur un large rebord de papier blanc.",
+        "description": "Assise sur un rebord, Tara voit la crête changer de forme."
+      },
+      {
+        "heading": "Un adversaire de taille",
+        "text": "J’ai laissé descendre notre corde jusqu’à sentir un choc. Puis j’ai vu une corde remonter à côté de ma botte gauche. J’ai tiré. Elle aussi.",
+        "readerText": "J’ai laissé descendre notre corde jusqu’à sentir un choc. Puis j’ai vu une corde remonter à côté de ma botte gauche. J’ai tiré. Elle aussi.\n\nJ’ai calé mes talons contre une bosse et je me suis penché en arrière. L’autre alpiniste avait une force terrible. Heureusement, je savais exactement quand viendrait la prochaine secousse. J’ai tiré de toutes mes forces.\n\n« Je te tiens !\n\n— Pas du tout », a dit Tara.\n\nLa corde avait glissé dans un pli qui formait une sorte de poche de chemise. Je jouais à tirer à la corde contre moi-même.\n\nJ’espérais qu’elle n’avait pas vu ça.",
+        "begin": "Suis la corde",
+        "earned": "Une poche profonde",
+        "close": "La corde ressortit à côté des bottes de Ravi. Il tirait contre lui-même !",
+        "description": "Ravi fait descendre une corde dans une poche de papier."
+      },
+      {
+        "heading": "Le crochet vert",
+        "text": "De mon côté, je voyais un peu de vert. C’était le petit crochet que j’avais tracé au bout de mon trait.",
+        "readerText": "De mon côté, je voyais un peu de vert. C’était le petit crochet que j’avais tracé au bout de mon trait.\n\nJe l’avais dessiné de la main gauche parce que Ravi s’appuyait sur ma main droite. Il avait la courbe d’un point d’interrogation. En m’étirant, je pouvais le toucher.\n\n« Tu vois ton vert ?\n\n— Oui ! »\n\nRavi semblait beaucoup trop content. Je connais cette voix. En général, juste après, mon frère fait une chose qui commence par le mot « Regarde ».",
+        "begin": "Repère la marque",
+        "earned": "Chacun sa moitié",
+        "close": "Chacun des jumeaux voyait sa moitié du coin vert.",
+        "description": "Les jumeaux aperçoivent leur coin vert dans la feuille pliée."
+      },
+      {
+        "heading": "Regarde ça !",
+        "text": "« Regarde ça ! » J’ai tiré le bord de la poche vers moi. Une fois la feuille à plat, on pourrait sûrement se rejoindre au milieu.",
+        "readerText": "« Regarde ça ! » J’ai tiré le bord de la poche vers moi. Une fois la feuille à plat, on pourrait sûrement se rejoindre au milieu.\n\nUn craquement sec. Le vert a filé vers moi. Encore un bon coup et…\n\n« Arrête ! »\n\nJe n’ai plus bougé. Derrière la feuille, Tara a pris une longue inspiration.\n\n« Mon rebord fait juste la largeur de ma chaussure. »\n\nJ’ai relâché le papier tout doucement jusqu’à entendre : « Là. C’est mieux. »\n\nJe me suis assis. « Tu peux me dire ce que tu vois ? » Une excellente question. J’aurais aimé la poser plus tôt.",
+        "begin": "Retiens le pli",
+        "earned": "Le rebord revient",
+        "close": "Ravi cessa de tirer. « Qu’est-ce que tu vois ? » demanda-t-il.",
+        "description": "Ravi s’arrête, la main sur un pli qui se soulève."
+      },
+      {
+        "heading": "Ma vallée, sa montagne",
+        "text": "« Une vallée, lui ai-je dit. Elle va jusqu’au coin vert. »",
+        "readerText": "« Une vallée, lui ai-je dit. Elle va jusqu’au coin vert. »\n\nJ’ai suivi le creux du doigt. Il sentait mes petits coups sous la partie la plus haute de sa crête.\n\n« Ici, c’est une montagne !\n\n— Parfait. Reste tout en haut de ta montagne. Je vais rester tout au fond de ma vallée. »\n\nMon frère est un vrai équilibriste. Plus c’est haut et étroit, plus ça lui plaît. Pour une fois, ça m’arrangeait.\n\nDe temps en temps, je donnais un coup de talon. Il répondait deux fois. Mon rebord s’est élargi. On aurait pu y tenir à deux.\n\nPour la première fois de l’après-midi, j’entendais Ravi m’attendre.",
+        "begin": "Longe le pli",
+        "earned": "Un coup, deux coups",
+        "close": "Ils suivaient la même ligne, chacun sur une face du papier.",
+        "description": "Tara suit le creux pendant que son frère avance sur la crête."
+      },
+      {
+        "heading": "La vague",
+        "text": "Au bord, j’ai vu le bout des doigts de Tara. J’avais envie de les attraper et de tirer. Je lui ai demandé ce qu’il lui fallait.",
+        "readerText": "Au bord, j’ai vu le bout des doigts de Tara. J’avais envie de les attraper et de tirer. Je lui ai demandé ce qu’il lui fallait.\n\n« Empêche cette boucle de bouger. »\n\nUn rouleau de papier se défaisait et se refaisait comme une vague sur la plage. Chaque fois qu’il revenait, le bord de son chemin rentrait dessous. Je l’ai attrapé au passage.\n\nJ’ai bien planté mes pieds. Tara a fait trois pas très ordinaires autour de la feuille. D’un coup, nous étions du même côté. Ses cheveux étaient pleins de poussière de papier. Elle a dit que les miens étaient pires.\n\nJe tiens à préciser que je ne suis pas d’accord.",
+        "begin": "Tiens le bord",
+        "earned": "Du même côté",
+        "close": "Ravi tint la boucle immobile. Tara contourna le bord et le rejoignit.",
+        "description": "Tara contourne le bord vert recourbé pour rejoindre Ravi."
+      },
+      {
+        "heading": "Notre drapeau",
+        "text": "À genoux aux coins opposés, on a déplié tout doucement les montagnes, l’une après l’autre. La plus grande a fait le bruit d’un livre qui se ferme.",
+        "readerText": "À genoux aux coins opposés, on a déplié tout doucement les montagnes, l’une après l’autre. La plus grande a fait le bruit d’un livre qui se ferme.\n\nLe dernier pli était juste assez haut pour s’asseoir. Nos marques vertes se rejoignaient. Mon crochet prolongeait son grand trait droit. Un très beau mât ! Chacun a déchiré un coin de sa carte pour en faire un triangle.\n\nOn a assemblé les deux moitiés du drapeau et on l’a planté là.\n\n« On y est », a dit Ravi. Il n’a pas précisé qui était arrivé le premier. Moi non plus.\n\nOn est restés assis là, les pieds dans le vide, à balancer les jambes.",
+        "begin": "Plante le drapeau",
+        "earned": "Ensemble au sommet",
+        "close": "Les jumeaux s’assirent ensemble sur la dernière crête, près de leur drapeau.",
+        "description": "Ravi et Tara sont assis près du drapeau bicolore."
+      }
+    ],
+    "ending": {
+      "heading": "Le vœu",
+      "text": "On avait chacun écrit un vœu secret à l’intérieur du drapeau. En le dépliant au soleil, on a lu deux fois la même phrase : « Pourvu qu’on arrive au sommet les premiers ! » On a échangé nos crayons et barré en même temps les deux derniers mots.",
+      "description": "Les jumeaux ouvrent le drapeau au soleil."
+    },
+    "finales": [
+      {
+        "heading": "Une tente pour deux",
+        "text": "Un seul pli suffisait à former une tente juste assez grande pour deux. Cette fois, ils vérifièrent les deux côtés avant d’entrer.",
+        "after": "À l’intérieur, silence. Sauf un coup à gauche, deux à droite. Les jumeaux auraient pu bavarder toute la nuit. Mais pour se dire bonne nuit, ils préféraient encore leur petit code.",
+        "description": "Les jumeaux s’abritent sous un pli."
+      },
+      {
+        "heading": "Paume contre paume",
+        "text": "Ils retournèrent la montagne. Deux empreintes de mains dans la poussière se touchaient sur le même pli, paume contre paume.",
+        "after": "Ils levèrent la feuille au soleil. Les deux empreintes se superposaient par transparence. Entre deux doigts, un tout petit endroit sans poussière. Là où Tara avait tapé.",
+        "description": "Deux empreintes se rejoignent sur le papier."
+      },
+      {
+        "heading": "Le pique-nique",
+        "text": "Leur nappe allait jusqu’à l’ancien sommet. Ravi fit glisser un sandwich le long du dernier pli.",
+        "after": "Tara le reçut dans son assiette et lui renvoya une pomme. Quel joli bruit elle faisait en roulant ! À la fin du repas, même les miettes avaient traversé les montagnes.",
+        "description": "Un sandwich descend la pente de papier."
+      },
+      {
+        "heading": "Une autre course",
+        "text": "Ils dressèrent deux sommets séparés par un col. Tara proposa une course. Cette fois, elle donna de l’avance à Ravi.",
+        "after": "À mi-pente, il s’arrêta pour l’attendre. « Qu’est-ce que tu vois ?\n\n— Ton dos ! » Elle le dépassa en trombe. Il rit jusqu’au sommet.",
+        "description": "Tara et Ravi font la course entre deux sommets."
+      },
+      {
+        "heading": "La montagne volante",
+        "text": "Ensemble, ils relevèrent les coins pour en faire des ailes. Leur drapeau flottait au nez d’un planeur assez grand pour les ramener tous les deux.",
+        "after": "Au premier virage, Ravi sentit un coup sous son talon. Il répondit deux fois. Le coin vert s’inclina, le vent gonfla les ailes et la montagne survola leur maison juste à temps pour le goûter.",
+        "description": "Le planeur des jumeaux déploie ses ailes de papier."
+      }
+    ]
+  }
+}

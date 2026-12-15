@@ -1,0 +1,297 @@
+{
+  "id": "desk-drawer-grand-prix",
+  "symbol": "flag-triangle-right",
+  "location": "Bend",
+  "reward": "Pixel wheel",
+  "collection": "corners cleared",
+  "action": "Roll the wheel",
+  "wave": "pulse",
+  "melody": [
+    523,
+    659,
+    784,
+    659,
+    880,
+    784,
+    587,
+    1047
+  ],
+  "chapters": [
+    {
+      "heading": "On the grid",
+      "text": "Zuri drew the track herself. Above it hung one rule: First wheel across wins.",
+      "readerText": "The race was one lap long. By the time I reached the first bend, somebody had eaten it.\n\nLet me start again. I'm Zuri. I spent all morning drawing a race course on my desk in soft pencil. Vin wrote the rule on a ribbon: FIRST WHEEL ACROSS WINS.\n\nMine was a pencil sharpener with four green wheels. His was pink. He wouldn't tell me what it was made of. He just kept rubbing it on his sleeve to make it shine.\n\n“Nice bend,” he said, parking right on it.",
+      "begin": "Check the grid",
+      "earned": "Ready to roll",
+      "close": "Vin parked his pink racer right on the first bend.",
+      "description": "Zuri draws the circuit with a pencil as Vin watches.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "Where's the bend?",
+      "text": "Vin shot ahead. The corner was gone. The other drivers slid straight on!",
+      "readerText": "The flag dropped. My wheels spun. Vin jumped into the lead in his new eraser car.\n\nThe starting crowd yelled. I heard a soft scritch, like a mouse in a box of paper. Then everybody yelled again. Louder.\n\nI went looking for my beautiful bend. Smooth wood. No line. Five cars slid past me into the ruler.\n\nThe driver at the bottom of the heap waved a little white flag.\n\nOver the radio Vin said, “Did anybody else feel a little tickle?”",
+      "begin": "Follow Vin",
+      "earned": "A soft bump",
+      "close": "Five cars bumped into the ruler.",
+      "description": "Vin speeds ahead past a ruler with small spectators.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "A very straight shortcut",
+      "text": "Zuri thought Vin had taken a shortcut. He came back to look.",
+      "readerText": "At first I thought he'd taken a shortcut. Then I saw a bit of pink where the line had been.\n\n“You rubbed out my turn!” I called.\n\n“I did not. I'll show you.” Vin drove all the way back along the straight to prove it.\n\nI watched the tip of the line get shorter and shorter. A trail of pink bits puffed up behind him. One landed on my nose.\n\nBy the time he got to me, we didn't have a straight either. He got out and looked at the floor. Then he looked at his car. “Oh, crumbs.”\n\nHe was right about the crumbs.",
+      "begin": "Trace the track",
+      "earned": "Another gap",
+      "close": "Behind Vin, a whole straight line disappeared.",
+      "description": "The pink car turns back across a vanishing pencil line.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "Pink crumbs",
+      "text": "A trail of pink bits led under Vin's car. He offered to sit out.",
+      "readerText": "We tipped his racer on its side. The back wheels were tiny. Every time he sat down, the pink belly of the car rubbed the desk clean.\n\nHe stood up. A little light came through. He sat down. No light. We tried it with a driver half his size. Same thing.\n\n“Go on,” he said. “I'll watch.”\n\nI could see an empty road all the way to the finish. I'd never had such a good chance to win. Or such a dull one.\n\nVin had drawn his own tiny cheering crowd. They looked sad too.",
+      "begin": "Look beneath",
+      "earned": "Pink crumbs",
+      "close": "The bottom of the eraser was rubbing the desk.",
+      "description": "Vin waves from the pink racer as Zuri stops to help.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "Pit stop",
+      "text": "Zuri had two big spare wheels. Could they lift the car clear?",
+      "readerText": "I rolled over my two spare bottle caps. Vin fitted them to the back of his car. We slid a pencil underneath. Plenty of room.\n\nI drew a heart under him. He drove over it twice. Both times we could still see the pointy bit at the bottom.\n\n“Why are you helping me?” he said.\n\n“Because I want to beat you,” I said. “That's hard to do when you're sitting on a ruler.”\n\nI gave him the little heart on a slip of paper.",
+      "begin": "Swap wheels",
+      "earned": "A little lift",
+      "close": "Daylight showed under the pink car.",
+      "description": "Zuri helps fit large wheels to the eraser car.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Track crew",
+      "text": "The track was still missing. Zuri opened her sharpener.",
+      "readerText": "The others came over. “What do we drive on now?”\n\nGood point. Our road was gone. All we had left was a handful of pink dust and the stuff inside my sharpener.\n\nI turned my car upside down. A whole morning's worth of curls fell out. We lined the course with them. We used the yellow shavings for the fast bends and the red ones for the corners that made our teeth rattle.\n\nThe smallest driver swept the pink bits into a soft bank by the ruler.\n\nThen we started again.",
+      "begin": "Tip it out",
+      "earned": "A new road",
+      "close": "Everyone lined the bends with curly shavings.",
+      "description": "The racers work together to mark a course with shavings.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "The last corner",
+      "text": "The racers came around the last corner together. Where was the finish line?",
+      "readerText": "This time the first bend held. So did the second. Vin and I came around the last turn side by side.\n\nMy engine buzzed in my seat. I could see the dents in Vin's bottle caps. I could see my own green wheel in the shiny part. But where was the line?\n\nThe finish line was gone. High above us the ribbon between the binder clips threw a narrow shadow across the wood.\n\n“Race you to the shadow!” Vin called. I put my foot down.",
+      "begin": "Look up",
+      "earned": "A shadow",
+      "close": "The checkered ribbon still cast a line across the desk.",
+      "description": "Two little cars approach a checkered ribbon held by clips.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "Photo finish",
+      "text": "Vin's nose got there first. The finish photo showed something else.",
+      "readerText": "“You won,” I told Vin. His pink nose had crossed first.\n\n“Read the rule,” he said.\n\nA camera on top of a pencil had caught us just as we hit the shadow. We climbed up to look. Vin rubbed a spot on the glass.\n\nWe looked at the picture. My front wheel stuck out past my bumper. Its very first row of green squares had already touched the shadow.\n\n“One pixel!” I yelled. We laughed so hard we missed the victory music.\n\n“Play it again!” we called.",
+      "begin": "See the photo",
+      "earned": "One pixel",
+      "close": "First wheel across! Zuri won by a single pixel.",
+      "description": "A close view shows the green car's wheel just ahead.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "Room for one more",
+    "text": "We drew tomorrow's track in ink. Vin made a corner so tight I had to turn my head sideways to look at it.\n\nI left just one little patch in pencil. On it I wrote PARKING FOR VIN.\n\nBy morning it was a perfectly clean rectangle. He was early.",
+    "description": "The two rivals draw a new course together.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "Pit Crew",
+      "text": "The pit crew climbed into the pencil cup. From up there even the smallest mechanic could see the whole track.",
+      "description": "A tiny pit crew celebrates inside a pencil cup.",
+      "image": "finale-1",
+      "after": "I waved from the bend. They waved back with their tiny flags. Vin brought over the ruler. We made a grandstand with room for every driver too."
+    },
+    {
+      "heading": "Very Big Wheels",
+      "text": "Vin found four enormous wheels. He needed help getting in, but he could see clear over the ruler.",
+      "description": "A pink racer stands high on huge wheels.",
+      "image": "finale-2",
+      "after": "I rolled a ladder up to his door. He let me have a turn at the wheel. Now I could see why he liked pink. The whole sky was pink up there."
+    },
+    {
+      "heading": "One Pixel",
+      "text": "They showed the picture on the classroom wall. That one green pixel was bigger than Zuri's head.",
+      "description": "A magnified wheel fills a projection screen.",
+      "image": "finale-3",
+      "after": "The two drivers stood on either side and held out their arms. Even together they could barely reach across it. “Close race,” said Vin. “Very close,” said Zuri."
+    },
+    {
+      "heading": "Victory Lap",
+      "text": "When the lights went out, the racers made one more lap. Their tires traced a ribbon of light.",
+      "description": "Little glowing wheels draw a loop in the dark.",
+      "image": "finale-4",
+      "after": "I drew a loop. Vin drew a zigzag. Then, without saying a word, we both went round the same little heart in the middle of the desk."
+    },
+    {
+      "heading": "The Drawer Above",
+      "text": "A drawer slid open overhead. A hundred tiny engines purred. Next week's race was going to need a much bigger track.",
+      "description": "Another drawer opens above the miniature race.",
+      "image": "finale-5",
+      "after": "Vin and I looked across the room. Six desks. Four rulers. One very long shelf.\n\n“Meet you here at dawn,” I said. “Bring all your bottle caps.”"
+    }
+  ],
+  "route": [
+    [
+      12,
+      38
+    ],
+    [
+      31,
+      22
+    ],
+    [
+      57,
+      23
+    ],
+    [
+      85,
+      28
+    ],
+    [
+      78,
+      51
+    ],
+    [
+      83,
+      78
+    ],
+    [
+      50,
+      81
+    ],
+    [
+      22,
+      71
+    ]
+  ],
+  "mapAlt": "An overhead racing circuit curves around a pencil drawer.",
+  "fr": {
+    "location": "Virage",
+    "reward": "Roue pixel",
+    "collection": "virages franchis",
+    "action": "Fais tourner la roue",
+    "mapAlt": "Vu de haut, le circuit serpente autour d’un tiroir à crayons.",
+    "chapters": [
+      {
+        "heading": "Un tour, pas plus",
+        "text": "La course ne devait durer qu’un tour. Quand je suis arrivée au premier virage, quelqu’un l’avait mangé.",
+        "readerText": "La course ne devait durer qu’un tour. Quand je suis arrivée au premier virage, quelqu’un l’avait mangé.\n\nJe reprends. Moi, c’est Zuri. J’ai passé la matinée à dessiner au crayon un circuit sur mon bureau. Vin a écrit la règle sur un ruban : LA PREMIÈRE ROUE QUI PASSE A GAGNÉ.\n\nMa voiture était un taille-crayon à quatre roues vertes. La sienne était rose. Impossible de deviner de quoi elle était faite. Il la frottait sur sa manche pour la faire briller.\n\n« Joli virage », a-t-il dit en se garant dessus.",
+        "begin": "Trace le circuit",
+        "earned": "Sur la ligne",
+        "close": "Vin a garé son bolide rose en plein sur le premier virage.",
+        "description": "Zuri dessine la piste devant Vin."
+      },
+      {
+        "heading": "Feu vert !",
+        "text": "Le drapeau s’est abaissé. Mes roues ont patiné. Vin a pris la tête dans sa nouvelle voiture en gomme.",
+        "readerText": "Le drapeau s’est abaissé. Mes roues ont patiné. Vin a pris la tête dans sa nouvelle voiture en gomme.\n\nLe public a crié. J’ai entendu un petit scritch, comme une souris dans une boîte de papier. Puis tout le monde a crié encore plus fort.\n\nJ’ai cherché mon beau virage. Du bois lisse. Pas un trait. Cinq voitures ont glissé jusqu’à la règle. Sous le tas, un pilote agitait un drapeau blanc.\n\nÀ la radio, Vin a demandé : « Ça vous a chatouillés, vous aussi ? »",
+        "begin": "Prends le départ",
+        "earned": "Tout droit !",
+        "close": "Plus de virage ! Cinq voitures ont glissé droit dans la règle.",
+        "description": "Vin dépasse la règle devant de petits spectateurs."
+      },
+      {
+        "heading": "Les miettes roses",
+        "text": "J’ai cru que Vin avait pris un raccourci. Puis j’ai vu une miette rose à la place du trait.",
+        "readerText": "J’ai cru que Vin avait pris un raccourci. Puis j’ai vu une miette rose à la place du trait.\n\n« Tu as gommé mon virage !\n\n— Pas du tout ! Regarde ! »\n\nPour me le prouver, Vin a refait toute la ligne droite en sens inverse. Le trait devenait de plus en plus court. Un nuage de miettes roses le suivait. Une miette a atterri sur mon nez.\n\nQuand il est arrivé, on n’avait plus de ligne droite non plus. Il a regardé par terre, puis sa voiture.\n\n« Tout est en miettes ! » Pour ça, il avait raison.",
+        "begin": "Suis les miettes",
+        "earned": "La piste effacée",
+        "close": "Derrière Vin, toute la ligne droite a disparu dans un nuage de miettes roses.",
+        "description": "Le trait disparaît derrière la voiture rose."
+      },
+      {
+        "heading": "Au garage",
+        "text": "On a couché sa voiture sur le côté. Les roues arrière étaient minuscules. Dès que Vin s’asseyait, le ventre rose frottait le bureau.",
+        "readerText": "On a couché sa voiture sur le côté. Les roues arrière étaient minuscules. Dès que Vin s’asseyait, le ventre rose frottait le bureau.\n\nQuand Vin se levait, on voyait un filet de lumière sous la voiture. Dès qu’il se rasseyait, plus rien. On a essayé avec un pilote deux fois plus petit. Pareil.\n\n« Vas-y, je te regarde. »\n\nLa route était libre jusqu’au bout. Jamais je n’avais eu autant de chances de gagner. Ni aussi peu envie.\n\nVin avait dessiné ses propres supporters. Eux aussi avaient l’air triste.",
+        "begin": "Examine les roues",
+        "earned": "Un peu trop bas",
+        "close": "Les roues arrière étaient trop petites. Le dessous de la gomme effaçait la piste.",
+        "description": "Zuri s’arrête près du bolide de Vin."
+      },
+      {
+        "heading": "Deux bouchons",
+        "text": "J’ai fait rouler mes deux bouchons de rechange vers Vin. Il les a fixés à l’arrière.",
+        "readerText": "J’ai fait rouler mes deux bouchons de rechange vers Vin. Il les a fixés à l’arrière.\n\nSur ses nouveaux bouchons, la voiture avait l’air de se dresser sur la pointe des pieds. Vin a sauté sur son siège pour être sûr.\n\nOn a glissé un crayon dessous. Il restait de la place ! J’ai dessiné un cœur. Vin est passé dessus deux fois. On voyait toujours la petite pointe du bas.\n\n« Pourquoi tu m’aides ?\n\n— Parce que je veux te battre. Difficile si tu restes assis sur une règle. »\n\nJe lui ai offert le petit cœur sur un bout de papier.",
+        "begin": "Change les roues",
+        "earned": "Test réussi",
+        "close": "Avec les grands bouchons, on voyait enfin le jour sous la voiture rose.",
+        "description": "Zuri aide Vin à poser de grandes roues."
+      },
+      {
+        "heading": "Des copeaux partout",
+        "text": "Les autres sont arrivés. « Et maintenant, on roule où ? »",
+        "readerText": "Les autres sont arrivés. « Et maintenant, on roule où ? »\n\nBonne question. Il nous restait une poignée de poussière rose et le contenu de mon taille-crayon.\n\nJ’ai retourné ma voiture. Toute une matinée de copeaux en spirale en est tombée ! On en a bordé la piste. Jaunes pour les courbes rapides, rouges pour les virages à faire claquer des dents.\n\nLe plus petit pilote a rassemblé les miettes contre la règle pour en faire un coussin tout moelleux.\n\nNouveau départ !",
+        "begin": "Rebâtis la piste",
+        "earned": "Rouge et jaune",
+        "close": "Tous les pilotes ont bordé les virages de copeaux en spirale.",
+        "description": "Les pilotes balisent le circuit avec des copeaux."
+      },
+      {
+        "heading": "Où est la ligne ?",
+        "text": "Cette fois, le premier virage a tenu. Le deuxième aussi. Vin et moi sommes sortis du dernier côte à côte.",
+        "readerText": "Cette fois, le premier virage a tenu. Le deuxième aussi. Vin et moi sommes sortis du dernier côte à côte.\n\nMon moteur vibrait sous mon siège. Je voyais les bosses sur les bouchons de Vin, et même le reflet de ma roue verte. Mais la ligne d’arrivée avait disparu !\n\nEn haut, le ruban tendu entre deux pinces dessinait une ombre fine sur le bois.\n\n« Le premier qui touche l’ombre a gagné ! » a crié Vin. J’ai foncé.",
+        "begin": "Vise l’ombre",
+        "earned": "Au coude à coude",
+        "close": "La ligne avait disparu, mais le ruban à damier dessinait encore une ombre sur le bureau.",
+        "description": "Deux voitures approchent du ruban à damier."
+      },
+      {
+        "heading": "La photo",
+        "text": "« Tu as gagné », ai-je dit à Vin. Son nez rose était passé le premier. « Relis la règle ! »",
+        "readerText": "« Tu as gagné », ai-je dit à Vin. Son nez rose était passé le premier. « Relis la règle ! »\n\nUn appareil perché sur un crayon nous avait pris en photo au moment précis où on passait sur l’ombre. On a grimpé. Vin a frotté une tache sur la vitre.\n\nMa roue avant dépassait du pare-chocs. Sa première rangée de carrés verts touchait déjà l’ombre.\n\n« Un pixel ! » On a tant ri qu’on a raté la musique de victoire.\n\n« Remettez la musique ! »",
+        "begin": "Regarde la photo",
+        "earned": "D’un pixel !",
+        "close": "La première roue a gagné ! Celle de Zuri a touché l’ombre avec un seul pixel d’avance.",
+        "description": "Gros plan sur l’avance de la roue verte."
+      }
+    ],
+    "ending": {
+      "heading": "Demain",
+      "text": "Pour le lendemain, on a tracé la piste à l’encre. Vin a dessiné un virage si serré que j’ai dû pencher la tête pour le regarder. Je n’ai laissé qu’un petit rectangle au crayon. Dedans, j’ai écrit : PLACE RÉSERVÉE À VIN.\n\nAu matin, le rectangle était tout propre. Il était déjà passé !",
+      "description": "La piste du lendemain sur le bureau."
+    },
+    "finales": [
+      {
+        "heading": "Les tribunes",
+        "text": "Les mécaniciens ont grimpé dans le pot à crayons. Même le plus petit voyait toute la piste.",
+        "after": "J’ai fait un signe depuis le virage. Ils ont agité leurs fanions. Vin a apporté la règle. On a fait des tribunes avec de la place pour les pilotes aussi.",
+        "description": "Les mécaniciens saluent du haut du pot."
+      },
+      {
+        "heading": "Tout là-haut",
+        "text": "Vin a trouvé quatre roues énormes. Il fallait l’aider à monter, mais il voyait par-dessus la règle.",
+        "after": "J’ai poussé une échelle jusqu’à sa portière. Il m’a passé le volant. Je comprenais enfin pourquoi il aimait le rose. Là-haut, tout le ciel était rose.",
+        "description": "Vin sur des roues géantes."
+      },
+      {
+        "heading": "Le pixel géant",
+        "text": "On a projeté la photo sur le mur de la classe. Le pixel vert était plus gros que ma tête !",
+        "after": "Vin et moi, on a écarté les bras. Même à deux, on couvrait à peine toute la largeur du pixel. « Serré, hein ? a dit Vin. — Très serré ! »",
+        "description": "Une photo géante de l’arrivée."
+      },
+      {
+        "heading": "Le tour de nuit",
+        "text": "Une fois les lumières éteintes, on a refait un tour. Nos pneus laissaient des rubans de lumière.",
+        "after": "J’ai dessiné une boucle. Vin, un zigzag. Puis, sans un mot, on a tous les deux fait le tour du même petit cœur au milieu du bureau.",
+        "description": "Des pneus tracent des lignes lumineuses."
+      },
+      {
+        "heading": "Cent moteurs",
+        "text": "Un tiroir s’est ouvert au-dessus de nous. Cent petits moteurs ronronnaient. Il faudrait une piste bien plus grande la semaine prochaine !",
+        "after": "On a regardé autour de nous. Six bureaux. Quatre règles. Une très longue étagère.\n\n« Ici, à l’aube, ai-je dit à Vin. Apporte tous tes bouchons. »",
+        "description": "Une foule de bolides attend dans le tiroir."
+      }
+    ]
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "id": "pirate-treasure",
+  "symbol": "sailboat",
+  "location": "Stop",
+  "reward": "Voyage pennant",
+  "collection": "flags raised",
+  "action": "Unfold the chart",
+  "wave": "concertina",
+  "melody": [
+    330,
+    440,
+    554,
+    494,
+    659,
+    554,
+    494,
+    440
+  ],
+  "chapters": [
+    {
+      "heading": "A secret in the sail",
+      "text": "Kit made sails at the harbor. Inside an old pirate sail, she felt a bump.",
+      "readerText": "Kit made sails at the harbor. Inside an old pirate sail, she found a torn chart in an envelope. The red seal came from the lost mail boat.\n\nThe envelope had made a bump under the seam. Kit had almost sewn a patch over it. What if she had? It might have sailed around the world and back without anyone reading a word.\n\nShe knew that seal. A tiny anchor with a star at the top. Once a week the mail boat used to bring news from across the sea. Then came a storm. The crew got home, but the mail did not.\n\nKit ran a finger over the chart. A black line went right off a torn edge.",
+      "begin": "Open the fold",
+      "earned": "A torn chart",
+      "close": "In a sealed envelope was a torn chart. The red seal came from the lost mail boat.",
+      "description": "Kit finds a sealed envelope in a loose seam of a white sail in her workshop.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "The patch that fit",
+      "text": "A corner of the chart was missing. Kit saw the same torn edge on the old harbor flag.",
+      "readerText": "A scrap of the chart clung to the torn harbor flag. Kit patched the flag and fixed the chart. It showed a chest on an island.\n\nKit had seen plenty of pictures of pirate chests. They were always full of gold.\n\nShe held the chart up to the sun. Little pin marks ran along one edge. Someone had sewn the paper into the sail on purpose.\n\n“You wanted somebody to find this,” she said. “Well, somebody has.”",
+      "begin": "Sew the patch",
+      "earned": "A hidden island",
+      "close": "The chart was whole and the flag flew again. The chart showed a chest on a little island.",
+      "description": "Kit sews a red patch onto a flag beside the torn chart, which shows an island and a chest.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "A pocket of wind",
+      "text": "The flag flapped in the east wind. Kit had a boat and a brand new sail.",
+      "readerText": "An east wind tugged at the flag. Kit raised her new sail, and it puffed out like a pocket full of wind. Off she sped to find the chest!\n\nHer boat was red. Her sail was white, with a blue patch in the shape of a star. Kit had made it out of the very last bit of cloth in the shop.\n\nBehind her the harbor got smaller. Ahead of her two black dots grew taller and taller. They were right in her way.",
+      "begin": "Raise the sail",
+      "earned": "Out to sea",
+      "close": "The sail filled up like a pocket. Kit's red boat raced out of the harbor.",
+      "description": "Kit pulls a rope to raise the white sail on her red boat by the harbor.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "The twin rocks",
+      "text": "Two tall rocks stood in the way. The chart showed a safe path between them.",
+      "readerText": "Two rocks stood like gate posts in the sea. Kit steered between them as the chart showed. Beyond them, fog hid the island.\n\nKit looked back. For a moment the gap between the rocks held a tiny picture of home. She could even see the flag. Then the picture went white.\n\nA drop of fog landed on her nose. Kit took down some sail. The boat slowed to a walk. Somewhere nearby a bell rang twice.",
+      "begin": "Steer between",
+      "earned": "Through the gap",
+      "close": "The boat slipped between the rocks. Then a thick fog hid the island.",
+      "description": "Seen from high above, Kit steers her red boat between two rocky cliffs through strips of fog.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "A wink in the fog",
+      "text": "A gold light winked ahead. Kit unfolded the next part of her chart.",
+      "readerText": "A gold light winked through the fog. On the chart, a little lighthouse stood beside the cove. Kit followed the light until she saw a dock.\n\nThe lighthouse was a tall red tower with a bell on the side. Each time a wave rolled under the dock, a rope pulled the bell. Clang, clang!\n\nKit could smell wet wood and sea grass. She could see a line of posts. But where was the big black cross from her chart?",
+      "begin": "Find the light",
+      "earned": "Land ahead",
+      "close": "The light came from a tall red tower. A wooden dock stood at its foot.",
+      "description": "Kit spots a golden beam from the red lighthouse through folds of blue fog.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Letter Cove",
+      "text": "Kit tied up at the dock. A sign shaped like a letter hung over a mound of sand.",
+      "readerText": "Kit tied her boat at Letter Cove. A sign shaped like a letter hung over a mound of sand. Under it was a little blue chest.\n\nShe had to lie flat to see it. The legs of the sign made a cross in the sand.\n\nShe swept the lid clean with her sleeve. A red seal fell into her hand. It had a tiny anchor on it. At the very top was a star.\n\n“Hello again,” she said.",
+      "begin": "Brush the sand",
+      "earned": "A blue chest",
+      "close": "Kit swept sand off a little blue chest. A red seal was tucked under the lid.",
+      "description": "Kit clears sand from a blue chest beside a dock and a sign shaped like an envelope.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "Treasure at last",
+      "text": "The seal inside matched the one on the chart. What had the pirate saved?",
+      "readerText": "The seal in the chest matched the one on the chart. Inside lay the lost letters from the mail boat. A pirate had kept them dry!\n\nThere was not one gold coin. There was a fat letter for the baker, a thin one for the twins and a parcel that smelled of soap.\n\nKit knew every name. She wrapped the mail in a bit of old sail and tucked it under her seat. Above the tower the clouds began to move the other way.",
+      "begin": "Lift the lid",
+      "earned": "Not a single coin",
+      "close": "Safe inside were the lost letters! The pirate had kept them dry, and Kit knew where to take them.",
+      "description": "Kit holds up her chart over a blue chest of letters. The red seals match.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "Home before dark",
+      "text": "The wind turned. Kit sailed home with a boat full of news.",
+      "readerText": "The wind blew Kit back to the harbor. She ran from door to door with the mail. As each family read, another window lit up.\n\nThe baker got a picture of his new baby niece. The twins got one long joke. Each had to read half of it.\n\nKit sat down on the dock. Her feet hurt. She felt all the way to the bottom of her bag. It felt empty. A fold of canvas brushed her fingers. Behind her the town was all lit up.\n\n“So that was the gold,” she said.",
+      "begin": "Bring the mail",
+      "earned": "A row of lights",
+      "close": "Door by door, Kit gave out the letters. One by one, the windows lit up.",
+      "description": "Kit hands a letter to a family as golden lights glow in windows across the harbor.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "A letter for Kit",
+    "text": "One letter was left. It was for the next sailor to find the chest. Inside was a thank-you note from the pirate!",
+    "description": "Kit sits on the dock under a little lamp and holds an open envelope with a red heart peeking out, her red boat behind her.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "A seat by the fire",
+      "text": "A family made room for Kit by the fire. Together they read a letter from a faraway friend.",
+      "description": "Kit sits beside a family reading a letter by a cozy fireplace with a glowing harbor window.",
+      "image": "finale-1",
+      "after": "At the bottom was a drawing of the lost mail boat. A little red boat sailed beside it. Kit borrowed a pen and put a blue star on the sail."
+    },
+    {
+      "heading": "A paper fleet",
+      "text": "The children folded little boats from spare paper. Kit led a whole fleet across the harbor pond.",
+      "description": "Kit and friends float a fleet of small folded white paper boats on a sheltered blue pond.",
+      "image": "finale-2",
+      "after": "The twins made one boat from both halves of their joke. Every time it tipped over they could read the funny part. They tipped it over quite a lot."
+    },
+    {
+      "heading": "The flag parade",
+      "text": "Each family gave Kit a scrap of cloth. Her new string of flags stretched from the dock to the town square.",
+      "description": "Kit carries one end of a bright patchwork flag garland in a parade of families through a seaside town.",
+      "image": "finale-3",
+      "after": "Right in the middle flew a white flag with a blue star. When the wind was just right, it pointed the way to Letter Cove."
+    },
+    {
+      "heading": "The reply voyage",
+      "text": "The families wrote back that night. By morning Kit had a new job and a sailboat full of replies.",
+      "description": "At dawn Kit at the helm of her red sailboat waves to families on the pier, a mail bag filled with envelopes by her side.",
+      "image": "finale-4",
+      "after": "She made a seal for her new mail run. It showed a little blue chest. Inside the chest, if you looked very closely, was a tiny heart."
+    },
+    {
+      "heading": "A harbor of stars",
+      "text": "The whole town made paper lanterns for Kit. Their light drew a new chart across the water, all the way to the lighthouse.",
+      "description": "Kit looks out from a little red boat at a golden path of glowing floating paper lanterns reaching a lighthouse beneath a starry sky.",
+      "image": "finale-5",
+      "after": "The light in the red tower winked back. Kit hung one lantern on her boat for the sailor who had saved the letters. It was the last light to go out."
+    }
+  ],
+  "fr": {
+    "location": "Escale",
+    "reward": "Fanion de bord",
+    "collection": "drapeaux hissés",
+    "action": "Déplie la carte",
+    "chapters": [
+      {
+        "heading": "Une bosse sous le fil",
+        "text": "Kit fabrique des voiles au port. Dans la couture d’une vieille voile de pirate, elle découvre une enveloppe cachetée à la cire rouge.",
+        "readerText": "Kit fabrique des voiles au port. Dans la couture d’une vieille voile de pirate, elle découvre une enveloppe cachetée à la cire rouge.\n\nElle a failli coudre une pièce par-dessus la bosse. Cette lettre aurait fait le tour du monde sans que personne n’en lise un seul mot !\n\nUne ancre avec une étoile au sommet. Kit reconnaît le sceau du bateau qui apportait le courrier chaque semaine. Après la tempête, les marins sont rentrés. Les lettres, non.\n\nDans l’enveloppe, une carte déchirée. Le doigt de Kit suit un trait noir qui s’arrête au bord de la déchirure.",
+        "begin": "Découds la voile",
+        "earned": "Le sceau rouge",
+        "close": "Dans l’enveloppe, une carte déchirée. Le sceau rouge vient du bateau qui a perdu le courrier.",
+        "description": "Kit trouve une enveloppe dans une grande voile blanche."
+      },
+      {
+        "heading": "La pièce qui manque",
+        "text": "Un bout de papier est resté accroché au drapeau déchiré du port. C’est le coin de la carte !",
+        "readerText": "Un bout de papier est resté accroché au drapeau déchiré du port. C’est le coin de la carte !\n\nLe papier est si usé qu’un morceau semble fait de dentelle. Kit pose les deux bords l’un contre l’autre. Chaque petite pointe trouve son creux. Pas de doute, ils vont ensemble.\n\nKit répare le drapeau, puis la carte. Le trait noir mène à un coffre sur une île. Dans ses livres, les coffres de pirates débordent toujours d’or.\n\nEn regardant la carte à contre-jour, elle voit de petits trous tout le long du papier. Quelqu’un a cousu cette carte dans la voile exprès.\n\n« Tu voulais qu’on la trouve ? Eh bien, ça y est ! »",
+        "begin": "Raccorde les morceaux",
+        "earned": "Un coffre sur l’île",
+        "close": "Le drapeau flotte à nouveau. Sur la carte réparée, un coffre attend sur une île.",
+        "description": "Kit coud une pièce rouge près de la carte au trésor."
+      },
+      {
+        "heading": "Un vent d’est",
+        "text": "Le vent d’est tire sur le drapeau. Kit hisse sa voile neuve. Elle se gonfle comme un ballon.",
+        "readerText": "Le vent d’est tire sur le drapeau. Kit hisse sa voile neuve. Elle se gonfle comme un ballon.\n\nEn route pour le coffre ! Son bateau est rouge. Sa voile est blanche, avec une étoile bleue. Kit l’a taillée dans le dernier bout de tissu de la boutique.\n\nDerrière elle, le port devient tout petit.\n\nDevant elle, deux points noirs grandissent de plus en plus. Juste sur son chemin.",
+        "begin": "Hisse la voile",
+        "earned": "Vent en poupe",
+        "close": "La voile se gonfle. Le bateau rouge de Kit quitte le port à toute vitesse.",
+        "description": "Kit hisse la voile de son bateau rouge."
+      },
+      {
+        "heading": "Une porte en mer",
+        "text": "Deux rochers se dressent comme les piliers d’une porte. La carte indique de passer au milieu.",
+        "readerText": "Deux rochers se dressent comme les piliers d’une porte. La carte indique de passer au milieu.\n\nDerrière la porte, la brume cache l’île. Kit se retourne. Entre les rochers, elle voit une toute petite image de chez elle. On distingue même le drapeau. Puis tout devient blanc.\n\nUne goutte se pose sur son nez. Kit réduit la voile. Le bateau avance au pas.\n\nTout près, une cloche sonne deux fois.",
+        "begin": "Passe la porte",
+        "earned": "Dans la brume",
+        "close": "Le bateau se glisse entre les rochers. Une brume épaisse cache l’île.",
+        "description": "Vu du ciel, le bateau se glisse entre deux falaises."
+      },
+      {
+        "heading": "Deux coups de cloche",
+        "text": "Une lumière dorée clignote dans la brume. Sur la carte, un phare veille près de la crique.",
+        "readerText": "Une lumière dorée clignote dans la brume. Sur la carte, un phare veille près de la crique.\n\nKit suit le rayon jusqu’au quai. Le phare est une grande tour rouge avec une cloche sur le côté. Chaque fois qu’une vague passe sous le quai, une corde tire sur la cloche. Dong, dong !\n\nKit sent le bois mouillé et les algues. Elle voit une rangée de poteaux.\n\nMais où est la grande croix noire de la carte ?",
+        "begin": "Suis la lumière",
+        "earned": "Le phare rouge",
+        "close": "Le rayon vient d’une haute tour rouge. À son pied, Kit aperçoit un quai en bois.",
+        "description": "Un rayon doré traverse la brume bleue."
+      },
+      {
+        "heading": "La crique aux Lettres",
+        "text": "Kit attache son bateau près d’un panneau en forme d’enveloppe. Dessous, il y a un tas de sable.",
+        "readerText": "Kit attache son bateau près d’un panneau en forme d’enveloppe. Dessous, il y a un tas de sable.\n\nElle se couche à plat ventre. De là, les pieds du panneau font une croix ! Sous le sable se cache un petit coffre bleu.\n\nD’un coup de manche, elle nettoie le couvercle. Un sceau rouge lui tombe dans la main.\n\nUne ancre. Tout en haut, une étoile. « Tiens donc, te revoilà ! »",
+        "begin": "Cherche la croix",
+        "earned": "Sous le sable",
+        "close": "Kit dégage un coffre bleu du sable. Sous le couvercle, un sceau rouge avec une ancre et une étoile !",
+        "description": "Kit dégage un coffre bleu au pied du panneau."
+      },
+      {
+        "heading": "Pas une pièce d’or",
+        "text": "Les deux sceaux sont pareils. Dans le coffre, le courrier perdu ! Un pirate l’a mis à l’abri de l’eau.",
+        "readerText": "Les deux sceaux sont pareils. Dans le coffre, le courrier perdu ! Un pirate l’a mis à l’abri de l’eau.\n\nPas une tache, pas un coin mouillé. Du bout du doigt, Kit suit une ligne écrite à l’encre bleue. Elle reconnaît même les drôles de boucles que fait la tante des jumeaux quand elle écrit.\n\nPas une seule pièce d’or. Une grosse lettre pour le boulanger, une toute fine pour les jumeaux et un paquet qui sent le savon.\n\nKit connaît tous les noms. Elle enveloppe le courrier dans un bout de voile et le glisse sous son siège.\n\nAu-dessus du phare, les nuages repartent dans l’autre sens.",
+        "begin": "Ouvre le coffre",
+        "earned": "Le courrier sauvé",
+        "close": "Le pirate a gardé le courrier au sec. Kit connaît tous les noms sur les lettres.",
+        "description": "Kit compare le sceau du coffre à celui de la carte."
+      },
+      {
+        "heading": "La tournée de Kit",
+        "text": "Le vent ramène Kit au port. Elle court de porte en porte. À chaque lettre lue, une fenêtre s’allume.",
+        "readerText": "Le vent ramène Kit au port. Elle court de porte en porte. À chaque lettre lue, une fenêtre s’allume.\n\nLe boulanger découvre la photo de sa petite nièce qui vient de naître. Les jumeaux reçoivent une longue blague. Chacun doit en lire la moitié.\n\nKit s’assoit sur le quai. Elle a mal aux pieds. Elle fouille au fond de son sac qu’elle croyait vide. Un pli de toile lui frôle les doigts.\n\nDerrière elle, toute la ville brille. « Alors, c’était ça, l’or ! »",
+        "begin": "Distribue les lettres",
+        "earned": "Le port illuminé",
+        "close": "Kit va de porte en porte. Une à une, les fenêtres s’allument.",
+        "description": "Kit tend une lettre devant les fenêtres dorées."
+      }
+    ],
+    "ending": {
+      "heading": "Une dernière lettre",
+      "text": "Sous le pli de toile, Kit découvre une dernière lettre, adressée à la personne qui trouvera le coffre. Dedans, un petit mot du pirate : « Merci ! »",
+      "description": "Kit découvre un dernier message."
+    },
+    "finales": [
+      {
+        "heading": "Au coin du feu",
+        "text": "Une famille fait une place à Kit près du feu. Tous ensemble, ils lisent la lettre d’un ami lointain.",
+        "after": "En bas, un dessin du bateau perdu. À côté, un petit bateau rouge. Kit emprunte un stylo et ajoute une étoile bleue sur la voile.",
+        "description": "Une famille lit avec Kit près du feu."
+      },
+      {
+        "heading": "Toute une flotte",
+        "text": "Avec les feuilles qui restent, les enfants plient des bateaux. Kit mène toute une flotte sur le bassin du port.",
+        "after": "Les jumeaux assemblent les deux moitiés de leur blague pour faire un bateau. Quand il chavire, on peut lire la chute. Il chavire très souvent.",
+        "description": "Des bateaux en papier flottent près de Kit."
+      },
+      {
+        "heading": "La grande guirlande",
+        "text": "Chaque famille offre une chute de tissu à Kit. Ses fanions vont du quai à la place de la ville.",
+        "after": "Au milieu flotte un drapeau blanc avec une étoile bleue. Quand le vent souffle juste comme il faut, il indique le chemin de la crique aux Lettres.",
+        "description": "Des fanions traversent le port."
+      },
+      {
+        "heading": "Un nouveau métier",
+        "text": "Le soir même, les familles écrivent. Au matin, Kit a un nouveau métier et un voilier plein de réponses.",
+        "after": "Pour sa première tournée en mer, elle fabrique un sceau. On y voit un coffre bleu. En regardant bien, on aperçoit un tout petit cœur à l’intérieur.",
+        "description": "Les réponses remplissent le bateau de Kit."
+      },
+      {
+        "heading": "Une carte de lumière",
+        "text": "Toute la ville fabrique des lanternes en papier pour Kit. Elles dessinent sur l’eau une nouvelle carte jusqu’au phare.",
+        "after": "La tour rouge répond par un clin d’œil. Kit suspend une lanterne à son bateau pour le marin qui a sauvé le courrier. C’est la dernière à s’éteindre.",
+        "description": "Une ligne de lanternes relie le port au phare."
+      }
+    ]
+  }
+}

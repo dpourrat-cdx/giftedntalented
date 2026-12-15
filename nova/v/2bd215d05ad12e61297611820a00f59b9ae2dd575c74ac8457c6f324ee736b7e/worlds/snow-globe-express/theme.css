@@ -1,0 +1,9 @@
+body[data-world="snow-globe-express"]{--ink:#133436;--paper:#FFF2D8;--accent:#9F281D;--rim:#16615C;--foil:#FFA974;--entry:folio-slide;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:8px}
+body[data-world="snow-globe-express"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-slide{from{transform:translateX(23%);opacity:.25}to{transform:translateX(0);opacity:1}}
+.connection{border-radius:2px;border-inline-style:dashed}
+.trail li{border-radius:7px}
+.story-route{stroke-dasharray:2 5;stroke-width:7}
+.narrative h1{font-family:Georgia,serif}
+.guide{outline:3px dotted var(--accent)}
+.configure .cover{object-position:40% 44%}

@@ -1,0 +1,9 @@
+body[data-world="fold-mountain"]{--ink:#203A31;--paper:#FFF9E8;--accent:#9D3819;--rim:#2A563D;--foil:#FF9460;--entry:folio-fold;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:0}
+body[data-world="fold-mountain"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-fold{from{transform:perspective(900px) rotateY(-62deg);transform-origin:0 50%}to{transform:perspective(900px) rotateY(0);transform-origin:0 50%}}
+.connection{transform:skewX(-18deg);border-radius:1px}
+.connection:nth-child(even){transform:skewX(18deg)}
+.guide,.trail li,.mode,.level,.answer,.primary{border-radius:0}
+.story-route{stroke-dasharray:10 3 2 3}
+.narrative{border-inline-start:5px double var(--rim)}
+.configure .cover{object-position:53% 37%}

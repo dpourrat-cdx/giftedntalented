@@ -38,6 +38,12 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [x] Cover PR #163 follow-up: guard against Safari-incompatible lookbehind, test framed startup and verify score recovery and cross-tab resets.
+
+- [x] PR #163: verify Nova Quest guest scores across browser restarts, isolate the public game from preview releases and cover the Render build in CI.
+- [ ] After publication, verify both entry points, missing-page recovery and returning scores on each host.
+- [ ] Expand question variety separately: at the same grade and difficulty, all five Full Adventures use the same 64 questions in a different order. Preserve earned totals and review new questions before updating the bank.
+
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
 - [ ] Add root-level ignore rules or cleanup guidance for generated local artifacts such as root `node_modules/`, `backend/coverage/`, `test-results/`, and agent worktrees.

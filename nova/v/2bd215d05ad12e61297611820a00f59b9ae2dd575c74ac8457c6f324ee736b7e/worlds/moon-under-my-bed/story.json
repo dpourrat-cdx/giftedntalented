@@ -1,0 +1,297 @@
+{
+  "id": "moon-under-my-bed",
+  "symbol": "moon",
+  "location": "Window",
+  "reward": "Moon lamp",
+  "collection": "windows lit",
+  "action": "Draw in light",
+  "wave": "sine",
+  "melody": [
+    659,
+    784,
+    988,
+    1175,
+    988,
+    784,
+    740,
+    659
+  ],
+  "chapters": [
+    {
+      "heading": "A bright sneeze",
+      "text": "Jo heard a sneeze. A bright line shot out from under the bed.",
+      "readerText": "Something under my bed was afraid of the dark. It was making rather a lot of light.\n\n“Achoo!”\n\nA stripe of gold ran across my rug. I held out a tissue. A very small hand took it.\n\n“Thank you,” said the moon.\n\nShe had a bit of dust on her nose. I had a bit on mine. We both took a deep breath.\n\n“Oh, no,” said the moon.",
+      "begin": "Peek below",
+      "earned": "A small guest",
+      "close": "The moon had a tickle in her nose.",
+      "description": "Jo offers the little glowing moon a tissue.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "Come out",
+      "text": "The moon rolled out. Then she saw the open window.",
+      "readerText": "“Would you like to come up?” I asked.\n\nShe rolled out. I lifted a corner of the quilt. She caught sight of the window. Zip! Back under the bed.\n\nShe hid in my slipper. I could just see the tip of her nose. The end of the slipper lit up like a little boat.\n\n“It's a fine night,” I said.\n\n“That's just it,” she sighed.",
+      "begin": "Make room",
+      "earned": "Safe here",
+      "close": "Back she rolled, right into Jo's slipper.",
+      "description": "The little moon hurries back underneath the bed.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "Too high?",
+      "text": "Was the sky too high? Jo brought a stool.",
+      "readerText": "I got my little stool. “I use this when I can't reach.”\n\nShe went right over the stool. I had to duck.\n\nThe moon hopped onto my bookcase in one go. She sat on the very top book. It was a book about her.\n\n“They got my nose wrong,” she said.\n\nI drew a dot on the page. “How is that?”\n\n“Much better.”",
+      "begin": "Set it down",
+      "earned": "A high hop",
+      "close": "The moon bounced right over the stool!",
+      "description": "The moon springs up beside Jo's books.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "Too dark?",
+      "text": "Jo tried her lamp. The moon shook her head.",
+      "readerText": "I put on my lamp. “Is that better?”\n\n“No. When I go up, all the windows go out.”\n\n“Not all at once,” I said.\n\n“No,” said the moon. “One at a time. That's worse. I know which one goes last.”\n\nThe moon shook her head. We went to look. The street was like a long cake with eight little lights on top. One by one they went out. No one had to blow.",
+      "begin": "Light the lamp",
+      "earned": "A secret",
+      "close": "“I go up. The lights go out,” said the moon.",
+      "description": "Jo and the moon sit in a pool of lamplight.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "The last window",
+      "text": "Together they watched the lights go out on Jo's street.",
+      "readerText": "“The twins have had their bath,” I said. Out went a light.\n\n“One of them still has soap in his hair,” said the moon.\n\nThe baker put up a big white hand. We waved back. Out went his light.\n\nWe named all eight homes. At last we came to mine.\n\n“When you go to sleep,” she said, “where do you go?”\n\nHer hand felt very small in mine.",
+      "begin": "Watch the street",
+      "earned": "One light",
+      "close": "The last light was Jo's. The moon felt all alone.",
+      "description": "One window still shines above the sleeping street.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Still here",
+      "text": "Jo took the moon's hand. Then she hid under her blanket.",
+      "readerText": "I took her hand and hid under the quilt. “Can you see me?”\n\n“No.”\n\n“Am I gone?”\n\nShe gave my fingers a squeeze. I squeezed back.\n\n“Do it again,” she said. We did it again. And once more, just in case.\n\n“So you will be right here,” she said.\n\n“Yes. All night.”\n\n“But how do we hold hands from way up there?”\n\nI had an idea.",
+      "begin": "Hide away",
+      "earned": "Still here",
+      "close": "The moon felt a squeeze. Jo was still there.",
+      "description": "Jo reaches toward the moon under the covers.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "Good night, Jo",
+      "text": "Jo waved at the window. Then she pulled the curtain shut.",
+      "readerText": "We sat on the sill. “I'll go first,” I said.\n\nI got into bed. I waved. I shut the curtain.\n\nFor a while nothing happened. Then a tiny gold hand waved on the cloth. I put my hand on the other side.\n\nI spread my fingers wide. Five thin lines of gold ran in and out of them.\n\n“I can feel you!” I said.\n\n“I can feel you too.”",
+      "begin": "Give a wave",
+      "earned": "A reply",
+      "close": "A little gold hand waved through the cloth.",
+      "description": "A small golden shape waves through Jo's curtain.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "Good night, Moon",
+      "text": "It was time for the moon to climb. Jo turned off her lamp.",
+      "readerText": "Up went the moon. Out went my light.\n\n“Twins in bed,” she said. “Baker in bed. Jo in bed.”\n\nShe said all eight names twice. On the second trip down our street, I fell asleep before she got to mine.\n\nBut she got to mine. I know she did. In my dream I heard a soft voice say, “Jo in bed.” My hand was warm all night. I think she must have kept hers there, too.",
+      "begin": "Say good night",
+      "earned": "Sweet dreams",
+      "close": "Each dark window held a sleeping friend.",
+      "description": "The moon rests above the dark roofs and chimneys.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "A glass of water",
+    "text": "I woke up thirsty. In the bottom of my glass sat a little round visitor.\n\n“Still here,” I whispered.\n\nShe gave a tiny wobble. I did too.",
+    "description": "Jo sees the moon in a clear glass of water by her bed.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "The Slipper",
+      "text": "In the morning Jo found her slipper neatly tucked in. It still had a little glow.",
+      "description": "A slipper glows softly beside the bed.",
+      "image": "finale-1",
+      "after": "She tried it on. One foot shone all the way down the hall. She took a big step and made a little sunrise."
+    },
+    {
+      "heading": "Shadow Fingers",
+      "text": "The moon made a hand on the curtain. Jo gave her a high five.",
+      "description": "A bright hand shape appears on the curtain.",
+      "image": "finale-2",
+      "after": "It became their way to say good night. Some nights Jo put up both hands. Those were the nights she needed two."
+    },
+    {
+      "heading": "Night Bus",
+      "text": "A bus went by long after bedtime. The driver waved. The moon liked that.",
+      "description": "A late bus driver waves up at the moon.",
+      "image": "finale-3",
+      "after": "“Still up?” she called.\n\n“All night,” he called back.\n\nAt each stop he looked in his little mirror. There was the moon, right behind him."
+    },
+    {
+      "heading": "The Rooftop Nap",
+      "text": "The moon put her chin on a chimney. Even the sky can use a pillow.",
+      "description": "The moon rests on a rooftop chimney.",
+      "image": "finale-4",
+      "after": "A soft puff of smoke came out. It went up her nose. I was all set. I had a box of tissues by my bed."
+    },
+    {
+      "heading": "Eight Goodnights",
+      "text": "One by one the lights went out. A silver line stayed around each window like a hug.",
+      "description": "Eight little windows shine with silver outlines.",
+      "image": "finale-5",
+      "after": "I saw my own line in the glass. I drew a little heart in the mist. In the morning it was full of sun."
+    }
+  ],
+  "route": [
+    [
+      11,
+      68
+    ],
+    [
+      30,
+      84
+    ],
+    [
+      49,
+      72
+    ],
+    [
+      68,
+      84
+    ],
+    [
+      87,
+      71
+    ],
+    [
+      73,
+      47
+    ],
+    [
+      47,
+      33
+    ],
+    [
+      26,
+      17
+    ]
+  ],
+  "mapAlt": "Warm windows shine along a row of rooftops beneath the moon.",
+  "fr": {
+    "location": "Fenêtre",
+    "reward": "Veilleuse lunaire",
+    "collection": "fenêtres éclairées",
+    "action": "Fais entrer la lumière",
+    "mapAlt": "Des fenêtres brillent sous la lune, au ras des toits.",
+    "chapters": [
+      {
+        "heading": "Un drôle de bruit",
+        "text": "Sous mon lit, il y avait quelqu’un qui avait peur du noir. Et qui faisait beaucoup de lumière !",
+        "readerText": "Sous mon lit, il y avait quelqu’un qui avait peur du noir. Et qui faisait beaucoup de lumière !\n\nAtchoum !\n\nUn trait d’or a filé sur mon tapis. J’ai tendu un mouchoir. Une toute petite main l’a pris.\n\n« Merci », a dit la lune.\n\nElle avait de la poussière sur le nez. Moi aussi. On a pris une grande bouffée d’air.\n\n« Oh non ! » a dit la lune.",
+        "begin": "Jette un œil",
+        "earned": "Une petite visite",
+        "close": "Un grand « Atchoum ! » La lune avait de la poussière sur le nez.",
+        "description": "Jo tend un mouchoir à la petite lune."
+      },
+      {
+        "heading": "Dans ma pantoufle",
+        "text": "« Tu veux monter sur mon lit ? »",
+        "readerText": "« Tu veux monter sur mon lit ? »\n\nElle est sortie en roulant. J’ai soulevé un coin de la couette. Elle a vu la fenêtre. Zou ! De retour sous le lit !\n\nSeul le bout de son nez sortait de ma pantoufle. On aurait dit un petit bateau tout illuminé.\n\n« Il fait une belle nuit.\n\n— C’est bien ça, le problème », a soupiré la lune.",
+        "begin": "Soulève la couette",
+        "earned": "Bien cachée",
+        "close": "À la vue de la fenêtre, la lune a roulé jusque dans la pantoufle de Jo.",
+        "description": "La lune se glisse sous le lit."
+      },
+      {
+        "heading": "Un grand bond",
+        "text": "J’ai pris mon petit banc. « Ça, c’est pour grimper. »",
+        "readerText": "J’ai pris mon petit banc. « Ça, c’est pour grimper. »\n\nElle a sauté par-dessus. J’ai dû baisser la tête !\n\nLa lune s’est posée tout en haut de l’étagère, sur un livre qui parlait d’elle.\n\n« Ils ont raté mon nez. »\n\nJ’ai ajouté un point sur la page. « Et là ?\n\n— Bien mieux ! »",
+        "begin": "Monte d’un bond",
+        "earned": "Le bon nez",
+        "close": "La lune a bondi par-dessus le banc, tout en haut de l’étagère !",
+        "description": "La lune bondit près des livres de Jo."
+      },
+      {
+        "heading": "Huit bougies",
+        "text": "J’ai allumé ma lampe. « Ça va mieux ? »",
+        "readerText": "J’ai allumé ma lampe. « Ça va mieux ? »\n\n« Non. Quand je monte au ciel, toutes les fenêtres s’éteignent.\n\n— Pas d’un seul coup !\n\n— Non. Une à une. C’est pire. Je sais laquelle s’éteint en dernier. »\n\nOn a regardé dehors. La rue était un long gâteau avec huit petites bougies.\n\nLes lumières s’éteignaient une à une. Et personne ne soufflait dessus.",
+        "begin": "Regarde dehors",
+        "earned": "Les lumières du soir",
+        "close": "« Quand je monte au ciel, les lumières s’éteignent », a dit la lune.",
+        "description": "Jo et la lune près de la lampe allumée."
+      },
+      {
+        "heading": "La dernière",
+        "text": "« Les jumeaux ont pris leur bain. » Une lumière de moins !",
+        "readerText": "« Les jumeaux ont pris leur bain. » Une lumière de moins !\n\n« Il en reste un qui a du savon dans les cheveux », a dit la lune.\n\nLe boulanger a levé une main toute blanche. On a fait coucou. Sa lampe s’est éteinte.\n\nOn a nommé les habitants des huit maisons, une maison après l’autre. La dernière, c’était la mienne.\n\n« Quand tu dors, Jo, tu vas où ? » Sa main était si petite dans la mienne.\n\nJe lui ai montré la porte, puis mon lit. Comment lui faire comprendre que je pouvais fermer les yeux sans aller nulle part ?",
+        "begin": "Dis bonsoir",
+        "earned": "Chez Jo",
+        "close": "La dernière lumière, c’était celle de Jo. Après, la lune se sentait toute seule.",
+        "description": "Une seule fenêtre éclaire la rue."
+      },
+      {
+        "heading": "Sous la couette",
+        "text": "Sans lâcher sa main, je me suis cachée sous la couette.",
+        "readerText": "Sans lâcher sa main, je me suis cachée sous la couette.\n\n« Tu me vois ?\n\n— Non.\n\n— Alors, je ne suis plus là ? »\n\nElle m’a serré les doigts. J’ai serré les siens.\n\n« Encore ! » On a recommencé. Et encore une fois, pour être sûres.\n\n« Tu restes ici ?\n\n— Oui. Toute la nuit.\n\n— Mais comment te tenir la main de là-haut ? »\n\nJ’ai eu une idée.",
+        "begin": "Serre sa main",
+        "earned": "Toujours là",
+        "close": "Jo a serré les doigts de la lune. Même sous la couette, Jo était toujours là.",
+        "description": "Jo tend la main à la lune sous la couette."
+      },
+      {
+        "heading": "Cinq traits d’or",
+        "text": "On s’est assises sur le rebord de la fenêtre. « À moi de commencer ! »",
+        "readerText": "On s’est assises sur le rebord de la fenêtre. « À moi de commencer ! »\n\nJ’ai fait coucou et j’ai tiré le rideau en me glissant au lit.\n\nPendant un moment, rien. Puis une petite main d’or a bougé sur le tissu. J’ai posé la mienne de l’autre côté.\n\nJ’ai écarté les doigts. De fins traits d’or se sont glissés entre eux.\n\n« Je te sens !\n\n— Moi aussi ! »",
+        "begin": "Fais coucou",
+        "earned": "Main dans la main",
+        "close": "Une petite main d’or a fait coucou à travers le rideau.",
+        "description": "Une petite main dorée salue Jo à travers le rideau."
+      },
+      {
+        "heading": "Bonne nuit, Jo",
+        "text": "La lune est montée. Ma lampe s’est éteinte.",
+        "readerText": "La lune est montée. Ma lampe s’est éteinte.\n\n« Les jumeaux au lit. Le boulanger au lit. Jo au lit. »\n\nElle a dit les huit noms deux fois. La deuxième fois, je dormais déjà quand elle est arrivée au mien.\n\nMais elle l’a dit. J’en suis sûre. Dans mon rêve, une voix douce a dit : « Jo au lit. »\n\nMa main a eu chaud toute la nuit. Je crois que la lune a laissé la sienne là aussi.",
+        "begin": "Éteins la lampe",
+        "earned": "Tout le monde au lit",
+        "close": "Derrière chaque fenêtre éteinte dormait un ami.",
+        "description": "La lune brille au-dessus des toits et des cheminées."
+      }
+    ],
+    "ending": {
+      "heading": "Dans mon verre",
+      "text": "Dans la nuit, la soif m’a réveillée. Au fond de mon verre brillait une petite boule de lumière. « Toujours là », ai-je soufflé. Elle a tremblé un peu. Moi aussi.",
+      "description": "La lune se reflète dans un verre d’eau."
+    },
+    "finales": [
+      {
+        "heading": "Un pied de soleil",
+        "text": "Au matin, j’ai trouvé ma pantoufle bien au chaud sous la couette. Elle brillait encore un peu.",
+        "after": "Je l’ai enfilée. Tout le long du couloir, un de mes pieds brillait. J’ai fait un grand pas. Et hop ! Un petit lever de soleil.",
+        "description": "Une pantoufle lumineuse au pied du lit."
+      },
+      {
+        "heading": "Tape là !",
+        "text": "La main de la lune est apparue sur le rideau. J’ai tapé dedans.",
+        "after": "Depuis, c’est notre façon de nous dire bonne nuit. Certains soirs, je lève les deux mains. Ces soirs-là, j’ai besoin des deux.",
+        "description": "Deux mains se rejoignent sur le rideau."
+      },
+      {
+        "heading": "Le bus de nuit",
+        "text": "Un bus est passé très tard. Le chauffeur a fait coucou. La lune a bien aimé ça.",
+        "after": "« Encore debout ? a-t-elle crié.\n\n— Toute la nuit ! »\n\nÀ chaque arrêt, il regardait dans son petit miroir. La lune était là, juste derrière lui.",
+        "description": "La lune suit le bus de nuit."
+      },
+      {
+        "heading": "Un bon oreiller",
+        "text": "La lune a posé le menton sur une cheminée. Même au ciel, on aime les oreillers.",
+        "after": "Un petit nuage de fumée lui est entré dans le nez. Cette fois, j’avais tout prévu. Une boîte de mouchoirs attendait près de mon lit.",
+        "description": "La lune pose son menton sur une cheminée."
+      },
+      {
+        "heading": "Un câlin d’argent",
+        "text": "Les lampes se sont éteintes une à une. Un trait d’argent entourait chaque fenêtre comme un câlin.",
+        "after": "J’ai vu le mien sur la vitre. J’ai dessiné un petit cœur dans la buée. Le matin, il était plein de soleil.",
+        "description": "Un fil de lune entoure chaque fenêtre."
+      }
+    ]
+  }
+}
