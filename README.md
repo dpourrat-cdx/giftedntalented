@@ -38,6 +38,8 @@ npx serve render-static -l 3000
 
 GitHub Pages uses the project root under `/giftedntalented/`. `_config.yml` excludes the Classic scripts, tests, tools and backend. Render serves `render-static/` at `/`. The build verifies the inventory before copying only `index.html`, `404.html` and `nova/`, then adjusts the recovery links for the root mount. Both entry paths on the same host share progress. The Classic HTML is retained as a regression fixture, not the home page. Do not run a live backend write as a frontend test.
 
+**Build integrity:** Any change to `index.html`, `404.html` or any file under `nova/` (including an untracked macOS `.DS_Store`) stops the Render build before it replaces the last good output. Check the diff and unexpected files first. Never accept an unexplained hash. After an intentional release, verify the new asset directory and references, then update the inventory SHA-256 in **both** `scripts/render-static-build.mjs` and `backend/frontend-tests/nova-public.test.ts`. Update the tested asset ID, imports and file count if applicable. Rerun `npm --prefix backend run test:coverage` and the static build.
+
 ## Key Docs
 
 | Doc | Purpose |
@@ -45,6 +47,6 @@ GitHub Pages uses the project root under `/giftedntalented/`. `_config.yml` excl
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Multi-agent workflow, branch naming, local dev, merge checklist, test expectations |
 | [`docs/README.md`](docs/README.md) | Documentation index and purpose of each repo doc |
 | [`docs/product-spec.md`](docs/product-spec.md) | Classic reference only: mission flow, scoring and parent controls |
-| [`docs/architecture.md`](docs/architecture.md) | Classic system design and repository release workflow |
+| [`docs/architecture.md`](docs/architecture.md) | Nova Quest static hosting and Classic backend release workflow |
 | [`docs/backlog.md`](docs/backlog.md) | Live backlog of open work only |
 | [`docs/backend-api-spec.md`](docs/backend-api-spec.md) | Current backend API reference |

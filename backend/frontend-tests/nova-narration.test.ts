@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { it,expect,vi,afterEach } from "vitest";
-import { spread, puzzle } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/views/play.js";
+import { spread, puzzle } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/views/play.js";
 import { sample } from "./nova-fixture";
-import { stopNarration } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/narration.js";
-import space from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/worlds/space-mission/story.json";
+import * as voice from "./helpers/nova-recording.js";
+import space from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/worlds/space-mission/story.json";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -11,11 +11,11 @@ const item={locale:"en-US",sha256:"1".repeat(64),transcript:space.chapters[0].te
 const controls=clip=>{
   const chapter={...space.chapters[0],narration:clip};
   const world={...space,chapters:[chapter]};
-  const view=spread(world,0,{next:vi.fn(),intro:true});
+  const view=spread(world,0,{voice,next:vi.fn(),intro:true});
   document.body.replaceChildren(view);
   return view;
 };
-afterEach(()=>{stopNarration();vi.restoreAllMocks();});
+afterEach(()=>{voice.stopNarration();vi.restoreAllMocks();});
 
 it("never requests voice without matching text or during Quick practice",()=>{
   const audio=vi.spyOn(HTMLMediaElement.prototype,"play");
@@ -34,7 +34,7 @@ it("never substitutes a Full introduction for the reader page or its recording",
   vi.spyOn(HTMLMediaElement.prototype,"play").mockResolvedValue();
   vi.spyOn(HTMLMediaElement.prototype,"pause").mockImplementation(()=>{});
   const chapter={...space.chapters[0],narration:item};
-  const page=readerNarration=>spread({...space,chapters:[{...chapter,readerNarration}]},0,{next:vi.fn()});
+  const page=readerNarration=>spread({...space,chapters:[{...chapter,readerNarration}]},0,{voice,next:vi.fn()});
   expect(page(undefined).querySelector(".listen")).toBeNull();
   expect(page(item).querySelector(".listen")).toBeNull();
   const view=page({...item,transcript:chapter.readerText});
@@ -75,7 +75,7 @@ it("plays on request, pauses, resumes, replays and stops on exit without losing 
   audio.dispatchEvent(new Event("ended"));
   expect(action("Read aloud")).toBeTruthy();
   action("Read aloud").click();
-  stopNarration();
+  voice.stopNarration();
   await Promise.resolve();
   expect(audio.hasAttribute("src")).toBe(false);
   expect(view.textContent).toContain(item.transcript);

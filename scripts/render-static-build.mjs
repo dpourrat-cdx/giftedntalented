@@ -9,7 +9,7 @@ const roots = ["index.html", "404.html", "nova"];
 const sha = data => createHash("sha256").update(data).digest("hex");
 
 // Pin the complete game, not the private authoring inputs or the Classic client.
-const expected = "d2efb8c2e88b0bad30d331ef77023c0181dcdf3aab2d67d4f94b22e0dd9546d8";
+const expected = "80b0942ba4b082d093b6bd306532000d2dacfd2a5b70162a1d991a1070b5ad5f";
 const inventory = {};
 async function inspect(relative) {
   const absolute = path.join(repoRoot, relative);
@@ -22,8 +22,9 @@ async function inspect(relative) {
   inventory[relative] = sha(await readFile(absolute));
 }
 for (const entry of roots) await inspect(entry);
-if (sha(JSON.stringify(inventory, Object.keys(inventory).sort())) !== expected) {
-  throw new Error("Nova Quest content changed. Verify the release before publishing.");
+const actual = sha(JSON.stringify(inventory, Object.keys(inventory).sort()));
+if (actual !== expected) {
+  throw new Error("Nova Quest content changed. Inspect the inventory before updating pins: " + actual);
 }
 
 await rm(outputDir, { recursive: true, force: true });

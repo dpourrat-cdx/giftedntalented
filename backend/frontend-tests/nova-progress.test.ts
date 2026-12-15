@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
 import { sample } from "./nova-fixture";
-import { skills } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/core/catalog.js";
-import { startRun, transition, result } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/core/session.js";
-import { saveRun, savedGames, forgetGames, restoreRun } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/core/progress.js";
+import { skills } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/catalog.js";
+import { startRun, transition, result } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/session.js";
+import { saveRun, savedGames, forgetGames, restoreRun } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/progress.js";
 
 const bank=skills.flatMap(skill=>Array.from({length:8},(_,i)=>({...sample,skill,status:"approved",
   itemId:"nq-"+skill+"-"+i,familyId:skill+i})));

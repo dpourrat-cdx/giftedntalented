@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { JSDOM } from "jsdom";
-import { startRun, result, transition, endingIndex } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/core/session.js";
-import { forGrades, levels, skills, prerequisites } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/core/catalog.js";
-import { evaluateChoice } from "../../nova/v/bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035/js/core/score.js";
+import { validateRelease } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/release.js";
+import { startRun, result, transition, endingIndex } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/session.js";
+import { forGrades, levels, skills, prerequisites } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/catalog.js";
+import { evaluateChoice } from "../../nova/v/5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed/js/core/score.js";
 
 const root=resolve(import.meta.dirname,"../..");
 const load=(name:string)=>readFileSync(resolve(root,name),"utf8");
@@ -22,7 +23,7 @@ const grades=[1,2,3,4,5];
 describe("Nova Quest public build",()=>{
   it("starts at the guest game from both entry points, with a single version and no external sources",()=>{
     expect(settings).toEqual({releaseId:"family-2026-12",grades,digest:"fb04676ff0ac7e838eae08ed16c3f25ffa7bab1eef89c4cf597804df38bede1a",
-      assetId:"bf398bc0d9d85633a29384b44922d05e5bb19438aada5c601dba7bbf0205b035",readingHash:expect.stringMatching(/^[0-9a-f]{64}$/),rehearsal:false});
+      assetId:"5f3a4e3688873d576e70986b720a6e91fbe8abbba14b7ff89d6ec744add5e1ed",readingHash:expect.stringMatching(/^[0-9a-f]{64}$/),rehearsal:false});
     for(const path of ["index.html","nova/index.html"]){
       const html=load(path);
       const {document}=new JSDOM(html).window;
@@ -47,6 +48,19 @@ describe("Nova Quest public build",()=>{
     expect(sha(load("nova/data/"+settings.digest+".json"))).toBe(settings.digest);
     expect(bank.releaseId).toBe(settings.releaseId);
   });
+  it("rejects development releases and does not package the optional voice player",()=>{
+    expect(validateRelease(settings,true)).toEqual({saveGames:true});
+    expect(()=>validateRelease(settings,false)).toThrow();
+    for(const change of [{rehearsal:true},{releaseId:"reader-pilot"},{digest:"0".repeat(64)},
+      {readingHash:null},{allStories:true},{grades:[1,2,3]}]){
+      expect(()=>validateRelease({...settings,...change},true)).toThrow();
+    }
+    const paths=readdirSync(resolve(root,prefix+"js"),{recursive:true,encoding:"utf8"});
+    expect(paths).not.toContain("narration.js");
+    for(const file of paths.filter(name=>name.endsWith(".js"))){
+      expect(load(prefix+"js/"+file)).not.toMatch(/\/adult\/|local-rehearsal|reader-pilot|grade3-pilot|Read aloud/);
+    }
+  });
   it("has exactly the tested game bytes, with the private tools excluded from Pages",()=>{
     const files:Record<string,string>={};
     function inspect(relative:string){
@@ -57,7 +71,7 @@ describe("Nova Quest public build",()=>{
     }
     for(const entry of ["index.html","404.html","nova"])inspect(entry);
     expect(Object.keys(files)).toHaveLength(779);
-    expect(sha(JSON.stringify(files,Object.keys(files).sort()))).toBe("d2efb8c2e88b0bad30d331ef77023c0181dcdf3aab2d67d4f94b22e0dd9546d8");
+    expect(sha(JSON.stringify(files,Object.keys(files).sort()))).toBe("80b0942ba4b082d093b6bd306532000d2dacfd2a5b70162a1d991a1070b5ad5f");
     for(const key of ["backend","docs","scripts","supabase","privacy.html","app.js","question-bank.js"])
       expect(load("_config.yml")).toContain("  - "+key+"\n");
   });
@@ -75,6 +89,10 @@ describe("Nova Quest public build",()=>{
       for(const path of ["index.html","nova/index.html","nova/data/catalog.json",prefix+"js/main.js"]){
         expect(readFileSync(resolve(output,path),"utf8")).toBe(load(path));
       }
+      expect(readFileSync(resolve(output,"404.html"),"utf8")).not.toContain("/giftedntalented/");
+      writeFileSync(resolve(temp,"nova/.DS_Store"),"unreviewed");
+      expect(()=>execFileSync(process.execPath,[script],{cwd:temp,stdio:"pipe"})).toThrow(/content changed/);
+      expect(readFileSync(resolve(output,"index.html"),"utf8")).toBe(load("index.html"));
     }finally{rmSync(temp,{recursive:true,force:true});}
   },30000);
   it("offers exactly 25 bilingual stories with eight chapters, default endings and five earned endings",()=>{
