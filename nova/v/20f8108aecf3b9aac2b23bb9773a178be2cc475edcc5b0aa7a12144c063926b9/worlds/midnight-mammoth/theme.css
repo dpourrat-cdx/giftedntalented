@@ -1,0 +1,8 @@
+body[data-world="midnight-mammoth"]{--ink:#3C1C3A;--paper:#FFF4DC;--accent:#813F18;--rim:#75336C;--foil:#FFBE37;--entry:folio-curtain;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:45px 45px 6px 6px}
+body[data-world="midnight-mammoth"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-curtain{from{clip-path:inset(95% 0 0)}to{clip-path:inset(0)}}
+.connection{border-radius:50% 50% 0 0}
+.guide{border-radius:50% 50% 5% 5%}
+.narrative h1,.config-body h1{font-family:Georgia,serif}
+.scene-strip span{background:var(--navy);border-top:4px double var(--foil)}
+.configure .cover{object-position:32% 54%}

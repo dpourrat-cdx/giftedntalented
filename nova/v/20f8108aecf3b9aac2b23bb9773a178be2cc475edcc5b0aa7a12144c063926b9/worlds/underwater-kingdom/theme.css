@@ -1,0 +1,55 @@
+body[data-world="underwater-kingdom"]{--ink:#102f48;--navy:#103a51;--accent:#982952;--paper:#f3fffe;--rim:#006577;color:var(--ink);background:#087c91}
+body[data-world="underwater-kingdom"]::before{background:#006f80 url("images/map.webp") center / cover;box-shadow:inset 0 0 0 100vmax #06354a36}
+body[data-world="underwater-kingdom"]:has(.journey)::before{background-image:url("images/cover.webp");box-shadow:inset 0 0 0 100vmax #082942bb}
+.configure,.spread,.puzzle,.journey,.results{background:var(--paper);border:3px solid #10465d;border-radius:42px 42px 72px 34px;box-shadow:0 0 0 4px #e8ffff,0 0 0 9px #00abbc,0 7px 0 10px #00556c,0 25px 48px #04274499}
+.configure .cover{object-position:60% 44%}
+@media (prefers-reduced-motion: no-preference){.configure>.cover,.spread,.journey{animation:reef-rise .48s cubic-bezier(.18,.8,.34,1)}}
+@keyframes reef-rise{from{transform:translateY(34px);opacity:.2}70%{transform:translateY(-4px)}}
+@keyframes swim-in{from{translate:-4% 3%;scale:1.09}}
+.narrative,.map-copy{min-width:0}
+.narrative h1,.map-copy h1,.config-body h1{color:#005468}
+.narrative .chapter-label,.map-copy .chapter-label,.scene-strip span{align-self:start;color:#fff;background:#8d224e;border-radius:32px;padding:7px 15px;box-shadow:inset 0 -3px #630e3b}
+.scene-strip span{margin:14px}
+.scene-strip img{object-position:43% center}
+@media (prefers-reduced-motion: no-preference){.scene-strip img{animation:swim-in 1.3s ease-out}}
+.mode,.level,.answer{border-radius:26px;border-color:#438292}
+.mode:hover,.answer:enabled:hover,.level:has(:checked){background:#d2fcfb;border-color:#005461}
+.primary{background:#ffd65e;color:#0a3042;border-radius:32px;box-shadow:inset 0 5px #ffeaa0,0 4px #e28a37,0 6px #063e54}
+.guide,.prize img{border-radius:50%;border:2px solid #146170;box-shadow:0 0 0 3px #61f3e3}
+.progress-band{padding:8px}
+.route-progress{width:min(288px,100%);min-height:34px;gap:3px;justify-content:space-between;padding-inline:3px}
+.route-progress::before{content:"";position:absolute;inset:calc(50% - 9px) 0 auto;height:18px;background:repeating-linear-gradient(#28809480 0 1px,transparent 1px 4px)}
+.connection{display:grid;place-items:center;position:relative;max-width:28px;min-width:0;flex:1;aspect-ratio:1;border:2px solid #0b7080;border-radius:50%;background:#eaffff;color:#10334a}
+.connection:nth-child(3n+1){top:-4px}.connection:nth-child(3n+2){top:3px}
+.connection.done{background:#00666d;color:white;border-color:#025258}
+.connection.pending{background:#ffce49}
+.connection .icon{width:86%;height:auto;min-width:0}
+@media (prefers-reduced-motion: no-preference){.connection.done:not(:has(+.done)){animation:pluck .5s ease-out}}
+@keyframes pluck{35%{translate:0 -6px}70%{translate:0 2px}}
+.staff{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:white;stroke-width:.44;stroke-opacity:.97;filter:drop-shadow(0 1px 1px #00364e)}
+.trail li{background:#114766;border:3px solid #c2ffff;box-shadow:0 0 0 2px #054764}
+.trail li.reached{background:#fbd4e6;color:#63083c;border-color:#802552}
+.trail li[aria-current]{background:#ffe061;color:#17293d;box-shadow:0 0 0 8px #982952}
+@media(min-width:941px){
+ .spread:not(.finale){grid-template-columns:1fr 1fr;border-radius:78px 38px 75px 46px}
+ .spread .scene{border-radius:10% 45% 38% 6%}
+ .scene-strip{border-radius:0 38% 58% 0}
+ .journey .map-art{border-radius:5% 38% 33% 9%}
+}
+@media(max-width:679px){
+ .configure,.spread,.puzzle,.journey,.results{border-radius:26px 26px 36px 24px}
+ .spread.finale{background:#025c71}
+ .spread.finale .scene{width:min(100%,35svh);border-radius:8% 8% 24% 24%;justify-self:center}
+ .finale .narrative{background:var(--paper)}
+ .narrative .chapter-label{padding-block:4px}
+}
+@media(max-height:480px){.finale .chapter-label{padding-block:3px}.route-progress{min-height:27px}}
+@media(forced-colors:active){.route-progress::before,.staff{display:none}.connection.done .icon{color:Canvas;forced-color-adjust:none}}
+.trail li:nth-child(1){left:11%;top:12%}
+.trail li:nth-child(2){left:34%;top:32%}
+.trail li:nth-child(3){left:13%;top:56%}
+.trail li:nth-child(4){left:34%;top:79%}
+.trail li:nth-child(5){left:58%;top:86%}
+.trail li:nth-child(6){left:82%;top:72%}
+.trail li:nth-child(7){left:62%;top:46%}
+.trail li:nth-child(8){left:85%;top:21%}

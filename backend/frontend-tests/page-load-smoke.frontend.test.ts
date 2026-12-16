@@ -87,7 +87,7 @@ describe("page load smoke", () => {
     });
   });
 
-  it("renders the page shell anchors from index.html", async () => {
+  it("renders the original Classic shell anchors from its index.html fixture", async () => {
     await loadIndexHtml();
 
     const scriptSources = Array.from(document.querySelectorAll("script[src]"), (script) =>

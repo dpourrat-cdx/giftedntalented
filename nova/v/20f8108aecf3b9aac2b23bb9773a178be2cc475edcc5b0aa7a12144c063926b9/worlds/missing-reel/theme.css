@@ -1,0 +1,10 @@
+body[data-world="missing-reel"]{--ink:#201C21;--paper:#FBF8EF;--accent:#982534;--rim:#3D404A;--foil:#F2CBC5;--entry:folio-iris;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:4px}
+body[data-world="missing-reel"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-iris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+.connection{border-radius:1px}
+.route-progress{padding:4px;background:var(--navy)}
+.connection.done{background:var(--foil)}
+.trail li,.guide,.primary,.level,.answer,.mode{border-radius:3px}
+.narrative h1,.config-body h1{font-family:Georgia,serif}
+.scene-strip span{border-block:4px dashed white;background:var(--navy)}
+.configure .cover{object-position:47% 33%}

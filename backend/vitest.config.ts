@@ -26,6 +26,7 @@ export default defineConfig({
       allowExternal: true,
       include: [
         "backend/src/**/*.ts",
+        "nova/v/*/js/**/*.js",
         "app.js",
         "content.js",
         "frame-bust.js",

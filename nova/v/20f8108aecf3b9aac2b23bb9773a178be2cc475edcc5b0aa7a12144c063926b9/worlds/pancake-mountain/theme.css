@@ -1,0 +1,8 @@
+body[data-world="pancake-mountain"]{--ink:#472325;--paper:#FFF7D9;--accent:#94320E;--rim:#813659;--foil:#FFBD4A;--entry:folio-rise;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:64px 12px}
+body[data-world="pancake-mountain"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-rise{0%{transform:translateY(18%) scaleY(.72);transform-origin:bottom}76%{transform:scaleY(1.025);transform-origin:bottom}100%{transform:scale(1)}}
+.route-progress{gap:3px}
+.connection{border-radius:100%;height:12px;box-shadow:0 3px var(--rim)}
+.trail li{border-radius:45%}
+.spread .scene{border-radius:0 40% 42% 0}
+.configure .cover{object-position:46% 32%}
