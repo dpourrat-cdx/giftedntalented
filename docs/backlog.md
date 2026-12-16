@@ -21,6 +21,7 @@ Use the durable docs for system details and settled decisions:
 
 ## Priority 1: Security Hardening
 
+- [ ] After the proxy-addr and websocket-driver patches, recheck `npm audit --omit=dev` on Node 22. Triage the remaining high findings first, especially the Express request parser and Zod. Test any Firebase major change separately; do not force an audit fix.
 - [ ] Stop returning raw upstream/internal error details in production API responses; keep public error codes stable and log Supabase/provider details server-side with request IDs.
 - [ ] If a header-capable host or proxy is chosen later, add real CSP reporting and frame-ancestor protection there.
 
