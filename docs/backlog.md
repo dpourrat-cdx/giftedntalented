@@ -39,6 +39,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. Check resume-only load throttling in US18.
+
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.
 
 - [x] Cover PR #163 follow-up: guard against Safari-incompatible lookbehind, test framed startup and verify score recovery and cross-tab resets.
@@ -55,6 +57,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [ ] Nova question backend (epic #165): US02 guest contract in [docs/nova-api-v2.md](nova-api-v2.md) and `backend/src/validators/nova.validators.ts`. Numeric HTTP status grouping and final-skill validation covered. Spanish ownership agreed; preserve stable IDs and the existing notation helpers. Owner sign-off required for validators. Keep the isolated router disabled until activation gates pass.
 
 - [ ] Nova question backend (epic #165): US03 [private catalog export and validation](nova-catalog-release.md) uses an owner-only scratch directory. Open: store the export in approved storage and route any future content change through QA, not automatic repair.
+
+- [ ] Nova question backend (epic #165): US04 catalog provider (file and Storage sources, disabled by default) in [docs/nova-catalog-release.md](nova-catalog-release.md#loading-into-server-memory-us04). Open, owner-gated: private bucket, reader/publisher credentials, upload and read-back on authorized staging, Render memory and cold-load measurement.
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
