@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import {afterEach,expect,it,vi} from "vitest";
-import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/players.js";
-import {playerButton,playerLabel} from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/views/players.js";
-import {familyPanels,scorePanels,suggestChallenge} from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/views/insights.js";
-import {dayStamp} from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/learning.js";
-import {skills} from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/catalog.js";
-import worlds from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/data/worlds.json";
+import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/players.js";
+import {playerButton,playerLabel} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/players.js";
+import {familyPanels,scorePanels,suggestChallenge} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/insights.js";
+import {dayStamp} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/learning.js";
+import {skills} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
+import worlds from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/data/worlds.json";
 
 const get=(s:string)=>document.querySelector<HTMLElement>(s)!;
 const click=(s:string)=>get(s).click();

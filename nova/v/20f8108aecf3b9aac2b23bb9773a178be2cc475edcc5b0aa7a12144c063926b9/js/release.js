@@ -45,6 +45,6 @@ export function validateRelease(settings,versioned){
     typeof settings.assetId!=="string" || !/^[a-f0-9]{64}$/.test(settings.assetId) ||
     JSON.stringify(settings.grades)!=="[1,2,3,4,5]" ||
     settings.digest!==practiceDigest || settings.readingHash!=="17d5267627e16720c7d4a264f19bf88c3f6b22bbfeb760abdf55f5a54fec962b" ||
-    !sameParts(settings.parts))throw Error("Unknown practice release");
+    !sameParts(settings.parts))throw new Error("Unknown practice release");
   return {saveGames:true,bilingual:true,profiles:true,voice,canMigrate};
 }

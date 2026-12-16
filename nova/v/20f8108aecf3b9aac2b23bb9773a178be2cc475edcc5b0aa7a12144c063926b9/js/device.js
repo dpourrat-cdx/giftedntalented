@@ -13,9 +13,14 @@ export function splitPassage(text){
   const chunks=[];
   while(text.length>180){
     const prefix=text.slice(0,180);
-    const sentence=prefix.search(/[.!?…»]\s+(?=[^.!?…»]*$)/u);
     const word=prefix.lastIndexOf(" ");
-    let end=sentence>=35?sentence+1:word>=35?word+1:180;
+    let end=word>=35?word+1:180;
+    // Only the final punctuation mark can be a sentence break in this window.
+    for(let i=prefix.length-1;i>=35;i--){
+      if(!".!?…»".includes(prefix[i]))continue;
+      if(/\s/u.test(prefix.charAt(i+1)))end=i+1;
+      break;
+    }
     if(/[\ud800-\udbff]/.test(text[end-1]))end--;
     chunks.push(text.slice(0,end));
     text=text.slice(end);

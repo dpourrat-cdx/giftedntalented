@@ -10,14 +10,15 @@ async function sha256(bytes){
 }
 
 async function partition(config,manifest,selection){
-  if(!selection || !sameParts(config.parts,manifest.parts))throw Error("Changed partition");
+  if(!selection || !sameParts(config.parts,manifest.parts))throw new Error("Changed partition");
   // Verify the complete map before trusting one of its individual file hashes.
-  const canonical=JSON.stringify(config.parts,Object.keys(config.parts).sort());
-  if(await sha256(new TextEncoder().encode(canonical))!==config.digest)throw Error("Invalid partition map");
+  const canonical=JSON.stringify(config.parts,Object.keys(config.parts).sort((a,b)=>a.localeCompare(b,"en")));
+  if(await sha256(new TextEncoder().encode(canonical))!==config.digest)throw new Error("Invalid partition map");
   return config.parts[selection.grade+"/"+selection.challenge];
 }
 
-export async function loadBank(config, signal, mount=document.baseURI, selection) {
+export async function loadBank(config, signal, mount, selection) {
+  if(mount===undefined)mount=document.baseURI;
   const local = ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
   if (config.rehearsal && !local) throw new Error("Local rehearsal only");
   if (!/^[a-f0-9]{64}$/.test(config.digest)) throw new Error("No approved manifest");
@@ -30,9 +31,9 @@ export async function loadBank(config, signal, mount=document.baseURI, selection
     throw new Error("Catalog changed");
   }
   const divided=config.parts!==undefined;
-  if(divided!==(manifest.parts!==undefined))throw Error("Changed partition");
+  if(divided!==(manifest.parts!==undefined))throw new Error("Changed partition");
   const expected=divided?await partition(config,manifest,selection):config.digest;
-  if(typeof expected!=="string" || !/^[a-f0-9]{64}$/.test(expected))throw Error("Missing partition");
+  if(typeof expected!=="string" || !/^[a-f0-9]{64}$/.test(expected))throw new Error("Missing partition");
   const url = new URL("data/"+expected+".json",mount);
   const res = await fetch(url,{signal,cache:"no-store"});
   if (!res.ok) throw new Error("Missing bank");
@@ -42,6 +43,6 @@ export async function loadBank(config, signal, mount=document.baseURI, selection
   const bank=JSON.parse(new TextDecoder().decode(bytes));
   if (bank.releaseId!==config.releaseId || !Array.isArray(bank.questions)) throw new Error("Wrong release");
   if(divided && bank.questions.some(q=>q.grade!==selection.grade || q.challenge!==selection.challenge))
-    throw Error("Wrong partition");
+    throw new Error("Wrong partition");
   return bank.questions;
 }

@@ -4,12 +4,12 @@ import { bodies,config } from "./helpers/nova-banks";
 import { readFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 import { resolve } from "node:path";
-import registry from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/data/worlds.json";
-import space from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/worlds/space-mission/story.json";
-import pyramid from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/worlds/egyptian-pyramid/story.json";
-import sky from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/worlds/sky-buffalo/story.json";
+import registry from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/data/worlds.json";
+import space from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/space-mission/story.json";
+import pyramid from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/egyptian-pyramid/story.json";
+import sky from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/sky-buffalo/story.json";
 
-vi.mock("../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/views/dom.js",async original=>({
+vi.mock("../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/dom.js",async original=>({
   ...await original(),asset:(name:string)=>new URL("v/"+config.assetId+"/"+name,document.baseURI).href,
 }));
 const root=resolve(import.meta.dirname,"../..");
@@ -54,7 +54,7 @@ beforeAll(async()=>{
   HTMLElement.prototype.scrollIntoView=vi.fn();
   dialog().showModal=()=>dialog().open=true;
   dialog().close=()=>{dialog().open=false;dialog().dispatchEvent(new Event("close"));};
-  await import("../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/main.js");
+  await import("../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/main.js");
   await until(".grade");
 });
 const practiceKey="nova-quest:game:v1:3:practice:standard";

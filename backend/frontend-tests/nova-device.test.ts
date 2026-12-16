@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, expect, afterEach, vi } from "vitest";
-import { pageControls, stopNarration, splitPassage } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/device.js";
+import { pageControls, stopNarration, splitPassage } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/device.js";
 
 const local={lang:"fr-FR",name:"français",localService:true};
 const other={lang:"en-US",name:"English",localService:true};
@@ -69,4 +69,14 @@ it("reads only the page text, in short chunks, and ignores callbacks from a depa
     expect(groups.join("")).toBe(raw);
     expect(groups.every((s:string)=>s.trim()&&s.length<=185)).toBe(true);
   }
+});
+
+it("uses the last complete sentence when splitting, without breaking a character",()=>{
+  const lead="a".repeat(40)+"!";
+  const text=lead+"\n"+"b".repeat(200);
+  expect(splitPassage(text)[0]).toBe(lead);
+  const unbroken="a".repeat(179)+"\u{1f680}"+"b".repeat(4);
+  expect(splitPassage(unbroken)).toEqual(["a".repeat(179),unbroken.slice(179)]);
+  const punctuation=lead+" ".repeat(70)+"fin."+"c".repeat(120);
+  expect(splitPassage(punctuation)[0]).toBe(punctuation.slice(0,111));
 });

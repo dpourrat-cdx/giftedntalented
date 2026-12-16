@@ -11,7 +11,7 @@ translation or its difficulty. Do not present the results as an assessment.
   storage origin. Never promise that a player will carry over between them.
 - Candidate: `practice-2026-12-v2`. The digest of the 15-entry partition map is
   `cdf034dba2d7225fd35f80aa7426ac0b5c0d6e67e80b8c729ef2b986908aa36d`.
-  The static inventory is `2690fc9d366a021ee6c9f0d3ca28f6180bb50dd2655091f06fecea517df931fc`
+  The static inventory is `f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2`
   (799 entries, including both index files and the recovery page).
 - Confirm authorization to publish **this** catalog before pushing any
   branch containing it to a public repository. Player questions, choice IDs

@@ -6,10 +6,10 @@ import { tmpdir } from "node:os";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { JSDOM } from "jsdom";
-import { validateRelease } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/release.js";
-import { startRun, result, transition, endingIndex } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/session.js";
-import { forGrades, levels, skills, prerequisites } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/catalog.js";
-import { evaluateChoice } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/score.js";
+import { validateRelease } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/release.js";
+import { startRun, result, transition, endingIndex } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/session.js";
+import { forGrades, levels, skills, prerequisites } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
+import { evaluateChoice } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/score.js";
 
 const root=resolve(import.meta.dirname,"../..");
 const load=(name:string)=>readFileSync(resolve(root,name),"utf8");
@@ -23,7 +23,7 @@ const grades=[1,2,3,4,5];
 describe("Nova Quest public build",()=>{
   it("starts at the guest game from both entry points, with a single version and no external sources",()=>{
     expect(settings).toEqual({releaseId:"practice-2026-12-v2",grades,digest:"cdf034dba2d7225fd35f80aa7426ac0b5c0d6e67e80b8c729ef2b986908aa36d",parts:expect.any(Object),
-      assetId:"73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af",readingHash:expect.stringMatching(/^[0-9a-f]{64}$/),rehearsal:false});
+      assetId:"20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9",readingHash:expect.stringMatching(/^[0-9a-f]{64}$/),rehearsal:false});
     for(const path of ["index.html","nova/index.html"]){
       const html=load(path);
       const {document}=new JSDOM(html).window;
@@ -93,7 +93,7 @@ describe("Nova Quest public build",()=>{
     }
     for(const entry of ["index.html","404.html","nova"])inspect(entry);
     expect(Object.keys(files)).toHaveLength(799);
-    expect(sha(JSON.stringify(files,Object.keys(files).sort()))).toBe("2690fc9d366a021ee6c9f0d3ca28f6180bb50dd2655091f06fecea517df931fc");
+    expect(sha(JSON.stringify(files,Object.keys(files).sort()))).toBe("f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
     for(const key of ["backend","docs","scripts","supabase","privacy.html","app.js","question-bank.js"])
       expect(load("_config.yml")).toContain("  - "+key+"\n");
   });

@@ -15,14 +15,14 @@ export const defaultPlayer=Object.freeze({id:"guest",nickname:"",avatar:avatars[
 
 const validId=id=>typeof id==="string" && (id===defaultPlayer.id||uuid.test(id));
 function scopeOf(id){
-  if(!validId(id))throw Error("Invalid player");
+  if(!validId(id))throw new Error("Invalid player");
   return id===defaultPlayer.id?"":"nova-quest:player:v2:"+id+":";
 }
 
 function normalize(name){
-  if(typeof name!=="string")throw Error("nickname");
+  if(typeof name!=="string")throw new Error("nickname");
   const nickname=name.normalize("NFC").trim().replaceAll(/ +/g," ");
-  if(nickname.length>16 || (nickname && !/^\p{L}[\p{L}\p{M} '’\-]*(?: [1-9])?$/u.test(nickname)))throw Error("nickname");
+  if(nickname.length>16 || (nickname && !/^\p{L}[\p{L}\p{M} '’-]*(?: [1-9])?$/u.test(nickname)))throw new Error("nickname");
   return nickname;
 }
 
@@ -31,8 +31,9 @@ function read(id){
   try{
     const data=JSON.parse(localStorage.getItem(directory+id));
     if(data?.id===id && avatars.includes(data.avatar) && Number.isSafeInteger(data.created) && data.created>=0){
-      const number=id===defaultPlayer.id?1:
-        Number.isInteger(data.number)&&data.number>1&&data.number<=maxPlayers?data.number:null;
+      const validNumber=Number.isInteger(data.number)&&data.number>1&&data.number<=maxPlayers;
+      let number=validNumber?data.number:null;
+      if(id===defaultPlayer.id)number=1;
       return {id,avatar:data.avatar,nickname:normalize(data.nickname),created:data.created,number};
     }
   }catch{ /* An invalid profile never becomes a storage namespace. */ }
@@ -76,14 +77,14 @@ export function selectPlayer(id){
 export function updatePlayer({id,nickname,avatar}){
   const list=players();
   const existing=list.find(p=>p.id===id);
-  if(!avatars.includes(avatar) || (id!==undefined && !existing))throw Error("Invalid player");
-  if(!existing && list.length>=maxPlayers)throw Error("limit");
+  if(!avatars.includes(avatar) || (id!==undefined && !existing))throw new Error("Invalid player");
+  if(!existing && list.length>=maxPlayers)throw new Error("limit");
   const player={id:existing?.id??crypto.randomUUID(),nickname:normalize(nickname),avatar,
     number:existing?.number??freeNumber(new Set(list.map(p=>p.number))),created:existing?.created??Date.now()};
   const reserved=player.nickname.normalize("NFD").replaceAll(/\p{M}/gu,"");
-  if(/^(player|joueur) [1-6]$/i.test(reserved))throw Error("duplicate");
+  if(/^(player|joueur) [1-6]$/i.test(reserved))throw new Error("duplicate");
   if(list.some(p=>p.id!==id && (player.nickname ? p.nickname.localeCompare(player.nickname,undefined,{sensitivity:"base"})===0 :
-      !p.nickname && p.avatar===avatar)))throw Error("duplicate");
+      !p.nickname && p.avatar===avatar)))throw new Error("duplicate");
   localStorage.setItem(directory+player.id,JSON.stringify(player));
   return player;
 }
@@ -104,7 +105,7 @@ export function playerStore(id){
   const scope=scopeOf(id);
   const exists=()=>Boolean(read(id));
   const bookKey=world=>{
-    if(!Object.hasOwn(gradeByWorld,world))throw Error("Unknown world");
+    if(!Object.hasOwn(gradeByWorld,world))throw new Error("Unknown world");
     return scope+"nova-quest:reader:v1:"+world;
   };
   const {note,clearHistory,...learning}=learningStore(scope,exists);

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { expect, it, vi } from "vitest";
 import { sample } from "./nova-fixture";
-import { displayRun, labelSkill, frenchNotation } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/locale.js";
-import { evaluateChoice, totals } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/score.js";
-import { puzzle, results, shapeText } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/views/play.js";
-import { setup, stories } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/views/setup.js";
+import { displayRun, labelSkill, frenchNotation } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/locale.js";
+import { evaluateChoice, totals } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/score.js";
+import { puzzle, results, shapeText } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/play.js";
+import { setup, stories } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/setup.js";
 
 const row={...sample,choices:[...sample.choices].reverse(),fr:{
   prompt:"Combien font 2 + 2 ?",stimulus:null,explanation:"Deux et deux font quatre.",
