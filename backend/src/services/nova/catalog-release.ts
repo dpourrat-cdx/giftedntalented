@@ -223,7 +223,8 @@ function readQuestion(q: SourceQuestion, key: string, out: string[], items: Cata
   }
   if (`${q.grade}/${q.challenge}` !== key) out.push(key + " " + q.itemId + ": item in the wrong partition");
   const ids = Array.isArray(q.choices) ? q.choices.map(c => c?.id) : [];
-  if (canonicalJson(ids.sort(compareKeys)) !== canonicalJson(CHOICE_IDS)) {
+  ids.sort(compareKeys);
+  if (canonicalJson(ids) !== canonicalJson(CHOICE_IDS)) {
     out.push(key + " " + q.itemId + ": source choices not c01-c04");
     return;
   }
@@ -342,6 +343,21 @@ function validateLegacyItems(manifest: CatalogManifest, items: CatalogItem[], ou
   }
 }
 
+function parsePartition(body: Buffer, key: string, out: string[]) {
+  let parsed: { schema: string; partition: string; releaseId: string; items: CatalogItem[] };
+  try {
+    parsed = JSON.parse(body.toString("utf8"));
+  } catch {
+    out.push(key + ": corrupt partition");
+    return null;
+  }
+  if (parsed?.schema !== CATALOG_SCHEMA || !Array.isArray(parsed.items) || parsed.items.some(item => !item)) {
+    out.push(key + ": invalid partition schema");
+    return null;
+  }
+  return parsed;
+}
+
 /** Re-verify an export (as read back from storage) against a pinned manifest hash. */
 export function verifyExport(exported: CatalogExport, pinnedManifestHash: string, expect: Expectation = V33_EXPECTATION): CatalogItem[] {
   const out: string[] = [];
@@ -352,12 +368,8 @@ export function verifyExport(exported: CatalogExport, pinnedManifestHash: string
     const body = exported.files.get(key);
     if (!body) { out.push(key + ": missing partition"); continue; }
     if (body.length !== entry.bytes || sha256(body) !== entry.sha256) { out.push(key + ": partition hash or length mismatch"); continue; }
-    let parsed: { schema: string; partition: string; releaseId: string; items: CatalogItem[] };
-    try { parsed = JSON.parse(body.toString("utf8")); } catch { out.push(key + ": corrupt partition"); continue; }
-    if (parsed?.schema !== CATALOG_SCHEMA || !Array.isArray(parsed.items) || parsed.items.some(item => !item)) {
-      out.push(key + ": invalid partition schema");
-      continue;
-    }
+    const parsed = parsePartition(body, key, out);
+    if (!parsed) continue;
     if (parsed.partition !== key || parsed.releaseId !== manifest.releaseId) out.push(key + ": partition swapped or relabelled");
     if (parsed.items.length !== entry.items) out.push(key + ": item count mismatch");
     if (parsed.items.some(item => `${item.grade}/${item.challenge}` !== key)) out.push(key + ": item outside its partition");
