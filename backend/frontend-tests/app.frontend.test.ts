@@ -670,6 +670,48 @@ describe("app.js targeted coverage", () => {
       expect(mocks.gamificationController.sync.mock.calls.at(-1)?.[0]?.hasStarted).toBe(true);
     });
 
+    it.each(["automatic", "manual"])("continues once after unsupported %s playback", async (mode) => {
+      const mocks = await setupApp();
+      const video = document.getElementById("launchVideo") as HTMLVideoElement;
+      const action = document.getElementById("launchVideoAction") as HTMLButtonElement;
+      const play = vi.mocked(video.play);
+      if (mode === "manual") play.mockRejectedValueOnce(new DOMException("Blocked", "NotAllowedError"));
+      play.mockRejectedValueOnce(new DOMException("No playable source", "NotSupportedError"));
+      const input = document.getElementById("childNameInput") as HTMLInputElement;
+      input.value = "Alex";
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+      input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      if (mode === "manual") {
+        await vi.waitFor(() => expect(action.classList.contains("is-hidden")).toBe(false));
+        action.click();
+      }
+      await new Promise((resolve) => window.setTimeout(resolve, 0));
+      expect(mocks.gamificationController.sync.mock.calls.at(-1)?.[0]?.hasStarted).toBe(true);
+      expect(action.classList.contains("is-hidden")).toBe(true);
+      expect(mocks.beginAttempt).toHaveBeenCalledTimes(1);
+      const count = mocks.gamificationController.sync.mock.calls.length;
+      video.dispatchEvent(new window.Event("error"));
+      video.dispatchEvent(new window.Event("ended"));
+      await Promise.resolve();
+      expect(mocks.gamificationController.sync).toHaveBeenCalledTimes(count);
+    });
+
+    it("ignores a delayed playback rejection after the video error event", async () => {
+      const mocks = await setupApp();
+      const video = document.getElementById("launchVideo") as HTMLVideoElement;
+      let rejectPlay!: (reason: Error) => void;
+      vi.mocked(video.play).mockReturnValueOnce(new Promise<void>((_, reject) => { rejectPlay = reject; }));
+      const input = document.getElementById("childNameInput") as HTMLInputElement;
+      input.value = "Alex";
+      input.dispatchEvent(new window.Event("input", { bubbles: true }));
+      input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+      video.dispatchEvent(new window.Event("error"));
+      rejectPlay(new Error("late rejection"));
+      await new Promise((resolve) => window.setTimeout(resolve, 0));
+      expect(document.getElementById("launchVideoAction")?.classList.contains("is-hidden")).toBe(true);
+      expect(mocks.gamificationController.sync.mock.calls.at(-1)?.[0]?.hasStarted).toBe(true);
+    });
+
     it("skips the launch video in story only mode", async () => {
       const mocks = await setupApp(attemptQuestion, {
         storyOnly: true,

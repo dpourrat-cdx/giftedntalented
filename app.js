@@ -248,25 +248,27 @@ function playLaunchVideo(onComplete) {
         startContent.launchVideoStatus || "Captain Nova is launching. Your mission briefing will open in a moment.";
     }
 
-    try {
-      await video.play();
-    } catch {
-      if (finished) {
-        return;
-      }
+    await video.play();
+  }
 
-      if (dom.launchVideoStatus) {
-        dom.launchVideoStatus.textContent =
-          startContent.launchVideoBlockedStatus
-          || "Press play to watch Captain Nova's launch before the mission briefing opens.";
-      }
-
-      if (dom.launchVideoAction) {
-        dom.launchVideoAction.textContent = startContent.launchVideoAction || "Play launch video";
-        dom.launchVideoAction.classList.remove("is-hidden");
-        dom.launchVideoAction.disabled = false;
-      }
+  function handlePlaybackFailure(error) {
+    if (finished) {
+      return;
     }
+    // Retrying cannot fix an unsupported source. The error event may arrive later.
+    if (error?.name === "NotSupportedError" || !dom.launchVideoAction) {
+      complete();
+      return;
+    }
+
+    if (dom.launchVideoStatus) {
+      dom.launchVideoStatus.textContent =
+        startContent.launchVideoBlockedStatus
+        || "Press play to watch Captain Nova's launch before the mission briefing opens.";
+    }
+    dom.launchVideoAction.textContent = startContent.launchVideoAction || "Play launch video";
+    dom.launchVideoAction.classList.remove("is-hidden");
+    dom.launchVideoAction.disabled = false;
   }
 
   function complete() {
@@ -288,13 +290,13 @@ function playLaunchVideo(onComplete) {
   if (dom.launchVideoAction) {
     dom.launchVideoAction.onclick = () => {
       dom.launchVideoAction.disabled = true;
-      startPlayback();
+      startPlayback().catch(handlePlaybackFailure);
     };
   }
   video.addEventListener("ended", complete, { once: true });
   video.addEventListener("error", complete, { once: true });
   video.currentTime = 0;
-  startPlayback();
+  startPlayback().catch(handlePlaybackFailure);
 }
 
 function testDurationSeconds() {
