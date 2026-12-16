@@ -30,13 +30,19 @@ Diagnostics name item IDs and fields and are private. Public output is `publicSu
 
 ## Private run
 
+Create a fresh owner-only directory directly under the OS temporary directory.
+Place a regular copy of the published v32 bank there, not a link.
+
 ```sh
+PRIVATE_TMP=${TMPDIR:-/tmp}
+FRESH_PRIVATE_DIR=$(mktemp -d "${PRIVATE_TMP%/}/nova-export-XXXXXXXX") || exit 1
+cp "$PUBLISHED_V32_BANK" "$FRESH_PRIVATE_DIR/v32.json"
 npx --prefix backend tsx backend/scripts/nova-export-catalog.ts \
-  --out "$FRESH_PRIVATE_DIR" --historical "$PUBLISHED_V32_BANK" \
+  --out "$FRESH_PRIVATE_DIR" --historical "$FRESH_PRIVATE_DIR/v32.json" \
   --historical-digest fb04676ff0ac7e838eae08ed16c3f25ffa7bab1eef89c4cf597804df38bede1a
 ```
 
-Use a fresh directory outside the repository. The script never overwrites an existing build.
+The script never overwrites an existing build.
 Point the local file reader at `$FRESH_PRIVATE_DIR/build-a` or `$FRESH_PRIVATE_DIR/build-b`; each
 contains `<releaseId>/<manifestHash>/`. Keep `diagnostics.json` private and outside the upload.
 The migration build requires the original v32 bytes, verifies the digest and all 960 items, and yields

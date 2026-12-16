@@ -54,7 +54,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US02 guest contract in [docs/nova-api-v2.md](nova-api-v2.md) and `backend/src/validators/nova.validators.ts`. Numeric HTTP status grouping and final-skill validation covered. Spanish ownership agreed; preserve stable IDs and the existing notation helpers. Owner sign-off required for validators. Keep the isolated router disabled until activation gates pass.
 
-- [ ] Nova question backend (epic #165): US03 private catalog export and validation in [docs/nova-catalog-release.md](nova-catalog-release.md). Open: store the private export in approved storage (US04) and route any future content change through QA, not automatic repair.
+- [ ] Nova question backend (epic #165): US03 [private catalog export and validation](nova-catalog-release.md) uses an owner-only scratch directory. Open: store the export in approved storage and route any future content change through QA, not automatic repair.
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
