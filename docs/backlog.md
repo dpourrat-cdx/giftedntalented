@@ -38,11 +38,16 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.
+
 - [x] Cover PR #163 follow-up: guard against Safari-incompatible lookbehind, test framed startup and verify score recovery and cross-tab resets.
 
 - [x] PR #163: verify Nova Quest guest scores across browser restarts, isolate the public game from preview releases and cover the Render build in CI.
 - [ ] After publication, verify both entry points, missing-page recovery and returning scores on each host.
-- [ ] Expand question variety separately: at the same grade and difficulty, all five Full Adventures use the same 64 questions in a different order. Preserve earned totals and review new questions before updating the bank.
+- [x] Prepare the bilingual practice build: 15 grade/difficulty partitions, 42 entries per skill, rotation across five adventures, local players and v32 compatibility tests.
+- [ ] Record content authorization for the exact expanded catalog separately from independent English and French editorial reviews. Mechanical checks do not establish age suitability or unique reasoning.
+- [ ] Verify French and English read-aloud with installed local voices, touch behavior and returning profiles on physical phones and tablets. Test blocked storage without clearing family data.
+- [ ] Retain a compatible recovery route. v32 cannot see unfinished V2 games and can overwrite a matching slot. See [Nova release](nova-release.md).
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
@@ -64,7 +69,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [ ] Move storyline packs out of the main JS bundle into dedicated content files or JSON.
 - [ ] Add a story-content validation helper for mission text, endings, and artwork references.
 - [ ] Give Story Only mode its own finale or report path instead of reusing the score-banded result screen.
-- [ ] Add a parent export or printable summary for mission results and missed-question review.
+- [x] Add printable bilingual summaries by grade, difficulty and skill for each local player.
+- [ ] Evaluate missed-question review separately without retaining individual answers after completion.
 - [ ] Add the remaining mission-complete artworks and gallery improvements.
 
 ## Next Recommended Delivery Slice

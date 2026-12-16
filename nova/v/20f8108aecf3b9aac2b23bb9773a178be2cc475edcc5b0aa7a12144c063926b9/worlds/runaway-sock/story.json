@@ -1,0 +1,297 @@
+{
+  "id": "runaway-sock",
+  "symbol": "spool",
+  "location": "Stitch",
+  "reward": "Striped sock puppet",
+  "collection": "loops sewn",
+  "action": "Pull the yarn",
+  "wave": "marimba",
+  "melody": [
+    587,
+    440,
+    587,
+    659,
+    740,
+    880,
+    659,
+    587
+  ],
+  "chapters": [
+    {
+      "heading": "One foot short",
+      "text": "Mina needed a joke for school. Then her sock ran away in her shoe!",
+      "readerText": "I put on my left sock. My right sock put on my shoe and ran away.\n\nI was meant to bring a joke to school. I had no joke. Now I had no shoe.\n\n“Come back!” I called. “I need you both!”\n\nA long white lace ran under the rug. It went up and over the edge of the wash basket.\n\n“Ahem,” said a little voice down by the rug.",
+      "begin": "Catch the lace",
+      "earned": "A long lace",
+      "close": "A shoelace led right into the wash.",
+      "description": "Mina holds up one striped sock in front of her classmates.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "Through the handle",
+      "text": "The lace went in one side of the basket. Where did it come out?",
+      "readerText": "I grabbed the lace. Zip! In I went, right through the handle of the wash basket.\n\nI fell into a blue towel. Its loops came up to my knees.\n\nBoing! The towel slid down a stack of shirts. I rode it like a sled. At the bottom I sat up and spat out a bit of fluff.\n\n“Are we there yet?” said the little voice. I looked up. Nobody there.",
+      "begin": "Follow the lace",
+      "earned": "Soft landing",
+      "close": "Mina slid down a towel. Boing!",
+      "description": "Mina follows a cord into deep blue loops of towel.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "Peek!",
+      "text": "Two bright eyes peeped over a cuff. Mina held very still.",
+      "readerText": "I saw two black buttons on a red cuff. Peek! Then they were gone.\n\nI held very still. The buttons blinked. First one, then the other. I did my best to blink back.\n\n“Do it again,” I said. Peek! I fell over laughing.\n\n“I can do that too,” said the voice. This time it came from right under my knee.",
+      "begin": "Peek over",
+      "earned": "Two eyes",
+      "close": "Two buttons blinked. Mina giggled.",
+      "description": "Two button eyes peek out of a striped cuff.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "The long slide",
+      "text": "The shoe flew down a long pants leg. Was the sock still in it?",
+      "readerText": "Down one leg of Dad's pants came the shoe. I slid down the other. We hit the same soft heap.\n\nI got there first. I sat on the shoe so it could not run off again.\n\nI put my hand inside the shoe. Just a crumb.\n\nA red nose poked out from behind a washcloth. “I know that nose!” said the voice.\n\nIt was the red heel of my sock.",
+      "begin": "Slide down",
+      "earned": "One shoe",
+      "close": "The shoe was empty. A red heel hid behind a cloth.",
+      "description": "A blue shoe rests below a trouser leg. A red toe peeks out.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "Almost",
+      "text": "Mina got hold of one soft toe. The sock flopped.",
+      "readerText": "“Got you!” I held on to the toe. The sock went as flat as a rag.\n\n“Oh,” I said. “I liked you better when you were funny.”\n\nI let go. The sock stood tall, took a deep bow and fell flat all over again. This time on purpose.\n\n“One more time!” I said.\n\nIt did a bow so low it fell into a hat. Two black buttons peeped out. I clapped.",
+      "begin": "Let go",
+      "earned": "A fine bow",
+      "close": "The sock stood up and took a bow.",
+      "description": "Mina reaches toward the sock as it gets away.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "A hand, please",
+      "text": "The sock opened its cuff wide. What could fit in there?",
+      "readerText": "The sock held its cuff wide open. I put in one finger. Then two. Then my whole hand.\n\nI bent my thumb. It made a chin. I bent it again. The chin went up and down.\n\n“Good morning,” said my thumb in a tiny voice. “Has anyone seen my shoe?”\n\n“Look down!” cried the other voice. At last I did.",
+      "begin": "Try a hand",
+      "earned": "Hello, thumb",
+      "close": "Mina's thumb made a little chin. It could talk!",
+      "description": "Mina tries her hand inside the sock's open cuff.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "The other one",
+      "text": "A little voice came from Mina's left foot.",
+      "readerText": "There was my left sock. It had two button eyes too.\n\n“I've been down here all morning,” it said. “When is it my turn?”\n\nI pulled it off. I put it on my other hand. The two noses met in the middle. Bonk!\n\n“Can you do that at school?” I asked.\n\nBonk!\n\nI helped them learn their lines. Left got one word wrong. Right got one word left. We had to start all over again.",
+      "begin": "Look down",
+      "earned": "A pair",
+      "close": "Her other sock wanted a part in the show.",
+      "description": "A matching striped sock wiggles on Mina's foot.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "Two bare feet",
+      "text": "Mina put on plain socks. She took two striped actors to school.",
+      "readerText": "I put on plain socks. My two striped actors rode to school in my bag. I wore both shoes.\n\nAt school I hung a washcloth over a chair. Two red noses came up.\n\n“Have you seen my shoe?” asked Right.\n\n“Is it this one?” asked Left. Up came the shoe. Right looked inside.\n\n“No. Mine had a foot in it.”\n\nEven my teacher got the hiccups.\n\nThe cloth shook. Then the whole chair shook.\n\n“Mina,” said my teacher, “I have a job for those two.”\n\nOn Friday we did a show for the whole school.",
+      "begin": "Raise the cloth",
+      "earned": "Show time",
+      "close": "The class laughed so hard the curtain shook.",
+      "description": "Mina runs to school with two striped sock actors.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "Once upon a foot",
+    "text": "At bedtime my two socks would not go to sleep. “Tell us a story!”\n\nI put a plain sock on my hand. “Once upon a foot…”\n\nBoth little actors sat straight up. The plain sock winked at me.",
+    "description": "Mina tells the two striped socks a bedtime story.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "The Encore",
+      "text": "A mitten popped up. “I know a joke, too!” It had five parts and only one thumb.",
+      "description": "A knitted performer takes the spotlight beside a tiny stool.",
+      "image": "finale-1",
+      "after": "It took so long to get to the funny part that my thumb fell asleep. Left had to wake it up. Bonk!"
+    },
+    {
+      "heading": "The Front Row",
+      "text": "Someone made tiny seats out of an egg box. Every baby sock got a front seat.",
+      "description": "Small socks line up in an egg carton.",
+      "image": "finale-2",
+      "after": "One baby sock was too little to see. I put it on my pinkie. It could see just fine from up there."
+    },
+    {
+      "heading": "The Double Act",
+      "text": "The two heels tried to shake hands. They bumped noses instead. Bonk!",
+      "description": "Mina and the sock touch noses.",
+      "image": "finale-3",
+      "after": "“Take a bow!” I said. They bent down at the very same time. You know what came next. So did I. I laughed anyway."
+    },
+    {
+      "heading": "The Curtain Call",
+      "text": "Mina bowed. Her socks bowed. All the shirts and pants on the line bowed too.",
+      "description": "Laundry bends on a line above the puppets.",
+      "image": "finale-4",
+      "after": "That was how the big kids told it. I just know Dad came home with a shirt that giggled when he put it on."
+    },
+    {
+      "heading": "Opening Night",
+      "text": "A lamp came on behind the curtain. Two tiny socks were suddenly as tall as the school!",
+      "description": "Enormous puppet shadows spread over a school wall.",
+      "image": "finale-5",
+      "after": "My two big hands were in the way. I bent one finger. A big red nose bent too. I could tickle the roof!"
+    }
+  ],
+  "route": [
+    [
+      12,
+      83
+    ],
+    [
+      27,
+      61
+    ],
+    [
+      50,
+      65
+    ],
+    [
+      69,
+      44
+    ],
+    [
+      40,
+      36
+    ],
+    [
+      21,
+      18
+    ],
+    [
+      59,
+      15
+    ],
+    [
+      85,
+      21
+    ]
+  ],
+  "mapAlt": "A thick yellow lace winds through a blue towel and laundry in the basket.",
+  "fr": {
+    "location": "Maille",
+    "reward": "Marionnette rayée",
+    "collection": "mailles tricotées",
+    "action": "Tire le fil",
+    "mapAlt": "Un lacet jaune serpente dans le panier, entre une serviette bleue et le linge.",
+    "chapters": [
+      {
+        "heading": "Un pied en moins",
+        "text": "Je dois raconter une blague à l’école. Je mets ma chaussette gauche. La droite enfile ma chaussure et se sauve !",
+        "readerText": "Je dois raconter une blague à l’école. Je mets ma chaussette gauche. La droite enfile ma chaussure et se sauve !\n\nJe m’appelle Mina. Déjà que je n’avais pas de blague… Voilà que je n’ai plus de chaussure !\n\n— Reviens ! J’ai besoin de vous deux !\n\n— Hum, hum, dit une petite voix près du tapis.\n\nUn long lacet passe sous le tapis et grimpe dans le panier à linge.",
+        "begin": "Attrape le lacet",
+        "earned": "Un lacet sans fin",
+        "close": "Un long lacet passe sous le tapis et grimpe dans le panier à linge.",
+        "description": "Mina montre une chaussette rayée à sa classe."
+      },
+      {
+        "heading": "À travers l’anse",
+        "text": "Je saisis le lacet. Zip ! Je file à travers l’anse du panier.",
+        "readerText": "Je saisis le lacet. Zip ! Je file à travers l’anse du panier.\n\nJe tombe dans une serviette bleue. Les boucles m’arrivent aux genoux. La serviette glisse sur une pile de chemises. Je descends en luge !\n\n— On arrive bientôt ? dit la petite voix.\n\nJe lève la tête. Personne. Je crache un peu de duvet.\n\nLa serviette me dépose dans le linge. Boïng ! Quel rebond !",
+        "begin": "Suis le lacet",
+        "earned": "Tout en douceur",
+        "close": "La serviette me dépose dans le linge. Boïng ! Quel rebond !",
+        "description": "Mina suit le lacet dans les grandes boucles bleues."
+      },
+      {
+        "heading": "Coucou !",
+        "text": "Deux yeux noirs dépassent d’un bord rouge. Je ne bouge plus.",
+        "readerText": "Deux yeux noirs dépassent d’un bord rouge. Je ne bouge plus.\n\nCoucou ! Les voilà partis. Je ferme un œil. Puis l’autre. Je fais de mon mieux pour ne pas rire.\n\n— Recommence !\n\nCoucou ! Je tombe à la renverse.\n\n— Moi aussi, je sais faire ça, dit la voix. Cette fois, elle vient de sous mon genou.\n\nLes deux yeux sont des boutons. Ils clignent l’un après l’autre et je pouffe de rire.",
+        "begin": "Jette un œil",
+        "earned": "Deux yeux ronds",
+        "close": "Les deux yeux sont des boutons. Ils clignent l’un après l’autre et je pouffe de rire.",
+        "description": "Deux yeux en boutons dépassent d’un revers rayé."
+      },
+      {
+        "heading": "La grande glissade",
+        "text": "La chaussure dévale une jambe du pantalon de papa. Ma chaussette est-elle encore dedans ?",
+        "readerText": "La chaussure dévale une jambe du pantalon de papa. Ma chaussette est-elle encore dedans ?\n\nJe me glisse dans l’autre jambe. En bas, on tombe sur le même tas tout mou. Je m’assois sur la chaussure. Pas question de la laisser filer !\n\nJe plonge la main dedans. Une miette. C’est tout.\n\nUn petit nez rouge pointe derrière un gant de toilette.\n\n— Je connais ce nez ! dit la voix.\n\nC’est le talon rouge de ma chaussette !",
+        "begin": "Laisse-toi glisser",
+        "earned": "Une chaussure",
+        "close": "La chaussure est vide. Derrière le gant de toilette, j’aperçois enfin ma chaussette !",
+        "description": "Au pied du pantalon, une chaussure bleue et un petit bout rouge."
+      },
+      {
+        "heading": "Presque !",
+        "text": "— Je te tiens ! J’attrape le bout de la chaussette. Elle devient toute molle.",
+        "readerText": "— Je te tiens ! J’attrape le bout de la chaussette. Elle devient toute molle.\n\n— Oh ! Je t’aimais mieux quand tu faisais le clown.\n\nJ’ouvre la main. La chaussette se redresse. Elle se penche et tombe à plat. Cette fois, elle le fait exprès.\n\n— Encore !\n\nElle tombe dans un chapeau. Deux boutons me regardent. J’applaudis.\n\nLa chaussette se relève et fait une belle révérence.",
+        "begin": "Lâche-la",
+        "earned": "Quel salut !",
+        "close": "La chaussette se relève et fait une belle révérence.",
+        "description": "Mina tend la main vers la chaussette qui s’échappe."
+      },
+      {
+        "heading": "Un coup de main",
+        "text": "Ma chaussette s’ouvre comme une grande bouche. Qu’est-ce qui peut bien entrer là-dedans ?",
+        "readerText": "Ma chaussette s’ouvre comme une grande bouche. Qu’est-ce qui peut bien entrer là-dedans ?\n\nJ’y glisse un doigt. Puis deux. Puis toute la main. Je plie le pouce. Le menton monte et descend.\n\n— Bonjour ! Est-ce que quelqu’un a vu ma chaussure ?\n\n— Regarde en bas ! crie l’autre voix.\n\nJe baisse enfin les yeux.\n\nMon pouce est devenu un petit menton. Et il parle !",
+        "begin": "Glisse la main",
+        "earned": "Bonjour, le pouce !",
+        "close": "Mon pouce est devenu un petit menton. Et il parle !",
+        "description": "Mina passe sa main dans la chaussette ouverte."
+      },
+      {
+        "heading": "Et moi ?",
+        "text": "La petite voix vient de mon pied gauche. C’est mon autre chaussette !",
+        "readerText": "La petite voix vient de mon pied gauche. C’est mon autre chaussette !\n\nElle aussi a deux yeux en boutons.\n\n— Je suis là depuis ce matin. C’est quand, mon tour ?\n\nJe la retire. Je la mets sur l’autre main. Les deux nez se rencontrent. Paf !\n\n— Vous pouvez faire ça à l’école ?\n\nPaf !\n\nMa chaussette gauche aura aussi un rôle dans le spectacle.",
+        "begin": "Regarde en bas",
+        "earned": "La paire au complet",
+        "close": "Ma chaussette gauche aura aussi un rôle dans le spectacle.",
+        "description": "Une chaussette rayée s’agite au pied de Mina."
+      },
+      {
+        "heading": "Deux vedettes à rayures",
+        "text": "J’enfile deux chaussettes unies. Mes deux artistes à rayures vont à l’école dans mon sac.",
+        "readerText": "J’enfile deux chaussettes unies. Mes deux artistes à rayures vont à l’école dans mon sac.\n\nEn classe, je tends un gant de toilette sur une chaise. Deux nez rouges se lèvent.\n\n— Tu as vu ma chaussure ? demande Droite.\n\n— Celle-ci ? dit Gauche.\n\nDroite regarde dedans.\n\n— Non. Dans la mienne, il y avait un pied.\n\nMa maîtresse rit tellement qu’elle en a le hoquet.\n\nLa classe rit si fort que le rideau tremble ! Même la chaise se met à bouger.\n\n— Mina, j’ai du travail pour ces deux-là ! dit la maîtresse.\n\nLe vendredi, on joue notre spectacle devant toute l’école.\n\nEt cette fois, j’ai mes deux chaussures !",
+        "begin": "Lève le rideau",
+        "earned": "En scène !",
+        "close": "La classe rit si fort que le rideau tremble !",
+        "description": "Mina court à l’école avec ses deux artistes à rayures."
+      }
+    ],
+    "ending": {
+      "heading": "Il était une… chaussette",
+      "text": "Au lit, mes chaussettes réclament une histoire. Je mets une chaussette unie sur ma main. « Il était une fois un pied… » Mes artistes se redressent. La chaussette unie me fait un clin d’œil.",
+      "description": "Les chaussettes écoutent une histoire au lit."
+    },
+    "finales": [
+      {
+        "heading": "Encore une !",
+        "text": "Une moufle apparaît. « Moi aussi, j’ai une blague ! » Sa blague a cinq parties. La moufle, elle, n’a qu’un pouce !",
+        "after": "La blague dure si longtemps que mon pouce s’endort avant la fin. Gauche doit le réveiller d’un grand coup de nez. Paf !",
+        "description": "Une moufle en laine entre en scène près d’un tabouret."
+      },
+      {
+        "heading": "Au premier rang",
+        "text": "Une boîte à œufs sert de fauteuils. Toutes les chaussettes de bébé sont au premier rang.",
+        "after": "La plus petite ne voit rien. Je la mets au bout de mon petit doigt. De là-haut, elle voit même les coulisses !",
+        "description": "Les petites chaussettes s’alignent dans une boîte à œufs."
+      },
+      {
+        "heading": "Le duo",
+        "text": "Les deux talons veulent se serrer la main. Ils se cognent le nez. Paf !",
+        "after": "— Saluez !\n\nIls se penchent en même temps. Tu devines la suite ? Moi aussi. Ça ne m’a pas empêchée de rire !",
+        "description": "Mina et la chaussette se touchent le nez."
+      },
+      {
+        "heading": "Le salut final",
+        "text": "Je salue. Mes chaussettes saluent aussi. Sur le fil, même les chemises et les pantalons saluent.",
+        "after": "C’est ce que les grands racontent. Moi, je sais juste que papa a rapporté une chemise qui rigole chaque fois qu’il la met.",
+        "description": "Le linge sur le fil s’incline au-dessus des marionnettes."
+      },
+      {
+        "heading": "La première",
+        "text": "Une lampe s’allume derrière le rideau. Les deux petites chaussettes sont aussi hautes que l’école !",
+        "after": "Mes mains géantes cachent la fenêtre. Je plie un doigt. Un gros nez rouge se penche. Je peux chatouiller le toit !",
+        "description": "De grandes ombres de marionnettes couvrent le mur de l’école."
+      }
+    ]
+  }
+}

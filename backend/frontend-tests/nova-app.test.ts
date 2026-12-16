@@ -1,19 +1,20 @@
 // @vitest-environment jsdom
 import { afterAll, afterEach, beforeAll, expect, it, vi } from "vitest";
+import { bodies,config } from "./helpers/nova-banks";
 import { readFileSync } from "node:fs";
 import { webcrypto } from "node:crypto";
 import { resolve } from "node:path";
-import registry from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/data/worlds.json";
-import space from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/space-mission/story.json";
-import pyramid from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/egyptian-pyramid/story.json";
-import sky from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/sky-buffalo/story.json";
+import registry from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/data/worlds.json";
+import space from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/space-mission/story.json";
+import pyramid from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/egyptian-pyramid/story.json";
+import sky from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/sky-buffalo/story.json";
 
-vi.mock("../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/views/dom.js",async original=>({
+vi.mock("../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/dom.js",async original=>({
   ...await original(),asset:(name:string)=>new URL("v/"+config.assetId+"/"+name,document.baseURI).href,
 }));
 const root=resolve(import.meta.dirname,"../..");
-const config=JSON.parse(readFileSync(resolve(root,"nova/data/catalog.json"),"utf8"));
-const body=readFileSync(resolve(root,"nova/data/"+config.digest+".json"),"utf8");
+const standard=config.parts["3/standard"]+".json";
+const banks=(log:string[])=>log.filter(name=>bodies.has(name));
 const by=(selector:string)=>document.querySelector<HTMLElement>(selector)!;
 const click=(selector:string)=>by(selector).click();
 const until=async(selector:string)=>vi.waitFor(()=>expect(by(selector)).toBeTruthy(),{timeout:2500,interval:10});
@@ -43,7 +44,7 @@ beforeAll(async()=>{
       if(!story)throw new Error("Missing story fixture: "+storyId);
       return Response.json(story);
     }
-    if(file===config.digest+".json")return new Response(body);
+    if(bodies.has(file))return new Response(bodies.get(file));
     throw Error("Unexpected fetch in guest game");
   });
   const source=readFileSync(resolve(root,"nova/index.html"),"utf8");
@@ -53,7 +54,7 @@ beforeAll(async()=>{
   HTMLElement.prototype.scrollIntoView=vi.fn();
   dialog().showModal=()=>dialog().open=true;
   dialog().close=()=>{dialog().open=false;dialog().dispatchEvent(new Event("close"));};
-  await import("../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/main.js");
+  await import("../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/main.js");
   await until(".grade");
 });
 const practiceKey="nova-quest:game:v1:3:practice:standard";
@@ -66,6 +67,8 @@ it("restores focus after parent information and safely handles unavailable audio
   by(".parents").focus();
   click(".parents");
   expect(dialog().open).toBe(true);
+  expect(by(".family-report").getAttribute("aria-pressed")).toBe("true");
+  click(".family-settings");
   expect(dialog().textContent).toContain("grades 1 to 5");
   dialog().dispatchEvent(new Event("cancel",{cancelable:true}));
   expect(document.activeElement).toBe(by(".parents"));
@@ -81,7 +84,7 @@ it("prevents chapter links and leaving an incomplete Full run from opening Story
   expect(by(".route-notice").textContent).toContain("Full Adventure");
   expect(by(".mode:last-child").matches(":disabled")).toBe(true);
   expect(by(".spread")).toBeNull();
-  expect(log).not.toContain(config.digest+".json");
+  expect(banks(log)).toEqual([]);
   expect(localStorage.length).toBe(0);
   click("[data-mode=full]");
   await until(".clock");
@@ -122,7 +125,7 @@ it("completes the reader, revisits a chapter and recovers a missing story withou
   expect(by("h1").textContent).toMatch(/couldn't load/);
   click(".results button");
   failedAsset="";
-  expect(log.slice(before)).not.toContain(config.digest+".json");
+  expect(banks(log.slice(before))).toEqual([]);
   expect(by(".grade")).toBeTruthy();
 });
 
@@ -138,7 +141,7 @@ it("never substitutes the Full introduction when a reader page is missing",async
   } finally {interceptor.mockRestore();}
   expect(by("h1").textContent).toMatch(/couldn't load/);
   expect(by(".spread")).toBeNull();
-  expect(log.slice(before)).not.toContain(config.digest+".json");
+  expect(banks(log.slice(before))).toEqual([]);
   click(".results button");
   expect(by(".grade")).toBeTruthy();
 });
@@ -209,7 +212,7 @@ it("protects the active guest run and resumes after Back without charging a dupl
   const before=log.filter(file=>file==="story.json").length;
   navigate("#/setup/space-mission/quick");
   await until(".level");
-  failedAsset=config.digest+".json";
+  failedAsset=standard;
   click(".configure .primary");
   await until("dialog[open]");
   expect(dialog().textContent).toContain("Puzzles unavailable");
@@ -254,7 +257,8 @@ it("protects the active guest run and resumes after Back without charging a dupl
   expect(location.hash).toBe("#/results");
   expect(by(".counts").textContent).toBe("8 answered, 0 unanswered");
   expect(by(".read-story")).toBeNull();
-  expect(Object.keys(localStorage)).toEqual([practiceKey]);
+  expect(Object.keys(localStorage).sort()).toEqual([practiceKey,"nova-quest:learning:v2:3","nova-quest:rotation:v2:3:standard:quick"].sort());
+  expect(banks(log).at(-1)).toBe(standard);
   const points=parseInt(by("h1").textContent!,10);
   expect(JSON.parse(localStorage.getItem(practiceKey)!)).toMatchObject({last:points,best:points,pending:null});
   click(".results .primary");
@@ -422,7 +426,11 @@ it("advances Full, revisits feedback on the map and unlocks only the completed s
   const ending=space.finales[[39,48,55,61,65].findIndex(n=>points<n)];
   expect(title).toBe(ending.heading);
   const gameKey="nova-quest:game:v1:3:space-mission:standard";
-  expect(Object.keys(localStorage).sort()).toEqual([gameKey,bookKey]);
+  const rotation="nova-quest:rotation:v2:3:standard:full";
+  const skills="nova-quest:learning:v2:3";
+  expect(Object.keys(localStorage).sort()).toEqual([gameKey,bookKey,rotation,skills].sort());
+  expect(JSON.parse(localStorage.getItem(rotation)!)).toHaveLength(64);
+  expect(JSON.parse(localStorage.getItem(skills)!)[0]).toMatchObject({correct:points,answered:64});
   expect(localStorage.getItem(bookKey)).toBe(ending.image);
   expect(JSON.parse(localStorage.getItem(gameKey)!)).toMatchObject({last:points,best:points,pending:null});
   const before=log.length;
@@ -444,7 +452,7 @@ it("advances Full, revisits feedback on the map and unlocks only the completed s
   click("[data-world='egyptian-pyramid']");
   await until(".mode");
   expect(by(".mode:last-child").matches(":disabled")).toBe(true);
-  expect(log.slice(before)).not.toContain(config.digest+".json");
+  expect(banks(log.slice(before))).toEqual([]);
   click("[title='Choose grade']");
 });
 
@@ -525,7 +533,7 @@ it("prevents a delayed navigation from reactivating a departed setup",async()=>{
   navigate("#/setup/space-mission/quick");
   await until(".level");
   const start=by(".configure .primary");
-  const before=log.filter(f=>f===config.digest+".json").length;
+  const before=banks(log).length;
   const slow=Promise.withResolvers<void>();
   delayedAsset={file:"story.json",until:slow.promise};
   try {
@@ -534,7 +542,7 @@ it("prevents a delayed navigation from reactivating a departed setup",async()=>{
     await vi.waitFor(()=>expect(by("main").getAttribute("aria-busy")).toBe("true"),{timeout:450});
     expect(by("main").inert).toBe(true);
     await until(".route-notice:not([hidden])");
-    expect(log.filter(f=>f===config.digest+".json")).toHaveLength(before);
+    expect(banks(log)).toHaveLength(before);
   } finally {
     delayedAsset=undefined;
     slow.resolve();
@@ -552,10 +560,10 @@ it("keeps a slow start from changing the next view or exposing stale busy state"
   await until(".clock");
   const slow=Promise.withResolvers<void>();
   const before=log.length;
-  delayedAsset={file:config.digest+".json",until:slow.promise};
+  delayedAsset={file:standard,until:slow.promise};
   try {
     click(".configure .primary");
-    await vi.waitFor(()=>expect(log.slice(before)).toContain(config.digest+".json"));
+    await vi.waitFor(()=>expect(log.slice(before)).toContain(standard));
     expect(by("main").inert).toBe(true);
     click("[title='Choose grade']");
     expect(by(".grade")).toBeTruthy();
@@ -622,6 +630,9 @@ it("uses the same earned page across language changes and restores normal locks 
   expect(location.hash).toBe("#/read/space-mission/3");
   click(".parents");
   expect(by("#dialog-title").textContent).toBe("Pour les parents");
+  expect(by(".family-settings").textContent).toBe("Réglages");
+  click(".family-settings");
+  expect(dialog().textContent).toContain("Safari");
   const field=by("#reading-code") as HTMLInputElement;
   field.value="invalid";
   click(".reading-access button");
@@ -706,6 +717,7 @@ it("keeps scores on Cancel and clears scores and resume controls without removin
   await until(".resume-game");
   const before=localStorage.getItem(practiceKey);
   click(".parents");
+  click(".family-settings");
   expect(dialog().textContent).toContain("Safari");
   click(".score-reset button");
   click(".score-reset button:first-of-type");

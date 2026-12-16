@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { it,expect,vi,afterEach } from "vitest";
-import { spread, puzzle } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/views/play.js";
+import { spread, puzzle } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/play.js";
 import { sample } from "./nova-fixture";
 import * as voice from "./helpers/nova-recording.js";
-import space from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/worlds/space-mission/story.json";
+import space from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/space-mission/story.json";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 

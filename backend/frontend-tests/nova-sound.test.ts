@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi, afterEach } from "vitest";
-import { toggleSound, play, stopSound } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/sound.js";
+import { toggleSound, play, stopSound } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/sound.js";
 
 afterEach(()=>vi.unstubAllGlobals());
 describe("local sound cues",()=>{
@@ -56,7 +56,7 @@ describe("local sound cues",()=>{
 
 it("plays a local chapter cue only on opt-in and discards a decode completed after leaving",async()=>{
   vi.resetModules();
-  const {playCue,stopSound,toggleSound}=await import("../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/sound.js");
+  const {playCue,stopSound,toggleSound}=await import("../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/sound.js");
   const buffer={duration:.5};
   const started=vi.fn(),stopped=vi.fn();
   const decode=vi.fn().mockResolvedValue(buffer);

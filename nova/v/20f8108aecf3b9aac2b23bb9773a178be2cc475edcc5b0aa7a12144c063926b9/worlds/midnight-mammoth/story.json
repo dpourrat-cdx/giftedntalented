@@ -1,0 +1,297 @@
+{
+  "id": "midnight-mammoth",
+  "symbol": "theater",
+  "location": "Shadow",
+  "reward": "Mammoth lantern",
+  "collection": "shadows joined",
+  "action": "Raise the screen",
+  "wave": "silk",
+  "melody": [
+    294,
+    349,
+    440,
+    466,
+    392,
+    330,
+    220,
+    294
+  ],
+  "chapters": [
+    {
+      "heading": "Sleepover",
+      "text": "At the museum sleepover a giant shadow crept across Haru's snack.",
+      "readerText": "There were no mammoths in our museum. At midnight, one walked straight across my sandwich.\n\nI had come to the sleepover hoping for a mystery. My friend Mei had brought a box of odds and ends for the midnight show. She'd asked if I wanted to help.\n\n“After my sandwich,” I'd said. Now my sandwich had a trunk.\n\nIt stretched all the way up the wall. I tucked the rest of my supper into my lunch box and went after it. A boy needs both hands free for a mystery.",
+      "begin": "Lift the lamp",
+      "earned": "A long nose",
+      "close": "A mammoth's trunk stretched across the wall.",
+      "description": "Haru and Mei watch a trunk-shaped shadow near a sandwich.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "Across the ice",
+      "text": "The shadow moved over a snowy scene. Something about its tail looked odd.",
+      "readerText": "I followed it to the winter hall. Four legs. Two great tusks. One shaggy belly. One very peculiar tail that bent like the corner of my lunch box.\n\nI held up my box. The corners matched! I turned the box over. The tail stayed just as it was. That cleared my lunch box.\n\n“Do mammoths have elbows in their tails?” I asked a volunteer.\n\n“I think,” she said, “that you should ask a mammoth.”\n\nShe had a little smile tucked into one cheek.",
+      "begin": "Follow the tail",
+      "earned": "A sharp bend",
+      "close": "The tail had a perfect square corner.",
+      "description": "A mammoth silhouette moves along the bright museum screen.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "Not a sound",
+      "text": "Huge feet crossed the ice in silence. Haru listened at floor level.",
+      "readerText": "I put my ear to the cold floor. No thud. No stomp. Just a very small squeak.\n\nAt the far end of the room the caretaker's cart rolled past. Every time a little wheel came around, it squeaked. Every time it squeaked, my mammoth took a step.\n\nI walked beside the cart. Step, squeak. I took two steps for each squeak. The mammoth never did. It had all the time in the world.\n\nI nearly missed the next clue.",
+      "begin": "Listen closely",
+      "earned": "One squeak",
+      "close": "The only sound came from a tiny wheel.",
+      "description": "Haru bends low beside the wheels of a cart.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "The trunk comes off",
+      "text": "A helper lifted a scarf off the cart. The whole trunk disappeared!",
+      "readerText": "“Whose scarf is this?” called the volunteer.\n\nThe trunk fell off. I nearly dropped my light.\n\nShe had taken a long brown scarf off a hook on the cart. A fringe of wool hung off the end. I could see the very same fringe on the floor in front of the screen.\n\n“Could you hang it back where it was?” I asked. There was the trunk again.\n\nThe volunteer took it off and put it back three times. Even a grown-up likes a good trick.",
+      "begin": "Hang it back",
+      "earned": "A soft trunk",
+      "close": "The scarf made the trunk again.",
+      "description": "A scarf held in the lamplight makes a curved shadow.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "An animal in pieces",
+      "text": "What made the other parts? Haru went around the glowing screen.",
+      "readerText": "Behind the screen a stool made four broad legs. A bent brush made the tail. The handles of two umbrellas made the tusks. A fuzzy rug covered the lot.\n\nI crouched down to see what the lamp saw. All those bits of junk slipped into place. There was my mammoth! I stood up. Just a stool again.\n\nSomeone had tied each piece in just the right spot. I knew those bits of red string. They were the same ones Mei used to tie up her box.",
+      "begin": "Look backstage",
+      "earned": "A clever cart",
+      "close": "A stool, a brush and two handles made the rest.",
+      "description": "A lamp throws shapes from everyday objects onto the screen.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "The empty space",
+      "text": "A small patch of light stayed empty. Mei's drawing showed two mammoths.",
+      "readerText": "Mei was sitting behind the cart with a drawing on her knees. One big mammoth. One small one.\n\nThere was a gap in the snow beside the big one. I could see where she'd rubbed out a little shape again and again.\n\n“I can make a baby,” she said. “But I can't push the cart and move the baby at the same time.”\n\nI thought of how long I'd spent following her shadow. “Is it too late to help?”\n\nMei passed me a bit of string. “Tie up that hood, Haru.”",
+      "begin": "Find Mei",
+      "earned": "One missing",
+      "close": "Mei needed a little mammoth to walk beside the big one.",
+      "description": "A drawing shows two mammoths near an empty pool of light.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "The small one",
+      "text": "Haru stood near the screen. He bent his arm into a little trunk.",
+      "readerText": "First I stood near the lamp. My baby was bigger than its mother. Mei laughed so hard that the cart rolled away.\n\nI moved closer to the screen. My arm became a small trunk. The hood of my raincoat made a fine high back.\n\n“Now,” said Mei, “try walking without looking like a boy.”\n\nI bent my knees. I swung my arm. My shoe came untied. I took such a funny step that Mei held up her hand. “That one! Keep that step!”",
+      "begin": "Make a trunk",
+      "earned": "Two shadows",
+      "close": "His raincoat made a fine shaggy back.",
+      "description": "Haru casts a trunk shape with his bent arm beside Mei.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "A walk together",
+      "text": "Mei rolled the cart. Haru waddled. The whole room went quiet.",
+      "readerText": "Mei started to push. The room went quiet.\n\nSqueak, step. Squeak, step. When the big trunk swung left, my little one swung right.\n\nI heard a giggle. The little shadow had a bump on its back. My lunch box! I put it down and gave it a pat with my trunk.\n\nOn the other side of the cloth a child began to waddle. Another joined in. Soon a whole herd was crossing the snowy hall.\n\nWe went around twice. The second time Mei let me push.\n\nShe did my funny step even better than I did.",
+      "begin": "Start the show",
+      "earned": "A family walk",
+      "close": "Two mammoths crossed the snow. The children followed.",
+      "description": "Mei and Haru help two shadow mammoths walk across the scene.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "Two inches",
+    "text": "By breakfast the stool was a stool again. My sandwich was still a sandwich.\n\nI pointed at a coat rack. “That one's a giraffe.”\n\nMei moved a hat two inches. Now it had ears.",
+    "description": "Haru and Mei turn a coat stand into a giraffe.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "Tiny Parade",
+      "text": "Little fingers popped up along the bottom of the screen. Soon the mammoths had a whole parade behind them.",
+      "description": "Small hand shadows trail the mammoths.",
+      "image": "finale-1",
+      "after": "We made a gate with our hands. The biggest fingers had to bend down to get through. The smallest one rode home on the tip of my nose."
+    },
+    {
+      "heading": "Lunch Break",
+      "text": "The trunk dipped. It stole the shadow of Haru's sandwich and left him every crumb of the real thing.",
+      "description": "A long trunk reaches for a sandwich shadow.",
+      "image": "finale-2",
+      "after": "Haru took a bite. On the wall the big mammoth took a bite too. They finished at the same time. Only one of them had to brush his teeth."
+    },
+    {
+      "heading": "Snowfall",
+      "text": "A strainer passed in front of the light. Hundreds of little snowflakes fell without a single wet mitten.",
+      "description": "Spots of lamplight make snow on the screen.",
+      "image": "finale-3",
+      "after": "Mei shook it once over my sleeping bag. I snuggled down under the spots of white. It was the warmest snow I'd ever slept in."
+    },
+    {
+      "heading": "The Family Portrait",
+      "text": "Every child added one shadow to the picture. Haru could just make out his own small trunk in the middle.",
+      "description": "The children pose behind the glowing sheet.",
+      "image": "finale-4",
+      "after": "Mei took a photo. Later she found two square tails in it. One was the brush. The other one really was Haru's lunch box."
+    },
+    {
+      "heading": "A Museum on the Move",
+      "text": "By the time the last light went out, a great slow herd had crossed every window of the museum.",
+      "description": "Mammoth shadows fill the museum windows at night.",
+      "image": "finale-5",
+      "after": "At breakfast Mei slid her box across the table. “What shall we make tonight?”\n\nI held up two bits of toast. On the wall a pair of wings unfolded."
+    }
+  ],
+  "route": [
+    [
+      12,
+      77
+    ],
+    [
+      22,
+      49
+    ],
+    [
+      34,
+      23
+    ],
+    [
+      52,
+      16
+    ],
+    [
+      72,
+      25
+    ],
+    [
+      86,
+      48
+    ],
+    [
+      76,
+      75
+    ],
+    [
+      45,
+      83
+    ]
+  ],
+  "mapAlt": "A pair of mammoth shadows walk across a backlit stage.",
+  "fr": {
+    "location": "Ombre",
+    "reward": "Lanterne en forme de mammouth",
+    "collection": "ombres réunies",
+    "action": "Lève l’écran",
+    "mapAlt": "À contre-jour, deux silhouettes de mammouths traversent la scène.",
+    "chapters": [
+      {
+        "heading": "Un invité à table",
+        "text": "Il n’y avait pas un seul mammouth au musée. Pourtant, à minuit, un mammouth a marché sur mon sandwich.",
+        "readerText": "Il n’y avait pas un seul mammouth au musée. Pourtant, à minuit, un mammouth a marché sur mon sandwich.\n\nJ’étais venu passer la nuit au musée en espérant tomber sur un mystère. Mon amie Mei avait apporté une boîte pleine de bricoles pour le spectacle de minuit. Elle voulait mon aide.\n\n« Après mon sandwich », avais-je dit. Et voilà que mon sandwich avait une trompe !\n\nElle montait tout en haut du mur. J’ai rangé mon sandwich dans ma boîte et je me suis lancé sur les traces du mammouth.\n\nPour mener l’enquête, il me fallait les deux mains libres.",
+        "begin": "Suis la trompe",
+        "earned": "Minuit pile",
+        "close": "Une ombre de trompe montait du sandwich jusqu’en haut du mur.",
+        "description": "Haru et Mei voient une ombre de trompe près du sandwich."
+      },
+      {
+        "heading": "Un drôle de coude",
+        "text": "Dans la salle de l’hiver, j’ai compté quatre pattes, deux grandes défenses et un ventre tout poilu.",
+        "readerText": "Dans la salle de l’hiver, j’ai compté quatre pattes, deux grandes défenses et un ventre tout poilu.\n\nLa queue faisait un angle comme le coin de ma boîte à goûter. J’ai levé la boîte. Les coins se ressemblaient ! Je l’ai retournée. La queue n’a pas bougé. Ma boîte était innocente.\n\n« Les mammouths ont des coudes dans la queue ? » ai-je demandé à une dame du musée.\n\n« À ta place, je demanderais à un mammouth. » Un petit sourire se dessinait au coin de ses lèvres.",
+        "begin": "Compare les coins",
+        "earned": "Fausse piste",
+        "close": "La queue du mammouth faisait un angle droit parfait.",
+        "description": "La silhouette du mammouth glisse sur l’écran du musée."
+      },
+      {
+        "heading": "Couic !",
+        "text": "L’oreille sur le sol froid, je n’ai pas entendu de grands pas lourds. Juste un tout petit couic.",
+        "readerText": "L’oreille sur le sol froid, je n’ai pas entendu de grands pas lourds. Juste un tout petit couic.\n\nAu bout de la salle passait le chariot du gardien. À chaque tour de roue, un couic. À chaque couic, le mammouth faisait un pas.\n\nJ’ai marché à côté du chariot. Un pas, couic. J’ai fait deux pas par couic. Le mammouth, jamais. Il avait tout son temps.\n\nJ’ai bien failli rater l’indice suivant.",
+        "begin": "Écoute les roues",
+        "earned": "Un pas par tour",
+        "close": "Le seul bruit venait d’une petite roue du chariot. Couic, un pas !",
+        "description": "Haru se penche près des roues du chariot."
+      },
+      {
+        "heading": "La trompe tombe",
+        "text": "« À qui est cette écharpe ? » a demandé la dame. La trompe est tombée !",
+        "readerText": "« À qui est cette écharpe ? » a demandé la dame. La trompe est tombée !\n\nJ’ai failli lâcher ma lampe. La dame avait décroché du chariot une longue écharpe brune à franges. Ces mêmes franges dansaient par terre devant l’écran.\n\n« Vous pouvez la remettre ? » Voilà la trompe !\n\nLa dame a décroché et raccroché l’écharpe trois fois. Même les grandes personnes aiment les bons tours.",
+        "begin": "Remets l’écharpe",
+        "earned": "La trompe retrouvée",
+        "close": "L’écharpe remise en place, la trompe est revenue.",
+        "description": "Dans la lumière, une écharpe dessine une ombre courbe."
+      },
+      {
+        "heading": "Derrière l’écran",
+        "text": "Un tabouret faisait les quatre pattes. Une brosse tordue, la queue. Deux poignées de parapluie, les défenses.",
+        "readerText": "Un tabouret faisait les quatre pattes. Une brosse tordue, la queue. Deux poignées de parapluie, les défenses.\n\nUn tapis à poils longs couvrait le tout. Je me suis accroupi pour voir ce que voyait la lampe. Toutes ces bricoles se sont mises en place. Mon mammouth ! Debout, je ne voyais plus qu’un tabouret.\n\nJ’ai essayé en fermant un œil, comme pour viser avec un appareil photo. De ce côté, une patte dépassait. Un tout petit pas à gauche et tout rentrait dans l’ordre.\n\nQuelqu’un avait bien attaché chaque objet. Je connaissais cette ficelle rouge.\n\nMei s’en servait pour fermer sa boîte.",
+        "begin": "Place-toi près de la lampe",
+        "earned": "Le fil rouge",
+        "close": "Un tabouret, une brosse, deux poignées de parapluie et un tapis faisaient le reste.",
+        "description": "Une lampe projette les ombres des objets sur la toile."
+      },
+      {
+        "heading": "La place vide",
+        "text": "Assise derrière le chariot, Mei tenait un dessin sur les genoux. Un grand mammouth. Un petit.",
+        "readerText": "Assise derrière le chariot, Mei tenait un dessin sur les genoux. Un grand mammouth. Un petit.\n\nDans la neige à côté du grand, elle avait gommé et recommencé le petit tant de fois que le papier était tout gris.\n\n« Je sais faire un bébé. Mais je ne peux pas pousser le chariot et faire marcher le bébé en même temps. »\n\nEt moi qui suivais son ombre depuis si longtemps ! « C’est trop tard pour t’aider ? »\n\nMei m’a passé de la ficelle. « Attache ta capuche, Haru. »",
+        "begin": "Rejoins Mei",
+        "earned": "Un rôle pour Haru",
+        "close": "Mei avait besoin de moi pour faire marcher le petit mammouth à côté du grand.",
+        "description": "Deux mammouths dessinés près d’un rond de lumière vide."
+      },
+      {
+        "heading": "Le pas du petit",
+        "text": "Près de la lampe, mon bébé était plus grand que sa mère ! Mei a tant ri que le chariot est parti tout seul.",
+        "readerText": "Près de la lampe, mon bébé était plus grand que sa mère ! Mei a tant ri que le chariot est parti tout seul.\n\nQuand je me suis rapproché de l’écran, mon bras a pris la forme d’une petite trompe. La capuche de mon imperméable formait un beau dos rond.\n\n« Maintenant, essaie de marcher sans avoir l’air d’un garçon. »\n\nJ’ai plié les genoux. J’ai balancé le bras. Mon lacet s’est défait. J’ai fait un pas si drôle que Mei a levé la main.\n\n« Celui-là ! Garde ce pas-là ! »",
+        "begin": "Essaie un pas",
+        "earned": "À la bonne taille",
+        "close": "La capuche de mon imperméable faisait un beau dos rond. Il ne manquait qu’un drôle de pas.",
+        "description": "Le bras plié de Haru forme une trompe près de Mei."
+      },
+      {
+        "heading": "Le spectacle",
+        "text": "Mei a poussé. Silence dans la salle. Couic, un pas. Couic, un pas.",
+        "readerText": "Mei a poussé. Silence dans la salle. Couic, un pas. Couic, un pas.\n\nLa grande trompe à gauche, la mienne à droite. Un petit rire ! Mon ombre avait une bosse. Ma boîte à goûter ! Je l’ai posée et caressée du bout de la trompe.\n\nDe l’autre côté de la toile, un enfant s’est mis à se dandiner. Puis un autre. Bientôt tout un troupeau traversait la neige.\n\nAu second tour, Mei m’a laissé pousser. Elle faisait mon drôle de pas encore mieux que moi.",
+        "begin": "Entre en scène",
+        "earned": "Tout un troupeau",
+        "close": "Deux mammouths ont traversé la neige. Les enfants ont suivi en se dandinant.",
+        "description": "Mei et Haru font marcher deux mammouths en ombres chinoises."
+      }
+    ],
+    "ending": {
+      "heading": "Le lendemain",
+      "text": "Au petit déjeuner, le tabouret était redevenu un tabouret. Mon sandwich, lui, n’avait pas changé. J’ai montré le portemanteau du doigt. « Ça, c’est une girafe ! » Mei a décalé un chapeau. Voilà les oreilles.",
+      "description": "Une nouvelle ombre au musée."
+    },
+    "finales": [
+      {
+        "heading": "Le défilé",
+        "text": "Des petits doigts sont apparus au bas de l’écran. Tout un défilé suivait les mammouths.",
+        "after": "On a fait une porte avec nos mains. Les plus grands doigts devaient se baisser. Le plus petit est rentré sur le bout de mon nez.",
+        "description": "De petits doigts suivent les ombres."
+      },
+      {
+        "heading": "Bon appétit !",
+        "text": "La trompe s’est baissée pour voler l’ombre de mon sandwich. Pas une miette ne manquait au vrai !",
+        "after": "J’ai pris une bouchée. Sur le mur, le mammouth aussi. On a fini ensemble. Un seul de nous deux a dû se brosser les dents.",
+        "description": "Le mammouth goûte à l’ombre du sandwich."
+      },
+      {
+        "heading": "Sous la neige",
+        "text": "Une passoire est passée devant la lampe. Des centaines de flocons sont tombés sans mouiller une seule moufle.",
+        "after": "Mei l’a secouée sur mon sac de couchage. Je me suis blotti sous les points blancs. Jamais je n’avais dormi dans de la neige aussi chaude.",
+        "description": "Des points lumineux tombent sur la scène."
+      },
+      {
+        "heading": "Deux queues carrées",
+        "text": "Chaque enfant a ajouté son ombre au tableau. Au milieu, je distinguais à peine ma petite trompe.",
+        "after": "Mei a pris une photo. Plus tard, elle y a trouvé deux queues carrées. Une, c’était la brosse. L’autre, c’était ma boîte à goûter !",
+        "description": "Les ombres des enfants se mêlent au troupeau."
+      },
+      {
+        "heading": "Les fenêtres",
+        "text": "Avant que la dernière lampe s’éteigne, un immense troupeau avait traversé lentement toutes les fenêtres du musée.",
+        "after": "Au petit déjeuner, Mei a poussé sa boîte vers moi. « Qu’est-ce qu’on fait ce soir ? » J’ai levé deux tartines. Sur le mur, deux ailes se sont ouvertes.",
+        "description": "Un troupeau traverse les fenêtres du musée."
+      }
+    ]
+  }
+}

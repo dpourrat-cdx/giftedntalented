@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { bank,bodies } from "./helpers/nova-banks";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { JSDOM } from "jsdom";
-import { validateRelease } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/release.js";
-import { startRun, result, transition, endingIndex } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/core/session.js";
-import { forGrades, levels, skills, prerequisites } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/core/catalog.js";
-import { evaluateChoice } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/core/score.js";
+import { validateRelease } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/release.js";
+import { startRun, result, transition, endingIndex } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/session.js";
+import { forGrades, levels, skills, prerequisites } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
+import { evaluateChoice } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/score.js";
 
 const root=resolve(import.meta.dirname,"../..");
 const load=(name:string)=>readFileSync(resolve(root,name),"utf8");
@@ -16,14 +17,13 @@ const read=(name:string)=>JSON.parse(load(name));
 const sha=(data:Buffer|string)=>createHash("sha256").update(data).digest("hex");
 const settings=read("nova/data/catalog.json");
 const prefix="nova/v/"+settings.assetId+"/";
-const bank=read("nova/data/"+settings.digest+".json");
 const worlds=read(prefix+"data/worlds.json");
 const grades=[1,2,3,4,5];
 
 describe("Nova Quest public build",()=>{
   it("starts at the guest game from both entry points, with a single version and no external sources",()=>{
-    expect(settings).toEqual({releaseId:"family-2026-12",grades,digest:"fb04676ff0ac7e838eae08ed16c3f25ffa7bab1eef89c4cf597804df38bede1a",
-      assetId:"2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e",readingHash:expect.stringMatching(/^[0-9a-f]{64}$/),rehearsal:false});
+    expect(settings).toEqual({releaseId:"practice-2026-12-v2",grades,digest:"cdf034dba2d7225fd35f80aa7426ac0b5c0d6e67e80b8c729ef2b986908aa36d",parts:expect.any(Object),
+      assetId:"20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9",readingHash:expect.stringMatching(/^[0-9a-f]{64}$/),rehearsal:false});
     for(const path of ["index.html","nova/index.html"]){
       const html=load(path);
       const {document}=new JSDOM(html).window;
@@ -44,28 +44,42 @@ describe("Nova Quest public build",()=>{
     }
     expect(load("404.html")).toContain('href="/giftedntalented/"');
     expect(readdirSync(resolve(root,"nova/v"))).toEqual([settings.assetId]);
-    expect(readdirSync(resolve(root,"nova/data")).sort()).toEqual(["catalog.json",settings.digest+".json"].sort());
-    expect(sha(load("nova/data/"+settings.digest+".json"))).toBe(settings.digest);
-    expect(bank.releaseId).toBe(settings.releaseId);
+    expect(bodies.size).toBe(15);
+    expect(readdirSync(resolve(root,"nova/data")).sort()).toEqual(["catalog.json",...bodies.keys()].sort());
+    expect(sha(JSON.stringify(settings.parts,Object.keys(settings.parts).sort()))).toBe(settings.digest);
+    for(const g of grades)for(const level of Object.keys(levels)){
+      const hash=settings.parts[g+"/"+level];
+      const body=bodies.get(hash+".json")!;
+      expect(sha(body)).toBe(hash);
+      const part=JSON.parse(body);
+      expect(part.releaseId).toBe(settings.releaseId);
+      expect(part.questions).toHaveLength(336);
+      expect(part.questions.every(q=>q.grade===g && q.challenge===level)).toBe(true);
+      for(const skill of skills)expect(part.questions.filter(q=>q.skill===skill)).toHaveLength(42);
+    }
   });
-  it("rejects development releases and does not package the optional voice player",()=>{
-    expect(validateRelease(settings,true)).toEqual({saveGames:true});
-    expect(validateRelease(Object.fromEntries(Object.entries(settings).reverse()),true)).toEqual({saveGames:true});
+  it("rejects development releases and packages only device speech",()=>{
+    const features={saveGames:true,bilingual:true,profiles:true,voice:expect.any(Object),canMigrate:expect.any(Function)};
+    expect(validateRelease(settings,true)).toEqual(features);
+    expect(validateRelease(Object.fromEntries(Object.entries(settings).reverse()),true)).toEqual(features);
     const {assetId,...withoutAsset}=settings;
     expect(()=>validateRelease({...withoutAsset,unexpected:assetId},true)).toThrow();
     expect(()=>validateRelease(settings,false)).toThrow();
     for(const change of [{rehearsal:true},{releaseId:"reader-pilot"},{digest:"0".repeat(64)},
-      {readingHash:null},{allStories:true},{grades:[1,2,3]}]){
+      {readingHash:null},{parts:undefined},{parts:[]},{parts:{...settings.parts,"3/standard":settings.parts["3/advanced"]}},
+      {parts:{...settings.parts,unknown:"x"}},{allStories:true},{grades:[1,2,3]}]){
       expect(()=>validateRelease({...settings,...change},true)).toThrow();
     }
     const paths=readdirSync(resolve(root,prefix+"js"),{recursive:true,encoding:"utf8"});
     expect(paths).not.toContain("narration.js");
+    expect(paths).toContain("device.js");
+    expect(load(prefix+"js/device.js")).toContain("localService===true");
     for(const file of paths.filter(name=>name.endsWith(".js"))){
       const source=load(prefix+"js/"+file);
       // Safari 15 rejects the whole module graph at parse time on either lookbehind.
       expect(source,file).not.toContain("(?<!");
       expect(source,file).not.toContain("(?<=");
-      expect(source,file).not.toMatch(/features\.(voice|preview)|private preview|aperçu privé/);
+      expect(source,file).not.toMatch(/features\.preview|@local|@device|private preview|aperçu privé/);
       expect(source).not.toMatch(/\/adult\/|local-rehearsal|reader-pilot|grade3-pilot|Read aloud/);
     }
   });
@@ -78,8 +92,8 @@ describe("Nova Quest public build",()=>{
       }else files[relative]=sha(readFileSync(file));
     }
     for(const entry of ["index.html","404.html","nova"])inspect(entry);
-    expect(Object.keys(files)).toHaveLength(779);
-    expect(sha(JSON.stringify(files,Object.keys(files).sort()))).toBe("5d31514dceb210a32905775cb48af46126f3d718d92ca842b78d42350de054f2");
+    expect(Object.keys(files)).toHaveLength(799);
+    expect(sha(JSON.stringify(files,Object.keys(files).sort()))).toBe("f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
     for(const key of ["backend","docs","scripts","supabase","privacy.html","app.js","question-bank.js"])
       expect(load("_config.yml")).toContain("  - "+key+"\n");
   });
@@ -140,12 +154,18 @@ describe("Nova Quest public build",()=>{
     }
   });
   it("selects every cell and covers eight skills at each level without authoring data",()=>{
-    expect(bank.questions).toHaveLength(960);
-    expect(new Set(bank.questions.map(q=>q.familyId)).size).toBe(960);
+    expect(bank.questions).toHaveLength(5040);
+    expect(new Set(bank.questions.map(q=>q.familyId)).size).toBe(5040);
     for(const q of bank.questions){
       expect(["author","status","verification","distractorReasons","reviewer"].some(k=>Object.hasOwn(q,k))).toBe(false);
       expect(new Set(q.choices.map(c=>c.text)).size).toBe(4);
       expect(q.choices.filter(c=>evaluateChoice(q,c.id).correct)).toHaveLength(1);
+      expect(Object.keys(q.fr).sort()).toEqual(["choices","explanation","prompt","stimulus"]);
+      expect(new Set(Object.values(q.fr.choices)).size).toBe(4);
+      expect(q.choices.every(c=>q.fr.choices[c.id]?.trim())).toBe(true);
+      expect(q.fr.prompt.trim()).not.toBe("");
+      expect(q.fr.explanation.trim()).not.toBe("");
+      expect(q.fr.stimulus===null).toBe(q.stimulus===null);
     }
     for(const grade of grades)for(const challenge of Object.keys(levels)){
       const options={grade,challenge,releaseId:bank.releaseId,timed:false};

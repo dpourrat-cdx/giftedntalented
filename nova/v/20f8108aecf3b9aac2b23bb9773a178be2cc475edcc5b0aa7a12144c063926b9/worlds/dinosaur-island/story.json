@@ -1,0 +1,261 @@
+{
+  "id": "dinosaur-island",
+  "symbol": "footprints",
+  "location": "Track",
+  "reward": "Clay track medal",
+  "collection": "tracks stamped",
+  "action": "Stamp a track",
+  "wave": "drum",
+  "melody": [
+    330,
+    262,
+    392,
+    294,
+    440,
+    330,
+    494,
+    523
+  ],
+  "chapters": [
+    {
+      "heading": "Three little toes",
+      "text": "Ren found a tiny print in the sand. Who made it?",
+      "readerText": "Ren found a tiny print in the sand. A little dinosaur named Tiko put his foot right in it.\n\nRen put his own foot next to it. Tiko had three big toes. Ren had five little ones.\n\nTiko looked up the beach. He held out a wet leaf. A fat red berry sat on it.\n\n“Is that for me?” asked Ren. Tiko shook his head.",
+      "begin": "Match the foot",
+      "earned": "A perfect fit",
+      "close": "It was Tiko! His herd had gone ahead to a picnic.",
+      "description": "Ren compares a small three-toed track with Tiko's raised foot on the beach.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "Follow the sand",
+      "text": "Tiko was lost. Ren found a trail of big tracks by the sea.",
+      "readerText": "Tiko had lost his herd on the way to a picnic. Ren made a clay stamp of a big track.\n\nRen looked at the tiny prints. They went round and round a shell.\n\n“Did you stop to play?”\n\nTiko looked at his toes. Ren liked to stop and play too.\n\nThe big tracks ran by the sea. Each had three toes and a funny bump on one side.\n\n“Is that your mom?”\n\nTiko gave a nod. He set the leaf on his back. Ren put the stamp in his bag. Off they went to find Mom.",
+      "begin": "Press the clay",
+      "earned": "A trail to keep",
+      "close": "Now they had a clay print to match to the tracks ahead.",
+      "description": "Ren presses clay beside a line of tracks while Tiko watches.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "A log in the way",
+      "text": "The tracks went under a log. Tiko put his nose against it.",
+      "readerText": "The big tracks went right under a log. Ren tried to lift it. No luck. Tiko tried to step over it. His legs were too short. Ren pushed with his hands and Tiko pushed with his nose until it rolled away.\n\nA red dot fell in the sand. The berry! Tiko blew the sand off it. Ren made a cup of the leaf to keep it safe.",
+      "begin": "Roll the log",
+      "earned": "Teamwork",
+      "close": "Ren gave a push too. The log rolled off the trail.",
+      "description": "Ren and Tiko push together against a fallen log on a sandy trail.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "Splash!",
+      "text": "The trail led to little pools. Ren spotted a row of flat stones.",
+      "readerText": "A wave washed the next tracks away. Ren and Tiko hopped across the pools on flat stones.\n\nPlip! A little fish jumped. Plop! Tiko sat down in a pool.\n\nRen got wet from head to toe. He had to laugh. Tiko did too.\n\nBut on the far side of the pools the sand was smooth. Where could they go now?",
+      "begin": "Hop across",
+      "earned": "Made it!",
+      "close": "They hopped from rock to rock. The next track was gone.",
+      "description": "Ren and Tiko hop between low flat rocks in shallow pools, kicking up drops of water.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "A call in the wind",
+      "text": "No more tracks! Tiko took a big breath and called out.",
+      "readerText": "Ren put a hand to his ear. All he could hear was the sea. Tiko took a big breath.\n\nTiko called out across the beach. A deep call came back from the warm rocks.\n\nWas it Mom? Tiko gave two short calls. Two short calls came back.\n\nThis time the berry did a little hop in its cup.",
+      "begin": "Call the herd",
+      "earned": "A reply",
+      "close": "A call came back from the warm rocks up ahead.",
+      "description": "Tiko lifts his face to call up to the cliffs as Ren cups a hand to his ear.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Warm rocks",
+      "text": "A steep slope led up to the rocks. Tiko started to slip.",
+      "readerText": "Tiko slipped on the warm slope. Ren showed him a way up on wide steps of stone.\n\nOn each step Tiko gave a call. Each time the big voice got a bit louder.\n\nAt the top they could see the whole sea. They could see a gull on a rock. But they could not see one big head.",
+      "begin": "Find a way up",
+      "earned": "On top",
+      "close": "Ren found wide steps in the rock. Up they went.",
+      "description": "Ren points out a natural stone step to Tiko among sunny lavender boulders.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "Big and bigger",
+      "text": "Two trails crossed on the hill. Ren took out the clay print.",
+      "readerText": "Two trails crossed at the top. Ren matched the clay print to a trail of giant tracks that led downhill.\n\n“Three toes and a bump!” said Ren.\n\nA little bay lay below them. By the water was a red spot. It was much too big to be a berry. Tiko put his nose to the wind. He knew that smell!",
+      "begin": "Check the tracks",
+      "earned": "A match",
+      "close": "One trail matched their clay print. It led down to a little bay.",
+      "description": "Ren compares the shape of a clay stamp with giant tracks in the sand as Tiko looks downhill.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "Picnic cove",
+      "text": "Tiko saw a red blanket by the bay. A big head popped up.",
+      "readerText": "Tiko ran down to a red picnic blanket. A big head popped up, then another and another!\n\nMom bent down. She had a bit of red juice on her chin. Tiko gave her the leaf cup. Mom ate the berry in one bite.\n\nThe whole herd slid over to make room for two. Ren sat by his new pal. Their toes just touched.\n\nTiko put one foot up by Mom’s big foot. Ren saw three big toes and a bump. It was a toe with a curl!",
+      "begin": "Join the picnic",
+      "earned": "Together again",
+      "close": "The whole herd was here! They made room for two more.",
+      "description": "Ren follows Tiko toward a bigger triceratops and a bright red picnic blanket at the cove.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "Room for two",
+    "text": "The herd scooted over for Ren and Tiko. Two small prints marked their spot in the sand.",
+    "description": "Ren and Tiko sit together with the herd for a picnic on the sand, with two tracks in front.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "The last berry",
+      "text": "Tiko split the last big berry in two. Ren got the juicy half.",
+      "description": "Ren and Tiko each hold half of an enormous ripe red berry.",
+      "image": "finale-1",
+      "after": "Ren bit in. Juice ran down his chin. Tiko licked his own nose.\n\nThree red chins in a row! Mom gave a happy little call."
+    },
+    {
+      "heading": "A sandy surprise",
+      "text": "Ren dug a pit in the sand. Tiko slid in and made the biggest print of all!",
+      "description": "Ren laughs as Tiko sits in a big round hollow in the soft sand.",
+      "image": "finale-2",
+      "after": "Ren lay down in it. “Room for two!”\n\nTiko curled up next to him. Soon the little print in the big print was fast asleep."
+    },
+    {
+      "heading": "Picnic mail",
+      "text": "Ren stamped a leaf with a big print. It was an invite to the next picnic.",
+      "description": "Ren lifts his shoe from a big leaf with a three-toed print while Tiko looks on.",
+      "image": "finale-3",
+      "after": "On the back Tiko made a tiny print in berry juice. Ren took it home. He knew just what to bring next time. A whole bowl of berries!"
+    },
+    {
+      "heading": "Stomp and clap",
+      "text": "Tiko tapped one foot. Ren clapped and the whole herd danced.",
+      "description": "Ren claps while Tiko and the herd dance in a circle by the waves.",
+      "image": "finale-4",
+      "after": "Boom, boom went the big feet. Pat, pat went the small ones. Mom did a hop. A wave of sand put a hat on Ren."
+    },
+    {
+      "heading": "A trail of stars",
+      "text": "At dusk the tracks filled with water. Ren and Tiko saw a sky full of stars at their feet.",
+      "description": "Ren and Tiko look down at the starry sky reflected in water-filled tracks at twilight.",
+      "image": "finale-5",
+      "after": "Tiko put a toe in the sea of stars. One star broke into ten. Ren put in a toe too. Soon the whole sky was dancing."
+    }
+  ],
+  "fr": {
+    "location": "Trace",
+    "reward": "Médaille d’argile",
+    "collection": "traces marquées",
+    "action": "Laisse une trace",
+    "chapters": [
+      {
+        "heading": "Trois petits doigts",
+        "text": "Dans le sable, Ren trouve une toute petite trace. Qui a bien pu la faire ?",
+        "readerText": "Dans le sable, Ren trouve une toute petite trace. Qui a bien pu la faire ?\n\nUn petit dinosaure pose le pied juste dedans. Ren pose son pied à côté. Cinq petits orteils pour Ren. Trois gros doigts pour son ami.\n\nLe petit lui montre une feuille. Au milieu, un gros fruit rouge.\n\n— C’est pour moi ?\n\nIl fait non de la tête.\n\nC’est Tiko ! Son troupeau est parti devant pour le pique-nique.",
+        "begin": "Compare les pieds",
+        "earned": "Juste la bonne taille !",
+        "close": "C’est Tiko ! Son troupeau est parti devant pour le pique-nique.",
+        "description": "Ren compare une trace à trois doigts avec le pied de Tiko."
+      },
+      {
+        "heading": "Une piste dans le sable",
+        "text": "Tiko est perdu. Au bord de la mer, Ren repère de grandes traces.",
+        "readerText": "Tiko est perdu. Au bord de la mer, Ren repère de grandes traces.\n\nLes petites traces font des ronds autour d’un coquillage.\n\n— Tu t’es arrêté pour jouer ?\n\nTiko baisse les yeux. Ren aussi aime s’arrêter pour jouer.\n\nLes grandes traces ont trois doigts et une bosse sur le côté.\n\n— C’est ta maman ?\n\nTiko hoche la tête et cale la feuille sur son dos.\n\nAvec un peu d’argile, Ren fait un moulage de la trace. Ils pourront la comparer aux autres traces.",
+        "begin": "Presse l’argile",
+        "earned": "Une trace à garder",
+        "close": "Avec un peu d’argile, Ren fait un moulage de la trace. Ils pourront la comparer aux autres traces.",
+        "description": "Ren presse de l’argile près des traces sous les yeux de Tiko."
+      },
+      {
+        "heading": "Un tronc en travers",
+        "text": "Les traces passent sous un tronc. Tiko appuie son museau contre le bois.",
+        "readerText": "Les traces passent sous un tronc. Tiko appuie son museau contre le bois.\n\nRen essaie de soulever le tronc. Trop lourd ! Tiko essaie de passer par-dessus. Ses pattes sont trop courtes.\n\nUn point rouge tombe dans le sable. Le fruit ! Tiko souffle dessus. Ren plie la feuille en forme de bol. Le fruit ne bougera plus.\n\nRen pousse avec les mains, Tiko avec le nez. Le tronc roule sur le côté.",
+        "begin": "Fais rouler le tronc",
+        "earned": "À deux, c’est mieux",
+        "close": "Ren pousse avec les mains, Tiko avec le nez. Le tronc roule sur le côté.",
+        "description": "Ren et Tiko poussent le tronc sur le sentier de sable."
+      },
+      {
+        "heading": "Plouf !",
+        "text": "La piste mène à des flaques. Ren voit une rangée de pierres plates.",
+        "readerText": "La piste mène à des flaques. Ren voit une rangée de pierres plates.\n\nPlip ! Un petit poisson saute. Plouf ! Tiko s’assoit dans une flaque.\n\nRen est trempé de la tête aux pieds. Il éclate de rire. Tiko aussi.\n\nUne vague arrive. De l’autre côté, le sable est tout lisse.\n\nIls sautent de pierre en pierre. Mais la vague a effacé la suite de la piste.",
+        "begin": "Saute de pierre en pierre",
+        "earned": "On a traversé !",
+        "close": "Ils sautent de pierre en pierre. Mais la vague a effacé la suite de la piste.",
+        "description": "Ren et Tiko font jaillir des gouttes en sautant sur les pierres."
+      },
+      {
+        "heading": "Un cri dans le vent",
+        "text": "Plus de traces ! Tiko prend une grande bouffée d’air et pousse un cri.",
+        "readerText": "Plus de traces ! Tiko prend une grande bouffée d’air et pousse un cri.\n\nRen met la main près de son oreille. D’abord, il n’entend que la mer. Puis une voix très grave.\n\n— C’est maman ?\n\nTiko lance deux petits cris. Cette fois, le fruit fait un bond dans son bol.\n\nDeux cris lui répondent. Ils viennent des rochers chauds, droit devant !",
+        "begin": "Appelle le troupeau",
+        "earned": "Une réponse",
+        "close": "Deux cris lui répondent. Ils viennent des rochers chauds, droit devant !",
+        "description": "Tiko lève la tête vers les falaises. Ren écoute."
+      },
+      {
+        "heading": "Les rochers chauds",
+        "text": "La pente est raide. Tiko se met à glisser.",
+        "readerText": "La pente est raide. Tiko se met à glisser.\n\n— Par ici ! lui dit Ren en montrant un escalier de pierre.\n\nÀ chaque marche, Tiko lance un cri. La grosse voix lui répond de plus en plus fort.\n\nEncore une marche… et les voilà au sommet !\n\nD’en haut, ils voient toute la mer. Ils voient une mouette sur un rocher. Mais pas une seule grosse tête !",
+        "begin": "Trouve les marches",
+        "earned": "Au sommet",
+        "close": "Encore une marche… et les voilà au sommet !",
+        "description": "Ren montre à Tiko une marche parmi les rochers mauves."
+      },
+      {
+        "heading": "De plus en plus grand",
+        "text": "Deux pistes se croisent sur la colline. Ren sort le moulage de son sac.",
+        "readerText": "Deux pistes se croisent sur la colline. Ren sort le moulage de son sac.\n\nIl le pose à côté d’une trace. Trois doigts, mais pas de bosse. Il essaie l’autre piste.\n\n— Trois doigts et une bosse !\n\nTout en bas, près de l’eau, il voit un point rouge. Bien trop grand pour être un fruit. Tiko lève le nez. Il connaît cette odeur !\n\nRen a trouvé la bonne piste. Elle descend vers une petite baie.",
+        "begin": "Vérifie les traces",
+        "earned": "La bonne piste",
+        "close": "Ren a trouvé la bonne piste. Elle descend vers une petite baie.",
+        "description": "Ren compare les traces et Tiko regarde en bas."
+      },
+      {
+        "heading": "Le pique-nique de la baie",
+        "text": "Tiko court vers une nappe rouge. Une grosse tête se lève. Puis une autre et encore une autre !",
+        "readerText": "Tiko court vers une nappe rouge. Une grosse tête se lève. Puis une autre et encore une autre !\n\nMaman se penche. Elle a du jus rouge sur le menton. Tiko lui tend le bol. Elle avale le fruit en une bouchée.\n\nTiko pose le pied près de celui de maman. Ren voit trois doigts et la bosse. C’est un orteil tout recourbé !\n\nLe troupeau est au complet. Tout le monde se serre pour leur faire une place.",
+        "begin": "Viens au pique-nique",
+        "earned": "Tous réunis",
+        "close": "Le troupeau est au complet. Tout le monde se serre pour leur faire une place.",
+        "description": "Tiko rejoint un grand tricératops sur la nappe rouge. Ren le suit."
+      }
+    ],
+    "ending": {
+      "heading": "Deux places de plus",
+      "text": "Ren et Tiko sont assis côte à côte. Leurs pieds se touchent à peine. Dans le sable, deux petites traces marquent leur place.",
+      "description": "Ren et Tiko ont trouvé leur place au milieu du troupeau."
+    },
+    "finales": [
+      {
+        "heading": "Le dernier fruit",
+        "text": "Tiko partage le dernier gros fruit en deux. Il donne à Ren la moitié pleine de jus.",
+        "after": "Ren mord dedans. Le jus coule sur son menton. Tiko se lèche le nez. Trois mentons rouges côte à côte ! Maman pousse un petit cri de joie.",
+        "description": "Les deux amis tiennent chacun une moitié du fruit rouge."
+      },
+      {
+        "heading": "Une surprise dans le sable",
+        "text": "Ren creuse un trou. Tiko se laisse glisser dedans. Voilà la plus grosse trace de toutes !",
+        "after": "Ren s’allonge dans le trou.\n\n— Il y a de la place pour deux !\n\nTiko se blottit contre lui. Bientôt, dans le grand creux, les deux amis dorment à poings fermés.",
+        "description": "Ren rit en voyant Tiko dans un grand creux rond."
+      },
+      {
+        "heading": "Le carton d’invitation",
+        "text": "Ren et Tiko laissent une grande empreinte sur une feuille. C’est une invitation au prochain pique-nique.",
+        "after": "Au dos, Tiko laisse une petite trace de jus rouge. Ren emporte la feuille. Il sait déjà quoi apporter la prochaine fois. Tout un bol de fruits !",
+        "description": "Ren soulève sa chaussure. Tiko regarde l’empreinte à trois doigts sur la feuille."
+      },
+      {
+        "heading": "La danse des grands pieds",
+        "text": "Tiko tape du pied. Ren tape des mains. Tout le troupeau se met à danser.",
+        "after": "Boum, boum, font les grands pieds. Pat, pat, font les petits. Maman saute. Une vague de sable offre à Ren un drôle de chapeau !",
+        "description": "Le troupeau danse en rond près des vagues."
+      },
+      {
+        "heading": "Des étoiles sous les pieds",
+        "text": "À la tombée de la nuit, les traces se remplissent d’eau. Ren et Tiko voient le ciel étoilé à leurs pieds.",
+        "after": "Tiko plonge un orteil dans la mer d’étoiles. Une étoile se casse en dix. Ren y met un orteil aussi. Et tout le ciel se met à danser.",
+        "description": "Les amis regardent les étoiles dans les traces pleines d’eau."
+      }
+    ]
+  }
+}

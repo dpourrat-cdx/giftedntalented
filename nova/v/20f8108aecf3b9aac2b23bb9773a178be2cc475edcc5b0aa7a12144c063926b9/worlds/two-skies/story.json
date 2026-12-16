@@ -1,0 +1,305 @@
+{
+  "id": "two-skies",
+  "symbol": "arrow-up-down",
+  "location": "Turn",
+  "reward": "Two skies print",
+  "collection": "turns made",
+  "action": "Turn the room",
+  "wave": "silk",
+  "melody": [
+    294,
+    880,
+    370,
+    659,
+    440,
+    587,
+    494,
+    587
+  ],
+  "chapters": [
+    {
+      "heading": "The long way round",
+      "text": "Gran's birthday dinner was ready. The only street that turned from one sky to the other was closed for repairs.",
+      "readerText": "My grandmother lived directly above us. To get to her front door, we had to walk three miles downhill.\n\nOnce a year the whole family made the trip carrying dinner. By the time we reached the turning district the soup would be lukewarm. By the time we came out under the other sky it was cold. Gran always said she liked it that way.\n\nThis year a notice on the corner said the street was closed for repairs. I had two hours, a pot of very hot soup and an excellent view of the soles of my cousin's shoes.\n\nIt was Gran's birthday. I'd promised her that just once she would have to blow on her soup. I set the pot back on the stove and went out to the railing. On the stone just beyond my fingers someone had tied a corner of our long red tablecloth. At the other end, June was looking for me.",
+      "begin": "Check the route",
+      "earned": "A closed street",
+      "close": "Eli needed another way to reach the apartment above him.",
+      "description": "Eli carries a basket through a street full of scaffolding.",
+      "image": "chapter-1",
+      "speaker": "Eli"
+    },
+    {
+      "heading": "An arm's length",
+      "text": "June tied the long red tablecloth to her rail. From her balcony it was Eli who looked upside down.",
+      "readerText": "I tied our red tablecloth to my rail and peered over. Eli will tell you I was standing on the ceiling. What I remember is a boy hanging upside down in a red waistcoat, waving a soup spoon at my feet.\n\n“Can you reach down?” he called.\n\n“I am reaching down!”\n\nWe leaned through our own railings, stayed firmly on our own floors and passed the spoon around the edge of the stone. It felt heavier as I drew it toward my side.\n\nAt the very edge, for the briefest moment, the spoon had rested on its side. The bowl pointed along the street. I tried it again. Down here it was as heavy as ever. Over the edge it was as light as a feather. What I wanted was a place big enough to stand in, right where the spoon changed its mind.\n\nA spoon was one thing. A table, twelve chairs and our oldest uncle were another.",
+      "begin": "Reach around",
+      "earned": "A spoon between skies",
+      "close": "They could pass a spoon but not a birthday table.",
+      "description": "The cousins extend their hands around the edge of two balconies.",
+      "image": "chapter-2",
+      "speaker": "June"
+    },
+    {
+      "heading": "The civic plan",
+      "text": "The official street plans ended at the same blank strip. One called it Below. The other called it Above.",
+      "readerText": "At City Hall a clerk found me a plan so detailed it showed all the benches outside the laundries. The apartment stopped at a white strip marked BELOW.\n\n“Below what?” I said.\n\nThe clerk turned the paper around to read it himself. Then he turned it back. He'd been here thirty years and nobody had ever asked. We sent a note up to June to try the office on her side.\n\nJune lowered her copy on the end of the red cloth. It showed the same blank strip, labeled ABOVE. When I held the two sheets against a window, the laundry walls matched exactly. Between them was enough empty space to hide a ballroom.\n\n“What's in the middle?” I asked.\n\nThe clerk took off his spectacles. “Depends which way you're looking.”\n\nI asked him to lend me a pencil. Whatever we found, I meant to put it on the map.",
+      "begin": "Compare plans",
+      "earned": "A missing place",
+      "close": "Both drawings left out a whole space between the buildings.",
+      "description": "The cousins compare the plans for their buildings.",
+      "image": "chapter-3",
+      "speaker": "Eli"
+    },
+    {
+      "heading": "An upside-down clue",
+      "text": "Gran sent a picture from her first birthday. Behind the red cloth, two doorways opened onto different skies.",
+      "readerText": "Gran keeps her photographs in a tin with a picture of biscuits on it. I've spent years opening it in hope. Today she took out a photograph that was better than a biscuit.\n\nIn one doorway the sky was full of stars. The other showed the last pink of a summer evening. A baby with Gran's eyebrows sat on our red tablecloth. A window behind one shoulder showed the steeple outside my house. Behind the other was the twisted chimney beside Eli's. The two buildings ought to have been pointing in opposite directions.\n\nI recognized a tile in the corner. It had a blue flower with one petal missing.\n\nI could put my finger through the gap where the petal ought to be. I knew because I'd done it every washday while the sheets went round. But the tile in the photograph had been on a wall, and the one I knew was almost under my feet. Gran sent me down to the laundry with the picture. “My first birthday,” she said as I left. “They made a cake like a turning street.”",
+      "begin": "Study the photo",
+      "earned": "A hidden room",
+      "close": "The tiled walls matched the old laundry rooms.",
+      "description": "A family photograph shows a red cloth between two doors.",
+      "image": "chapter-4",
+      "speaker": "June"
+    },
+    {
+      "heading": "A door in the floor",
+      "text": "Eli found a door behind the drying racks. June found the same one. Neither could push it open.",
+      "readerText": "Behind the drying racks, next to the broken flower tile, I found a narrow wooden door sunk into the sloping floor. There was no keyhole, just a handle and a hinge painted blue.\n\nI could hear a washing machine going round on the other side, slightly out of time with the one behind me. A voice came through the crack at the edge. I put my palm flat on the door. Something pressed back.\n\n“Push up!” I called through it.\n\n“I AM pushing up!”\n\nThe door stood absolutely still. I put my ear to the wood. Two sharp knocks made my teeth rattle. I knocked twice in reply. From somewhere extremely close June started laughing.\n\nWe were trying to push the same door in opposite directions.\n\nI felt the next two knocks right in the middle of my hand.",
+      "begin": "Find the hinge",
+      "earned": "Two knocks",
+      "close": "June knocked. Eli felt it under his palm.",
+      "description": "Eli and June kneel at opposite doors in a tiled laundry room.",
+      "image": "chapter-5",
+      "speaker": "Eli"
+    },
+    {
+      "heading": "Whose floor?",
+      "text": "They stopped saying up and down. June named the blue hinge. Eli named the brass handle.",
+      "readerText": "“Forget up,” I told him. “Have you got the blue hinge?”\n\n“I've got the brass handle.”\n\n“Fine. Pull the handle toward your nose. I'll push it away from mine.”\n\nThe door swung aside so easily that we both sat down. Behind it was a landing that bent away in two directions. On the old plans our laundry rooms touched at the service door. Now I understood how much the plans had left out.\n\nFor a moment I thought somebody had twisted the whole building like a wet towel. The sound of the washing machines came from behind both of us, though we were looking straight at each other through the gap.\n\nA little red thread clung to a hook inside.\n\nI knew that thread. Every birthday I had the job of trimming the loose ends off our best linen.",
+      "begin": "Pull together",
+      "earned": "An opening",
+      "close": "One pulled while the other pushed. A curved passage appeared.",
+      "description": "A door swings back to reveal a long sweep of tiled wall.",
+      "image": "chapter-6",
+      "speaker": "June"
+    },
+    {
+      "heading": "The turning room",
+      "text": "Along the bend the tiles became the floor beneath each child's feet. They took opposite paths around the room.",
+      "readerText": "June took the passage by the hinge. I followed the one by the handle. Every few steps the row of tiles turned a little. My feet followed the floor as naturally as if I'd been walking along our street.\n\nThe broken flower appeared again at each turn, first on the floor, then along the wall. One petal was missing from every single one. It occurred to me that they might have been pointing the way all along.\n\nHalfway around the bend, June came toward me. For the first time that day I could see her face without tipping my head back.\n\nI held up a finger. June held up the spoon. Neither of us had to say which way was up.\n\nWe found the twin doorways from the photograph. There were hooks between them, just the right distance apart for the corners of our tablecloth.\n\nThrough the windows I saw two skies beginning to turn pink.",
+      "begin": "Follow the curve",
+      "earned": "A place to meet",
+      "close": "They met at the middle of the bend, both right side up.",
+      "description": "The children walk along curving tiles toward a shared landing.",
+      "image": "chapter-7",
+      "speaker": "Eli"
+    },
+    {
+      "heading": "Two front doors",
+      "text": "The cousins brought the table to the bend. Guests arrived through both doors.",
+      "readerText": "Eli and I carried the table to the middle of the bend. We brought the chairs in from my side and the food from Eli's. Gran walked in carrying the biscuit tin. Our oldest uncle examined the ceiling for a while, then announced that he approved of it as a floor.\n\nWe put the two city plans side by side. Eli drew a line around the turning room. I drew our table in the middle. Gran insisted that we mark the cupboard where she used to keep the spoons.\n\n“And the shelf for the biscuit tin,” I said.\n\nGran opened the lid. Under the photographs was a layer of paper. Under the paper, where I had never thought to look, was a whole row of biscuits. She handed one to each of us. Eli lifted the lid off the pot. The windows misted over on both sides of the room.\n\nThe soup was still hot. She asked for a second bowl.\n\nI watched very closely. Before she tasted it, she blew.",
+      "begin": "Set the table",
+      "earned": "Dinner for everyone",
+      "close": "The two sides of the family sat down under different skies.",
+      "description": "A long table stands between two doors with different views of the sky.",
+      "image": "chapter-8",
+      "speaker": "June"
+    }
+  ],
+  "ending": {
+    "heading": "The first pair of hands",
+    "text": "After the dishes were done, Gran unrolled her own plan. Instead of street names it had neighbors' names. Instead of distances it had recipes. At the bend was a child's drawing of two hands reaching around a balcony.\n\n“Which one was yours?” we asked together.\n\nGran turned the page first one way and then the other. “I used to be quite sure,” she said. “Pass me a pencil. There's room for two more.”",
+    "description": "The cousins and Gran open a drawing of hands meeting around a balcony.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "Pass the Salt",
+      "text": "The salt went the long way around the table. By the time it reached Gran, everyone had heard a different version of the journey.",
+      "description": "A small salt cellar passes between diners.",
+      "image": "finale-1",
+      "after": "Gran listened to all twelve versions. Then she took a pinch of salt and told us how her mother used to get there. “Through the pantry,” she said. Eli and June put down their spoons. There was no pantry on either map."
+    },
+    {
+      "heading": "The Family Picture",
+      "text": "They took a photograph from each doorway. Everyone was right side up in both, although Uncle's hat had changed sides.",
+      "description": "Two cameras capture the family at the table.",
+      "image": "finale-2",
+      "after": "Gran tucked the photographs into the biscuit tin, back to back. Uncle wrote on the lid in his best handwriting: THIS SIDE UP. When he went to put his hat on, June turned the tin over and wrote the same thing underneath."
+    },
+    {
+      "heading": "The Long Cloth",
+      "text": "The next morning a strip of red linen appeared at every window along both streets. Nobody needed a map to find the party.",
+      "description": "Red cloth hangs between the two facing rows of windows.",
+      "image": "finale-3",
+      "after": "At the bend Eli and June tied the last two strips in a bow. To anyone coming from either direction the loose ends pointed straight toward dinner. The clerk came early. For once he left his spectacles on and his plans at home."
+    },
+    {
+      "heading": "New Neighbors",
+      "text": "A neighbor knocked with a birthday cake and a folding chair. The room had its first reservation for next Saturday.",
+      "description": "Neighbors bring a cake to the open laundry doors.",
+      "image": "finale-4",
+      "after": "By the end of the month the clerk had to print a new map. The little room in the middle appeared twice, once on each side of the page. He punched a hole through the table so you could see the other side."
+    },
+    {
+      "heading": "The Third View",
+      "text": "When they cleared the table, both night skies appeared in its polished wood. A spoon lay exactly between two moons.",
+      "description": "The cousins face two starry skies across the turning room.",
+      "image": "finale-5",
+      "after": "June gave the handle a gentle push. It turned slowly, caught a star from one sky and a little piece of cloud from the other. Gran leaned over to look. “That,” she said, “is exactly how I remember it.”"
+    }
+  ],
+  "route": [
+    [
+      15,
+      21
+    ],
+    [
+      35,
+      16
+    ],
+    [
+      53,
+      31
+    ],
+    [
+      82,
+      24
+    ],
+    [
+      83,
+      72
+    ],
+    [
+      60,
+      84
+    ],
+    [
+      39,
+      67
+    ],
+    [
+      18,
+      80
+    ]
+  ],
+  "mapAlt": "Twin staircases curve between two horizons hung with red cloth.",
+  "fr": {
+    "location": "Tournant",
+    "reward": "Estampe aux deux ciels",
+    "collection": "tournants franchis",
+    "action": "Fais pivoter la pièce",
+    "mapAlt": "Deux escaliers s’incurvent entre deux horizons ornés de tissu rouge.",
+    "chapters": [
+      {
+        "heading": "Le grand détour",
+        "text": "Ma grand-mère habitait juste au-dessus de chez nous. Pour arriver à sa porte, il fallait descendre à pied pendant cinq kilomètres.",
+        "readerText": "Ma grand-mère habitait juste au-dessus de chez nous. Pour arriver à sa porte, il fallait descendre à pied pendant cinq kilomètres.\n\nUne fois par an, toute la famille faisait le trajet en transportant le dîner. Quand on arrivait dans le quartier des Tourniquets, la soupe était tiède. Quand on en ressortait sous l’autre ciel, elle était froide. Mamie prétendait toujours qu’elle la préférait comme ça.\n\nCette année, à l’angle, un panneau annonçait que la rue était fermée pour travaux. J’avais deux heures devant moi, une marmite de soupe brûlante et une vue imprenable sur les semelles des chaussures de ma cousine.\n\nC’était l’anniversaire de Mamie. Je lui avais promis que cette fois, rien qu’une fois, elle devrait souffler sur sa soupe. J’ai remis la marmite sur le feu et je suis sorti sur le balcon.\n\nSur la pierre, juste au-delà de mes doigts, quelqu’un avait attaché un coin de notre longue nappe rouge. À l’autre bout, June me cherchait.",
+        "begin": "Rejoins le balcon",
+        "earned": "Une nappe entre nous",
+        "close": "La rue était fermée. Il fallait un autre chemin pour atteindre la porte juste au-dessus.",
+        "description": "Eli transporte un panier dans une rue pleine d’échafaudages."
+      },
+      {
+        "heading": "Là où la cuillère hésite",
+        "text": "J’ai attaché la nappe rouge à ma rambarde et regardé par-dessus. Eli vous dira que j’étais debout au plafond. Moi, je me souviens d’un garçon en gilet rouge, la tête en bas, qui agitait une cuillère à soupe sous mes pieds.",
+        "readerText": "J’ai attaché la nappe rouge à ma rambarde et regardé par-dessus. Eli vous dira que j’étais debout au plafond. Moi, je me souviens d’un garçon en gilet rouge, la tête en bas, qui agitait une cuillère à soupe sous mes pieds.\n\n« Tu peux tendre la main vers le bas ? a-t-il crié.\n\n— C’est ce que je fais ! »\n\nSans quitter nos balcons, on a glissé les bras entre les barreaux pour se passer la cuillère autour du rebord. Plus je la ramenais vers moi, plus elle pesait lourd.\n\nPendant un instant, juste au bord, la cuillère avait tenu sur la tranche, le creux tourné vers le bout de la rue. J’ai recommencé. Ici, son poids habituel. De l’autre côté du bord, légère comme une plume. Je cherchais un endroit où tenir debout, là où la cuillère changeait d’avis.\n\nUne cuillère, c’était une chose. Une table, douze chaises et notre oncle le plus âgé, c’en était une autre.",
+        "begin": "Passe la cuillère",
+        "earned": "Un instant de côté",
+        "close": "On pouvait se passer une cuillère, mais pas toute la table d’anniversaire.",
+        "description": "Les cousins tendent les mains autour du rebord de deux balcons."
+      },
+      {
+        "heading": "Au-dessous de quoi ?",
+        "text": "À la mairie, un employé m’a trouvé un plan si détaillé qu’on y voyait les bancs devant les laveries. Notre appartement s’arrêtait à une bande blanche marquée AU-DESSOUS.",
+        "readerText": "À la mairie, un employé m’a trouvé un plan si détaillé qu’on y voyait les bancs devant les laveries. Notre appartement s’arrêtait à une bande blanche marquée AU-DESSOUS.\n\n« Au-dessous de quoi ? »\n\nL’employé a retourné la feuille pour lire lui-même. Puis il l’a remise à l’endroit. Il travaillait ici depuis trente ans et personne n’avait jamais posé la question. On a fait passer un mot à June pour qu’elle demande un plan à la mairie de son côté.\n\nJune a fait descendre son plan au bout de la nappe rouge. La même bande vide portait la mention AU-DESSUS. J’ai superposé les deux feuilles devant une fenêtre. Les murs des laveries coïncidaient parfaitement. Entre eux, il restait assez d’espace pour cacher une salle de bal.\n\n« Qu’est-ce qu’il y a au milieu ? » L’employé a retiré ses lunettes. « Ça dépend dans quel sens on regarde. »\n\nJe lui ai emprunté un crayon. Quoi qu’on trouve, je comptais bien le mettre sur le plan.",
+        "begin": "Superpose les plans",
+        "earned": "Un espace blanc",
+        "close": "Les deux plans laissaient vide tout un espace entre les bâtiments.",
+        "description": "Les cousins comparent les plans de leurs immeubles."
+      },
+      {
+        "heading": "La boîte à biscuits",
+        "text": "Mamie garde ses photos dans une boîte en fer avec une image de biscuits dessus. Depuis des années, je l’ouvre pleine d’espoir. Aujourd’hui, elle en a sorti une photo encore meilleure qu’un biscuit.",
+        "readerText": "Mamie garde ses photos dans une boîte en fer avec une image de biscuits dessus. Depuis des années, je l’ouvre pleine d’espoir. Aujourd’hui, elle en a sorti une photo encore meilleure qu’un biscuit.\n\nPar une porte, on voyait un ciel plein d’étoiles. Par l’autre, les dernières lueurs roses d’un soir d’été. Sur notre nappe rouge, un bébé avec les sourcils de Mamie. Derrière une épaule, par la fenêtre, le clocher devant chez moi. Derrière l’autre, la cheminée tordue près de chez Eli. Ces deux bâtiments auraient dû pointer dans des directions opposées.\n\nDans un coin, j’ai reconnu un carreau. Une fleur bleue avec un pétale en moins.\n\nJe pouvais passer le doigt dans le trou du pétale. Je le savais pour l’avoir fait à chaque lessive pendant que les draps tournaient. Mais sur la photo, le carreau était au mur. Le mien se trouvait presque sous mes pieds.\n\nMamie m’a envoyée à la laverie avec la photo. « Mon premier anniversaire, a-t-elle dit. Le gâteau avait la forme d’une rue qui tourne. »",
+        "begin": "Observe la photo",
+        "earned": "La fleur incomplète",
+        "close": "La fleur au pétale manquant était la même que sur les carreaux de la laverie.",
+        "description": "Une photo de famille montre une nappe rouge entre deux portes."
+      },
+      {
+        "heading": "De toutes nos forces",
+        "text": "Derrière les séchoirs, près du carreau à la fleur cassée, j’ai trouvé une étroite porte en bois encastrée dans le sol en pente. Pas de serrure. Juste une poignée en laiton.",
+        "readerText": "Derrière les séchoirs, près du carreau à la fleur cassée, j’ai trouvé une étroite porte en bois encastrée dans le sol en pente. Pas de serrure. Juste une poignée en laiton.\n\nJ’entendais tourner une machine à laver derrière, un peu en décalage avec celle dans mon dos. Une voix me parvenait par la fente entre la porte et le cadre. J’ai posé la paume à plat sur la porte. Quelque chose a poussé en retour.\n\n« Pousse vers le haut ! ai-je crié à travers le bois.\n\n— C’EST CE QUE JE FAIS ! »\n\nLa porte n’a pas bougé d’un millimètre. J’ai collé l’oreille au bois. Deux coups secs m’ont fait claquer les dents. J’ai répondu par deux coups. Tout près, June s’est mise à rire.\n\nOn essayait de pousser la même porte dans deux directions opposées.\n\nLes deux coups suivants, je les ai sentis en plein milieu de ma main.",
+        "begin": "Frappe deux coups",
+        "earned": "Une seule porte",
+        "close": "June a frappé deux fois. J’ai senti les coups au creux de ma main.",
+        "description": "Eli et June s’agenouillent de part et d’autre de la porte dans la laverie carrelée."
+      },
+      {
+        "heading": "Une histoire de nez",
+        "text": "« Oublie le haut, lui ai-je dit. De ton côté, tu vois la charnière bleue ? — Non, j’ai la poignée en laiton. — Parfait. Tire la poignée vers ton nez. Moi, je pousse la porte pour l’éloigner du mien. »",
+        "readerText": "« Oublie le haut, lui ai-je dit. De ton côté, tu vois la charnière bleue ? — Non, j’ai la poignée en laiton. — Parfait. Tire la poignée vers ton nez. Moi, je pousse la porte pour l’éloigner du mien. »\n\nLa porte a pivoté si facilement qu’on s’est tous les deux retrouvés par terre. Derrière, un palier s’incurvait dans deux directions. Sur les vieux plans, nos laveries se touchaient à la porte de service. Je comprenais enfin tout ce que ces plans laissaient de côté.\n\nUn instant, j’ai cru que quelqu’un avait tordu tout le bâtiment comme une serviette mouillée. Le bruit des machines venait de derrière chacun de nous, alors qu’on se regardait droit dans les yeux à travers l’ouverture.\n\nUn petit fil rouge s’accrochait à un crochet à l’intérieur.\n\nJe connaissais ce fil. À chaque anniversaire, c’était moi qui coupais les bouts qui dépassaient de notre plus belle nappe.",
+        "begin": "Pousse du bon côté",
+        "earned": "Le fil familier",
+        "close": "L’un a tiré, l’autre a poussé. Un passage courbe est apparu.",
+        "description": "La porte pivote et révèle une longue courbe de carreaux."
+      },
+      {
+        "heading": "Le pétale manquant",
+        "text": "June s’est engagée dans le passage du côté de la charnière, et moi du côté de la poignée. À mesure qu’on avançait, la rangée de carreaux s’incurvait. Mes pieds suivaient le sol aussi naturellement que dans notre rue.",
+        "readerText": "June s’est engagée dans le passage du côté de la charnière, et moi du côté de la poignée. À mesure qu’on avançait, la rangée de carreaux s’incurvait. Mes pieds suivaient le sol aussi naturellement que dans notre rue.\n\nLa fleur cassée réapparaissait à chaque tournant, d’abord par terre, puis le long du mur. Il manquait un pétale à chacune. Et si, depuis le début, elles indiquaient le chemin ?\n\nAu milieu de la courbe, June est venue vers moi. Pour la première fois de la journée, je voyais son visage sans avoir à lever la tête.\n\nJ’ai levé un doigt. June a levé la cuillère. Plus besoin de dire de quel côté était le haut.\n\nOn a retrouvé les deux portes de la photo. Entre elles, des crochets, espacés exactement comme les coins de notre nappe.\n\nPar les fenêtres, j’ai vu deux ciels commencer à rosir.",
+        "begin": "Suis les fleurs",
+        "earned": "Face à face",
+        "close": "June et moi, on s’est retrouvés au milieu du tournant, tous les deux à l’endroit.",
+        "description": "Les enfants suivent les carreaux courbes vers un palier commun."
+      },
+      {
+        "heading": "À table !",
+        "text": "Eli et moi avons porté la table au milieu du tournant. Les chaises sont arrivées de mon côté, le repas du sien. Mamie est entrée avec la boîte à biscuits.",
+        "readerText": "Eli et moi avons porté la table au milieu du tournant. Les chaises sont arrivées de mon côté, le repas du sien. Mamie est entrée avec la boîte à biscuits.\n\nNotre oncle le plus âgé a examiné le plafond un bon moment avant d’annoncer qu’il le trouvait tout à fait convenable comme plancher.\n\nOn a posé les deux plans côte à côte. Eli a tracé le contour de la salle du tournant. J’ai dessiné notre table au milieu. Mamie a insisté pour qu’on marque le placard où elle rangeait autrefois les cuillères.\n\n« Et l’étagère pour la boîte à biscuits », ai-je ajouté.\n\nMamie a soulevé le couvercle. Sous les photos, une feuille de papier. Sous le papier, là où je n’avais jamais pensé à regarder, une rangée entière de biscuits. Elle nous en a donné un à chacun. Eli a soulevé le couvercle de la marmite. Les vitres se sont couvertes de buée des deux côtés de la salle.\n\nLa soupe était encore chaude. Mamie en a redemandé.\n\nCette fois, je l’ai bien observée. Avant d’y goûter, Mamie a soufflé.",
+        "begin": "Sers le dîner",
+        "earned": "La promesse tenue",
+        "close": "Les deux moitiés de la famille se sont mises à table sous deux ciels différents.",
+        "description": "Une longue table réunit deux portes donnant sur des ciels différents."
+      }
+    ],
+    "ending": {
+      "heading": "Le plan de Mamie",
+      "text": "Après la vaisselle, Mamie a déroulé son plan. Les noms des voisins à la place des rues, des recettes à la place des distances. Au tournant, un dessin d’enfant : deux mains tendues autour d’un balcon. « Laquelle était la tienne ? » avons-nous demandé en même temps. Mamie a tourné la feuille dans les deux sens. « Autrefois, j’en étais certaine. Passez-moi un crayon. Il y a de la place pour deux de plus. »",
+      "description": "Mamie déplie son propre plan de la ville."
+    },
+    "finales": [
+      {
+        "heading": "En passant par là",
+        "text": "Le sel a fait le grand tour de la table. Quand la salière est enfin arrivée jusqu’à Mamie, chacun avait entendu une version différente du voyage.",
+        "after": "Mamie a écouté les douze versions. Puis elle a pris une pincée de sel et raconté par où passait sa mère. « Par le garde-manger. » Eli et June ont posé leurs cuillères. Il n’y avait de garde-manger sur aucun des deux plans.",
+        "description": "On se passe le sel autour de la table."
+      },
+      {
+        "heading": "Dans quel sens ?",
+        "text": "Ils ont pris une photo depuis chaque porte. Sur les deux, tout le monde était à l’endroit, même si le chapeau de l’oncle avait changé de côté.",
+        "after": "Mamie a rangé les photos dos à dos dans la boîte. L’oncle a écrit sur le couvercle, de sa plus belle écriture : CE CÔTÉ VERS LE HAUT. Pendant qu’il remettait son chapeau, June a retourné la boîte et écrit la même chose dessous.",
+        "description": "Deux photos de famille prises depuis les deux portes."
+      },
+      {
+        "heading": "Les rubans rouges",
+        "text": "Le lendemain, une bande de lin rouge est apparue à chaque fenêtre des deux rues. Plus besoin de plan pour trouver la fête.",
+        "after": "Au tournant, Eli et June ont fait un grand nœud avec les deux dernières bandes. Les bouts du nœud indiquaient le chemin du dîner. L’employé de mairie est arrivé en avance. Pour une fois, il avait ses lunettes sur le nez et ses plans étaient restés chez lui.",
+        "description": "Du tissu rouge flotte aux fenêtres des deux rues."
+      },
+      {
+        "heading": "Réservé pour samedi",
+        "text": "Un voisin a frappé, un gâteau d’anniversaire et une chaise pliante dans les bras. Et voilà notre salle réservée pour la première fois, dès samedi prochain !",
+        "after": "Avant la fin du mois, l’employé a dû imprimer un nouveau plan. La petite salle du milieu y figurait deux fois, une fois de chaque côté. Il a percé un trou dans le dessin de la table pour qu’on puisse voir de l’autre côté.",
+        "description": "Un voisin arrive avec un gâteau et une chaise."
+      },
+      {
+        "heading": "Deux lunes",
+        "text": "Une fois la table débarrassée, les deux ciels étoilés se sont reflétés dans le bois poli. Une cuillère reposait exactement entre deux lunes.",
+        "after": "June a poussé doucement le manche. La cuillère a tourné lentement, attrapé une étoile d’un ciel et un petit bout de nuage de l’autre. Mamie s’est penchée pour regarder. « C’est exactement comme ça que je m’en souviens. »",
+        "description": "Une cuillère scintille entre les reflets de deux lunes."
+      }
+    ]
+  }
+}
