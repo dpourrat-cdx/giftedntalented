@@ -130,7 +130,7 @@ export function selectPlan(release: LoadedRelease, setup: NovaSetup, hints: Hint
 /** Build an unanswered question with an explicit allowlist: no key, verdict or explanation. */
 export function publicQuestion(release: LoadedRelease, slot: number, planned: PlannedSlot) {
   const item = release.items.get(planned.itemId);
-  if (!item || item.revision !== planned.revision) throw new Error("Planned item is not in the pinned release");
+  if (item?.revision !== planned.revision) throw new Error("Planned item is not in the pinned release");
   const locales: Partial<Record<Locale, { prompt: string; stimulus: string | null; choices: Record<ChoiceId, string> }>> = {};
   for (const locale of release.manifest.locales) {
     const text = item.locales[locale];

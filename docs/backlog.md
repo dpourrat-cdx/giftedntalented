@@ -60,7 +60,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US04 catalog provider (file and Storage sources, disabled by default) in [docs/nova-catalog-release.md](nova-catalog-release.md#loading-into-server-memory-us04). Open, owner-gated: private bucket, reader/publisher credentials, upload and read-back on authorized staging, Render memory and cold-load measurement.
 
-- [ ] Nova question backend (epic #165): US05 server selection and `POST /runs` (router not mounted; see [docs/nova-api-v2.md](nova-api-v2.md#implementation-status)). Open: client-side rotation recording once per run UUID (US10); seed key provisioning (owner).
+- [ ] Nova question backend (epic #165): US05 server selection and `POST /runs` (router not mounted; see [docs/nova-api-v2.md](nova-api-v2.md#implementation-status)). Open: verify a delayed duplicate start cannot replace the active plan or record rotation twice for one run UUID (US10/US16); seed key provisioning (owner).
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
