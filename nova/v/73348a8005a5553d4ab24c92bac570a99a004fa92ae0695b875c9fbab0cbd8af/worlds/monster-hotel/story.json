@@ -1,0 +1,297 @@
+{
+  "id": "monster-hotel",
+  "symbol": "key-round",
+  "location": "Floor",
+  "reward": "Room Zero key",
+  "collection": "doors checked",
+  "action": "Ring the lift",
+  "wave": "concertina",
+  "melody": [
+    349,
+    440,
+    523,
+    659,
+    784,
+    523,
+    440,
+    698
+  ],
+  "chapters": [
+    {
+      "heading": "First shift",
+      "text": "Paloma promised no guest would ask twice. Then Room Zero ordered a second pillow.",
+      "readerText": "At seven o'clock Room Zero ordered a pillow. At seven oh one it ordered another. We did not have a Room Zero.\n\nIt was my first night in charge of the desk. Aunt Rosa was upstairs fixing the hot water. I'd promised her that nobody would ever have to ask twice.\n\nThe telephone rang again. I picked it up so fast I pulled the plug out of the wall. When I put it back, the caller had gone. A tiny feather floated out of the mouthpiece.\n\nI put two pillows under one arm, all the keys on the other and went to ask the guests.",
+      "begin": "Answer the bell",
+      "earned": "Two orders",
+      "close": "The hotel had no Room Zero.",
+      "description": "Paloma stands with her aunt at the hotel desk.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "The snoring floor",
+      "text": "The ogre in Room 1 had plenty of pillows. He had a complaint, too.",
+      "readerText": "The ogre in Room 1 slept in a little silk bonnet, with a cucumber slice over each eye. He had so many pillows I had to stand on tiptoe to count them. He lifted one slice to look at me.\n\n“It's the floor,” he said. “It snores.”\n\nHe got down on his knees to demonstrate. Underneath his tremendous snort I heard a smaller one. Then a squeak. Then another snort.\n\nHe gave one more tremendous snort. This time the small one grew so loud it blew the second slice off his face. He caught it, looked at the floor and gave a very hurt sniff.\n\n“You see?” he said. “It can't even keep time.”",
+      "begin": "Visit Room 1",
+      "earned": "A low snore",
+      "close": "Something under the floor snored louder than he did.",
+      "description": "An ogre in bed points down as Paloma listens.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "A moving address",
+      "text": "By the time Paloma reached Room 3, the snore was there instead.",
+      "readerText": "Room 3 belonged to three sisters who took turns being awake. Tonight all three were up. Each was sure there was an ogre under her bed.\n\nI could hear the snore coming from their room now. I looked. Under the first bed was a slipper. Under the second was the other slipper. Under the third was a patch of carpet going gently up and down. It stopped when I put my hand on it.\n\nI telephoned Room 1. The ogre said the floor had finally gone to sleep.\n\nThen the desk phone rang. A very polite voice said, “If it's not too much trouble, something a little softer?” I was now three pillows behind.",
+      "begin": "Follow the sound",
+      "earned": "A moving room",
+      "close": "Room 1 had gone quiet. The telephone rang again.",
+      "description": "Paloma checks the corridor as the guests look out from their rooms.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "The crumbs",
+      "text": "A tray came back covered in crumbs. They led straight to the lift doors.",
+      "readerText": "Aunt Rosa joined me on the landing. Between us sat a tray of toast crumbs. The trail ended at the big brass lift doors.\n\nOn the edge of the tray was a purple thumbprint. I followed a line of buttery little dots up the side of the lift. They went right past the top button. The operator looked offended.\n\n“Not one person has come in here carrying toast,” said the lift operator. “I would have noticed. I am very fond of toast.”\n\nThe lift went up. From the ceiling above our heads came a small but unmistakable snore.",
+      "begin": "Check the tray",
+      "earned": "A crumb trail",
+      "close": "Nobody had stepped into the lift with a tray.",
+      "description": "Crumbs lead from a tray to the brass elevator.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "Every floor has one",
+      "text": "Paloma checked the old hotel model. What was under the lift floor?",
+      "readerText": "In the lobby was a model of the hotel as it used to be. The lift was the size of a jam jar. I slid it up by its chain.\n\nUnder the little lift, something moved with it. I put one eye against the glass and tugged the chain again. A second little door swung open. Inside was a nice thick layer of padded silk.\n\n“What's this bit for?” I asked.\n\n“An old luggage compartment,” said Aunt Rosa. “We used to send bags up separately.”\n\nThere was a brass oval on the tiny door. It looked very much like a zero.",
+      "begin": "Turn the model",
+      "earned": "A brass zero",
+      "close": "A little door opened into a padded compartment.",
+      "description": "Paloma peers into a model with a brass lift.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "Going down",
+      "text": "Aunt Rosa stopped the lift at the service landing. Paloma tapped on the door.",
+      "readerText": "Aunt Rosa called the operator. He parked the lift and locked it safely in place. At the service door I knocked very softly.\n\nA little brass oval swung on a screw. I could hear breathing on the other side. Then a whisper. “Shh. I think they've brought the soft ones.”\n\nA large lavender hand reached out. “Oh, thank goodness,” said the voice, taking the pillows. “Did I wake you?”\n\nOver a mountain of cushions three pairs of little eyes opened. Every pair looked straight at me. Then all three mouths began to wobble.\n\n“Please,” I whispered. “I've only got two ears.”",
+      "begin": "Knock softly",
+      "earned": "Three little pairs",
+      "close": "Behind a sleepy guest, six little eyes blinked.",
+      "description": "The lift opens to reveal the furry family.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "A different complaint",
+      "text": "The babies slept only when rocked. The lift kept stopping. Paloma knew a better bed.",
+      "readerText": "The family had a perfectly good room. What they didn't have was a rocking bed. The lift worked beautifully until someone called it. Then the bell woke everybody up.\n\nI asked the father to show me just how the babies liked to be rocked. He tipped his hand one way and then the other. The little eyes followed him like six clocks.\n\nI remembered the wicker basket from the luggage room. Aunt Rosa remembered an old sled. The operator tied the basket to the curved runners, and I tried it with my elbow.\n\nRock, rock. Not a single ding.\n\nWe wheeled it down to their room.",
+      "begin": "Find the basket",
+      "earned": "A gentle rock",
+      "close": "An old luggage basket fit the curved sled runners.",
+      "description": "Paloma helps prepare a rocking basket for the little guests.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "No vacancies",
+      "text": "The lift went back to carrying bags. Three small guests closed their eyes.",
+      "readerText": "We rocked the basket. One pair of eyes closed, then another. The last baby kept one eye open until I put a pillow under its father's head too.\n\nAunt Rosa hung a little sign on the old door: ROOM ZERO. STRICTLY FOR LUGGAGE.\n\nThe lift went back to carrying bags. The ogre was asleep. So were the sisters. Even the pipes had stopped rattling. The operator slipped off his shoes to walk back to his post and carried them by the laces.\n\nIt was seven thirty. I had been on the job for exactly half an hour. I sat down for just a moment.\n\nWhen I opened my eyes it was morning.",
+      "begin": "Rock the nest",
+      "earned": "Quiet at last",
+      "close": "Room Zero fell silent. So did the entire hotel.",
+      "description": "The lavender family settles in the hotel lobby.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "A soft landing",
+    "text": "When I woke up, I could see the top of the lobby clock. This was odd because the sofa was very low.\n\nEight hotel guests had each slipped a pillow under my head. The ogre had left his bonnet on the very top.\n\nFrom somewhere under the cushions came a familiar noise. For once I knew exactly who was snoring.",
+    "description": "Paloma sleeps on a heap of pillows on the lobby sofa.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "Do Not Disturb",
+      "text": "The smallest baby went to sleep holding a Do Not Disturb sign twice its size. Nobody dared take it away.",
+      "description": "A small furry baby hugs a large door hanger.",
+      "image": "finale-1",
+      "after": "At noon it finally let go. Written on the back in Aunt Rosa's best handwriting was a new rule for the front desk. NEVER ANSWER THE TELEPHONE WHEN YOU CAN ANSWER WITH A PILLOW."
+    },
+    {
+      "heading": "Breakfast in Bed",
+      "text": "Breakfast arrived in the basket. Three small noses appeared, followed by three very sticky smiles.",
+      "description": "The little guests share a pancake breakfast.",
+      "image": "finale-2",
+      "after": "The operator came in to collect the tray. One little hand held out a corner of toast. He bowed as if he had just been handed the keys to the hotel."
+    },
+    {
+      "heading": "The Night Shift",
+      "text": "Paloma and Aunt Rosa shared cocoa under the clock. They put an extra cup out for the lift operator.",
+      "description": "Paloma and her aunt drink cocoa beneath the lobby clock.",
+      "image": "finale-3",
+      "after": "He came down with three pieces of toast tucked into his hat. They dipped the toast in their cocoa. Every time the clock threatened to strike, Aunt Rosa reached up and caught the little hammer."
+    },
+    {
+      "heading": "The Lobby Waltz",
+      "text": "The guests invented a luggage waltz. The lift operator turned out to be an expert on wheels.",
+      "description": "Guests steer luggage trolleys around the polished lobby.",
+      "image": "finale-4",
+      "after": "He spun a suitcase on one wheel, bowed to a hatbox and swept it off its feet. From upstairs came three peals of laughter. This time the father was laughing too."
+    },
+    {
+      "heading": "Grand Hotel Portrait",
+      "text": "Every door in the hotel opened for a photograph. Even the little brass zero had a furry face peeping out.",
+      "description": "Guests appear in the doorways of the whole hotel.",
+      "image": "finale-5",
+      "after": "I put the picture in the hotel book. Underneath I wrote the names of every single guest, right down to the last furry face. Beside my own name Aunt Rosa wrote, “Keeper of the quiet.”"
+    }
+  ],
+  "route": [
+    [
+      25,
+      84
+    ],
+    [
+      72,
+      84
+    ],
+    [
+      72,
+      62
+    ],
+    [
+      25,
+      62
+    ],
+    [
+      25,
+      39
+    ],
+    [
+      72,
+      39
+    ],
+    [
+      72,
+      16
+    ],
+    [
+      25,
+      16
+    ]
+  ],
+  "mapAlt": "A brass elevator connects rooms on different hotel floors.",
+  "fr": {
+    "location": "Étage",
+    "reward": "Clé de la chambre zéro",
+    "collection": "portes vérifiées",
+    "action": "Appelle l’ascenseur",
+    "mapAlt": "Un ascenseur en laiton relie les étages de l’hôtel.",
+    "chapters": [
+      {
+        "heading": "La commande",
+        "text": "À sept heures, la chambre zéro a commandé un oreiller. Une minute plus tard, un deuxième. Nous n’avions pas de chambre zéro.",
+        "readerText": "À sept heures, la chambre zéro a commandé un oreiller. Une minute plus tard, un deuxième. Nous n’avions pas de chambre zéro.\n\nC’était ma première soirée seule à la réception. Tante Rosa réparait le chauffe-eau à l’étage. Je lui avais promis qu’avec moi, personne n’aurait à demander deux fois.\n\nLe téléphone a encore sonné. J’ai décroché si vite que j’ai arraché la fiche du mur. Quand je l’ai remise, la voix avait disparu. Une toute petite plume est sortie du combiné.\n\nDeux oreillers sous un bras, le trousseau de clés dans l’autre main, je suis partie interroger les clients.",
+        "begin": "Décroche",
+        "earned": "Une petite plume",
+        "close": "Deux oreillers commandés. Pourtant, l’hôtel n’avait pas de chambre zéro !",
+        "description": "Paloma se tient avec sa tante à la réception de l’hôtel."
+      },
+      {
+        "heading": "La chambre un",
+        "text": "L’ogre de la chambre un dormait en bonnet de soie, une rondelle de concombre sur chaque œil. Pour compter ses oreillers, j’ai dû me mettre sur la pointe des pieds.",
+        "readerText": "L’ogre de la chambre un dormait en bonnet de soie, une rondelle de concombre sur chaque œil. Pour compter ses oreillers, j’ai dû me mettre sur la pointe des pieds.\n\nIl a soulevé une rondelle. « C’est le plancher. Il ronfle. »\n\nIl s’est mis à genoux pour me montrer. Sous son énorme ronflement, j’en ai entendu un petit. Puis un couinement. Puis un autre ronflement.\n\nL’ogre a recommencé. Cette fois, le petit ronflement a grandi au point de souffler la deuxième rondelle. Il l’a rattrapée en reniflant, très vexé.\n\n« Vous voyez ? Il ne ronfle même pas en rythme ! »",
+        "begin": "Écoute le plancher",
+        "earned": "Un ronflement de trop",
+        "close": "Sous le plancher, quelque chose ronflait encore plus fort que l’ogre.",
+        "description": "Dans son lit, l’ogre montre le sol à Paloma."
+      },
+      {
+        "heading": "La chambre trois",
+        "text": "Les trois sœurs de la chambre trois se relayaient pour rester éveillées. Ce soir, toutes les trois étaient debout. Elles en étaient sûres : il y avait un ogre sous chaque lit !",
+        "readerText": "Les trois sœurs de la chambre trois se relayaient pour rester éveillées. Ce soir, toutes les trois étaient debout. Elles en étaient sûres : il y avait un ogre sous chaque lit !\n\nMaintenant, le ronflement venait de chez elles. J’ai regardé. Premier lit, une pantoufle. Deuxième lit, l’autre pantoufle. Sous le troisième, un bout de tapis montait et descendait doucement. J’ai posé la main dessus. Plus rien.\n\nJ’ai appelé la chambre un. Le plancher s’était enfin endormi, d’après l’ogre.\n\nÀ la réception, le téléphone a sonné. « Sans vouloir vous déranger, vous auriez plus moelleux ? » J’avais trois oreillers de retard.",
+        "begin": "Regarde sous les lits",
+        "earned": "Le tapis respire",
+        "close": "La chambre un était silencieuse. À la réception, le téléphone sonnait encore.",
+        "description": "Paloma inspecte le couloir sous les yeux des clients."
+      },
+      {
+        "heading": "Sur la piste des tartines",
+        "text": "Tante Rosa m’a rejointe sur le palier. Entre nous, un plateau plein de miettes. La piste allait jusqu’aux grandes portes en laiton de l’ascenseur.",
+        "readerText": "Tante Rosa m’a rejointe sur le palier. Entre nous, un plateau plein de miettes. La piste allait jusqu’aux grandes portes en laiton de l’ascenseur.\n\nUne trace de pouce violette marquait le bord du plateau. De petites taches de beurre grimpaient le long de la paroi de l’ascenseur, jusqu’au-dessus du bouton du dernier étage !\n\nLe garçon d’ascenseur a pris un air offensé. « Personne n’est entré ici avec des tartines grillées. Je l’aurais remarqué. J’adore les tartines grillées. »\n\nOn est montés. Au plafond, juste au-dessus de nos têtes, un petit bruit bien connu. Un ronflement.",
+        "begin": "Suis les miettes",
+        "earned": "Un pouce violet",
+        "close": "Personne n’était entré dans l’ascenseur avec un plateau. Alors, d’où venaient les miettes ?",
+        "description": "Une piste de miettes va du plateau à l’ascenseur en laiton."
+      },
+      {
+        "heading": "L’hôtel miniature",
+        "text": "Dans le hall, une maquette montrait l’hôtel d’autrefois. L’ascenseur avait la taille d’un pot de confiture. J’ai tiré la chaîne pour le faire monter.",
+        "readerText": "Dans le hall, une maquette montrait l’hôtel d’autrefois. L’ascenseur avait la taille d’un pot de confiture. J’ai tiré la chaîne pour le faire monter.\n\nQuelque chose montait en même temps, juste en dessous. L’œil contre la vitre, j’ai tiré encore. Une deuxième petite porte s’est ouverte. L’intérieur était capitonné de soie.\n\n« Et ça, c’est pour quoi ?\n\n— Un ancien compartiment à bagages, a dit tante Rosa. Les valises montaient à part. »\n\nSur la petite porte, un ovale en laiton. On aurait vraiment dit un zéro.",
+        "begin": "Observe la maquette",
+        "earned": "Une deuxième porte",
+        "close": "Derrière une petite porte ornée d’un ovale en laiton se cachait un compartiment rembourré. On aurait dit un zéro !",
+        "description": "Paloma regarde l’ascenseur dans la maquette."
+      },
+      {
+        "heading": "Enfin la livraison",
+        "text": "À la demande de tante Rosa, le garçon a mis l’ascenseur à l’arrêt. J’ai frappé tout doucement à la porte de service.",
+        "readerText": "À la demande de tante Rosa, le garçon a mis l’ascenseur à l’arrêt. J’ai frappé tout doucement à la porte de service.\n\nUn ovale de laiton se balançait sur une vis. De l’autre côté, un souffle. Puis un murmure. « Chut ! Je crois qu’on nous apporte les moelleux. »\n\nUne grande main couleur lavande a pris les oreillers. « Ah, merci ! Je vous ai réveillée ? »\n\nPar-dessus une montagne de coussins, trois paires de petits yeux se sont ouvertes. Six yeux fixés sur moi. Trois petites bouches ont tremblé.\n\n« Pitié, ai-je soufflé. Je n’ai que deux oreilles. »",
+        "begin": "Frappe doucement",
+        "earned": "La famille mystère",
+        "close": "Derrière le papa à moitié endormi, six petits yeux ont cligné.",
+        "description": "La porte s’ouvre sur une famille au pelage violet."
+      },
+      {
+        "heading": "Sans le ding",
+        "text": "La famille avait une très bonne chambre. Ce qui lui manquait, c’était un berceau. L’ascenseur berçait les bébés à merveille. Mais à chaque arrêt, ding ! Tout le monde se réveillait.",
+        "readerText": "La famille avait une très bonne chambre. Ce qui lui manquait, c’était un berceau. L’ascenseur berçait les bébés à merveille. Mais à chaque arrêt, ding ! Tout le monde se réveillait.\n\nJ’ai demandé au garçon de rester tout près, juste au cas où. Il avait déjà mis un doigt sur ses lèvres. Pas question de faire sonner la cloche !\n\nJ’ai demandé au papa de me montrer le mouvement préféré des bébés. Il a penché la main d’un côté puis de l’autre. Les petits yeux suivaient comme six balanciers.\n\nJ’ai pensé au panier en osier de la bagagerie. Tante Rosa, à une vieille luge. Le garçon a fixé le panier sur les patins courbes. J’ai poussé du coude.\n\nD’un côté, de l’autre. Pas un seul ding. On a poussé le berceau jusqu’à leur chambre.",
+        "begin": "Prépare le panier",
+        "earned": "Un berceau silencieux",
+        "close": "Le panier à bagages tenait tout juste sur les patins de la vieille luge. Et pas un seul ding !",
+        "description": "Paloma aide à préparer un panier à bascule."
+      },
+      {
+        "heading": "Sept heures et demie",
+        "text": "On a bercé le panier. Une paire d’yeux s’est fermée, puis une autre. Le dernier bébé a gardé un œil ouvert jusqu’à ce que je donne aussi un oreiller à son papa.",
+        "readerText": "On a bercé le panier. Une paire d’yeux s’est fermée, puis une autre. Le dernier bébé a gardé un œil ouvert jusqu’à ce que je donne aussi un oreiller à son papa.\n\nTante Rosa a suspendu une pancarte : CHAMBRE ZÉRO. BAGAGES UNIQUEMENT.\n\nL’ascenseur transportait de nouveau des sacs. L’ogre dormait. Les sœurs aussi. Même les tuyaux se taisaient. Le garçon est retourné à son poste sur la pointe des pieds, ses chaussures suspendues au bout de leurs lacets.\n\nSept heures et demie. Je travaillais depuis exactement trente minutes. Je me suis assise juste une seconde.\n\nQuand j’ai rouvert les yeux, c’était le matin.",
+        "begin": "Berce les petits",
+        "earned": "Tout l’hôtel dort",
+        "close": "La chambre zéro était silencieuse. Tout l’hôtel aussi.",
+        "description": "La famille couleur lavande s’installe au calme dans l’hôtel."
+      }
+    ],
+    "ending": {
+      "heading": "Qui ronfle ?",
+      "text": "Du canapé, je voyais le dessus de l’horloge du hall. Bizarre… Le canapé était pourtant tout bas ! Huit clients avaient glissé chacun un oreiller sous ma tête. Tout en haut, le bonnet de l’ogre. Sous les coussins, un ronflement. Cette fois, je savais qui c’était.",
+      "description": "Paloma dort sur une pile d’oreillers."
+    },
+    "finales": [
+      {
+        "heading": "Ne pas déranger",
+        "text": "Le plus petit bébé s’est endormi avec une pancarte NE PAS DÉRANGER deux fois plus grande que lui. Personne n’a osé la lui prendre.",
+        "after": "À midi, il l’a lâchée. Au dos, de sa plus belle écriture, tante Rosa avait ajouté une règle pour la réception : NE JAMAIS RÉPONDRE AU TÉLÉPHONE QUAND ON PEUT RÉPONDRE AVEC UN OREILLER.",
+        "description": "Le bébé serre une grande pancarte."
+      },
+      {
+        "heading": "Le meilleur des pourboires",
+        "text": "Le petit déjeuner est arrivé dans le panier. Trois petits nez ont surgi, puis trois sourires très collants.",
+        "after": "Le garçon d’ascenseur est venu chercher le plateau. Une petite main lui a tendu un coin de tartine. Il s’est incliné comme si on venait de lui remettre les clés de l’hôtel.",
+        "description": "Trois petits museaux au-dessus du panier."
+      },
+      {
+        "heading": "Sous l’horloge",
+        "text": "Tante Rosa et moi avons pris un chocolat chaud sous l’horloge. On a sorti une tasse de plus pour le garçon d’ascenseur.",
+        "after": "Il est descendu avec trois tartines dans son chapeau. On a trempé nos tartines dans le chocolat. Chaque fois que l’horloge menaçait de sonner, tante Rosa tendait le bras pour attraper le petit marteau.",
+        "description": "Trois tasses attendent sous l’horloge."
+      },
+      {
+        "heading": "La valse des valises",
+        "text": "Les clients ont inventé la valse des bagages. Le garçon d’ascenseur dansait à merveille avec tout ce qui avait des roulettes.",
+        "after": "Il a fait tourner une valise sur une roue, salué une boîte à chapeaux et l’a emportée dans ses bras. À l’étage, trois éclats de rire. Cette fois, le papa riait aussi.",
+        "description": "Une valse avec les bagages de l’hôtel."
+      },
+      {
+        "heading": "La photo de famille",
+        "text": "Pour la photo, toutes les portes de l’hôtel se sont ouvertes. Même derrière le petit zéro de laiton, un museau poilu dépassait.",
+        "after": "J’ai collé la photo dans le livre de l’hôtel. Dessous, j’ai inscrit le nom de chaque client, jusqu’au dernier petit museau. À côté de mon nom, tante Rosa a écrit : « Gardienne du silence ».",
+        "description": "Les clients de l’hôtel posent à leurs portes."
+      }
+    ]
+  }
+}

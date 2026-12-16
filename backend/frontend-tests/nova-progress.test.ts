@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from "vitest";
 import { sample } from "./nova-fixture";
-import { skills } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/core/catalog.js";
-import { startRun, transition, result } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/core/session.js";
-import { saveRun, savedGames, forgetGames, restoreRun } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/core/progress.js";
+import { skills } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/catalog.js";
+import { startRun, transition, result } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/session.js";
+import { saveRun, savedGames, forgetGames, restoreRun, checkpointConflict } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/core/progress.js";
 
 const bank=skills.flatMap(skill=>Array.from({length:8},(_,i)=>({...sample,skill,status:"approved",
   itemId:"nq-"+skill+"-"+i,familyId:skill+i})));
@@ -51,7 +51,12 @@ it("keeps best and latest scores separate by activity and removes completed answ
   expect(list).toHaveLength(2);
   expect(list.find(x=>x.mode==="quick")).toMatchObject({best:8,last:0,pending:null});
   expect(list.find(x=>x.mode==="full")).toMatchObject({best:64,last:64,pending:null});
-  expect(JSON.stringify(localStorage)).not.toMatch(/choiceId|nq-|explanation|c02/);
+  for(const key of Object.keys(localStorage)){
+    const stored=JSON.parse(localStorage.getItem(key)!);
+    // A random version UUID can contain c02; detect actual choice IDs in the payload.
+    expect(JSON.stringify(stored)).not.toMatch(/choiceId|nq-|explanation|"c0[1-4]"|answerId|picks/);
+    expect(stored.pending).toBeNull();
+  }
   localStorage.setItem("other","keep");
   localStorage.setItem("nova-quest:reader:v1:space-mission","finale-2");
   expect(forgetGames()).toBe(true);
@@ -68,6 +73,52 @@ it("keeps completed scores but never resumes a game from another bank",()=>{
   expect(savedGames(next)[0]).toMatchObject({best:8,last:0,pending:null});
 });
 
+it("allows scoped upgrades within the same edition only when authorized for the destination bank",()=>{
+  const scope="sibling:";
+  const original=saveRun(config,answer(quick()),undefined,scope);
+  const next={...config,digest:"updated",canMigrate:(game:typeof original,to:string)=>game.digest===config.digest&&to==="updated"};
+  expect(savedGames(next,scope)[0]?.pending).toEqual(original.pending);
+  expect(savedGames({...next,digest:"other"},scope)).toEqual([]);
+  expect(savedGames({...next,releaseId:"other"},scope)).toEqual([]);
+  expect(savedGames(config,scope)[0].pending).toEqual(original.pending);
+});
+
+it("migrates the guest's exact previous release without writing until resume",()=>{
+  const previous={digest:"old",releaseId:"old-release"};
+  const run=answer(quick());
+  saveRun(previous,{...finish(quick()),releaseId:previous.releaseId});
+  saveRun(previous,{...run,releaseId:previous.releaseId});
+  const unchanged=JSON.stringify(localStorage);
+  const next={...config,canMigrate:g=>g.digest===previous.digest && g.releaseId===previous.releaseId};
+  const [game]=savedGames(next);
+  expect(game).toMatchObject({best:8,last:8,releaseId:config.releaseId,digest:previous.digest});
+  expect(JSON.stringify(localStorage)).toBe(unchanged);
+  const copy=restoreRun(game,bank);
+  expect(copy.answers).toEqual(run.answers);
+  expect(copy.questions).toEqual(run.questions);
+  expect(copy.releaseId).toBe(config.releaseId);
+  const sibling="other:";
+  const key=localStorage.key(0)!;
+  localStorage.setItem(sibling+key,localStorage.getItem(key)!);
+  expect(savedGames(next,sibling)[0].pending).toBeNull();
+  const updated=saveRun(next,copy,game);
+  expect(updated).toMatchObject({...config,best:8,pending:game.pending});
+  expect(saveRun(next,copy,game)).toBeNull();
+  expect(savedGames(previous)[0].pending).toBeNull();
+});
+
+it("distinguishes a replaced run, a reset and unavailable storage",()=>{
+  const previous=saveRun(config,quick());
+  expect(checkpointConflict(previous)).toBeNull();
+  const replacement=saveRun(config,quick());
+  expect(checkpointConflict(previous)).toBe("superseded");
+  expect(checkpointConflict(replacement)).toBeNull();
+  localStorage.clear();
+  expect(checkpointConflict(replacement)).toBe("cleared");
+  vi.spyOn(Storage.prototype,"getItem").mockImplementation(()=>{throw Error("blocked");});
+  expect(checkpointConflict(replacement)).toBeNull();
+});
+
 it("does not let a stale tab restore a finished or cleared game",()=>{
   const run=answer(quick());
   const saved=saveRun(config,run);
@@ -77,6 +128,35 @@ it("does not let a stale tab restore a finished or cleared game",()=>{
   forgetGames();
   expect(saveRun(config,run,newer)).toBeNull();
   expect(savedGames(config)).toEqual([]);
+});
+
+it("hides a damaged checkpoint but preserves the previous valid score and leaves storage intact",()=>{
+  saveRun(config,finish(quick()));
+  const original=saveRun(config,answer(quick()));
+  const key=localStorage.key(0)!;
+  const corruptions: Array<(p:typeof original.pending)=>void> = [
+    p=>{p.order[2]=p.order[0];},
+    p=>{p.order[0]=null;},
+    p=>{p.order[0][0]=[];},
+    p=>{p.order[2][3]=p.order[2][4];},
+    p=>{p.order[1][1]="c05";},
+    p=>{p.picks[0]="c00";},
+    p=>{p.picks[0]=["c01"];},
+    p=>{p.correct=7;},
+  ];
+  for(const breakIt of corruptions){
+    const game=structuredClone(original);
+    breakIt(game.pending);
+    const raw=JSON.stringify(game);
+    localStorage.setItem(key,raw);
+    expect(savedGames(config)[0]).toMatchObject({last:8,best:8,pending:null});
+    expect(localStorage.getItem(key)).toBe(raw);
+    expect(()=>restoreRun(game,bank)).toThrow();
+    localStorage.setItem(key,JSON.stringify({...game,last:null,best:null}));
+    expect(savedGames(config)).toEqual([]);
+  }
+  localStorage.setItem(key,JSON.stringify({...original,pending:false}));
+  expect(saveRun(config,answer(quick()))).toMatchObject({best:8,last:8});
 });
 
 it("handles corrupt or unavailable storage without interrupting gameplay",()=>{

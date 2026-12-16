@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { webcrypto,createHash } from "node:crypto";
-import { parents } from "../../nova/v/2bd215d05ad12e61297611820a00f59b9ae2dd575c74ac8457c6f324ee736b7e/js/views/dialog.js";
+import { parents } from "../../nova/v/73348a8005a5553d4ab24c92bac570a99a004fa92ae0695b875c9fbab0cbd8af/js/views/dialog.js";
 
 const code="example-test-only";
 const hash=createHash("sha256").update("nova-story-only:v1:"+code).digest("hex");
