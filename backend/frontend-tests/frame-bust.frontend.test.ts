@@ -21,7 +21,7 @@ describe("frame-bust.js", () => {
     vi.unstubAllGlobals();
   });
 
-  it("loads before the app bundle in index.html and exposes the test helper", async () => {
+  it("loads before the app bundle in the Classic index.html fixture and exposes the test helper", async () => {
     await loadIndexHtml();
 
     const scriptSources = Array.from(document.querySelectorAll("script[src]"), (script) =>

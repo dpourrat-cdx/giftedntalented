@@ -1,0 +1,8 @@
+body[data-world="desk-drawer-grand-prix"]{--ink:#25194A;--paper:#F5FFED;--accent:#671E91;--rim:#1B633C;--foil:#C5FC3D;--entry:folio-pixel;--pace:steps(10,end);--navy:var(--ink);--edge:0}
+body[data-world="desk-drawer-grand-prix"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-pixel{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.connection,.mode,.level,.answer,.primary,.letter,.trail li,.guide{border-radius:0}
+.story-route{stroke-dasharray:7 3}
+.scene-strip span{border-bottom:6px dashed var(--foil)}
+.chapter-label{font-family:monospace}
+.configure .cover{object-position:45% 54%}

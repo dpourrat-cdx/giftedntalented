@@ -1,0 +1,9 @@
+body[data-world="monster-hotel"]{--ink:#411F3E;--paper:#FFF8DA;--accent:#772952;--rim:#256150;--foil:#F2BB56;--entry:folio-doors;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:8px 8px 33px 33px}
+body[data-world="monster-hotel"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-doors{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
+.connection,.trail li{border-radius:50% 50% 2px 2px}
+.guide{border-radius:42% 42% 10% 10%}
+.narrative h1,.config-body h1{font-family:Georgia,serif}
+.story-route{stroke-dasharray:none}
+.narrative{outline:3px double var(--rim);outline-offset:-8px}
+.configure .cover{object-position:50% 26%}
