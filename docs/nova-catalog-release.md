@@ -89,6 +89,10 @@ loads deduplicated. Revoked or unknown releases are never substituted (`RELEASE_
 `UNSUPPORTED_CHECKPOINT`). With no verified index the registry is `unavailable` and `/ready` must answer
 503; there is no fallback bank. `readyPayload()` exposes only protocol, status, start/resume, world map,
 locales and release IDs with manifest hashes (the `release.digest` in v2 requests is this manifest hash).
+After an unsuccessful boot, one unreferenced timer retries the active release without user traffic.
+The jittered delay starts at 1-2 seconds, doubles after each failure and caps at 30-60 seconds.
+Readiness checks, new starts and active-release resumes cannot bypass this backoff. Recovery
+preserves drain mode. Retire a replaced registry with `stop()` to cancel background retries.
 The reader passes the abort signal through to Storage and cancels the stream as soon as a limit is
 exceeded. A failed partition cancels outstanding reads. Provider errors are replaced by a generic
 message, so object URLs and identifiers are not surfaced. The in-memory maps expose only read methods;
