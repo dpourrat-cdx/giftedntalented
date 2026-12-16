@@ -1,0 +1,110 @@
+# Nova Quest guest API contract (`/api/v2/nova`)
+
+Story [#167](https://github.com/dpourrat-cdx/giftedntalented/issues/167) (US02), epic
+[#165](https://github.com/dpourrat-cdx/giftedntalented/issues/165). **Contract only.** No route,
+service, configuration or deployment exists yet; US04-US09 implement it, disabled by default.
+
+- Source of truth: [`backend/src/validators/nova.validators.ts`](../backend/src/validators/nova.validators.ts) (strict Zod).
+- Generated OpenAPI: [`docs/api/nova-v2.openapi.json`](api/nova-v2.openapi.json). Regenerate with
+  `npx --prefix backend tsx backend/scripts/write-nova-openapi.ts`; a test fails if it drifts.
+- Synthetic examples: [`backend/src/validators/fixtures/nova-contract.json`](../backend/src/validators/fixtures/nova-contract.json)
+  (valid and invalid cases for every operation; the receipt is an unsigned placeholder).
+
+## Conventions
+
+Protocol `nova-guest-2`. JSON over HTTPS, POST bodies for game state; no cookies, query tokens or
+credentials; request body limit 128 KiB. Slots are zero-based (UI numbers are 1-based). Each item is
+referenced by `itemId` + `revision`; choices by the stable IDs `c01`-`c04`, never a label, index or
+letter. Every setup and receipt pins a release `{releaseId, digest}`. World map `worlds-2026-12`
+(equal to `shelves.js`, tested).
+
+| Operation | Purpose |
+| --- | --- |
+| `GET /ready` | Safe capabilities: status `ready`/`drain`, start/resume availability, enabled locales, active and resume-only releases. 503 `NOT_READY` otherwise. |
+| `POST /runs` | Start Quick (8, one per skill, no world, untimed) or Full (64, eight blocks of eight, world of the same grade, timed or not). Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
+| `POST /answers` | One choice for the receipt's current slot. Returns that slot's feedback, new receipt, cursor = slot + 1 and either the next question or, on completion, terminal totals. |
+| `POST /resume` | Rebuild order, accepted review rows, current question or terminal state from a receipt. Does not advance. |
+| `POST /timeout` | Timed Full only, with at least one unanswered slot. Returns terminal receipt, totals and unanswered rows with solutions for review and print. |
+| `POST /resume-legacy` | Temporary import of a v33 or v32 pending game from IDs and picks; server recomputes verdicts. |
+
+Story Only (`reader`) is not a practice mode and is rejected. Story locks are local practice rules,
+not API authorization.
+
+## Inputs that are never accepted
+
+Strict objects reject any unknown field. In particular: `name`, `playerId`, profile IDs, email,
+`score`, `total(s)`, `correct`, `answerId`, `solutionId`, `elapsed`, mid-run grade/world changes,
+raw profile or storage dumps. Family hints (≤ 336 unique per mode, oldest first) only affect
+freshness; they cannot select a grade, item, revision or key. The run UUID is per run, never a
+persistent profile identifier.
+
+## Exposure by phase
+
+| Phase | Question text | Selected verdict | Solution and explanation |
+| --- | --- | --- | --- |
+| Unanswered (`question`, `next`) | current slot only, all enabled locales | no | no |
+| Accepted (`accepted`, `review[]`) | that slot | yes, server `correct` | that slot only, all enabled locales |
+| Timed out (`unanswered[]`) | each remaining slot | n/a, `answered: false` | yes, for review/print |
+| Completed | none new | yes, plus terminal `totals` | already accepted rows only |
+
+`correct` must equal `choiceId === solutionId`. Totals are derived by the server from the pinned order
+and accepted choices; skill rows must add up. The client checks equality with its own aggregation and
+blocks finalization on mismatch instead of inventing a wrong answer.
+
+## Receipt and retry rules
+
+The receipt is a compact JWS (≤ 8 KiB) holding run UUID, protocol, pinned release, setup, item
+references and choice orders, accepted **chosen** IDs, cursor and terminal status. No verdicts, keys,
+explanations, names, scores or timer. It is readable, not encrypted. It prevents undetected editing,
+not replay of an older valid receipt, and is not authentication or cross-device first-answer
+enforcement. Same receipt + same choice = same feedback, order and next state, including after a lost
+response or server restart; request IDs only correlate retries. Keys rotate by signing new runs with
+the current key and verifying retained ones (US07).
+
+UI pending state (`submitting`, `timing-out`) is local; the accepted cursor lives in the receipt. After
+feedback for slot 7, eight answers have been accepted (`cursor = 8`).
+
+## Errors and recovery
+
+Body: `{ "error": { "code", "traceId", "retryable" } }`. No message, stack, request echo or verification
+detail; the client localizes. The router's diagnostic hook receives only the code and server-generated
+trace ID. In disabled mode it returns 503 before parsing the body or verifying a receipt.
+
+| Code | HTTP | Client behaviour |
+| --- | --- | --- |
+| `INVALID_REQUEST`, `INVALID_CHOICE` | 400, 422 | Keep checkpoint, no score change, localized recovery; do not loop. |
+| `PAYLOAD_TOO_LARGE`, `UNSUPPORTED_MEDIA_TYPE` | 413, 415 | Same as above. |
+| `ORIGIN_NOT_ALLOWED`, `INVALID_RECEIPT` | 403 | Stop sending; show help; keep local records. |
+| `STALE_RELEASE` | 409 | Start only: refresh public metadata once. Never auto-start a different run. |
+| `SLOT_MISMATCH`, `RUN_TERMINAL` | 409 | Rehydrate the latest local receipt once via `/resume`. |
+| `RELEASE_REVOKED`, `UNSUPPORTED_CHECKPOINT` | 410 | This run cannot continue; keep prior results and books; offer explicit restart. Never regrade or delete. |
+| `RATE_LIMITED` | 429 | Honour `Retry-After`, pause timer, no burst retry. |
+| `NOT_READY`, `INTERNAL`, network failure, invalid body | 503, 500 | Keep pending action; one bounded retry of the identical request; then Retry or Leave. Never grade from a malformed body. |
+
+A stale, revoked or unknown release never silently changes the question: new runs start only on an
+`active` release; `resume-only` releases resume existing receipts; anything else is 409/410 as above.
+
+## Privacy decision table
+
+| Sent for grading | Kept only in the browser | Never sent |
+| --- | --- | --- |
+| Setup, pinned release, bounded family hints, per-run UUID and request IDs, receipt (contains prior picks), selected choice; historical order and picks for legacy import | Players, preferences, timer, pending run, books, last/best, history, reports | Name, email, profile ID, birthday, avatar, parent code, client totals, tracking IDs, Supabase credentials |
+
+The server derives totals in memory and must not persist a Nova profile, receipt, choice sequence or
+score, nor log bodies, tokens, selections, IPs or headers (US18).
+
+## Legacy migration decision table
+
+| Source | Accepted when | Result |
+| --- | --- | --- |
+| v33 `practice-2026-12-v2` (`cdf034db…`) guest or sibling pending | Explicit Resume; order length matches mode; unique items; each row a permutation of `c01`-`c04`; picks equal the accepted prefix and are offered choices; state/slot/clock rules of the v33 decoder | Normal resume shape with server-recomputed verdicts; client checkpoints only after its tally matches |
+| v32 `family-2026-12` (`fb04676f…`) | Original guest only (client enforces scope); same shape rules; server maps only verified unchanged items | Same as above, or `UNSUPPORTED_CHECKPOINT` |
+| Anything else, claimed correctness, whole profiles | Never | 400 or 410; local data preserved |
+
+## Locale map (coordination with Spanish)
+
+Responses key localized text by locale code (`en`, `fr`, `es`) under `locales`/`explanations`, with
+choices keyed by stable ID. `/ready` declares which locales the active release enables; Spanish stays
+off until the release carries complete Spanish questions and feedback. The unpublished
+`claude/nova-i18n-table` and `claude/nova-spanish-ui` branches were not modified; US12 reconciles them
+with this shape.
