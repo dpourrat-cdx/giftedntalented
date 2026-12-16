@@ -153,3 +153,18 @@ receipt plus the same choice reproduces the same feedback and next state, includ
 newer receipt rejects an older slot (409). An older valid receipt can still fork: this is stateless
 practice, not attempt locking, and no server history is written. Receipts are never logged or put in
 URLs by these routes. Key material must come from authorized secret management (owner action).
+
+**US08 ([#173](https://github.com/dpourrat-cdx/giftedntalented/issues/173)): `POST /resume` and `POST /timeout`.**
+[`services/nova/resume.ts`](../backend/src/services/nova/resume.ts) rebuilds a verified receipt into
+accepted review rows (presented question plus feedback), the current question or terminal state, and
+totals for terminal runs. Resume never advances and returns the same receipt, unless it was signed by a
+retained non-active key, in which case it is re-signed with the active key. Timeout is allowed only for
+an active, timed Full run (always with an unanswered slot); it signs a `timed-out` terminal receipt and
+returns unanswered rows with solutions and explanations, plus totals that count every unanswered
+question. Repeating the timeout with the pre-timeout receipt (lost response) or with the timed-out
+receipt returns the same review; resume of a timed-out receipt rebuilds both the accepted and
+unanswered rows. Answers on completed or timed-out receipts fail with 409 `RUN_TERMINAL`; timeout on
+Quick or untimed runs is 400 `INVALID_REQUEST`. The 32-minute clock remains a client practice rule; the
+server accepts no elapsed time or score. The original 75-run sample reached 68,069 bytes. A later
+local HTTP matrix measured up to 76,961 bytes for bilingual review responses. Neither sample is a
+worst-case guarantee; repeat the 256 KiB test for each candidate locale set.

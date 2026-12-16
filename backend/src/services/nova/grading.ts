@@ -9,7 +9,7 @@ import type { LoadedRelease } from "./catalog-provider.js";
 import { type ChoiceId, type PlannedSlot, type RunState, publicQuestion } from "./selection.js";
 import { NOVA_SKILLS } from "../../validators/nova.validators.js";
 
-export type GradeCode = "SLOT_MISMATCH" | "RUN_TERMINAL" | "INVALID_CHOICE" | "STATE_MISMATCH";
+export type GradeCode = "SLOT_MISMATCH" | "RUN_TERMINAL" | "INVALID_CHOICE" | "STATE_MISMATCH" | "NOT_TIMED";
 export class GradeError extends Error {
   constructor(readonly code: GradeCode) {
     super(code);
