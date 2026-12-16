@@ -54,6 +54,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US02 guest contract in [docs/nova-api-v2.md](nova-api-v2.md) and `backend/src/validators/nova.validators.ts`. Open: agree the locale map with the Spanish workstream before shared client files change. Keep the isolated router disabled until activation gates pass.
 
+- [ ] Nova question backend (epic #165): US03 private catalog export and validation in [docs/nova-catalog-release.md](nova-catalog-release.md). Open: store the private export in approved storage (US04) and route any future content change through QA, not automatic repair.
+
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
 - [ ] Add root-level ignore rules or cleanup guidance for generated local artifacts such as root `node_modules/`, `backend/coverage/`, `test-results/`, and agent worktrees.
