@@ -21,7 +21,7 @@ Use the durable docs for system details and settled decisions:
 
 ## Priority 1: Security Hardening
 
-- [ ] After the proxy-addr and websocket-driver patches, recheck `npm audit --omit=dev` on Node 22. Triage the remaining high findings first, especially the Express request parser and Zod. Test any Firebase major change separately; do not force an audit fix.
+- [ ] Node 22 production audit after the proxy-addr and websocket-driver patches: 0 critical, 8 high, 11 moderate, 1 low (2026-12-16). Triage high findings first, especially the Express request parser and Zod. Test any Firebase major change separately; do not force an audit fix.
 - [ ] Stop returning raw upstream/internal error details in production API responses; keep public error codes stable and log Supabase/provider details server-side with request IDs.
 - [ ] If a header-capable host or proxy is chosen later, add real CSP reporting and frame-ancestor protection there.
 
@@ -49,6 +49,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [ ] Record content authorization for the exact expanded catalog separately from independent English and French editorial reviews. Mechanical checks do not establish age suitability or unique reasoning.
 - [ ] Verify French and English read-aloud with installed local voices, touch behavior and returning profiles on physical phones and tablets. Test blocked storage without clearing family data.
 - [ ] Retain a compatible recovery route. v32 cannot see unfinished V2 games and can overwrite a matching slot. See [Nova release](nova-release.md).
+
+- [ ] Nova question backend (epic #165): US01 [baseline and follow-up](nova-question-backend-baseline.md). Open: confirm the deployed Render revision, auto-deploy, rollback controls, service limits and cost with the owner. Recheck a real next-day return on the approved candidate.
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
