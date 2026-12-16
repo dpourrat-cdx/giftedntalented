@@ -1,8 +1,8 @@
 # Nova Quest guest API contract (`/api/v2/nova`)
 
 Story [#167](https://github.com/dpourrat-cdx/giftedntalented/issues/167) (US02), epic
-[#165](https://github.com/dpourrat-cdx/giftedntalented/issues/165). **Contract only.** No route,
-service, configuration or deployment exists yet; US04-US09 implement it, disabled by default.
+[#165](https://github.com/dpourrat-cdx/giftedntalented/issues/165). **Local implementation.** US04-US09
+provide an isolated router and services. The router is not mounted in production; v2 defaults to disabled.
 
 - Source of truth: [`backend/src/validators/nova.validators.ts`](../backend/src/validators/nova.validators.ts) (strict Zod).
 - Generated OpenAPI: [`docs/api/nova-v2.openapi.json`](api/nova-v2.openapi.json). Regenerate with
@@ -108,3 +108,20 @@ choices keyed by stable ID. `/ready` declares which locales the active release e
 off until the release carries complete Spanish questions and feedback. The unpublished
 `claude/nova-i18n-table` and `claude/nova-spanish-ui` branches were not modified; US12 reconciles them
 with this shape.
+
+## Implementation status
+
+**US05 ([#170](https://github.com/dpourrat-cdx/giftedntalented/issues/170)): selection and `POST /runs`.**
+[`services/nova/selection.ts`](../backend/src/services/nova/selection.ts) and
+[`routes/nova.routes.ts`](../backend/src/routes/nova.routes.ts) (`GET /ready`, `POST /runs`). The
+router is built by `createNovaRouter` and is **not mounted** in `app.ts` until receipts are signed
+(US07) and the owner enables v2. Selection keeps the shipped `session.js` rules: the eight skills in
+catalog order, unseen families first, then oldest in the requested mode, then the other mode, unique
+family and item, independent choice shuffles. Hints are filtered to this grade and difficulty and
+bounded to 336. Randomness is HMAC-SHA256 over a canonical seed (run UUID, setup, hints, manifest hash)
+with a server-only seed key separate from the signing key, and rejection sampling for unbiased draws,
+so a duplicate start returns the identical plan and family list (the client records rotation once per
+run UUID). A short cell fails with `INTERNAL`, never by repeating or changing level. Each response is
+checked against the US02 schema before it is sent. Verified across all 15 published partitions: legal
+Quick and Full plans, and 42 Quick runs use all 336 items of each partition; 5 Full runs use 320 and
+two Quick runs then use the remaining 16.
