@@ -168,3 +168,25 @@ Quick or untimed runs is 400 `INVALID_REQUEST`. The 32-minute clock remains a cl
 server accepts no elapsed time or score. The original 75-run sample reached 68,069 bytes. A later
 local HTTP matrix measured up to 76,961 bytes for bilingual review responses. Neither sample is a
 worst-case guarantee; repeat the 256 KiB test for each candidate locale set.
+
+**US09 ([#174](https://github.com/dpourrat-cdx/giftedntalented/issues/174)): `POST /resume-legacy`.**
+[`services/nova/legacy.ts`](../backend/src/services/nova/legacy.ts) imports an unfinished v33 or v32 game
+from the allowlisted edition, setup, original item/choice order and picked prefix only. The active
+release must serve that edition: v33 through its `sourceDigest`, v32 through the manifest's `legacy`
+list of items verified unchanged by `compareHistorical` (the exporter now embeds it with
+`--historical` and `--historical-digest`). Before grading, every row must be a known item in the right
+grade, difficulty and skill position, with unique families and a four-ID permutation, and every pick an
+offered choice. Verdicts are recomputed from the release key and the standard resume shape and a new
+signed receipt are returned; a save at its final feedback imports as `completed`. Items outside the
+verified set or an unsupported edition → 410 `UNSUPPORTED_CHECKPOINT`; structurally wrong saves → 400
+`INVALID_REQUEST`; v2 disabled or draining → 503. Completed scores are never imported and nothing is
+written. The original-guest-only rule for v32 stays a client rule (no profile identity is sent).
+For timed Full saves, preserve the browser's positive remaining milliseconds (up to 1,920,000), including
+fractions from `performance.now()`. The bridge validates this field but never signs or scores it.
+Untimed saves send `null`. The local checkpoint remains authoritative for the clock.
+Retirement policy: keep the bridge until the owner decides, from anonymous counts, that no supported
+v33/v32 pending games remain; removing an edition from the manifest makes it 410.
+
+Private re-export with the v32 list (local, 2026-12-16): manifest hash
+`1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40`, 5,040 items, two identical builds,
+0 parity differences, 960/960 v32 items unchanged.
