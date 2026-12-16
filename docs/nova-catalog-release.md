@@ -62,3 +62,49 @@ from master `f0cae41`; v32 bank read from the published `e323286` tree):
 
 The private export and diagnostics stay outside Git, CI artifacts and Pages. The public test suite
 repeats the export against the already-published v33 partitions and reports counts only.
+
+## Loading into server memory (US04)
+
+Story [#169](https://github.com/dpourrat-cdx/giftedntalented/issues/169). Code:
+[`config.ts`](../backend/src/services/nova/config.ts) and
+[`catalog-provider.ts`](../backend/src/services/nova/catalog-provider.ts). Not mounted on any route
+and not deployed; v1 boot and `config/env.ts` are unchanged.
+
+**Configuration** (proposed names, read only by Nova code; all optional while disabled):
+
+| Variable | Meaning |
+| --- | --- |
+| `NOVA_API_MODE` | `disabled` (default), `ready`, `drain` |
+| `NOVA_RELEASES` | `<releaseId>@<manifestHash>:active` plus optional `:resume-only` / `:revoked` entries; exactly one active |
+| `NOVA_CATALOG_SOURCE` | `storage` (default) or `file`; `file` is refused when `NODE_ENV=production` |
+| `NOVA_BUCKET` | private bucket name, default `nova-question-releases` |
+| `NOVA_CATALOG_DIR` | local private directory for the `file` source |
+
+**Behaviour.** The active release loads at startup with bounded concurrency (4), per-object timeouts
+(15 s) and size limits (64 KiB manifest, 1 MB partition). The manifest must hash to the configured
+value; every partition is re-verified (`verifyExport`) before the immutable index is installed. Indexes
+are cached by manifest hash: a 64-answer game causes **zero** further downloads (tested), and a hot index
+keeps serving through a Storage outage. Resume-only releases load once on first use, with concurrent
+loads deduplicated. Revoked or unknown releases are never substituted (`RELEASE_REVOKED`,
+`UNSUPPORTED_CHECKPOINT`). With no verified index the registry is `unavailable` and `/ready` must answer
+503; there is no fallback bank. `readyPayload()` exposes only protocol, status, start/resume, world map,
+locales and release IDs with manifest hashes (the `release.digest` in v2 requests is this manifest hash).
+The reader passes the abort signal through to Storage and cancels the stream as soon as a limit is
+exceeded. A failed partition cancels outstanding reads. Provider errors are replaced by a generic
+message, so object URLs and identifiers are not surfaced. The in-memory maps expose only read methods;
+published items, translations, cell arrays and manifest values are frozen.
+
+**Measured locally** (file source on this Mac, Node 24, real private export, 3 runs): 16 object reads
+per boot, load 39-48 ms, retained heap roughly 13-18 MB per release (GC-noisy). This is not a Storage
+or Render measurement; repeat on authorized staging in US22.
+
+**Private upload and read-back procedure (pending owner authorization; nothing was provisioned):**
+
+1. Confirm the Supabase project, plan, Storage availability, quotas and cost with the owner.
+2. Create a private bucket with no public access and no browser read/list/write policies. Use a
+   publisher credential distinct from the Render reader; if only the service-role key exists, document
+   its wider reach and get approval before activation.
+3. Run `backend/scripts/nova-export-catalog.ts` into a private directory. Upload partitions first,
+   `manifest.json` last, under `<releaseId>/<manifestHash>/`. Never overwrite an existing path.
+4. Read back with the reader credential using `loadRelease` and the pinned manifest hash; record only
+   counts, hashes and timing. Then set `NOVA_RELEASES` and `NOVA_API_MODE` on the service (owner action).
