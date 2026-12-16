@@ -1,0 +1,25 @@
+# GitHub Pages is served at /giftedntalented/. Only the guest app is a site.
+exclude:
+  - backend
+  - docs
+  - scripts
+  - supabase
+  - assets
+  - node_modules
+  - render-static
+  - README.md
+  - CONTRIBUTING.md
+  - render.yaml
+  - sonar-project.properties
+  - app.js
+  - content.js
+  - frame-bust.js
+  - gamification.css
+  - gamification.js
+  - privacy.html
+  - question-bank.js
+  - scoreboard.css
+  - scoreboard.js
+  - shared-random.js
+  - styles.css
+  - favicon.svg

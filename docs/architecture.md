@@ -1,6 +1,16 @@
 # Architecture And Release Flow
 
-## Current Architecture
+## Nova Quest frontend
+
+The root and `nova/index.html` entry points share `nova/data/catalog.json`, one versioned asset directory and 15 bilingual banks. The entry module pins the release and partition map. At the start of an activity the browser rechecks the catalog, verifies the map digest, fetches the selected grade and difficulty and checks the exact bytes and contents before play. Unknown versions, stale pages and mismatched partitions must not start a round.
+
+The first player retains the older guest keys. Up to five additional players have separate local namespaces for scores, current games, rotation, reports and earned books. No player is an authenticated account. Only the exact compatible v32 guest edition can migrate its pending games to this release. The resume path validates question IDs, choices and skills and recomputes scores, never trusting saved answer totals. Completed scores survive bank changes. Switching between Pages and Render does not transfer saves. Nova Quest requires neither a Classic score API call nor a database migration.
+
+- GitHub Pages serves the project at `/giftedntalented/`. The Jekyll exclusions in `_config.yml` keep Classic code, backend, tests, scripts and docs out of the site. They do not make repository files private.
+- Render runs `node scripts/render-static-build.mjs`. Only after verifying the full inventory does it copy `index.html`, `404.html` and `nova/` to `render-static/`, rewriting the recovery links for `/`. See the [build integrity instructions](../README.md#frontend).
+- The frontend test runs the Render build in a temporary directory, checks the recovery paths and ensures a changed inventory leaves the last good output intact. After deployment, check a missing URL, both entry points and a returning game on each origin. Use the [Nova Quest recovery procedure](nova-release.md#recovery). Do not replace an active V2 site with v32 without accounting for existing saves.
+
+## Classic infrastructure
 
 - **Frontend:** static assets served from GitHub Pages
   - Live: `https://dpourrat-cdx.github.io/giftedntalented/`
@@ -22,7 +32,7 @@
 4. Get a review (other agent or human owner) and wait for CI to go green.
 5. Merge via the GitHub PR interface. Direct pushes to `master` are blocked.
 6. Render auto-deploys the backend. GitHub Pages picks up frontend asset changes.
-7. Run `npm run smoke:live` from `backend/` to verify the live backend is healthy.
+7. For a frontend release, check the two static hosts as above. The separate Classic live smoke suite makes writes; only run it for an authorized backend check.
 8. Delete the feature branch after merge.
 
 For temporary branch-based frontend validation on phone or tablet, use the Render preview workflow in [render-preview.md](./render-preview.md). That preview should return to `master` after testing.

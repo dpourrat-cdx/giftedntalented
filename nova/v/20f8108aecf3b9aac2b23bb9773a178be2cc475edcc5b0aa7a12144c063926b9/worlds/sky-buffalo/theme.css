@@ -1,0 +1,8 @@
+body[data-world="sky-buffalo"]{--ink:#102F52;--paper:#FFFAEB;--accent:#22508E;--rim:#9A391C;--foil:#FFD22C;--entry:folio-brush;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:46px 7px}
+body[data-world="sky-buffalo"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-brush{from{clip-path:polygon(-30% 0,0 0,-22% 100%,-52% 100%)}to{clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}}
+.connection{border-radius:50% 2px;transform:skewX(-16deg)}
+.narrative h1{font-family:Georgia,serif;font-style:italic}
+.story-route{stroke-dasharray:8 5}
+.scene-strip span{border-left:7px solid var(--foil)}
+.configure .cover{object-position:37% 45%}

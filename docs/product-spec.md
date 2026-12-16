@@ -1,8 +1,10 @@
-# Captain Nova Current Product Spec
+# Captain Nova: Classic Product Spec
+
+This historical reference describes Classic, not the [Nova Quest guest game](../README.md).
 
 ## Overview
 
-This document captures the current shipped behavior of the Captain Nova rocket mission app as it exists after the March 26, 2026 backend-owned score attempts rollout.
+This document captures the historical behavior of the Captain Nova rocket mission app as it exists after the March 26, 2026 backend-owned score attempts rollout.
 
 The product is a static, story-driven gifted practice site for children. It combines an 8-mission question flow, rocket-building rewards, per-child score tracking, and a parent-only control area.
 

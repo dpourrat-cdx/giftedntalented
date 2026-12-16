@@ -1,0 +1,10 @@
+body[data-world="two-skies"]{--ink:#172E51;--paper:#FFF9EA;--accent:#9E2B23;--rim:#2F5271;--foil:#F88E76;--entry:folio-turn;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:40px 3px}
+body[data-world="two-skies"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-turn{from{transform:rotate(-11deg) scale(1.24)}to{transform:none}}
+.connection{border-radius:12px 0 0 0}
+.connection:nth-child(even){transform:rotate(180deg)}
+.guide{border-radius:50% 0}
+.story-route{stroke-dasharray:8 3 2 3}
+.narrative h1{font-family:Georgia,serif}
+.trail li{border-radius:3px 50%}
+.configure .cover{object-position:59% 22%}

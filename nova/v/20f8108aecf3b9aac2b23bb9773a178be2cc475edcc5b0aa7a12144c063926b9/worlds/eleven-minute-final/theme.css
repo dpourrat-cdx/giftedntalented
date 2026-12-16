@@ -1,0 +1,8 @@
+body[data-world="eleven-minute-final"]{--ink:#103C2C;--paper:#FFF8DF;--accent:#A32A17;--rim:#155537;--foil:#FEC651;--entry:folio-print;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:24px 4px}
+body[data-world="eleven-minute-final"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-print{from{transform:skewX(-9deg) translateX(-12%);opacity:.28}to{transform:none;opacity:1}}
+.connection{border-radius:1px;transform:skewX(-22deg)}
+.narrative h1{font-style:italic}
+.trail li,.primary{border-radius:12px 2px}
+.scene-strip span{background:var(--rim);border-top:5px double white}
+.configure .cover{object-position:60% 18%}

@@ -31,7 +31,8 @@ async function ensureSharedRandomIndex() {
 }
 
 export async function loadIndexHtml() {
-  const htmlPath = path.resolve(repoRoot, "index.html");
+  // Classic is now a regression fixture. The public entry is exercised by nova-public.
+  const htmlPath = path.resolve(repoRoot, "backend/frontend-tests/fixtures/classic/index.html");
   const html = await readFile(htmlPath, "utf8");
   const parsed = new DOMParser().parseFromString(html, "text/html");
   document.head.replaceChildren(...Array.from(parsed.head.childNodes, (node) => document.importNode(node, true)));

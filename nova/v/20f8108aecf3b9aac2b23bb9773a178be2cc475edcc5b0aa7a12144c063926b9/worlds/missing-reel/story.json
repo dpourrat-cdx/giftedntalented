@@ -1,0 +1,297 @@
+{
+  "id": "missing-reel",
+  "symbol": "clapperboard",
+  "location": "Take",
+  "reward": "Double-act flipbook",
+  "collection": "shots joined",
+  "action": "Roll the film",
+  "wave": "concertina",
+  "melody": [
+    262,
+    311,
+    392,
+    523,
+    466,
+    392,
+    370,
+    392
+  ],
+  "chapters": [
+    {
+      "heading": "House lights",
+      "text": "A shadow escaped from Frankie's movie premiere. Under its arm was the last reel of the film.",
+      "readerText": "At the premiere of my first picture, the audience laughed in all the right places. Then, just before the ending, the ending got up and left.\n\nIt folded itself into a shape about my size, tucked the last reel under its arm and sprinted across the screen. I leaped out of my seat, tripped over the conductor's hat and landed on a round film can. As I rolled down the aisle, the pianist played a gallop. The audience roared.\n\nThat was the nicest review I got all evening.\n\nAt the foot of the screen I expected to hit the orchestra. Instead the end of a scarlet thread brushed my cheek. A little tear opened in the white cloth. Through it I could smell hot sugar and the particular kind of dust that gets into your socks on a film set. I pulled the thread and stepped through.",
+      "begin": "Follow the shadow",
+      "earned": "Out of the picture",
+      "close": "A little tear opened in the cinema screen.",
+      "description": "Frankie runs along the aisle after the runaway shadow.",
+      "image": "chapter-1"
+    },
+    {
+      "heading": "Through the screen",
+      "text": "Beyond the screen lay a familiar street. The shadow walked through a painted door. Frankie bounced off.",
+      "readerText": "On the other side of the tear was the street where we'd spent three weeks making a comedy about a cake. I saw the shadow slip through the bakery door. I knew every inch of that street. I knew, for example, that the bakery door was paint on a piece of wood. That didn't stop me running nose first into it.\n\nA puff of flour settled on my shoes. From inside the bakery came the sound of somebody whistling the tune the pianist was still playing on the other side of the screen. I tried the handle again. My fingers slid right across a perfectly convincing painted keyhole.\n\nA little scarlet thread stuck out near the handle. I moved to the chalk mark where the camera usually stood. From here the thread looked like a key. I turned it. The door swung inward.\n\nI made a note never to argue with a camera again.",
+      "begin": "Face the camera",
+      "earned": "An open door",
+      "close": "From the camera's side the painted handle turned.",
+      "description": "Frankie finds a doorknob with a thread of red on the movie set.",
+      "image": "chapter-2"
+    },
+    {
+      "heading": "A choice of hats",
+      "text": "Behind the door a dozen Frankies hurried past. Only one wore the wrong hat.",
+      "readerText": "The wardrobe room was all mirrors and trousers, mostly mine. Eleven girls in checked trousers took their hats off when I did. A twelfth kept a flat cap firmly in place.\n\nIn the mirror behind me the door closed by itself. In the mirror beside it a row of empty coat hooks danced a little jig. I waved. Eleven hands waved back. The figure in the flat cap took out a pencil and wrote something down.\n\n“Sid! What are you doing here?”\n\n“Trying to get paid,” he said. He showed me a notebook. The studio owed him one pair of trousers, eleven slices of cake and a morning off. It seemed a rather exact account.\n\nHe pointed through the window. My shadow was halfway up the street. Straight up.",
+      "begin": "Check the mirrors",
+      "earned": "An old friend",
+      "close": "It was Sid, still in costume. He had seen the shadow too.",
+      "description": "Frankie discovers Sid among the wardrobe mirrors.",
+      "image": "chapter-3"
+    },
+    {
+      "heading": "The long fall",
+      "text": "The street tipped over. Frankie landed on the same awning three times in a row.",
+      "readerText": "The pavement rolled up like a carpet. I slid down it onto a striped awning, bounced, slid down it onto a striped awning, bounced, slid down it onto a striped awning…\n\nI had time on the way down to notice that somebody had spelled BAKERY wrong on the awning. On the way up I noticed the very same spelling mistake on the very same stripe. I began to suspect I might be here for the rest of my career.\n\nOn the third bounce Sid caught a red thread at my ankle. He gave it a tug. Two ends of film sprang apart. We dropped gently into a heap of discarded takes.\n\n“A loop,” he said. “I kept a list of those too.”\n\nOn the back of a scrap was my face, frozen in surprise. It was an excellent likeness.",
+      "begin": "Find the join",
+      "earned": "A film loop",
+      "close": "Sid pulled a red thread. The repeated fall stopped.",
+      "description": "Frankie and Sid watch the street curl up toward the striped awnings.",
+      "image": "chapter-4"
+    },
+    {
+      "heading": "The dangerous bit",
+      "text": "The discarded takes showed Frankie carrying the cake. Who did the long tumble down the steps?",
+      "readerText": "I held the strip up to the work light. There I was, carrying a magnificent cake toward the stairs. A close view of my shoes. My arms waving. A straight red join. Then a figure in my trousers tumbling all the way down the padded steps into a heap of flour.\n\nThe pianist must have seen what we were looking at, because somewhere very far away the music changed. It was the tune he always played when the cake went up in the air. I could remember every note. I could remember how the flour had smelled in my hair.\n\nI had watched that tumble a hundred times. I had practiced the look of surprise in a mirror until even my mother thought I'd fallen.\n\nSid turned the strip over. There was a little tear at the knee. It matched the one in his trousers.\n\nI didn't remember tearing a knee.",
+      "begin": "Watch the cut",
+      "earned": "A hidden switch",
+      "close": "Frankie started the fall. Sid finished it.",
+      "description": "The children examine old strips of their cake delivery scene.",
+      "image": "chapter-5"
+    },
+    {
+      "heading": "One name",
+      "text": "The shadow spread the credits across the street. Only Frankie's name appeared.",
+      "readerText": "My shadow laid the credits out like a carpet and stood beside Sid. He raised his hand. It raised its hand. I raised mine. It did absolutely nothing.\n\nOf course. It had never been my shadow at all. It had been wearing my trousers. An embarrassing mistake for a person whose job was noticing what things looked like.\n\nWe read all the way to the bottom. There was my name in enormous type. There was a thank-you to the bakery. There was no Sid.\n\nMy name was so big that the last letter had to lean sideways to fit. There was room for half a dozen more names if I stood up straight.\n\n“I thought you liked being invisible,” I said. It sounded ridiculous as soon as I heard it.\n\n“I like doing a trick people can't spot,” he said. “I'd still like them to know I did it.”",
+      "begin": "Read the credits",
+      "earned": "The missing name",
+      "close": "It was Sid's shadow. It wanted its owner in the picture.",
+      "description": "Sid and Frankie study a shadow stretched across the floor.",
+      "image": "chapter-6"
+    },
+    {
+      "heading": "One more take",
+      "text": "Frankie offered Sid the last scene. He had an idea for two actors and one very patient cake.",
+      "readerText": "“How would you finish it?” I asked.\n\nSid turned to a clean page. While he drew, the shadow crept closer to look. By the time he'd finished, all three of us were grinning.\n\nFirst we cut a new card for the ending. Then we let out enough red thread to reach from the bakery to the bottom of the screen. I could hear the pianist working his way through the gallop again. He'd reached the bit where the horse ought to be getting tired.\n\nWe set the camera well back. No close-ups. No invisible join. I took one side of the tray and Sid took the other. We counted to three, missed the same step on purpose and went sailing down a ramp of polished boards.\n\nThe shadow, who had the most important part, waited for exactly the right moment.\n\nIt was very good at waiting.",
+      "begin": "Roll the camera",
+      "earned": "One wide take",
+      "close": "The camera stayed far enough back to see both faces.",
+      "description": "Frankie and Sid perform together on the wide bakery set.",
+      "image": "chapter-7"
+    },
+    {
+      "heading": "Let it roll",
+      "text": "Two children slid into the bakery. No cake. Then the shadow arrived.",
+      "readerText": "The pianist was still playing when the reel dropped into place. On screen Sid and I slid through the bakery door, skidded to a stop and looked down at our empty hands.\n\nNobody laughed. An excellent sign. Sid had taught me to wait for that tiny pocket of silence.\n\nIn the front row a lady in a tall hat leaned forward. Behind her a man leaned sideways to see past the hat. The whole audience tipped slowly toward the aisle, row by row, until the cinema looked like a ship about to turn over.\n\nIn walked the shadow. On its head, perfectly upright, was the cake. The audience made such a noise that I never heard the final chord.\n\nThe two names on the last card were exactly the same size.\n\nThis time I stayed to watch the ending leave. It went out through the front door, arm in arm with Sid.",
+      "begin": "Show the ending",
+      "earned": "Two names",
+      "close": "The cake balanced on the shadow's head. Both names filled the screen.",
+      "description": "Two performers greet a shadow balancing an upright cake.",
+      "image": "chapter-8"
+    }
+  ],
+  "ending": {
+    "heading": "The second showing",
+    "text": "Sid and I sat in the back row the next night. His book lay open between us. Under eleven slices of cake and one pair of trousers he had written, in very small letters, One excellent pause.\n\nWhen the shadow came through the door I looked sideways instead of up. Sid was watching me. We both started laughing a fraction of a second before everybody else.",
+    "description": "Frankie and Sid laugh together in the dark cinema.",
+    "image": "ending"
+  },
+  "finales": [
+    {
+      "heading": "Cake for Three",
+      "text": "Sid cut three slices. The third was so thin that it slipped under the door. The shadow declared it perfect.",
+      "description": "Two children and a shadow share a cake.",
+      "image": "finale-1",
+      "after": "We sat on the cinema steps with our plates on our knees. Sid opened his notebook and carefully crossed out one of the eleven slices. At this rate, I reckoned, we had at least ten pictures left to make together."
+    },
+    {
+      "heading": "The Outtakes",
+      "text": "The projectionist found the missing takes. Eleven cakes went past the bakery door without a single one going in.",
+      "description": "Several cakes miss the bakery in a comic sequence.",
+      "image": "finale-2",
+      "after": "Sid asked for the strip. We ran it backward at the next show. Eleven perfectly good cakes came flying out of a cloud of flour and landed in the baker's arms. It was the only time I ever saw him applaud."
+    },
+    {
+      "heading": "The Lobby",
+      "text": "Two signatures appeared on the poster in the lobby. Between them, in fresh black ink, was a small handprint.",
+      "description": "The children and their shadow sign a poster.",
+      "image": "finale-3",
+      "after": "By the end of the week a dozen smaller prints had joined it. Children stood outside at noon, practicing how to shake hands with the dark little figure at their feet. Sid and I gave lessons on Saturdays."
+    },
+    {
+      "heading": "The Rooftop Screening",
+      "text": "They hung a sheet between two chimneys. Laughter traveled from roof to roof faster than any delivery in town.",
+      "description": "Neighbors watch a comedy on a rooftop screen.",
+      "image": "finale-4",
+      "after": "From the street you could tell exactly when the cake arrived. First the sound of a hundred people leaning over the edge of their seats. Then a glorious silence. Then every light in the neighborhood came on."
+    },
+    {
+      "heading": "Closing Credits",
+      "text": "When the names appeared, the actors stepped right out of them to take a bow. The shadow stayed for a second one.",
+      "description": "The cast takes a bow in the spotlight with their shadows.",
+      "image": "finale-5",
+      "after": "The pianist stood up to go. A long black arm reached down and lifted his hand into the light. For the first time that evening the whole audience could see who had been keeping us moving. The third bow was his."
+    }
+  ],
+  "route": [
+    [
+      14,
+      30
+    ],
+    [
+      34,
+      17
+    ],
+    [
+      59,
+      24
+    ],
+    [
+      82,
+      31
+    ],
+    [
+      63,
+      49
+    ],
+    [
+      39,
+      53
+    ],
+    [
+      23,
+      75
+    ],
+    [
+      63,
+      80
+    ]
+  ],
+  "mapAlt": "A single strip of film unspools between two metal reels.",
+  "fr": {
+    "location": "Prise",
+    "reward": "Livre animé du duo",
+    "collection": "plans raccordés",
+    "action": "Lance le film",
+    "mapAlt": "Une bande de pellicule se déroule entre deux bobines métalliques.",
+    "chapters": [
+      {
+        "heading": "Une fin qui se défile",
+        "text": "Le soir où mon tout premier film a été projeté, le public a ri à tous les bons moments. Puis, juste avant la fin, la fin s’est levée et elle est partie.",
+        "readerText": "Le soir où mon tout premier film a été projeté, le public a ri à tous les bons moments. Puis, juste avant la fin, la fin s’est levée et elle est partie.\n\nElle s’est pliée pour former une silhouette à peu près de ma taille, a coincé la dernière bobine sous son bras et a traversé l’écran au pas de course. J’ai bondi de mon siège, trébuché sur le chapeau du chef d’orchestre et atterri sur une grosse boîte de pellicule toute ronde. Pendant que je roulais dans l’allée, le pianiste a joué un galop. La salle a hurlé de rire.\n\nC’est la meilleure critique que j’ai eue de toute la soirée.\n\nAu pied de l’écran, je m’attendais à finir dans la fosse d’orchestre. À la place, le bout d’un fil écarlate m’a frôlé la joue. Une petite déchirure s’est ouverte dans la toile blanche. Ça sentait le sucre chaud et cette drôle de poussière qui se glisse dans les chaussettes sur les plateaux de cinéma.\n\nJ’ai tiré le fil et je suis passée de l’autre côté.",
+        "begin": "Suis la silhouette",
+        "earned": "À travers l’écran",
+        "close": "Une petite déchirure s’est ouverte dans la toile de l’écran.",
+        "description": "Frankie court dans l’allée à la poursuite d’une ombre en fuite."
+      },
+      {
+        "heading": "La clé du décor",
+        "text": "De l’autre côté, j’ai retrouvé la rue où nous avions passé trois semaines à tourner une comédie sur un gâteau. L’ombre s’est glissée dans la boulangerie.",
+        "readerText": "De l’autre côté, j’ai retrouvé la rue où nous avions passé trois semaines à tourner une comédie sur un gâteau. L’ombre s’est glissée dans la boulangerie.\n\nJe connaissais chaque centimètre de cette rue. Je savais, par exemple, que la porte de la boulangerie était peinte sur une planche. Ça ne m’a pas empêchée de foncer dedans, le nez le premier.\n\nUn nuage de farine s’est posé sur mes chaussures. Derrière la porte, quelqu’un sifflait l’air que le pianiste jouait encore de l’autre côté de l’écran. J’ai réessayé la poignée. Mes doigts ont glissé sur une serrure peinte en trompe-l’œil.\n\nUn bout de fil écarlate dépassait près de la poignée. Je me suis placée à l’endroit marqué à la craie où on installait la caméra. Vu de là, le fil ressemblait à une clé. Je l’ai tournée. La porte s’est ouverte.\n\nNote pour plus tard : ne jamais contredire une caméra.",
+        "begin": "Trouve le bon angle",
+        "earned": "Une clé en fil",
+        "close": "Du point de vue de la caméra, la clé tournait et la porte peinte s’ouvrait pour de bon.",
+        "description": "Frankie découvre un fil rouge près d’une poignée dans le décor."
+      },
+      {
+        "heading": "La douzième silhouette",
+        "text": "Dans la salle des costumes, des miroirs et des pantalons. Surtout les miens. Onze filles en pantalon à carreaux ont ôté leur chapeau en même temps que moi. La douzième silhouette a gardé sa casquette bien vissée sur le crâne.",
+        "readerText": "Dans la salle des costumes, des miroirs et des pantalons. Surtout les miens. Onze filles en pantalon à carreaux ont ôté leur chapeau en même temps que moi. La douzième silhouette a gardé sa casquette bien vissée sur le crâne.\n\nDans le miroir derrière moi, la porte s’est fermée toute seule. Dans le suivant, une rangée de patères vides a dansé une petite gigue. J’ai fait coucou. Onze mains ont répondu. Le personnage à casquette a sorti un crayon et noté quelque chose.\n\n« Sid ! Qu’est-ce que tu fais ici ?\n\n— J’essaie de me faire payer. »\n\nIl m’a montré un carnet. Le studio lui devait un pantalon, onze parts de gâteau et une matinée de repos. Un compte d’une précision remarquable.\n\nIl m’a désigné la fenêtre du doigt. Mon ombre avait déjà remonté la moitié de la rue. À la verticale.",
+        "begin": "Compte les reflets",
+        "earned": "Un vrai visage",
+        "close": "C’était Sid, encore en costume. Lui aussi avait vu l’ombre.",
+        "description": "Frankie retrouve Sid au milieu des miroirs de la salle des costumes."
+      },
+      {
+        "heading": "Encore une fois",
+        "text": "Le trottoir s’est enroulé comme un tapis. J’ai glissé jusqu’à un store rayé, rebondi, glissé jusqu’à un store rayé, rebondi, glissé jusqu’à un store rayé…",
+        "readerText": "Le trottoir s’est enroulé comme un tapis. J’ai glissé jusqu’à un store rayé, rebondi, glissé jusqu’à un store rayé, rebondi, glissé jusqu’à un store rayé…\n\nEn descendant, j’ai eu le temps de remarquer une faute dans le mot BOULANGERIE sur le store. En remontant, j’ai remarqué la même faute sur la même rayure. J’ai commencé à me demander si j’allais passer le reste de ma carrière ici.\n\nAu troisième rebond, Sid a attrapé un fil rouge à ma cheville. Il a tiré. Deux bouts de pellicule se sont séparés d’un coup. Nous avons atterri en douceur sur un tas de bouts de pellicule coupés au montage.\n\n« Une boucle, a-t-il dit. Je la rajoute à ma liste. »\n\nAu dos d’une chute, mon visage était figé dans une expression de surprise. Très ressemblant.",
+        "begin": "Brise la boucle",
+        "earned": "Fin des rebonds",
+        "close": "Sid a tiré sur un fil rouge. La chute a cessé de se répéter.",
+        "description": "Frankie et Sid regardent la rue s’enrouler vers les stores rayés."
+      },
+      {
+        "heading": "Le genou",
+        "text": "J’ai levé la pellicule devant la lampe de travail. Me voilà portant un gâteau magnifique vers l’escalier. Gros plan sur mes chaussures. Mes bras qui moulinent. Un raccord rouge bien droit.",
+        "readerText": "J’ai levé la pellicule devant la lampe de travail. Me voilà portant un gâteau magnifique vers l’escalier. Gros plan sur mes chaussures. Mes bras qui moulinent. Un raccord rouge bien droit.\n\nPuis quelqu’un qui portait mon pantalon dégringolait toutes les marches rembourrées pour finir dans un tas de farine.\n\nLe pianiste devait voir ce qu’on regardait. Très loin, la musique a changé. C’était l’air qu’il jouait chaque fois que le gâteau s’envolait. Je me souvenais de chaque note. Je me souvenais de l’odeur de la farine dans mes cheveux.\n\nJ’avais vu cette chute cent fois. J’avais répété la surprise devant la glace jusqu’à ce que même ma mère croie que j’étais tombée.\n\nSid a retourné la bande. Une petite déchirure au genou. Exactement la même que sur son pantalon.\n\nJe ne me souvenais pas d’avoir déchiré le mien.",
+        "begin": "Examine le raccord",
+        "earned": "La déchirure de Sid",
+        "close": "C’est moi qui commençais à tomber. Mais c’est Sid qui dégringolait l’escalier.",
+        "description": "Les enfants examinent la pellicule de la scène où Frankie livre le gâteau."
+      },
+      {
+        "heading": "En très grosses lettres",
+        "text": "Mon ombre a déroulé le générique comme un tapis et s’est placée à côté de Sid. Il a levé la main. Elle aussi. J’ai levé la mienne. Rien. Absolument rien.",
+        "readerText": "Mon ombre a déroulé le générique comme un tapis et s’est placée à côté de Sid. Il a levé la main. Elle aussi. J’ai levé la mienne. Rien. Absolument rien.\n\nÉvidemment. Ça n’avait jamais été mon ombre. Elle portait mon pantalon. Plutôt gênant, pour quelqu’un dont le métier est d’avoir l’œil !\n\nOn a lu jusqu’en bas. Mon nom en lettres énormes. Des remerciements à la boulangerie. Pas de Sid.\n\nMon nom était si gros que la dernière lettre devait se pencher pour tenir sur la ligne. En redressant les lettres et en les faisant un peu plus petites, j’aurais pu caser six autres noms.\n\n« Je croyais que tu aimais être invisible. » Dès que je l’ai entendue, ma phrase m’a paru ridicule.\n\n« J’aime réussir un truc que personne ne remarque. J’aimerais quand même qu’on sache que c’est moi qui l’ai fait. »",
+        "begin": "Lis le générique",
+        "earned": "Un nom manque",
+        "close": "L’ombre appartenait à Sid. Elle voulait que son nom apparaisse au générique.",
+        "description": "Sid et Frankie étudient une ombre allongée sur le sol."
+      },
+      {
+        "heading": "Un seul plan",
+        "text": "« Toi, tu la finirais comment ? » Sid a ouvert son carnet à une page blanche. Pendant qu’il dessinait, l’ombre s’est approchée pour voir.",
+        "readerText": "« Toi, tu la finirais comment ? » Sid a ouvert son carnet à une page blanche. Pendant qu’il dessinait, l’ombre s’est approchée pour voir.\n\nÀ la fin, on souriait tous les trois. D’abord, on a découpé un nouveau carton pour la fin. Puis on a déroulé assez de fil rouge pour aller de la boulangerie au bas de l’écran. J’entendais le pianiste reprendre son galop. Il en était au passage où le cheval devait commencer à fatiguer.\n\nOn a installé la caméra bien loin. Pas de gros plan. Pas de raccord invisible. J’ai pris un côté du plateau et Sid l’autre. On a compté jusqu’à trois, raté exprès la même marche et dévalé une rampe de planches bien lisses.\n\nL’ombre, qui avait le rôle le plus important, attendait le moment précis.\n\nElle savait très bien attendre.",
+        "begin": "Tourne la scène",
+        "earned": "Les deux partenaires",
+        "close": "Cette fois, la caméra était assez loin pour qu’on voie les deux visages.",
+        "description": "Frankie et Sid jouent ensemble dans un plan large de la boulangerie."
+      },
+      {
+        "heading": "Un petit silence",
+        "text": "Le pianiste jouait encore quand la bobine a retrouvé sa place. À l’écran, Sid et moi avons glissé par la porte de la boulangerie, freiné en dérapant et baissé les yeux vers nos mains vides.",
+        "readerText": "Le pianiste jouait encore quand la bobine a retrouvé sa place. À l’écran, Sid et moi avons glissé par la porte de la boulangerie, freiné en dérapant et baissé les yeux vers nos mains vides.\n\nPersonne n’a ri. Excellent signe. Sid m’avait appris à guetter ce bref silence.\n\nAu premier rang, une dame en grand chapeau s’est penchée. Derrière elle, un homme s’est penché à son tour pour voir au-delà du chapeau. Rangée après rangée, toute la salle a basculé vers l’allée. On aurait dit un bateau sur le point de chavirer.\n\nL’ombre est entrée. Sur sa tête, en parfait équilibre : le gâteau. Le public a fait un tel bruit que je n’ai jamais entendu le dernier accord.\n\nSur le dernier carton, les deux noms avaient exactement la même taille.\n\nCette fois, je suis restée pour voir partir la fin. Elle est sortie par la grande porte, au bras de Sid.",
+        "begin": "Projette la fin",
+        "earned": "Deux noms à l’écran",
+        "close": "Le gâteau tenait en équilibre sur la tête de l’ombre. Les deux noms remplissaient l’écran.",
+        "description": "Deux artistes accueillent une ombre portant un gâteau bien droit sur la tête."
+      }
+    ],
+    "ending": {
+      "heading": "Au dernier rang",
+      "text": "Le lendemain soir, au dernier rang, le carnet de Sid était ouvert entre nous. Sous les onze parts de gâteau et le pantalon, il avait écrit en tout petit : un silence parfait. Quand l’ombre est entrée, j’ai regardé de côté. Sid me regardait. On a éclaté de rire une fraction de seconde avant les autres.",
+      "description": "Sid et Frankie regardent le film ensemble."
+    },
+    "finales": [
+      {
+        "heading": "Le compte est bon",
+        "text": "Sid a coupé trois parts. La troisième était si fine qu’elle a glissé sous la porte. L’ombre l’a trouvée parfaite.",
+        "after": "On s’est assis sur les marches du cinéma, les assiettes sur les genoux. Sid a ouvert son carnet et rayé soigneusement une des onze parts. À ce rythme, d’après mes calculs, il nous restait au moins dix films à faire ensemble.",
+        "description": "Les trois partenaires se partagent le gâteau."
+      },
+      {
+        "heading": "Onze gâteaux",
+        "text": "Le projectionniste a retrouvé les prises perdues. Onze gâteaux sont passés devant la boulangerie sans qu’un seul n’y entre. Sid a demandé la bande.",
+        "after": "À la séance suivante, on l’a passée à l’envers. Onze gâteaux en parfait état sont sortis en volant d’un nuage de farine pour atterrir dans les bras du boulanger. C’est la seule fois que je l’ai vu applaudir.",
+        "description": "Les gâteaux défilent devant la boulangerie."
+      },
+      {
+        "heading": "La troisième signature",
+        "text": "Deux signatures sont apparues sur l’affiche du hall. Entre elles, à l’encre noire encore fraîche, l’empreinte d’une petite main.",
+        "after": "À la fin de la semaine, douze empreintes encore plus petites étaient apparues à côté. À midi, dehors, les enfants s’entraînaient à serrer la main du petit personnage sombre à leurs pieds. Sid et moi donnions des cours le samedi.",
+        "description": "Deux noms et une empreinte sur l’affiche."
+      },
+      {
+        "heading": "Cinéma sur les toits",
+        "text": "On a tendu un drap entre deux cheminées. Le rire a couru de toit en toit plus vite que n’importe quelle livraison en ville.",
+        "after": "De la rue, on savait exactement à quel moment arrivait le gâteau. D’abord, le bruit de cent personnes qui se penchent en avant sur leur siège. Puis un merveilleux silence. Puis toutes les lumières du quartier se sont allumées.",
+        "description": "Un écran de drap relie deux cheminées."
+      },
+      {
+        "heading": "Le troisième salut",
+        "text": "Quand les noms sont apparus, les acteurs en sont sortis pour saluer. L’ombre est restée pour un deuxième salut. Le pianiste s’est levé pour partir.",
+        "after": "Un long bras noir s’est tendu et a levé la main du pianiste en pleine lumière. Pour la première fois de la soirée, toute la salle pouvait voir qui nous avait fait avancer depuis le début. Le troisième salut était pour lui.",
+        "description": "L’ombre invite le pianiste dans la lumière."
+      }
+    ]
+  }
+}
