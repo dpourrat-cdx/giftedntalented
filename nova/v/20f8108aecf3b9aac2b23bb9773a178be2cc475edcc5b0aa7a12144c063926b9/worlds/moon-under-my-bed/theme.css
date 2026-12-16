@@ -1,0 +1,7 @@
+body[data-world="moon-under-my-bed"]{--ink:#11283B;--paper:#F1FEF7;--accent:#155067;--rim:#39616C;--foil:#FFE077;--entry:folio-scratch;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:48px 12px 48px 12px}
+body[data-world="moon-under-my-bed"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-scratch{from{clip-path:ellipse(0% 4% at 50% 72%)}to{clip-path:ellipse(108% 96% at 50% 72%)}}
+.connection{border-radius:100% 10%;transform:rotate(-28deg)}
+.narrative h1{font-family:Georgia,serif}
+.scene-strip span{background:var(--navy);border-top:2px dashed var(--foil)}
+.configure .cover{object-position:54% 23%}

@@ -1,0 +1,8 @@
+body[data-world="runaway-sock"]{--ink:#162E45;--paper:#FFF5DE;--accent:#9F2546;--rim:#087574;--foil:#FFC931;--entry:folio-knit;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:33px}
+body[data-world="runaway-sock"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-knit{0%{clip-path:circle(0% at 20% 90%)}100%{clip-path:circle(145% at 20% 90%)}}
+.story-route{stroke-dasharray:2 7;stroke-width:6}
+.connection{transform:rotate(-16deg);border-radius:55% 12%}
+.guide{border-style:dashed}
+.narrative{outline:2px dashed var(--accent);outline-offset:-9px}
+.configure .cover{object-position:30% 41%}

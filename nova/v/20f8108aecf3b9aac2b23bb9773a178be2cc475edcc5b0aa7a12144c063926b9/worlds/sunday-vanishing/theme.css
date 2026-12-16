@@ -1,0 +1,9 @@
+body[data-world="sunday-vanishing"]{--ink:#2C3057;--paper:#FFFDEB;--accent:#7B305E;--rim:#24563E;--foil:#FCDC68;--entry:folio-dots;--pace:cubic-bezier(.2,.72,.3,1);--navy:var(--ink);--edge:45px}
+body[data-world="sunday-vanishing"]::before{background-image:url("images/backdrop.webp")}
+@keyframes folio-dots{from{transform:scale(1.22);filter:blur(4px)}to{transform:scale(1);filter:none}}
+.connection{border-radius:50%;aspect-ratio:1;max-width:19px}
+.connection:nth-child(even){transform:translateY(-4px)}
+.story-route{stroke-dasharray:1 10;stroke-width:6}
+.narrative h1,.config-body h1{font-family:Georgia,serif}
+.guide{outline:3px dotted var(--rim)}
+.configure .cover{object-position:42% 55%}
