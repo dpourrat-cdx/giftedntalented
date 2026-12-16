@@ -259,7 +259,7 @@ export const novaAnswerResponse = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["next"], message: "repeated item or inconsistent languages" });
   }
   if (r.totals) {
-    const last = r.totals.bySkill[NOVA_SKILLS[NOVA_SKILLS.length - 1]];
+    const last = r.totals.bySkill[NOVA_SKILLS.at(-1)!];
     const verdictPossible = r.accepted.correct ? last.correct > 0 : last.correct < last.answered;
     if (r.totals.total !== r.cursor || r.totals.answered !== r.cursor || !verdictPossible) {
       ctx.addIssue({ code: "custom", path: ["totals"], message: "completion must count every slot and include the last verdict" });

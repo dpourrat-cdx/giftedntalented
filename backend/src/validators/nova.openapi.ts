@@ -16,7 +16,7 @@ const schema = (type: z.ZodType, io: "input" | "output") =>
 
 export function buildNovaOpenApi() {
   const paths: Record<string, Record<string, unknown>> = {};
-  const errorStatuses = [...new Set(Object.values(NOVA_ERRORS).map(e => String(e.status)))].sort();
+  const errorStatuses = [...new Set(Object.values(NOVA_ERRORS).map(e => e.status))].sort((a, b) => a - b);
   for (const [key, operation] of Object.entries(NOVA_OPERATIONS) as [string, Operation][]) {
     const [method, suffix] = key.split(" ");
     const responses: Record<string, unknown> = {
@@ -24,7 +24,7 @@ export function buildNovaOpenApi() {
     };
     for (const status of errorStatuses) {
       responses[status] = {
-        description: Object.entries(NOVA_ERRORS).filter(([, e]) => String(e.status) === status).map(([code]) => code).join(", "),
+        description: Object.entries(NOVA_ERRORS).filter(([, e]) => e.status === status).map(([code]) => code).join(", "),
         content: { "application/json": { schema: { $ref: "#/components/schemas/NovaError" } } },
       };
     }

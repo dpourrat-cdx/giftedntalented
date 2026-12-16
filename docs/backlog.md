@@ -52,7 +52,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US01 [baseline and follow-up](nova-question-backend-baseline.md). Open: confirm the deployed Render revision, auto-deploy, rollback controls, service limits and cost with the owner. Recheck a real next-day return on the approved candidate.
 
-- [ ] Nova question backend (epic #165): US02 guest contract in [docs/nova-api-v2.md](nova-api-v2.md) and `backend/src/validators/nova.validators.ts`. Open: agree the locale map with the Spanish workstream before shared client files change. Keep the isolated router disabled until activation gates pass.
+- [ ] Nova question backend (epic #165): US02 guest contract in [docs/nova-api-v2.md](nova-api-v2.md) and `backend/src/validators/nova.validators.ts`. Numeric HTTP status grouping and final-skill validation covered. Spanish ownership agreed; preserve stable IDs and the existing notation helpers. Owner sign-off required for validators. Keep the isolated router disabled until activation gates pass.
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
