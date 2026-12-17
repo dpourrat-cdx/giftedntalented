@@ -5,6 +5,7 @@ import { randomUUID } from "node:crypto";
 import express, { type NextFunction, type Request, type Response, Router } from "express";
 import { NovaCatalogUnavailable, type NovaCatalogRegistry } from "../services/nova/catalog-provider.js";
 import { GradeError, gradeAnswer } from "../services/nova/grading.js";
+import { ReceiptError } from "../services/nova/receipt.js";
 import { createRunState, layoutOf, publicQuestion, type RunState } from "../services/nova/selection.js";
 import {
   NOVA_MAX_BODY_BYTES,
@@ -20,11 +21,11 @@ import {
 
 /**
  * Signs answer-key-free run state into an opaque receipt and verifies it
- * (implemented in US07). `verify` returns null for any invalid receipt.
+ * (NovaReceiptCodec). `verify` throws ReceiptError or NovaCatalogUnavailable.
  */
 export interface ReceiptCodec {
-  sign(state: RunState): string;
-  verify(receipt: string): RunState | null;
+  sign(state: RunState): Promise<string>;
+  verify(receipt: string): Promise<RunState>;
 }
 
 export type NovaRouterDeps = {
@@ -61,7 +62,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     res.json(checked.data);
   });
 
-  router.post("/runs", (req, res) => {
+  router.post("/runs", async (req, res) => {
     if (!req.is("application/json")) return fail(res, "UNSUPPORTED_MEDIA_TYPE");
     const parsed = novaStartRunRequest.safeParse(req.body);
     if (!parsed.success) return fail(res, "INVALID_REQUEST");
@@ -79,7 +80,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
         total: state.slots.length as 8 | 64,
         layout: layoutOf(setup),
         families: state.slots.map(slot => slot.familyId),
-        receipt: deps.receipts.sign(state),
+        receipt: await deps.receipts.sign(state),
         cursor: 0 as const,
         question: publicQuestion(release, 0, state.slots[0]),
       };
@@ -98,16 +99,16 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     const parsed = novaAnswerRequest.safeParse(req.body);
     if (!parsed.success) return fail(res, "INVALID_REQUEST");
     const { runId, receipt, slot, itemId, revision, choiceId } = parsed.data;
-    const state = deps.receipts.verify(receipt);
-    if (!state || state.runId !== runId) return fail(res, "INVALID_RECEIPT");
     try {
+      const state = await deps.receipts.verify(receipt);
+      if (state.runId !== runId) return fail(res, "INVALID_RECEIPT");
       const release = await deps.registry.forResume(state.release.manifestHash);
       const graded = gradeAnswer(release, state, { slot, itemId, revision, choiceId });
       const body = {
         protocol: NOVA_PROTOCOL,
         runId,
         status: graded.status,
-        receipt: deps.receipts.sign(graded.state),
+        receipt: await deps.receipts.sign(graded.state),
         cursor: graded.cursor,
         accepted: graded.accepted,
         next: graded.next,
@@ -118,6 +119,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
       res.json(checked.data);
     } catch (error) {
       if (error instanceof NovaCatalogUnavailable) return fail(res, error.code);
+      if (error instanceof ReceiptError) return fail(res, error.code);
       if (error instanceof GradeError) return fail(res, error.code === "STATE_MISMATCH" ? "INVALID_RECEIPT" : error.code);
       return fail(res, "INTERNAL");
     }

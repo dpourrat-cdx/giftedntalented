@@ -136,3 +136,20 @@ revision or a repeat on an advanced cursor → 409 `SLOT_MISMATCH`; terminal run
 unknown receipt, other run ID or state that does not match its release → 403 `INVALID_RECEIPT`. An
 incorrect choice is a normal 200 with `correct: false`. Checked against a hand-solved synthetic oracle
 (24 orders x 4 choices) and against the published v33 keys read independently from the raw JSON.
+
+**US07 ([#172](https://github.com/dpourrat-cdx/giftedntalented/issues/172)): signed receipts.**
+[`services/nova/receipt.ts`](../backend/src/services/nova/receipt.ts) uses a direct `jose` 6.x dependency
+to sign compact JWTs with Ed25519. The older Firebase transitive dependency is separate. Pinned:
+`alg: EdDSA`, `typ: nova-receipt+jwt`, issuer `giftedntalented-nova`, audience `nova-guest-practice`, a
+key-ID allowlist and an 8 KiB limit; no expiry. Claims: protocol, run UUID, `[releaseId, manifestHash]`,
+setup, ordered `[itemId, revision, choiceOrder]` rows, picks as digits 1-4 and status. After the
+signature, a strict schema and membership checks run against the pinned release (exact revisions,
+grade and difficulty, unique items and families, skill order, consistent status). Keys come from
+`NOVA_RECEIPT_KEYS` (JSON: `{kid, state: active|verify|retired, jwk}`; exactly one active Ed25519 key with
+its private part; use public-only JWKs for retained and retired keys). Invalid signing pairs fail at startup.
+New receipts use the active key; `verify` keys still validate; `retired` keys answer
+410 `UNSUPPORTED_CHECKPOINT`. The selection seed (`NOVA_SELECTION_SEED`) is a separate secret. The same
+receipt plus the same choice reproduces the same feedback and next state, including after a restart; a
+newer receipt rejects an older slot (409). An older valid receipt can still fork: this is stateless
+practice, not attempt locking, and no server history is written. Receipts are never logged or put in
+URLs by these routes. Key material must come from authorized secret management (owner action).
