@@ -111,6 +111,7 @@ describe("grading a synthetic run", () => {
       { ...state, release: { ...state.release, manifestHash: "f".repeat(64) } },
       { ...state, slots: state.slots.slice(1) },
       { ...state, slots: state.slots.map((s, i) => (i === 2 ? { ...s, revision: 5 } : s)) },
+      { ...state, slots: state.slots.map((s, i) => (i === 2 ? { ...s, itemId: "nq-missing" } : s)) },
       { ...state, slots: [...state.slots].reverse() },
       { ...state, status: "completed" as const },
       { ...state, picks: Array(8).fill("c01") as ChoiceId[] },
