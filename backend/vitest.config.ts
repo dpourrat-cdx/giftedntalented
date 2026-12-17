@@ -15,7 +15,7 @@ export default defineConfig({
       find: /^@delivered\//,
       replacement: path.join(repoRoot, "nova/v", assetId) + "/",
     }, {
-      find: new RegExp("^(?:\\.\\./)+" + oldAssets + "/"),
+      find: new RegExp(String.raw`^(?:\.\./)+${oldAssets}/`),
       replacement: path.join(v33, oldAssets) + "/",
     }],
   },

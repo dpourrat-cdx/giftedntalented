@@ -12,14 +12,14 @@ export function fixtureRoot() {
   const cache = path.join(root, "backend/.nova-v33");
   const target = path.join(cache, revision);
   if (existsSync(target)) return target;
-  const git = (...args: string[]) => execFileSync("git", args, { cwd: root, maxBuffer: 128 * 1024 * 1024 });
+  const git = (...args: string[]) => execFileSync("/usr/bin/git", args, { cwd: root, maxBuffer: 128 * 1024 * 1024 });
   if (process.env.GITHUB_ACTIONS === "true" && git("rev-parse", "--is-shallow-repository").toString().trim() === "true") {
     git("fetch", "--no-tags", "--depth=1", "origin", revision);
   }
   const bytes = git("archive", "--format=tar", revision, "index.html", "404.html", "nova", "_config.yml", "scripts/render-static-build.mjs");
   mkdirSync(cache, { recursive: true });
   const dir = mkdtempSync(path.join(cache, "extract-"));
-  execFileSync("tar", ["-xf", "-", "-C", dir], { input: bytes });
+  execFileSync("/usr/bin/tar", ["-xf", "-", "-C", dir], { input: bytes });
   renameSync(dir, target);
   return target;
 }
