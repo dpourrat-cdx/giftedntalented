@@ -1,0 +1,91 @@
+// Build the guest API from environment variables at boot (US20, epic #165).
+//
+// Disabled unless NOVA_API_MODE is ready or drain. v1 never needs these
+// variables. An enabled but invalid configuration fails closed: v2 answers
+// 503 and a generic reason is logged without any value. Settings:
+//   NOVA_API_MODE          disabled (default) | ready | drain
+//   NOVA_RELEASES          <releaseId>@<manifestHash>:active[,...:resume-only|revoked]
+//   NOVA_CATALOG_SOURCE    storage (default) | file (refused in production)
+//   NOVA_BUCKET            private Storage bucket (default nova-question-releases)
+//   NOVA_CATALOG_DIR       local directory for the file source
+//   NOVA_RECEIPT_KEYS      JSON Ed25519 key list (see receipt.ts)
+//   NOVA_SELECTION_SEED    base64, at least 32 bytes, distinct from signing keys
+//   NOVA_ALLOWED_ORIGINS   comma-separated exact https origins
+import { createClient } from "@supabase/supabase-js";
+import { V33_EXPECTATION } from "./catalog-release.js";
+import type { NovaRouterDeps } from "../../routes/nova.routes.js";
+import { DEFAULT_NOVA_ORIGINS } from "../../routes/nova.mount.js";
+import { FileCatalogSource, NovaCatalogRegistry, StorageCatalogSource, type StorageClient } from "./catalog-provider.js";
+import { parseNovaConfig } from "./config.js";
+import { NovaReceiptCodec, parseReceiptKeys } from "./receipt.js";
+
+export type NovaRuntime = { deps: NovaRouterDeps | null; origins: string[]; problem: string | null; mode: string };
+
+const ORIGIN = /^https:\/\/[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
+
+export function parseOrigins(value: string | undefined): string[] {
+  if (!value) return [...DEFAULT_NOVA_ORIGINS];
+  const origins = value.split(",").map(s => s.trim()).filter(Boolean);
+  if (!origins.length || origins.some(o => !ORIGIN.test(o))) throw new Error("NOVA_ALLOWED_ORIGINS must list exact https origins");
+  return origins;
+}
+
+export function parseSeed(value: string | undefined): Buffer {
+  const seed = Buffer.from(value ?? "", "base64");
+  if (seed.length < 32 || seed.toString("base64").replace(/=+$/, "") !== (value ?? "").replace(/=+$/, "")) {
+    throw new Error("NOVA_SELECTION_SEED must be base64 of at least 32 bytes");
+  }
+  return seed;
+}
+
+type RuntimeEnv = Record<string, string | undefined>;
+
+// The v1 service role must never be the catalog reader. Staging must also
+// prove a download-only Storage policy and refresh this token before expiry.
+export function catalogReader(env: RuntimeEnv): StorageClient {
+  const url = env.SUPABASE_URL;
+  const key = env.NOVA_PUBLISHABLE_KEY;
+  const token = env.NOVA_READER_TOKEN;
+  if (!url || !ORIGIN.test(url) || !key?.startsWith("sb_publishable_") || !token ||
+      token === env.SUPABASE_SERVICE_ROLE_KEY || key === env.SUPABASE_SERVICE_ROLE_KEY) {
+    throw new Error("Missing isolated catalog reader");
+  }
+  const segments = token.split(".");
+  if (segments.length !== 3 || !segments.every(part => /^[A-Za-z0-9_-]+$/.test(part))) throw new Error("Invalid reader");
+  // Reject obvious misconfiguration. Storage verifies signature and permissions.
+  const claims = JSON.parse(Buffer.from(segments[1], "base64url").toString("utf8"));
+  if (claims.role !== "authenticated" || !Number.isSafeInteger(claims.exp) || claims.exp * 1000 <= Date.now()) {
+    throw new Error("Invalid reader claims");
+  }
+  return createClient(url, key, { accessToken: async () => token });
+}
+
+export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient | null): Promise<NovaRuntime> {
+  let problem = "INVALID_CONFIGURATION";
+  try {
+    const config = parseNovaConfig(env);
+    const mode = config.mode;
+    const origins = parseOrigins(env.NOVA_ALLOWED_ORIGINS);
+    if (config.mode === "disabled") return { deps: null, origins, problem: null, mode };
+    if (config.releases.some(ref => ref.state !== "revoked" &&
+        !V33_EXPECTATION.historicalManifests?.includes(ref.manifestHash))) {
+      return { deps: null, origins, problem: "UNKNOWN_RELEASE", mode: "disabled" };
+    }
+    problem = "INVALID_SIGNING_CONFIGURATION";
+    const keys = parseReceiptKeys(env.NOVA_RECEIPT_KEYS ?? "");
+    const seedKey = parseSeed(env.NOVA_SELECTION_SEED);
+    if (keys.some(k => [k.jwk.d, k.jwk.x].some(value => value && Buffer.from(value, "base64url").equals(seedKey)))) throw new Error("Seed reuses a signing key");
+    problem = "INVALID_CATALOG_READER";
+    const source = config.source.kind === "file"
+      ? new FileCatalogSource(config.source.dir)
+      : new StorageCatalogSource(storage ?? catalogReader(env), config.source.bucket);
+    problem = "INVALID_SIGNING_CONFIGURATION";
+    const registry = new NovaCatalogRegistry(config, source);
+    const receipts = await NovaReceiptCodec.create(keys, hash => registry.forResume(hash));
+    void registry.start();
+    return { deps: { registry, receipts, seedKey }, origins, problem: null, mode };
+  } catch {
+    // Never log the value or the parser detail: they can contain key material.
+    return { deps: null, origins: [...DEFAULT_NOVA_ORIGINS], problem, mode: "disabled" };
+  }
+}

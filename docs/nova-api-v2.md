@@ -203,3 +203,23 @@ code and trace ID. **B2:** receipts now carry the run start (`t0`, server millis
 release that is not in the public v33 allowlist is refused (400) until 1,920,000 ms of server wall-clock
 time has passed, which is never shorter than the child's visible time. Receipts without `t0` cannot
 time out a nonpublic release. The legacy bridge rejects targets outside the public manifest allowlist and refuses imports during drain. A failed resume-only load backs off 1-60 s independently of the active-release startup timer.
+
+**US20 ([#185](https://github.com/dpourrat-cdx/giftedntalented/issues/185)): runtime configuration.**
+[`services/nova/runtime.ts`](../backend/src/services/nova/runtime.ts) builds v2 from environment variables
+at boot (`server.ts`); v1 needs none of them. `NOVA_API_MODE` (default `disabled`), `NOVA_RELEASES`,
+`NOVA_CATALOG_SOURCE` (`file` refused in production), `NOVA_BUCKET`, `NOVA_CATALOG_DIR`,
+`NOVA_RECEIPT_KEYS` (Ed25519 JWK list), `NOVA_SELECTION_SEED` (base64, at least 32 bytes, must not reuse a
+signing key), `NOVA_ALLOWED_ORIGINS` (exact https origins; default the Pages origin). An enabled but invalid
+configuration disables v2 (503) and logs a generic reason without values. No Render settings are applied by this change.
+Storage requires a separate `NOVA_PUBLISHABLE_KEY` and expiring `NOVA_READER_TOKEN`
+for an authenticated, download-only identity. Never use the v1 service role.
+Before activation, verify the bucket policy denies listing, writes and unrelated
+downloads, and rehearse token rotation and restart. Only reviewed v33 pins can
+start or resume. The Pages API origin must match Render. Require #200 or
+equivalent dependency fixes before activation.
+
+Parent disclosure (draft for the privacy owner; not shipped): "Answers are checked online by our server,
+one question at a time. Profiles, scores, reports and books stay in this browser on this device; clearing
+site data removes them and they do not follow you to another device. We do not ask for names or emails for
+practice, and the server keeps no record of answers or scores. Practice results are not official test
+scores." Needs the owner's operator name and contact, and both languages, before publication.
