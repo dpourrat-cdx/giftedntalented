@@ -125,3 +125,14 @@ run UUID). A short cell fails with `INTERNAL`, never by repeating or changing le
 checked against the US02 schema before it is sent. Verified across all 15 published partitions: legal
 Quick and Full plans, and 42 Quick runs use all 336 items of each partition; 5 Full runs use 320 and
 two Quick runs then use the remaining 16.
+
+**US06 ([#171](https://github.com/dpourrat-cdx/giftedntalented/issues/171)): grading and `POST /answers`.**
+[`services/nova/grading.ts`](../backend/src/services/nova/grading.ts) grades by stable choice ID against
+the pinned item's key, binds each answer to the exact cursor slot, item and revision, and derives totals
+(including unanswered slots and per-skill rows) from the accepted prefix. The route verifies the receipt
+through the `ReceiptCodec` interface (real signing in US07), returns the slot's feedback, the next
+public question or terminal totals, and re-signs the advanced state. Error mapping: wrong slot, item,
+revision or a repeat on an advanced cursor → 409 `SLOT_MISMATCH`; terminal run → 409 `RUN_TERMINAL`;
+unknown receipt, other run ID or state that does not match its release → 403 `INVALID_RECEIPT`. An
+incorrect choice is a normal 200 with `correct: false`. Checked against a hand-solved synthetic oracle
+(24 orders x 4 choices) and against the published v33 keys read independently from the raw JSON.

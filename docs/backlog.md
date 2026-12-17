@@ -62,6 +62,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US05 server selection and `POST /runs` (router not mounted; see [docs/nova-api-v2.md](nova-api-v2.md#implementation-status)). Open: verify a delayed duplicate start cannot replace the active plan or record rotation twice for one run UUID (US10/US16); seed key provisioning (owner).
 
+- [ ] Nova question backend (epic #165): US06 grading and `POST /answers` (router still unmounted). Missing items and revision drift fail closed. Repeat all 96 server/legacy combinations per question against the integrated browser candidate in US21.
+
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
 - [ ] Add root-level ignore rules or cleanup guidance for generated local artifacts such as root `node_modules/`, `backend/coverage/`, `test-results/`, and agent worktrees.

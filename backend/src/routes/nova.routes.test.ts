@@ -24,7 +24,7 @@ async function build(mode: "disabled" | "ready" | "drain" = "ready") {
   const app = express();
   app.use("/api/v2/nova", createNovaRouter({
     registry,
-    receipts: { sign: state => { signed.push(state); return RECEIPT; } },
+    receipts: { sign: state => { signed.push(state); return RECEIPT; }, verify: () => null },
     seedKey: Buffer.from("synthetic-seed"),
     traceId: () => "trace-0001-synthetic",
     onError: code => errors.push(code),
@@ -156,7 +156,7 @@ describe("POST /runs", () => {
     memorySource(exported), { ...DEFAULT_LOAD, expectation: SYNTHETIC_EXPECTATION });
     await registry.start();
     const seen: string[] = [];
-    bad.use("/api/v2/nova", createNovaRouter({ registry, receipts: { sign: () => "not a receipt" }, seedKey: Buffer.from("k"), onError: c => seen.push(c) }));
+    bad.use("/api/v2/nova", createNovaRouter({ registry, receipts: { sign: () => "not a receipt", verify: () => null }, seedKey: Buffer.from("k"), onError: c => seen.push(c) }));
     const res = await request(bad).post("/api/v2/nova/runs").send(start());
     expect(res.status).toBe(500);
     expect(res.body.error.code).toBe("INTERNAL");
