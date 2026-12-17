@@ -16,6 +16,10 @@ export const SYNTHETIC_EXPECTATION: Expectation = { grades: [1, 3], perCell: 9, 
 
 export type SyntheticQuestion = Record<string, unknown> & { itemId: string; choices: { id: string; text: string }[] };
 
+function syntheticChoices(n: number) {
+  return ["one", "two", "three", "four"].map((text, i) => ({ id: "c0" + (i + 1), text: `${text} ${n}` }));
+}
+
 /** `perCell` items for every grade x challenge x skill; the key rotates by item. */
 export function syntheticQuestions(expect: Expectation = SYNTHETIC_EXPECTATION, tag = "syn"): SyntheticQuestion[] {
   return expect.grades.flatMap(grade => NOVA_CHALLENGES.flatMap(challenge => NOVA_SKILLS.flatMap(skill =>
@@ -24,7 +28,7 @@ export function syntheticQuestions(expect: Expectation = SYNTHETIC_EXPECTATION, 
       return {
         itemId: id, revision: 1, familyId: `${tag}-${grade}-${challenge}-${skill.toLowerCase()}-${n}`, grade, challenge, skill,
         prompt: `Prompt ${n}?`, stimulus: null, explanation: `Explanation ${n}.`, answerId: "c0" + ((n % 4) + 1),
-        choices: ["one", "two", "three", "four"].map((text, i) => ({ id: "c0" + (i + 1), text: `${text} ${n}` })),
+        choices: syntheticChoices(n),
         fr: { prompt: `Question ${n} ?`, stimulus: null, explanation: `Explication ${n}.`,
           choices: { c01: `un ${n}`, c02: `deux ${n}`, c03: `trois ${n}`, c04: `quatre ${n}` } },
       };

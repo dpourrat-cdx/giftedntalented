@@ -5,6 +5,7 @@
 // from configuration, never from the stored files or a request. A release is
 // installed only after every byte, hash and schema check passes; a failed
 // load never replaces a good in-memory index and there is no fallback bank.
+import { randomInt } from "node:crypto";
 import { open } from "node:fs/promises";
 import path from "node:path";
 import {
@@ -207,13 +208,16 @@ export class NovaCatalogUnavailable extends Error {
 export class NovaCatalogRegistry {
   private readonly loaded = new Map<string, LoadedRelease>();
   private readonly pending = new Map<string, Promise<LoadedRelease>>();
+  private retryTimer?: NodeJS.Timeout;
+  private retryFloorMs = 1_000;
   private failed = false;
+  private stopped = false;
   downloads = 0;
 
   constructor(private readonly config: NovaConfig, private readonly source: CatalogSource | null, private readonly options: LoadOptions = DEFAULT_LOAD) {}
 
   get state(): RegistryState {
-    if (this.config.mode === "disabled") return "disabled";
+    if (this.config.mode === "disabled" || this.stopped) return "disabled";
     if (!this.activeRef() || !this.loaded.has(this.activeRef()!.manifestHash)) return "unavailable";
     return this.config.mode;
   }
@@ -225,14 +229,34 @@ export class NovaCatalogRegistry {
   /** Load the active release. Errors leave the registry unavailable (fail closed), never partially installed. */
   async start(): Promise<RegistryState> {
     const active = this.activeRef();
-    if (!active || !this.source) return this.state;
+    if (!active || !this.source || this.stopped || this.retryTimer) return this.state;
     try {
       await this.ensure(active);
       this.failed = false;
     } catch {
       this.failed = true;
+      this.scheduleRecovery();
     }
     return this.state;
+  }
+
+  // Only one timer owns recovery, even if many callers joined the failed load.
+  private scheduleRecovery() {
+    if (this.retryTimer || this.stopped) return;
+    const delay = randomInt(this.retryFloorMs, this.retryFloorMs * 2 + 1);
+    this.retryFloorMs = Math.min(this.retryFloorMs * 2, 30_000);
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = undefined;
+      void this.start();
+    }, delay);
+    this.retryTimer.unref();
+  }
+
+  /** Stop background work when the registry is retired. */
+  stop() {
+    this.stopped = true;
+    clearTimeout(this.retryTimer);
+    this.retryTimer = undefined;
   }
 
   get lastLoadFailed() { return this.failed; }
@@ -261,10 +285,11 @@ export class NovaCatalogRegistry {
 
   /** Release pinned by an existing receipt. Revoked and unknown releases are never substituted. */
   async forResume(manifestHash: string): Promise<LoadedRelease> {
-    if (this.config.mode === "disabled") throw new NovaCatalogUnavailable("NOT_READY");
+    if (this.config.mode === "disabled" || this.stopped) throw new NovaCatalogUnavailable("NOT_READY");
     const ref = this.config.releases.find(r => r.manifestHash === manifestHash);
     if (!ref) throw new NovaCatalogUnavailable("UNSUPPORTED_CHECKPOINT");
     if (ref.state === "revoked") throw new NovaCatalogUnavailable("RELEASE_REVOKED");
+    if (ref.state === "active" && this.retryTimer) throw new NovaCatalogUnavailable("NOT_READY");
     try {
       return await this.ensure(ref);
     } catch (error) {

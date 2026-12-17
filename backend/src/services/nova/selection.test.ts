@@ -111,7 +111,7 @@ describe("selection on a synthetic release", () => {
     expect(findSolutionDisclosure(question)).toEqual([]);
     expect(Object.keys(question.locales)).toEqual(["en", "fr"]);
     expect(() => publicQuestion(release, 0, { ...state.slots[0], revision: 99 })).toThrow(/not in the pinned release/);
-    expect(() => publicQuestion(release, 0, { ...state.slots[0], itemId: "nq-missing" })).toThrow();
+    expect(() => publicQuestion(release, 0, { ...state.slots[0], itemId: "nq-missing" })).toThrow(/not in the pinned release/);
   });
 });
 
