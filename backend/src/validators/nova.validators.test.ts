@@ -167,6 +167,12 @@ describe("world map and errors", () => {
 });
 
 describe("OpenAPI document", () => {
+  it("groups shared HTTP errors once, in numeric status order", () => {
+    const answers = buildNovaOpenApi().paths["/answers"].post as { responses: Record<string, { description: string }> };
+    expect(Object.keys(answers.responses).map(Number)).toEqual([200, 400, 403, 409, 410, 413, 415, 422, 429, 500, 503]);
+    expect(answers.responses[409].description).toBe("STALE_RELEASE, SLOT_MISMATCH, RUN_TERMINAL");
+  });
+
   it("is generated from the validators and committed unchanged", () => {
     const file = path.resolve(import.meta.dirname, "../../../docs/api/nova-v2.openapi.json");
     const committed = JSON.parse(readFileSync(file, "utf8"));

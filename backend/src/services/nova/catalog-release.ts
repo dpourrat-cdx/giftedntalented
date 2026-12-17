@@ -88,11 +88,17 @@ export const V33_EXPECTATION: Expectation = {
 
 export const sha256 = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");
 
+// Wire hashes use UTF-16 code unit order, independent of the host's locale.
+function compareKeys(a: string, b: string) {
+  if (a === b) return 0;
+  return a < b ? -1 : 1;
+}
+
 /** Deterministic JSON with sorted object keys, so equal content gives equal bytes. */
 export function canonicalJson(value: unknown): string {
   if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
   if (value && typeof value === "object") {
-    const entries = Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const entries = Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => compareKeys(a, b));
     return "{" + entries.map(([k, v]) => JSON.stringify(k) + ":" + canonicalJson(v)).join(",") + "}";
   }
   return JSON.stringify(value);
@@ -133,7 +139,7 @@ export function adaptV33Question(q: SourceQuestion): CatalogItem {
     locales.fr = {
       prompt: q.fr.prompt as string,
       stimulus: (q.fr.stimulus ?? null) as string | null,
-      choices: { ...(q.fr.choices ?? {}) } as Record<ChoiceId, string>,
+      choices: { ...q.fr.choices } as Record<ChoiceId, string>,
       explanation: q.fr.explanation as string,
     };
   }
@@ -143,7 +149,7 @@ export function adaptV33Question(q: SourceQuestion): CatalogItem {
   };
 }
 
-const norm = (text: unknown) => String(text ?? "").normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
+const norm = (text: string) => text.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase();
 const leaksSolution = (text: string | null, item: CatalogItem, locale: LocalizedItem) =>
   text !== null && /(answer|solution|réponse|correct)\s*[:=]/i.test(text) && text.includes(locale.choices[item.answerId]);
 
@@ -152,7 +158,7 @@ const localizedItem = novaLocalizedQuestion.extend({ explanation: novaExplanatio
 function validateLocale(item: CatalogItem, locale: Locale, at: string, out: string[]) {
   const text = item.locales?.[locale];
   if (!text) { out.push(at + ": missing locale " + locale); return; }
-  const ids = Object.keys(text.choices ?? {}).sort();
+  const ids = Object.keys(text.choices ?? {}).sort(compareKeys);
   if (canonicalJson(ids) !== canonicalJson(CHOICE_IDS)) {
     out.push(at + ": " + locale + " choices not keyed c01-c04");
     return;
@@ -169,19 +175,34 @@ function validateLocale(item: CatalogItem, locale: Locale, at: string, out: stri
   if (leaksSolution(text.stimulus, item, text)) out.push(at + ": " + locale + " stimulus discloses the solution");
 }
 
+function validateIdentity(item: CatalogItem, at: string, held: ReadonlySet<string>, out: string[]) {
+  if (!novaItemId.safeParse(item.itemId).success) out.push(at + ": invalid item id");
+  if (!novaFamilyId.safeParse(item.familyId).success) out.push(at + ": invalid family id");
+  if (!novaRevision.safeParse(item.revision).success) out.push(at + ": invalid revision");
+  if (held.has(item.itemId + "@" + item.revision) || held.has(item.itemId)) out.push(at + ": held or revoked revision");
+}
+
+function validateTranslations(item: CatalogItem, at: string, locales: Locale[], out: string[]) {
+  if (!CHOICE_IDS.includes(item.answerId)) out.push(at + ": key is not a stable choice id");
+  for (const locale of locales) validateLocale(item, locale, at, out);
+  const extra = Object.keys(item.locales ?? {}).filter(l => !locales.includes(l as Locale));
+  if (extra.length) out.push(at + ": unexpected locale " + extra.join(","));
+}
+
+function partitionKeys(expect: Expectation) {
+  return expect.grades.flatMap(g => NOVA_CHALLENGES.map(c => g + "/" + c)).sort(compareKeys);
+}
+
 /** Validate items and cells; returns private diagnostics (empty when valid). */
 export function validateItems(items: CatalogItem[], expect: Expectation, held: ReadonlySet<string> = new Set()): string[] {
   const out: string[] = [];
   const seenItems = new Set<string>();
   const seenFamilies = new Set<string>();
   const cells = new Map<string, number>();
-  for (const grade of expect.grades) for (const challenge of NOVA_CHALLENGES) for (const skill of NOVA_SKILLS) cells.set(`${grade}/${challenge}/${skill}`, 0);
+  for (const key of partitionKeys(expect)) for (const skill of NOVA_SKILLS) cells.set(key + "/" + skill, 0);
   for (const item of items) {
     const at = item.itemId + " r" + item.revision;
-    if (!novaItemId.safeParse(item.itemId).success) out.push(at + ": invalid item id");
-    if (!novaFamilyId.safeParse(item.familyId).success) out.push(at + ": invalid family id");
-    if (!novaRevision.safeParse(item.revision).success) out.push(at + ": invalid revision");
-    if (held.has(item.itemId + "@" + item.revision) || held.has(item.itemId)) out.push(at + ": held or revoked revision");
+    validateIdentity(item, at, held, out);
     if (seenItems.has(item.itemId)) out.push(at + ": duplicate item");
     if (seenFamilies.has(item.familyId)) out.push(at + ": duplicate family " + item.familyId);
     seenItems.add(item.itemId);
@@ -189,13 +210,26 @@ export function validateItems(items: CatalogItem[], expect: Expectation, held: R
     const cell = `${item.grade}/${item.challenge}/${item.skill}`;
     if (!novaGrade.safeParse(item.grade).success || !cells.has(cell)) out.push(at + ": unexpected cell " + cell);
     else cells.set(cell, cells.get(cell)! + 1);
-    if (!CHOICE_IDS.includes(item.answerId)) out.push(at + ": key is not a stable choice id");
-    for (const locale of expect.locales) validateLocale(item, locale, at, out);
-    const extra = Object.keys(item.locales ?? {}).filter(l => !expect.locales.includes(l as Locale));
-    if (extra.length) out.push(at + ": unexpected locale " + extra.join(","));
+    validateTranslations(item, at, expect.locales, out);
   }
   for (const [cell, n] of cells) if (n !== expect.perCell) out.push(`cell ${cell}: ${n} items, expected ${expect.perCell}`);
   return out;
+}
+
+function readQuestion(q: SourceQuestion, key: string, out: string[], items: CatalogItem[]) {
+  if (!q || (q.status !== undefined && q.status !== "approved") || q.hold) {
+    out.push(key + ": held or revoked source item " + q?.itemId);
+    return;
+  }
+  if (`${q.grade}/${q.challenge}` !== key) out.push(key + " " + q.itemId + ": item in the wrong partition");
+  const ids = Array.isArray(q.choices) ? q.choices.map(c => c?.id) : [];
+  ids.sort(compareKeys);
+  if (canonicalJson(ids) !== canonicalJson(CHOICE_IDS)) {
+    out.push(key + " " + q.itemId + ": source choices not c01-c04");
+    return;
+  }
+  if (!ids.includes(q.answerId as string)) out.push(key + " " + q.itemId + ": source key is not a choice");
+  items.push(adaptV33Question(q));
 }
 
 /** Verify the original public release (map digest and every file hash) before adapting it. */
@@ -205,10 +239,10 @@ export function readSource(source: SourceRelease, expect: Expectation): { items:
   if (!matchesSource(manifest.releaseId, manifest.digest, expect)) out.push("source: not the pinned release");
   if (canonicalJson(manifest.grades) !== canonicalJson(expect.grades)) out.push("source: unexpected grades");
   if (partitionMapDigest(manifest.parts) !== manifest.digest) out.push("source: partition map digest mismatch");
-  const expectedKeys = expect.grades.flatMap(g => NOVA_CHALLENGES.map(c => `${g}/${c}`)).sort();
-  if (JSON.stringify(Object.keys(manifest.parts).sort()) !== JSON.stringify(expectedKeys)) out.push("source: unexpected partition keys");
+  const keys = Object.keys(manifest.parts).sort(compareKeys);
+  if (JSON.stringify(keys) !== JSON.stringify(partitionKeys(expect))) out.push("source: unexpected partition keys");
   const items: CatalogItem[] = [];
-  for (const key of Object.keys(manifest.parts).sort()) {
+  for (const key of keys) {
     const hash = manifest.parts[key];
     const raw = source.bodies.get(hash);
     if (!raw) { out.push(key + ": missing partition"); continue; }
@@ -216,20 +250,7 @@ export function readSource(source: SourceRelease, expect: Expectation): { items:
     let bank: { releaseId?: string; questions?: SourceQuestion[] };
     try { bank = JSON.parse(raw.toString("utf8")); } catch { out.push(key + ": corrupt partition"); continue; }
     if (bank.releaseId !== manifest.releaseId || !Array.isArray(bank.questions)) { out.push(key + ": wrong release"); continue; }
-    for (const q of bank.questions) {
-      if (!q || (q.status !== undefined && q.status !== "approved") || q.hold) {
-        out.push(key + ": held or revoked source item " + q?.itemId);
-        continue;
-      }
-      if (`${q.grade}/${q.challenge}` !== key) out.push(key + " " + q.itemId + ": item in the wrong partition");
-      const ids = Array.isArray(q.choices) ? q.choices.map(c => c?.id) : [];
-      if (canonicalJson([...ids].sort()) !== canonicalJson(CHOICE_IDS)) {
-        out.push(key + " " + q.itemId + ": source choices not c01-c04");
-        continue;
-      }
-      if (!ids.includes(q.answerId as string)) out.push(key + " " + q.itemId + ": source key is not a choice");
-      items.push(adaptV33Question(q));
-    }
+    for (const q of bank.questions) readQuestion(q, key, out, items);
   }
   return { items, diagnostics: out };
 }
@@ -241,7 +262,7 @@ export function exportRelease(source: SourceRelease, expect: Expectation = V33_E
   if (diagnostics.length) throw new CatalogError(diagnostics);
   const files = new Map<string, Buffer>();
   const partitions: Record<string, PartitionEntry> = {};
-  for (const key of Object.keys(source.manifest.parts).sort()) {
+  for (const key of Object.keys(source.manifest.parts).sort(compareKeys)) {
     const rows = items.filter(item => `${item.grade}/${item.challenge}` === key)
       .sort((a, b) => (a.itemId < b.itemId ? -1 : 1));
     const body = Buffer.from(canonicalJson({ schema: CATALOG_SCHEMA, releaseId: source.manifest.releaseId, partition: key, items: rows }));
@@ -260,7 +281,7 @@ export function exportRelease(source: SourceRelease, expect: Expectation = V33_E
     worldMap: { version: NOVA_WORLD_MAP_VERSION, worlds: Object.fromEntries(Object.entries(NOVA_WORLDS_BY_GRADE)) },
     perCell: expect.perCell,
     partitions,
-    ...(legacy?.length ? { legacy: legacy.map(e => ({ ...e, items: [...e.items].sort() })) } : {}),
+    ...(legacy?.length ? { legacy: legacy.map(e => ({ ...e, items: [...e.items].sort(compareKeys) })) } : {}),
   };
   return { manifest, manifestHash: sha256(canonicalJson(manifest)), files };
 }
@@ -292,8 +313,8 @@ export function verifyManifest(manifest: CatalogManifest, pinnedHash: string, ex
   if (!matchesSource(releaseId, sourceDigest, expect) || canonicalJson(layout) !== canonicalJson(expected)) {
     throw new CatalogError(["incompatible catalog release or layout"]);
   }
-  const keys = expect.grades.flatMap(g => NOVA_CHALLENGES.map(c => g + "/" + c)).sort();
-  if (canonicalJson(Object.keys(partitions ?? {}).sort()) !== canonicalJson(keys)) {
+  const keys = partitionKeys(expect);
+  if (canonicalJson(Object.keys(partitions ?? {}).sort(compareKeys)) !== canonicalJson(keys)) {
     throw new CatalogError(["unexpected partition keys"]);
   }
   for (const key of keys) {
@@ -315,6 +336,28 @@ export function verifyManifest(manifest: CatalogManifest, pinnedHash: string, ex
   }
 }
 
+function validateLegacyItems(manifest: CatalogManifest, items: CatalogItem[], out: string[]) {
+  const ids = new Set(items.map(item => item.itemId));
+  for (const edition of manifest.legacy ?? []) {
+    if (!/^[a-f0-9]{64}$/.test(edition.digest) || edition.items.some(id => !ids.has(id))) out.push("legacy edition lists unknown items");
+  }
+}
+
+function parsePartition(body: Buffer, key: string, out: string[]) {
+  let parsed: { schema: string; partition: string; releaseId: string; items: CatalogItem[] };
+  try {
+    parsed = JSON.parse(body.toString("utf8"));
+  } catch {
+    out.push(key + ": corrupt partition");
+    return null;
+  }
+  if (parsed?.schema !== CATALOG_SCHEMA || !Array.isArray(parsed.items) || parsed.items.some(item => !item)) {
+    out.push(key + ": invalid partition schema");
+    return null;
+  }
+  return parsed;
+}
+
 /** Re-verify an export (as read back from storage) against a pinned manifest hash. */
 export function verifyExport(exported: CatalogExport, pinnedManifestHash: string, expect: Expectation = V33_EXPECTATION): CatalogItem[] {
   const out: string[] = [];
@@ -325,22 +368,15 @@ export function verifyExport(exported: CatalogExport, pinnedManifestHash: string
     const body = exported.files.get(key);
     if (!body) { out.push(key + ": missing partition"); continue; }
     if (body.length !== entry.bytes || sha256(body) !== entry.sha256) { out.push(key + ": partition hash or length mismatch"); continue; }
-    let parsed: { schema: string; partition: string; releaseId: string; items: CatalogItem[] };
-    try { parsed = JSON.parse(body.toString("utf8")); } catch { out.push(key + ": corrupt partition"); continue; }
-    if (parsed?.schema !== CATALOG_SCHEMA || !Array.isArray(parsed.items) || parsed.items.some(item => !item)) {
-      out.push(key + ": invalid partition schema");
-      continue;
-    }
+    const parsed = parsePartition(body, key, out);
+    if (!parsed) continue;
     if (parsed.partition !== key || parsed.releaseId !== manifest.releaseId) out.push(key + ": partition swapped or relabelled");
     if (parsed.items.length !== entry.items) out.push(key + ": item count mismatch");
     if (parsed.items.some(item => `${item.grade}/${item.challenge}` !== key)) out.push(key + ": item outside its partition");
     items.push(...parsed.items);
   }
   out.push(...validateItems(items, expect));
-  const ids = new Set(items.map(item => item.itemId));
-  for (const edition of manifest.legacy ?? []) {
-    if (!/^[a-f0-9]{64}$/.test(edition.digest) || edition.items.some(id => !ids.has(id))) out.push("legacy edition lists unknown items");
-  }
+  validateLegacyItems(manifest, items, out);
   if (out.length) throw new CatalogError(out);
   return items;
 }
@@ -407,7 +443,7 @@ export function compareHistorical(historical: SourceQuestion[], items: CatalogIt
     const same = item.revision === q.revision && item.familyId === q.familyId && item.answerId === q.answerId && item.skill === q.skill &&
       item.grade === q.grade && item.challenge === q.challenge && en?.prompt === q.prompt &&
       (en?.stimulus ?? null) === (q.stimulus ?? null) && en?.explanation === q.explanation &&
-      Array.isArray(q.choices) && canonicalJson(q.choices.map(c => c?.id).sort()) === canonicalJson(CHOICE_IDS) &&
+      Array.isArray(q.choices) && canonicalJson(q.choices.map(c => c?.id).sort(compareKeys)) === canonicalJson(CHOICE_IDS) &&
       q.choices.every(c => en?.choices[c.id as ChoiceId] === c.text);
     if (same) report.unchanged++;
     else { report.changed++; report.diagnostics.push(q.itemId + ": changed since the historical edition"); }
