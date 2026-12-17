@@ -39,6 +39,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [ ] US21/22: rerun the checked local grading and 30-player harnesses after release changes. Staging performance and real device testing are separate gates.
 - [ ] US20: confirm download-only reader permissions, rotation, proxy settings and parent disclosure before enabling the default-disabled runtime.
 - [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. US18 adds resume-only backoff and isolates guest traffic from v1 logging. Verify proxy hops and obtain approval before mounting.
 

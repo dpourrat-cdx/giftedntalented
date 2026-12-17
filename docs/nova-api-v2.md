@@ -223,3 +223,22 @@ one question at a time. Profiles, scores, reports and books stay in this browser
 site data removes them and they do not follow you to another device. We do not ask for names or emails for
 practice, and the server keeps no record of answers or scores. Practice results are not official test
 scores." Needs the owner's operator name and contact, and both languages, before publication.
+
+**US21/US22 local evidence (loopback; [#186](https://github.com/dpourrat-cdx/giftedntalented/issues/186), [#187](https://github.com/dpourrat-cdx/giftedntalented/issues/187)).**
+`backend/scripts/nova-grading-matrix.ts` grades every published item under all 24 choice orders x 4
+selections through the real `gradeAnswer` (in a valid Quick plan with real neighbours) and checks labels by
+stable ID in English and French against an independent read of the published keys: 5,040 items,
+483,840 grading cases, 967,680 label checks, 0 mismatches (a deliberately corrupted reference key yields
+exactly 96). `backend/scripts/nova-load.ts` runs 30 concurrent players, each a full timed adventure, over
+local HTTP through the hardened app with compressed think times and increased test limits:
+1,950 requests, 0 errors, start p50/p95/p99 58/75/76 ms, answer 1/3/4 ms, catalog load 90 ms
+(Node 22.24). A 30-child classroom answering every 3 s needs ~600 answers/min against the 1,200
+default limit. Neither local harness measures Render latency, cold start, Storage outages, physical
+devices or screen readers. These need approved staging (US22/US23). The separate browser presentation
+matrix is not part of these counts. Run from the repo root with the locked backend dependencies:
+
+```sh
+backend/node_modules/.bin/tsx backend/scripts/nova-grading-matrix.ts
+backend/node_modules/.bin/tsx backend/scripts/nova-grading-matrix.ts --negative-control # must exit 1
+backend/node_modules/.bin/tsx backend/scripts/nova-load.ts 30
+```
