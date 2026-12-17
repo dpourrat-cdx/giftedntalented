@@ -138,6 +138,25 @@ describe("POST /runs", () => {
     expect(signed).toHaveLength(0);
   });
 
+  it("reports only the code and server trace ID, even on an unexpected verifier exception", async () => {
+    const registry = new NovaCatalogRegistry({ mode: "ready", source: { kind: "file", dir: "/unused" },
+      releases: [{ releaseId: exported.manifest.releaseId, manifestHash: exported.manifestHash, state: "active" }] },
+    memorySource(exported), { ...DEFAULT_LOAD, expectation: SYNTHETIC_EXPECTATION });
+    await registry.start();
+    const app = express();
+    const events: unknown[] = [];
+    app.use("/api/v2/nova", createNovaRouter({
+      registry, seedKey: Buffer.from("test-seed"), traceId: () => "trace-001-local",
+      receipts: { sign: async () => RECEIPT, verify: async token => { throw new Error("detail " + token); } },
+      onError: (...args) => events.push(args),
+    }));
+    const result = await request(app).post("/api/v2/nova/resume")
+      .send({ protocol: "nova-guest-2", requestId: start().requestId, receipt: RECEIPT });
+    expect(result.status).toBe(500);
+    expect(result.body.error.traceId).toBe("trace-001-local");
+    expect(events).toEqual([["INTERNAL", "trace-001-local"]]);
+  });
+
   it("refuses new runs while draining or disabled", async () => {
     for (const mode of ["drain", "disabled"] as const) {
       const { app } = await build(mode);

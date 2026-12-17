@@ -66,6 +66,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US07 signed receipts (direct `jose` 6.x, Ed25519). Open, owner-gated: review the dependency change, generate and store `NOVA_RECEIPT_KEYS` and `NOVA_SELECTION_SEED` separately in secret management, and rehearse retained public-key rotation.
 
+- [ ] Nova question backend (epic #165): US08 resume and timeout. Open: client presentation state at chapter/final boundaries and pending timeout recovery (US11, US16).
+
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
 - [ ] Add root-level ignore rules or cleanup guidance for generated local artifacts such as root `node_modules/`, `backend/coverage/`, `test-results/`, and agent worktrees.
