@@ -1,7 +1,7 @@
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 import { SYNTHETIC_EXPECTATION, syntheticExport, writeExport } from "../../test/nova-synthetic.js";
 import { memorySource } from "../../test/nova-release.js";
 import { canonicalJson, sha256 } from "./catalog-release.js";
@@ -86,6 +86,7 @@ describe("loading a release", () => {
     const registry = new NovaCatalogRegistry(enabled([ref(e)]), source, OPTIONS);
     expect(await registry.start()).toBe("unavailable");
     expect(state.reads).toBe(1);
+    registry.stop();
   });
 
   it("stops sibling downloads on a failed partition and does not start the remaining ones", async () => {
@@ -126,6 +127,85 @@ describe("loading a release", () => {
   });
 });
 
+describe("active release recovery", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it.each(["ready", "drain"] as const)("recovers in %s without a restart, traffic or a second download", async mode => {
+    vi.useFakeTimers();
+    const { source, state } = counting(memorySource(active));
+    state.fail = true;
+    const registry = new NovaCatalogRegistry(enabled(undefined, mode), source, OPTIONS);
+    expect(await registry.start()).toBe("unavailable");
+    expect(registry.readyPayload()).toBeNull();
+    state.fail = false;
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(registry.state).toBe(mode);
+    expect(registry.lastLoadFailed).toBe(false);
+    expect(registry.readyPayload()).toMatchObject({ status: mode, start: mode === "ready" });
+    if (mode === "ready") expect(registry.forStart().ref).toEqual(ref(active));
+    else expect(() => registry.forStart()).toThrow(/NOT_READY/);
+    await vi.advanceTimersByTimeAsync(600_000);
+    expect(state.reads).toBe(2 + Object.keys(active.manifest.partitions).length);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("bounds retries even with concurrent starters, readiness polls and resume traffic", async () => {
+    vi.useFakeTimers();
+    const { source, state } = counting(memorySource(active));
+    state.fail = true;
+    const registry = new NovaCatalogRegistry(enabled(), source, OPTIONS);
+    await Promise.all(Array.from({ length: 20 }, () => registry.start()));
+    for (let i = 0; i < 20; i++) {
+      expect(registry.readyPayload()).toBeNull();
+      expect(() => registry.forStart()).toThrow(/NOT_READY/);
+      await expect(registry.forResume(active.manifestHash)).rejects.toMatchObject({ code: "NOT_READY" });
+    }
+    expect(state.reads).toBe(1);
+    await vi.advanceTimersByTimeAsync(999);
+    expect(state.reads).toBe(1);
+    await vi.advanceTimersByTimeAsync(1_001);
+    expect(state.reads).toBe(2);
+    await vi.advanceTimersByTimeAsync(298_000);
+    expect(state.reads).toBeGreaterThanOrEqual(9);
+    expect(state.reads).toBeLessThanOrEqual(15);
+    expect(vi.getTimerCount()).toBe(1);
+    state.fail = false;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(registry.state).toBe("ready");
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("retires the timer and never schedules work for an absent source", async () => {
+    vi.useFakeTimers();
+    const { source, state } = counting(memorySource(active));
+    state.fail = true;
+    const registry = new NovaCatalogRegistry(enabled(), source, OPTIONS);
+    expect(await registry.start()).toBe("unavailable");
+    expect(await registry.start()).toBe("unavailable");
+    registry.stop();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(state.reads).toBe(1);
+    expect(await registry.start()).toBe("disabled");
+    await expect(registry.forResume(older.manifestHash)).rejects.toMatchObject({ code: "NOT_READY" });
+    expect(registry.readyPayload()).toBeNull();
+    expect(await new NovaCatalogRegistry(enabled(), null, OPTIONS).start()).toBe("unavailable");
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it("does not start another timer after retirement during a load", async () => {
+    vi.useFakeTimers();
+    const { source, state } = counting(memorySource(active));
+    state.fail = true;
+    const registry = new NovaCatalogRegistry(enabled(), source, OPTIONS);
+    const startup = registry.start();
+    registry.stop();
+    expect(await startup).toBe("disabled");
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
 describe("registry states", () => {
   it("stays disabled without touching storage", async () => {
     const { source, state } = counting(new FileCatalogSource(root));
@@ -147,11 +227,13 @@ describe("registry states", () => {
     expect(() => registry.forStart()).toThrow(/NOT_READY/);
     await expect(registry.forResume(active.manifestHash)).rejects.toMatchObject({ code: "NOT_READY" });
     state.fail = false;
+    registry.stop();
     const restarted = new NovaCatalogRegistry(enabled(), source, OPTIONS);
     expect(await restarted.start()).toBe("ready");
 
     const empty = new NovaCatalogRegistry(enabled(), new FileCatalogSource(mkdtempSync(path.join(tmpdir(), "nova-empty-"))), OPTIONS);
     expect(await empty.start()).toBe("unavailable");
+    empty.stop();
   });
 
   it("serves a 64-answer game from memory and keeps a hot index through a storage outage", async () => {

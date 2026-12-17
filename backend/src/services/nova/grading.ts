@@ -24,7 +24,7 @@ export type Totals = Tally & { bySkill: Record<string, Tally> };
 function pinnedItem(release: LoadedRelease, planned: PlannedSlot): CatalogItem {
   const item = release.items.get(planned.itemId);
   // A pinned item must exist with the exact revision; otherwise the state does not belong to this release.
-  if (!item || item.revision !== planned.revision || item.skill !== planned.skill) throw new GradeError("STATE_MISMATCH");
+  if (item?.revision !== planned.revision || item.skill !== planned.skill) throw new GradeError("STATE_MISMATCH");
   return item;
 }
 
