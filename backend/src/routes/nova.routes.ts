@@ -1,10 +1,11 @@
-// Isolated guest router (US05-US08). Not mounted in app.ts. v1 routes are untouched.
+// Isolated guest router (US05-US09). Not mounted in app.ts. v1 routes are untouched.
 import { randomUUID } from "node:crypto";
 import express, { type NextFunction, type Request, type Response, Router } from "express";
 import { NovaCatalogUnavailable, type NovaCatalogRegistry } from "../services/nova/catalog-provider.js";
 import { GradeError, gradeAnswer } from "../services/nova/grading.js";
 import { ReceiptError } from "../services/nova/receipt.js";
 import { resumeView, timeoutRun } from "../services/nova/resume.js";
+import { LegacyError, importLegacy } from "../services/nova/legacy.js";
 import { createRunState, layoutOf, publicQuestion, type RunState } from "../services/nova/selection.js";
 import {
   NOVA_MAX_BODY_BYTES,
@@ -13,6 +14,7 @@ import {
   novaAnswerRequest,
   novaAnswerResponse,
   novaError,
+  novaLegacyResumeRequest,
   novaReadyResponse,
   novaResumeRequest,
   novaResumeResponse,
@@ -129,6 +131,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
   const failKnown = (res: Response, error: unknown) => {
     if (error instanceof NovaCatalogUnavailable) return fail(res, error.code);
     if (error instanceof ReceiptError) return fail(res, error.code);
+    if (error instanceof LegacyError) return fail(res, error.code);
     if (error instanceof GradeError) {
       if (error.code === "STATE_MISMATCH") return fail(res, "INVALID_RECEIPT");
       if (error.code === "NOT_TIMED") return fail(res, "INVALID_REQUEST");
@@ -168,6 +171,23 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
         protocol: NOVA_PROTOCOL, runId: view.runId, status: "timed-out", receipt,
         cursor: view.cursor, unanswered: view.unanswered, totals: view.totals,
       });
+      if (!checked.success) return fail(res, "INTERNAL");
+      res.json(checked.data);
+    } catch (error) {
+      return failKnown(res, error);
+    }
+  });
+
+  // Temporary bridge for v33/v32 unfinished games; resumes on the active release only.
+  router.post("/resume-legacy", async (req, res) => {
+    if (!req.is("application/json")) return fail(res, "UNSUPPORTED_MEDIA_TYPE");
+    const parsed = novaLegacyResumeRequest.safeParse(req.body);
+    if (!parsed.success) return fail(res, "INVALID_REQUEST");
+    try {
+      const release = deps.registry.forStart();
+      const state = importLegacy(release, parsed.data);
+      const receipt = await deps.receipts.sign(state);
+      const checked = novaResumeResponse.safeParse({ protocol: NOVA_PROTOCOL, ...resumeView(release, state), receipt });
       if (!checked.success) return fail(res, "INTERNAL");
       res.json(checked.data);
     } catch (error) {
