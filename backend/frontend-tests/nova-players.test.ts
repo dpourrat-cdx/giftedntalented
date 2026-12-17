@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
+import { languageArg } from "./helpers/nova-language";
 import { afterEach, expect, it, vi } from "vitest";
 import { sample } from "./nova-fixture";
-import { skills } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
+import { skills } from "@delivered/js/core/catalog.js";
 import { startRun, transition } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/session.js";
-import { savedGames, saveRun } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/progress.js";
-import { playerLabel } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/players.js";
-import { players, updatePlayer, removePlayer, selectPlayer, activePlayer, playerStore, defaultPlayer, avatars } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/players.js";
+import { savedGames, saveRun } from "@delivered/js/core/progress.js";
+import { playerLabel } from "@delivered/js/views/players.js";
+import { players, updatePlayer, removePlayer, selectPlayer, activePlayer, playerStore, defaultPlayer, avatars } from "@delivered/js/core/players.js";
 
 const bank=skills.flatMap(skill=>Array.from({length:8},(_,i)=>({...sample,skill,status:"approved",
   itemId:"nq-"+skill+"-"+i,familyId:skill+i})));
@@ -72,14 +73,14 @@ it("never creates progress for a removed profile, even through a stale reference
 it("keeps the same unnamed number when a sibling is removed or renamed in either language",()=>{
   const two=updatePlayer({nickname:"",avatar:avatars[1]});
   const three=updatePlayer({nickname:"",avatar:avatars[2]});
-  expect(playerLabel(three,true)).toBe("Joueur 3");
+  expect(playerLabel(three,languageArg(true))).toBe("Joueur 3");
   expect(removePlayer(two.id)).toBe(true);
-  expect(playerLabel(players()[1],false)).toBe("Player 3");
+  expect(playerLabel(players()[1],languageArg(false))).toBe("Player 3");
   const next=updatePlayer({nickname:"",avatar:avatars[1]});
-  expect(playerLabel(next,true)).toBe("Joueur 2");
+  expect(playerLabel(next,languageArg(true))).toBe("Joueur 2");
   updatePlayer({...three,nickname:"Milo"});
   const empty=updatePlayer({...three,nickname:""});
-  expect(playerLabel(empty,true)).toBe("Joueur 3");
+  expect(playerLabel(empty,languageArg(true))).toBe("Joueur 3");
   for(const nickname of ["player 1","Joueur  3","PLAYER 4","Jôueur 5"]){
     expect(()=>updatePlayer({nickname,avatar:avatars[4]})).toThrow("duplicate");
   }

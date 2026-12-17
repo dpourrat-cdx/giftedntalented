@@ -26,7 +26,7 @@ export function loadExport(e: CatalogExport, expectation: Expectation): Promise<
 
 /** The already-published v33 practice partitions as a source release (tests only). */
 export function publishedV33Source(): SourceRelease {
-  const dataDir = path.resolve(import.meta.dirname, "../../../nova/data");
+  const dataDir = path.resolve(process.env.NOVA_V33_ROOT!, "nova/data");
   const manifest = JSON.parse(readFileSync(path.join(dataDir, "catalog.json"), "utf8"));
   const bodies = new Map<string, Buffer>(Object.values<string>(manifest.parts).map(h => [h, readFileSync(path.join(dataDir, h + ".json"))]));
   return { manifest, bodies };

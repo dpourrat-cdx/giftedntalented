@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
+import { languageArg } from "./helpers/nova-language";
 import {afterEach,expect,it,vi} from "vitest";
-import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/players.js";
-import {playerButton,playerLabel} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/players.js";
-import {familyPanels,scorePanels,suggestChallenge} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/insights.js";
-import {dayStamp} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/learning.js";
-import {skills} from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
-import worlds from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/data/worlds.json";
+import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "@delivered/js/core/players.js";
+import {playerButton,playerLabel} from "@delivered/js/views/players.js";
+import {familyPanels,scorePanels,suggestChallenge} from "@delivered/js/views/insights.js";
+import {dayStamp} from "@delivered/js/core/learning.js";
+import {skills} from "@delivered/js/core/catalog.js";
+import worlds from "@delivered/data/worlds.json";
 
 const get=(s:string)=>document.querySelector<HTMLElement>(s)!;
 const click=(s:string)=>get(s).click();
@@ -117,7 +118,7 @@ it("keeps edits available at the profile limit and still allows an unnamed user"
   expect(get(".new-player")).toBeNull();
   click(".player-line:last-child .edit-player");
   const current=players().at(-1);
-  expect(playerLabel(current,false)).toBe("Player "+current.number);
+  expect(playerLabel(current,languageArg(false))).toBe("Player "+current.number);
   enter("Mia");
   expect(selected).toHaveBeenCalledWith(expect.objectContaining({nickname:"Mia",number:current.number,id:current.id}));
 });
@@ -131,7 +132,7 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   const history=[record(7),record(8),record(5)];
   const store={history:()=>history,adaptive:()=>true,setAdaptive:vi.fn(()=>false)};
   const print=vi.spyOn(window,"print").mockImplementation(()=>{});
-  const report=familyPanels(defaultPlayer,store,fr)(document.createElement("div"));
+  const report=familyPanels(defaultPlayer,store,languageArg(fr))(document.createElement("div"));
   document.body.replaceChildren(report);
   expect(get(".family-counts strong").textContent).toBe("20/24");
   expect(get(".progress-trend").textContent).toContain("8/8 → 7/8");
@@ -159,10 +160,10 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   expect(get(".family-empty")).toBeTruthy();
   const form=document.createElement("div");
   form.innerHTML='<label><input type="radio" value="advanced"><span></span></label>';
-  suggestChallenge(form,store,3,fr);
+  suggestChallenge(form,store,3,languageArg(fr));
   expect(form.querySelector("input")!.checked).toBe(true);
   expect(form.querySelector(".suggested")!.textContent).toContain(fr?"Suggestion":"Suggested");
-  const scores=scorePanels(defaultPlayer,store,worlds,id=>id==="space-mission",fr)(document.createElement("div"));
+  const scores=scorePanels(defaultPlayer,store,worlds,id=>id==="space-mission",languageArg(fr))(document.createElement("div"));
   document.body.replaceChildren(scores);
   click(".collection-tab");
   expect(get(".today.achieved")).toBeTruthy();

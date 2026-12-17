@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const root=resolve(import.meta.dirname,"../../../nova/data");
+const root=resolve(process.env.NOVA_V33_ROOT!, "nova/data");
 const read=(name:string)=>readFileSync(resolve(root,name),"utf8");
 export const config=JSON.parse(read("catalog.json"));
 export const bodies=new Map(Object.values<string>(config.parts).map(sha=>{

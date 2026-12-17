@@ -39,6 +39,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [ ] US19: verify the API-only Pages inventory and v33 fixture tests in CI, including a shallow checkout, before any cutover. On a shallow local clone, fetch f0cae4131c90b6f8f17b88ea87daf1503e90fa62 before testing. Only Actions fetches that revision automatically. The historical fixture stays in ignored backend/.nova-v33, never part of Pages or Render static output.
+
 - [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. Check resume-only load throttling in US18.
 
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.

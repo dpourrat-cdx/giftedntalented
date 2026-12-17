@@ -11,7 +11,7 @@ import { startRun, result, transition, endingIndex } from "../../nova/v/20f8108a
 import { forGrades, levels, skills, prerequisites } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
 import { evaluateChoice } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/score.js";
 
-const root=resolve(import.meta.dirname,"../..");
+const root=process.env.NOVA_V33_ROOT!;
 const load=(name:string)=>readFileSync(resolve(root,name),"utf8");
 const read=(name:string)=>JSON.parse(load(name));
 const sha=(data:Buffer|string)=>createHash("sha256").update(data).digest("hex");

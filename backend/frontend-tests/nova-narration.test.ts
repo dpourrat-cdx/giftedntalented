@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { it,expect,vi,afterEach } from "vitest";
-import { spread, puzzle } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/play.js";
+import { spread, puzzle } from "@delivered/js/views/play.js";
 import { sample } from "./nova-fixture";
 import * as voice from "./helpers/nova-recording.js";
-import space from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/worlds/space-mission/story.json";
+import space from "@delivered/worlds/space-mission/story.json";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -26,7 +26,7 @@ it("never requests voice without matching text or during Quick practice",()=>{
   const quick=puzzle(world,{mode:"quick",slot:0,questions:[sample],answers:[]},vi.fn());
   expect(quick.querySelector(".listen,audio")).toBeNull();
   expect(audio).not.toHaveBeenCalled();
-  const html=readFileSync(resolve(import.meta.dirname,"../../nova/index.html"),"utf8");
+  const html=readFileSync(resolve(process.env.NOVA_V33_ROOT!,"nova/index.html"),"utf8");
   expect(html).toContain("media-src 'self'");
 });
 

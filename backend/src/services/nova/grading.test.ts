@@ -125,7 +125,7 @@ describe("grading against the published v33 keys (independent oracle)", () => {
   it("matches the raw published answer keys for every choice of sampled runs in each partition", async () => {
     const v33 = await loadExport(publishedV33Export(), { grades: [1, 2, 3, 4, 5], perCell: 42, locales: ["en", "fr"] });
     // Oracle read straight from the published JSON, not from the catalog index.
-    const dataDir = path.resolve(import.meta.dirname, "../../../../nova/data");
+    const dataDir = path.resolve(process.env.NOVA_V33_ROOT!, "nova/data");
     const manifest = JSON.parse(readFileSync(path.join(dataDir, "catalog.json"), "utf8"));
     const keys = new Map<string, string>();
     for (const hash of Object.values<string>(manifest.parts)) {

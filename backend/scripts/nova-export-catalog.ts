@@ -10,6 +10,7 @@
 import { lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { fixtureRoot } from "./nova-v33.js";
 import { parseArgs } from "node:util";
 import { NOVA_LEGACY_EDITIONS } from "../src/validators/nova.validators.js";
 import {
@@ -67,7 +68,7 @@ function historicalBytes(requested: string) {
 }
 
 function readSourceFromDisk(): SourceRelease {
-  const dataDir = path.join(repoRoot, "nova", "data");
+  const dataDir = path.join(fixtureRoot(), "nova", "data");
   const manifest = JSON.parse(readFileSync(path.join(dataDir, "catalog.json"), "utf8"));
   const bodies = new Map<string, Buffer>(Object.values<string>(manifest.parts).map(h => [h, readFileSync(partitionFile(dataDir, h))]));
   return { manifest, bodies };
