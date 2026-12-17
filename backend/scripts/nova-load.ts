@@ -5,7 +5,7 @@
 // the classroom budget is checked arithmetically in the output.
 // Usage: npx --prefix backend tsx backend/scripts/nova-load.ts [players]
 import "../src/test/setup.js";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { randomBytes, randomUUID } from "node:crypto";
 import type { AddressInfo } from "node:net";
@@ -17,7 +17,10 @@ import { NovaReceiptCodec } from "../src/services/nova/receipt.js";
 
 const players = Number(process.argv[2] ?? 30);
 if (!Number.isInteger(players) || players < 1 || players > 30) throw new Error("Expected 1-30 local players");
-const data = path.resolve(import.meta.dirname, "../../nova/data");
+// #204 supplies the historical fixture once the Pages build drops the v33 bank.
+const fixture = path.resolve(import.meta.dirname, "nova-v33.ts");
+const root = existsSync(fixture) ? (await import(fixture)).fixtureRoot() : path.resolve(import.meta.dirname, "../..");
+const data = path.join(root, "nova/data");
 const manifest = JSON.parse(readFileSync(path.join(data, "catalog.json"), "utf8"));
 const bodies = new Map<string, Buffer>(Object.values<string>(manifest.parts).map(h => [h, readFileSync(path.join(data, h + ".json"))]));
 const exported = exportRelease({ manifest, bodies }, V33_EXPECTATION);

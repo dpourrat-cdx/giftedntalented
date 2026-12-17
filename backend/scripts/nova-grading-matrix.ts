@@ -2,7 +2,7 @@
 // choice orders x 4 selections through the real service, per locale, and
 // compare with an independent read of the published keys. Counts only.
 // Usage: npx --prefix backend tsx backend/scripts/nova-grading-matrix.ts
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { canonicalJson, exportRelease, V33_EXPECTATION } from "../src/services/nova/catalog-release.js";
 import { DEFAULT_LOAD, loadRelease, type CatalogSource } from "../src/services/nova/catalog-provider.js";
@@ -10,7 +10,10 @@ import { gradeAnswer } from "../src/services/nova/grading.js";
 import { publicQuestion, type ChoiceId, type RunState } from "../src/services/nova/selection.js";
 import { NOVA_SKILLS } from "../src/validators/nova.validators.js";
 
-const data = path.resolve(import.meta.dirname, "../../nova/data");
+// #204 supplies the historical fixture once the Pages build drops the v33 bank.
+const fixture = path.resolve(import.meta.dirname, "nova-v33.ts");
+const root = existsSync(fixture) ? (await import(fixture)).fixtureRoot() : path.resolve(import.meta.dirname, "../..");
+const data = path.join(root, "nova/data");
 const manifest = JSON.parse(readFileSync(path.join(data, "catalog.json"), "utf8"));
 const bodies = new Map<string, Buffer>(Object.values<string>(manifest.parts).map(h => [h, readFileSync(path.join(data, h + ".json"))]));
 const raw = [...bodies.values()].flatMap(b => JSON.parse(b.toString("utf8")).questions);

@@ -235,7 +235,9 @@ local HTTP through the hardened app with compressed think times and increased te
 (Node 22.24). A 30-child classroom answering every 3 s needs ~600 answers/min against the 1,200
 default limit. Neither local harness measures Render latency, cold start, Storage outages, physical
 devices or screen readers. These need approved staging (US22/US23). The separate browser presentation
-matrix is not part of these counts. Run from the repo root with the locked backend dependencies:
+matrix is not part of these counts. Before cutover the scripts read v33 from the public tree.
+After cutover they use the pinned historical fixture provider from #204, never an API fetch
+or a copied private bank. Run from the repo root with the locked backend dependencies:
 
 ```sh
 backend/node_modules/.bin/tsx backend/scripts/nova-grading-matrix.ts
