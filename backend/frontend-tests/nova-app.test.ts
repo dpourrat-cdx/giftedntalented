@@ -12,7 +12,7 @@ import sky from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a
 vi.mock("../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/dom.js",async original=>({
   ...await original(),asset:(name:string)=>new URL("v/"+config.assetId+"/"+name,document.baseURI).href,
 }));
-const root=resolve(import.meta.dirname,"../..");
+const root=process.env.NOVA_V33_ROOT!;
 const standard=config.parts["3/standard"]+".json";
 const banks=(log:string[])=>log.filter(name=>bodies.has(name));
 const by=(selector:string)=>document.querySelector<HTMLElement>(selector)!;

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, expect, afterEach, vi } from "vitest";
-import { pageControls, stopNarration, splitPassage } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/device.js";
+import { pageControls, stopNarration, splitPassage } from "@delivered/js/device.js";
 
 const local={lang:"fr-FR",name:"français",localService:true};
 const other={lang:"en-US",name:"English",localService:true};

@@ -1,11 +1,12 @@
 // @vitest-environment jsdom
+import { languageArg } from "./helpers/nova-language";
 import { afterEach, expect, it, vi } from "vitest";
 import { sample } from "./nova-fixture";
-import { skills } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/catalog.js";
-import { familyPanels } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/views/insights.js";
-import { playerStore, updatePlayer, avatars, defaultPlayer } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/players.js";
+import { skills } from "@delivered/js/core/catalog.js";
+import { familyPanels } from "@delivered/js/views/insights.js";
+import { playerStore, updatePlayer, avatars, defaultPlayer } from "@delivered/js/core/players.js";
 import { startRun } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/session.js";
-import { summarize, suggestion, dayStamp } from "../../nova/v/20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9/js/core/learning.js";
+import { summarize, suggestion, dayStamp } from "@delivered/js/core/learning.js";
 
 const config={releaseId:"test",digest:"abc"};
 const options={grade:3,mode:"quick",worldId:null,challenge:"standard",releaseId:"test",timed:false};
@@ -131,7 +132,7 @@ it.each([true,false])("refreshes the report when returning from Settings after a
   const store=first();
   store.saveRun(config,finished(7));
   const settings=document.createElement("div");
-  const view=familyPanels(defaultPlayer,store,fr)(settings);
+  const view=familyPanels(defaultPlayer,store,languageArg(fr))(settings);
   document.body.replaceChildren(view);
   const find=(selector:string)=>view.querySelector(selector);
   expect(find(".family-counts").textContent).toContain("7/8");

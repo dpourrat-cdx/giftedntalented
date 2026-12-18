@@ -190,7 +190,7 @@ describe("synthetic catalog export", () => {
 // ---------- public v33 release (already published; counts only) ----------
 
 describe("v33 practice release export", () => {
-  const dataDir = path.resolve(import.meta.dirname, "../../../../nova/data");
+  const dataDir = path.resolve(process.env.NOVA_V33_ROOT!, "nova/data");
   const read = (): SourceRelease => {
     const manifest = JSON.parse(readFileSync(path.join(dataDir, "catalog.json"), "utf8"));
     const bodies = new Map<string, Buffer>(Object.values<string>(manifest.parts).map(h => [h, readFileSync(path.join(dataDir, h + ".json"))]));

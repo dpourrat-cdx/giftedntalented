@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 it("clears the Nova shell without fetching game data when framed",async()=>{
-  const source=readFileSync(resolve(import.meta.dirname,"../../nova/index.html"),"utf8");
+  const source=readFileSync(resolve(process.env.NOVA_V33_ROOT!,"nova/index.html"),"utf8");
   const shell=new DOMParser().parseFromString(source,"text/html");
   document.body.replaceChildren(...shell.body.childNodes);
   expect(document.querySelector("main")).toBeTruthy();

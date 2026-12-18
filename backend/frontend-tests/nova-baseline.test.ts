@@ -17,7 +17,7 @@ import {
   staticInventory,
 } from "../../scripts/nova/baseline-audit.mjs";
 
-const repoRoot = path.resolve(import.meta.dirname, "../..");
+const repoRoot = process.env.NOVA_V33_ROOT!;
 const fixtures = JSON.parse(readFileSync(path.join(import.meta.dirname, "fixtures/nova-v33-saves.json"), "utf8"));
 const PINNED_INVENTORY = "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2";
 const PINNED_DIGEST = "cdf034dba2d7225fd35f80aa7426ac0b5c0d6e67e80b8c729ef2b986908aa36d";
