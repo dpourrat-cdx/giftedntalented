@@ -11,7 +11,7 @@ const sha = data => createHash("sha256").update(data).digest("hex");
 // Pin the complete game, not the private authoring inputs or the Classic client.
 const expected = new Set([
   "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2", // v33 rollback
-  "74f43bd8c011ef3fde16d974873cf6b84c7cf7599bcc970cfad11ff7fcb4d16a", // API candidate
+  "9193b53bd4c4644fa9cd721fb1f1b34195a71ce778e3e467d340e3b42691ba63", // API candidate
 ]);
 const inventory = {};
 async function inspect(relative) {

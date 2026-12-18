@@ -34,6 +34,10 @@ export function validPending(p,total,mode,api) {
   if(p.remaining!==null && (mode!=="full" || !Number.isFinite(p.remaining) || p.remaining<0 || p.remaining>1920000))return false;
   if(p.picks.length!==p.slot+Number(["feedback","chapter"].includes(p.state)))return false;
   if(Object.hasOwn(p,"receipt"))return api && validReceipt(p) && !Object.hasOwn(p,"order");
+  return validStaticOrder(p,total);
+}
+
+function validStaticOrder(p,total) {
   if(!Array.isArray(p.order) || p.order.length!==total || p.remaining===0)return false;
   const seen=new Set();
   for(const row of p.order){
@@ -46,35 +50,42 @@ export function validPending(p,total,mode,api) {
   return p.picks.every((pick,i)=>p.order[i].includes(pick,1));
 }
 
+function restorePending(key,g,config,scope){
+  if(config.guestApi && g.pending===null){
+    const side=JSON.parse(localStorage.getItem(runKey(key)));
+    if(side?.schema===2 && side.version===g.version)g.pending=side.pending;
+  }
+  // Only an explicit release gate may recognize a preserved subset. Keep the
+  // old digest until the run has actually been reconstructed and saved.
+  if(g.digest!==config.digest || g.releaseId!==config.releaseId){
+    // A sibling cannot inherit a previous guest release. Revisions within
+    // the same edition may retain that sibling's own unchanged questions.
+    if((!scope || g.releaseId===config.releaseId) && config.canMigrate?.(g,config.digest)){
+      if(!config.guestApi)g.releaseId=config.releaseId;
+    }
+    else g.pending=null;
+  }
+}
+
 function decode(key,raw,config,scope){
   try{
     const g=JSON.parse(raw);
-    if(config.guestApi && g && g.pending===null){
-      const side=JSON.parse(localStorage.getItem(runKey(key)));
-      if(side?.schema===2 && side.version===g.version)g.pending=side.pending;
-    }
-    if(!g || typeof g.digest!=="string" || typeof g.releaseId!=="string" || key!==keyFor(g,scope))return null;
-    // Only an explicit release gate may recognize a preserved subset. Keep the
-    // old digest until the run has actually been reconstructed and saved.
-    if(g.digest!==config.digest || g.releaseId!==config.releaseId){
-      // A sibling cannot inherit a previous guest release. Revisions within
-      // the same edition may retain that sibling's own unchanged questions.
-      if((!scope || g.releaseId===config.releaseId) && config.canMigrate?.(g,config.digest)){
-        if(!config.guestApi)g.releaseId=config.releaseId;
-      }
-      else g.pending=null;
-    }
+    if(typeof g?.digest!=="string" || typeof g.releaseId!=="string" || key!==keyFor(g,scope))return null;
+    restorePending(key,g,config,scope);
     if(!validWorld(g) || !bounded(g.grade,5) || !g.grade || !Object.hasOwn(levels,g.challenge))return null;
     if(typeof g.version!=="string" || !Number.isSafeInteger(g.updated))return null;
     const total=questionCount[g.mode];
     if(g.last===null ? g.best!==null : !bounded(g.last,total) || !bounded(g.best,total) || g.best<g.last)return null;
     // A damaged attempt must not hide or replace a previously completed score.
-    const current=g.digest===config.digest && g.releaseId===config.releaseId;
-    if(g.pending!==null && (!validPending(g.pending,total,g.mode,config.guestApi && current) ||
-        (config.guestApi && current && !g.pending.receipt)))g.pending=null;
+    if(g.pending!==null && !validAttempt(g,config,total))g.pending=null;
     if(g.pending===null && g.last===null)return null;
     return g;
   }catch{return null;}
+}
+
+function validAttempt(g,config,total){
+  const api=config.guestApi && g.digest===config.digest && g.releaseId===config.releaseId;
+  return validPending(g.pending,total,g.mode,api) && (!api || Boolean(g.pending.receipt));
 }
 
 function keys(scope){

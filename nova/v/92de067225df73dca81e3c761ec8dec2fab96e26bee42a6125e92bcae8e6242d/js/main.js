@@ -338,8 +338,10 @@ function parentControl(){
       if(!run)void render();
       return true;
     },player?playerViews.playerLabel(player,language):null);
-    parents(Boolean(config.digest),tabBooks.size>0,language,books,reset,features.bilingual,
-      player && canSave()?insights.familyPanels(player,progress,language):undefined,Boolean(features.guestApi));
+    parents(Boolean(config.digest),tabBooks.size>0,language,books,reset,{
+      bilingual:features.bilingual,online:Boolean(features.guestApi),
+      wrap:player && canSave()?insights.familyPanels(player,progress,language):undefined,
+    });
   },icon("users-round"),el("span","",label));
   parent.title=label;
   parent.setAttribute("aria-label",label);
@@ -374,8 +376,7 @@ function drawHeader(back) {
   readingBar.replaceChildren();
   if(reading)readingBar.append(button("pill",()=>switchReading(false),icon("arrow-left"),t.app.backToGame));
   addNavigation(children,back,t);
-  children.push(el("span","push"));
-  children.push(languagePicker(language,changeLanguage,playable()));
+  children.push(el("span","push"),languagePicker(language,changeLanguage,playable()));
   if (run && run.state!=="results") {
     children.push(tool("pause",t.app.pause,()=>pauseMenu()));
   } else {
@@ -390,7 +391,7 @@ function setPause(reason, paused) {
   if (paused) {
     if (!pauseReasons.size) countTime();
     // Checking elapsed time can finish the run before a requested dialog opens.
-    if (reason==="dialog" && run?.state==="results") return false;
+    if (reason==="dialog" && (run?.state==="results" || run?.pendingAction?.type==="timeout")) return false;
     if(run && !pauseReasons.size && run.state!=="results")save();
     pauseReasons.add(reason);
     features.voice?.stopNarration();
@@ -689,7 +690,7 @@ async function launchApi(options,resume,signal) {
       const back=run?.pendingAction ? ()=>leavePending(run) : null;
       return openDialog(t.app.puzzlesUnavailable,copy,back,t.back,language);
     }
-    installGame(setup,resume,result.session,result.next);
+    return await installGame(setup,resume,result.session,result.next);
   }finally{
     clearTimeout(wakeTimer);
     if(pendingLaunch===snapshot)pendingLaunch=null;
@@ -767,8 +768,8 @@ function actionFailed(current,error) {
   const t=strings(language);
   const conflict=engine.phase(current)==="recovery";
   const retired=["RELEASE_REVOKED","UNSUPPORTED_CHECKPOINT"].includes(error.code);
-  const help=conflict ? engine.pendingLabel("conflict",language) :
-    retired ? engine.pendingLabel("retired",language) : t.app.puzzlesUnavailableHelp;
+  let help=t.app.puzzlesUnavailableHelp;
+  if(conflict || retired)help=engine.pendingLabel(conflict?"conflict":"retired",language);
   const copy=el("div","copy",el("p","",help));
   if(conflict || retired){
     copy.append(button("secondary restart-game",()=>{
@@ -839,6 +840,19 @@ async function followNewerSave(current,signal,active) {
   showRun(true);
 }
 
+async function reconcileConflict(current,signal,active) {
+  try{
+    return await engine.reconcile(questionApi,current,config.digest,signal);
+  }catch(error){
+    if(active()){
+      pendingRequest=null;
+      if(ownsCheckpoint())actionFailed(current,error);
+      else leavePending(current);
+    }
+    return null;
+  }
+}
+
 async function finishAction(current) {
   if(!ownsCheckpoint())return leavePending(current);
   if(engine.phase(current)==="recovery")return actionFailed(current,{});
@@ -866,17 +880,15 @@ async function finishAction(current) {
     run=current;
     save();
     if(!ownsCheckpoint())return leavePending(current);
-    try{
-      next=await engine.reconcile(questionApi,current,config.digest,signal);
-    }catch(failure){
-      if(!active())return;
-      pendingRequest=null;
-      if(!ownsCheckpoint())return leavePending(current);
-      return actionFailed(current,failure);
-    }
+    next=await reconcileConflict(current,signal,active);
+    if(!next)return;
   }
   if(!active())return;
   if(!ownsCheckpoint())return leavePending(current);
+  acceptAction(next);
+}
+
+function acceptAction(next) {
   pendingRequest=null;
   run=next;
   if(run.state==="feedback")play(run.answers.at(-1).correct?[523,659,784]:[392,440],.13,world.wave);

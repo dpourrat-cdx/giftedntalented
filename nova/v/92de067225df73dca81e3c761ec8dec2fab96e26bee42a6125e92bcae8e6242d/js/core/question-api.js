@@ -46,7 +46,7 @@ const exact = (value, keys) => isObject(value) && Object.keys(value).length === 
 const same = (value, expected, keys) => exact(value, keys) && keys.every(key => value[key] === expected[key]);
 const matches = (value, pattern) => typeof value === "string" && pattern.test(value);
 const label = (value, limit) => typeof value === "string" && value.length <= limit && value.trim().length > 0;
-const distinct = (list, valid) => Array.isArray(list) && list.every(valid) && new Set(list).size === list.length;
+const distinct = (list, valid) => Array.isArray(list) && list.every(id => valid(id)) && new Set(list).size === list.length;
 const receiptOK = value => matches(value, RECEIPT) && value.length <= 8192;
 const familiesOK = ids => distinct(ids, id => matches(id, FAMILY)) && ids.length <= 336;
 
@@ -55,7 +55,10 @@ const familiesOK = ids => distinct(ids, id => matches(id, FAMILY)) && ids.length
 export function rotationHints(history) {
   return Object.fromEntries(["quick","full"].map(mode => {
     const ids = Array.isArray(history?.[mode]) ? history[mode].filter(id => matches(id, FAMILY)) : [];
-    return [mode,[...new Set(ids.reverse())].slice(0,336).reverse()];
+    ids.reverse();
+    const recent = [...new Set(ids)].slice(0,336);
+    recent.reverse();
+    return [mode,recent];
   }));
 }
 
@@ -161,6 +164,11 @@ function checkAnswer(body, run, choiceId) {
   return body;
 }
 
+function resumeStatus(timeout, done) {
+  if (timeout) return "timed-out";
+  return done ? "completed" : "active";
+}
+
 function checkResume(body, request, locales, pending, recovery) {
   const timeout = recovery?.pendingAction.type === "timeout";
   const picks = recovery && !timeout ? [...pending.picks,recovery.pendingAction.choiceId] : pending.picks;
@@ -168,7 +176,7 @@ function checkResume(body, request, locales, pending, recovery) {
   const keys = [...planKeys,"review"];
   if (done || timeout) keys.push("totals");
   if (timeout) keys.push("unanswered");
-  const status = timeout ? "timed-out" : done ? "completed" : "active";
+  const status = resumeStatus(timeout, done);
   if (!exact(body, keys) || body.status !== status ||
       !Array.isArray(body.review) || body.cursor !== picks.length || body.review.length !== body.cursor) fail();
   checkPlan(body, request, locales);

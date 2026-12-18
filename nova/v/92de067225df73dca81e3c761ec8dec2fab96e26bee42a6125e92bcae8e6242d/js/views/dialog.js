@@ -56,7 +56,8 @@ function readingAccess({hash,open},t) {
     input,status,unlock);
 }
 
-export function parents(playable, temporary, language="en",  reading=null, reset=null, bilingual=false, wrap=body=>body, online=false) {
+export function parents(playable, temporary, language="en",  reading=null, reset=null, options={}) {
+  const {bilingual=false,wrap=body=>body,online=false}=options;
   const t=strings(language);
   const copy=t.parents;
   const paceMode=playable?"normal":"alternate";

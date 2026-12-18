@@ -26,12 +26,13 @@ export async function openRun(api, {setup,release,locales,hints,game,signal}) {
   const questions = review.map(row => row.question);
   if (body.question) questions.push(body.question);
   const prior = game?.pending;
+  const initialTime = setup.timed ? 1920000 : null;
   return {
     ...body.setup, id:body.runId, releaseId:body.release.releaseId, receipt:body.receipt,
     families:body.families, total:body.total, locales, questions, totals:body.totals,
     answers:review.map(row => row.feedback), slot:prior?.slot ?? 0,
     state:prior?.state ?? (setup.mode === "quick" ? "question" : "intro"),
-    remaining:prior ? prior.remaining : setup.timed ? 1920000 : null,
+    remaining:prior ? prior.remaining : initialTime,
     pendingAction:prior?.action ?? null,
   };
 }
@@ -92,6 +93,11 @@ export function transition(run, {runId,slot,type,ms}) {
   if (type === "map" && run.state === "feedback" && closesChapter(run)) return {...run,state:"chapter"};
   if (type === "return" && run.state === "chapter") return {...run,state:"feedback"};
   if (type !== "continue") return run;
+  return advance(run);
+}
+
+function advance(run) {
+  const {slot}=run;
   if (run.state === "ending") return {...run,state:"results"};
   if (run.state !== "feedback" && run.state !== "chapter") return run;
   if (slot+1 === run.total) {

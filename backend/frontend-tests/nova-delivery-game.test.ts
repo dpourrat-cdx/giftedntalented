@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { deliveryBank } from "./helpers/nova-delivery";
 import { createRunState, layoutOf, publicQuestion, type RunState } from "../src/services/nova/selection.js";
 import { gradeAnswer } from "../src/services/nova/grading.js";
+import { resumeView, timeoutRun } from "../src/services/nova/resume.js";
 
 const root = resolve(import.meta.dirname, "../../nova");
 const read = (file: string) => readFileSync(resolve(root, file), "utf8");
@@ -29,6 +30,8 @@ if (settings.api) describe("packaged guest API app", () => {
   const requests: string[] = [];
   let nextChoice: number;
   const failures: string[] = [];
+  let fault: "malformed" | "conflict" | "retired" | undefined;
+  const answerIds: string[] = [];
   beforeAll(async () => {
     const catalog = await deliveryBank(settings.digest);
     const receipts = new Map<string, RunState>();
@@ -69,10 +72,33 @@ if (settings.api) describe("packaged guest API app", () => {
             layout: layoutOf(setup), families: state.slots.map(slot => slot.familyId), cursor: 0,
             receipt: sign(state), question: show(state)});
         }
+        if (target.pathname === "/api/v2/nova/resume") {
+          const saved = receipts.get(body.receipt)!;
+          if (fault === "retired") {
+            fault = undefined;
+            return Response.json({error:{code:"RELEASE_REVOKED",retryable:false,traceId:"test-retired"}},{status:410});
+          }
+          return Response.json({...resumeView(catalog, saved), protocol, receipt:sign(saved)});
+        }
+        if (target.pathname === "/api/v2/nova/timeout") {
+          const {state, view} = timeoutRun(catalog, receipts.get(body.receipt)!);
+          const {status, cursor, totals, unanswered} = view;
+          return Response.json({protocol, runId:view.runId, status, cursor, totals, unanswered, receipt:sign(state)});
+        }
         expect(target.pathname).toBe("/api/v2/nova/answers");
+        answerIds.push(body.requestId);
+        if (fault === "malformed") {
+          fault = undefined;
+          return Response.json({protocol, runId});
+        }
         const {state, ...result} = gradeAnswer(catalog, receipts.get(body.receipt)!, body);
         expect(result.accepted.correct).toBe(body.slot % 4 !== 0);
         expect(result.next).toEqual(show(state));
+        if (fault === "conflict") {
+          fault = undefined;
+          receipts.set(body.receipt, state);
+          return Response.json({error:{code:"SLOT_MISMATCH",retryable:false,traceId:"test-conflict"}},{status:409});
+        }
         return Response.json({protocol, runId, ...result, receipt: sign(state)});
       } catch (error) {
         failures.push(String(error));
@@ -152,4 +178,130 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(location.hash).toBe("#/read/space-mission/2");
     expect(requests).toHaveLength(74);
   }, 30000);
+
+  function language(code: string) {
+    const picker = get(".story-language") as HTMLSelectElement;
+    picker.value = code;
+    picker.dispatchEvent(new Event("change", {bubbles:true}));
+    expect(document.documentElement.lang).toBe(code);
+  }
+
+  it("keeps the earned chapter through language changes and isolates sibling books", async () => {
+    go("read/space-mission/7");
+    await vi.waitFor(() => expect(get("main").inert).toBe(false));
+    await wait(".book-page");
+    const chapter = get("h1").textContent;
+    language("fr");
+    await vi.waitFor(() => expect(get("h1").textContent).not.toBe(chapter));
+    expect(location.hash).toBe("#/read/space-mission/7");
+    language("en");
+    await vi.waitFor(() => expect(get("h1").textContent).toBe(chapter));
+    click("[title='Previous page']");
+    await vi.waitFor(() => expect(location.hash).toBe("#/read/space-mission/6"));
+    go("grades");
+    await wait(".player-switch");
+    click(".player-switch");
+    click(".new-player");
+    (get("#nickname") as HTMLInputElement).value = "Player 1";
+    click(".save-player");
+    expect(get(".profile-error").textContent).toBeTruthy();
+    (get("#nickname") as HTMLInputElement).value = "Comet";
+    click(".save-player");
+    await vi.waitFor(() => expect(get(".player-switch").textContent).toContain("Comet"));
+    go("read/space-mission/7");
+    await wait(".mode.reader:disabled");
+    expect(get(".spread")).toBeNull();
+    go("grades");
+    await wait(".player-switch");
+    click(".player-switch");
+    click(".pick-player");
+    await vi.waitFor(() => expect(get(".player-switch").textContent).not.toContain("Comet"));
+    expect(requests).toHaveLength(74);
+  });
+
+  it("persists the same choice on manual retry and resumes a server-accepted conflict once", async () => {
+    go("practice/3");
+    await wait(".configure .primary");
+    click(".configure .primary");
+    await wait(".answer:enabled");
+    const first = get(".answer").textContent;
+    language("fr");
+    await wait(".answer:enabled");
+    language("en");
+    await wait(".answer:enabled");
+    expect(get(".answer").textContent).toBe(first);
+    const count = requests.length;
+    fault = "malformed";
+    click(".answer:nth-child(" + nextChoice + ")");
+    await wait("dialog[open] .secondary");
+    expect(requests.length).toBe(count + 1);
+    expect(get(".feedback")).toBeNull();
+    fault = "conflict";
+    click("dialog .secondary");
+    await wait(".feedback");
+    expect(answerIds.at(-1)).toBe(answerIds.at(-2));
+    expect(requests.slice(count)).toEqual(["/api/v2/nova/answers", "/api/v2/nova/answers", "/api/v2/nova/resume"]);
+    const feedback = get(".feedback").textContent;
+    click("[title=Pause]");
+    click("dialog .secondary");
+    await wait(".story");
+    go("grades");
+    await wait(".scores");
+    click(".scores");
+    click("dialog .resume-game");
+    await wait(".feedback");
+    expect(get(".feedback").textContent).toBe(feedback);
+    expect(requests.slice(count + 3)).toEqual(["/api/v2/nova/resume"]);
+    click(".feedback .primary");
+    await wait(".answer:enabled");
+    window.dispatchEvent(new Event("offline"));
+    window.dispatchEvent(new Event("online"));
+    go("grades");
+    await wait("dialog[open]");
+    click("dialog .secondary");
+    await wait(".grade");
+  });
+
+  it("lets a player restart a retired run without losing the previous best", async () => {
+    go("practice/3");
+    await wait(".resume-game");
+    fault = "retired";
+    click(".resume-game");
+    await wait("dialog[open] .restart-game");
+    click(".restart-game");
+    await wait(".answer:enabled");
+    const key = "nova-quest:game:v1:3:practice:standard";
+    expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({last:6,best:6});
+    localStorage.removeItem(key);
+    window.dispatchEvent(new StorageEvent("storage",{key}));
+    expect(document.body.textContent).toContain("Scores were cleared");
+    click("[title=Pause]");
+    click("dialog .secondary");
+    await wait(".story");
+  });
+
+  it("stops a timed game only once and prints the full missed-question review", async () => {
+    go("setup/egyptian-pyramid/full");
+    await wait(".clock input");
+    click(".clock input");
+    click(".configure .primary");
+    await wait(".spread .primary");
+    click(".spread .primary");
+    await wait(".answer:enabled");
+    const now = performance.now();
+    const spy = vi.spyOn(performance,"now").mockReturnValue(now + 1920001);
+    try {
+      click("[title=Pause]");
+      expect(get("dialog[open]")).toBeNull();
+      await wait(".results");
+      expect(requests.filter(path=>path.endsWith("/timeout"))).toHaveLength(1);
+      expect(localStorage.getItem("nova-quest:reader:v1:egyptian-pyramid")).toBeNull();
+      window.dispatchEvent(new Event("beforeprint"));
+      expect(get("details.review[open]")).toBeTruthy();
+      window.dispatchEvent(new Event("afterprint"));
+      expect(get("details.review[open]")).toBeNull();
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });

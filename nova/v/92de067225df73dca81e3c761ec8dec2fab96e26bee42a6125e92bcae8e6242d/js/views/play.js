@@ -108,7 +108,7 @@ function accessibleText(tag, cls, text, row) {
     const pair=el("span","pairing",el("span","relation",example),
       el("span","separator"," • "),el("span","relation target-pair",task));
     pair.setAttribute("aria-hidden","true");
-    const read=spoken.replace(" • ",speech.then).replace(speech.blank,speech.pairBlank);
+    const read=spoken.replace(" • ",speech.thenCue).replace(speech.blank,speech.pairBlank);
     visual.replaceChildren(pair,el("span","sr",read));
   }else if(visual.classList.contains("cube-net")){
     const net=el("span","net-grid");
