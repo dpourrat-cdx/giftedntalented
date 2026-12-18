@@ -57,6 +57,17 @@ describe("renewable Nova catalog reader", () => {
     expect(headers).toEqual([issued[0],issued[0],issued[0],issued[0],issued[1]]);
   });
 
+  it("does not authenticate writes even if the underlying SDK exposes them", async () => {
+    const request = vi.fn();
+    vi.stubGlobal("fetch", request);
+    const bucket = catalogReader(fixture).storage.from("synthetic") as unknown as {
+      upload: (name: string, data: string) => Promise<{error:unknown}>;
+    };
+    const result = await bucket.upload("test.json", "{}").catch(error => ({error}));
+    expect(result.error).toBeTruthy();
+    expect(request).not.toHaveBeenCalled();
+  });
+
   it("invalidates a revoked session before the next registry retry", async () => {
     const request = vi.fn()
       .mockResolvedValueOnce(Response.json({access_token:token()}))

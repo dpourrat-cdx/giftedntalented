@@ -19,15 +19,15 @@ async function signIn(url: string, key: string, account: z.infer<typeof credenti
       headers: { apikey: key, "Content-Type": "application/json" },
       body: JSON.stringify({ email: account.NOVA_READER_EMAIL, password: account.NOVA_READER_PASSWORD }),
     });
-    if (!response.ok) throw new Error();
+    if (!response.ok) throw new Error("Sign-in rejected");
     const { access_token: token } = await response.json();
     const parts = token.split(".");
-    if (parts.length !== 3) throw new Error();
+    if (parts.length !== 3) throw new Error("Invalid access token");
     // Storage verifies the signature and enforces the separate exact-path RLS policy.
     const claims = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
     if (claims.iss !== url + "/auth/v1" || claims.sub !== account.NOVA_READER_ID ||
         claims.role !== "authenticated" || !Number.isSafeInteger(claims.exp) ||
-        claims.exp * 1000 <= Date.now() + margin) throw new Error();
+        claims.exp * 1000 <= Date.now() + margin) throw new Error("Invalid reader claims");
     return { token, expires: claims.exp * 1000 };
   } catch {
     throw new Error("Catalog reader sign-in failed");
@@ -52,7 +52,8 @@ export function renewableReader(url: string, key: string, env: Record<string, st
     return cached;
   }
   const download: typeof fetch = async (input, init) => {
-    if (!String(input).startsWith(url + "/storage/v1/object/") || init?.method !== "GET") {
+    const target = input instanceof Request ? input.url : input.toString();
+    if (!target.startsWith(url + "/storage/v1/object/") || init?.method !== "GET") {
       throw new Error("Unexpected catalog operation");
     }
     const current = await ticket();
