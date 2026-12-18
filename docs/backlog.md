@@ -21,7 +21,7 @@ Use the durable docs for system details and settled decisions:
 
 ## Priority 1: Security Hardening
 
-- [ ] Node 22 production audit after the proxy-addr and websocket-driver patches: 0 critical, 8 high, 11 moderate, 1 low (2026-12-16). Triage high findings first, especially the Express request parser and Zod. Test any Firebase major change separately; do not force an audit fix.
+- [ ] Node 22 production audit after #200: 0 critical, 0 high, 10 moderate, 1 low (2026-12-17). Triage remaining advisories and test any Firebase major change separately; do not force an audit fix.
 - [ ] Stop returning raw upstream/internal error details in production API responses; keep public error codes stable and log Supabase/provider details server-side with request IDs.
 - [ ] If a header-capable host or proxy is chosen later, add real CSP reporting and frame-ancestor protection there.
 
@@ -41,7 +41,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. Check resume-only load throttling in US18.
 - [x] #165 local request-path upgrade: Express 5.3.0, body-parser 2.4.0 and Zod 4.6.7. Locked install and 715 tests passed.
-- [ ] Reconcile #162 before approval; separately triage six remaining high-severity production audit findings in transitive packages.
+- [ ] Refresh the separate Dependabot types update #162 on the new lockfile after #200.
 
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.
 
