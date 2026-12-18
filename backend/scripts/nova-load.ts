@@ -7,7 +7,7 @@
 import "../src/test/setup.js";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomBytes, randomInt, randomUUID } from "node:crypto";
 import type { AddressInfo } from "node:net";
 import { exportJWK, generateKeyPair } from "jose";
 import { buildApp } from "../src/app.js";
@@ -60,8 +60,8 @@ async function player(i: number) {
   let count = 0;
   while (q) {
     if (++count > 64) throw new Error("Unexpected extra question");
-    await sleep(150 + Math.random() * 150);
-    r = await post("answers", { protocol: "nova-guest-2", requestId: randomUUID(), runId, receipt, slot: q.slot, itemId: q.itemId, revision: q.revision, choiceId: q.choiceIds[Math.floor(Math.random() * 4)] });
+    await sleep(randomInt(150, 300));
+    r = await post("answers", { protocol: "nova-guest-2", requestId: randomUUID(), runId, receipt, slot: q.slot, itemId: q.itemId, revision: q.revision, choiceId: q.choiceIds[randomInt(4)] });
     if (!r) return;
     receipt = r.receipt; q = r.next;
   }

@@ -27,7 +27,13 @@ const release = await loadRelease(source, { releaseId: exported.manifest.release
 
 const ids: ChoiceId[] = ["c01", "c02", "c03", "c04"];
 const orders: ChoiceId[][] = [];
-const perm = (rest: ChoiceId[], acc: ChoiceId[]) => { if (!rest.length) orders.push(acc); rest.forEach((x, i) => perm([...rest.slice(0, i), ...rest.slice(i + 1)], [...acc, x])); };
+function perm(rest: ChoiceId[], acc: ChoiceId[]) {
+  if (!rest.length) {
+    orders.push(acc);
+    return;
+  }
+  rest.forEach((x, i) => perm([...rest.slice(0, i), ...rest.slice(i + 1)], [...acc, x]));
+}
 perm(ids, []);
 let cases = 0, mismatches = 0, labelChecks = 0;
 for (const item of release.items.values()) {
