@@ -76,6 +76,12 @@ describe("Nova runtime configuration", () => {
     expect(parseOrigins("https://a.example, https://b.example")).toEqual(["https://a.example", "https://b.example"]);
     expect(() => parseOrigins("https://a.example/path")).toThrow();
     expect(parseSeed(seed).length).toBe(32);
+    expect(parseSeed(seed.slice(0,-1))).toEqual(parseSeed(seed));
+    const padded = Buffer.alloc(34, 17).toString("base64");
+    expect(parseSeed(padded.slice(0,-2))).toEqual(parseSeed(padded));
+    for (const invalid of [seed + "=", padded.slice(0,-1), seed + "=".repeat(4096), seed + "x"]) {
+      expect(() => parseSeed(invalid)).toThrow();
+    }
     expect(() => parseSeed("not base64!")).toThrow();
   });
 });

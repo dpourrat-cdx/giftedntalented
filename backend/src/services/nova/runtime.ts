@@ -32,7 +32,9 @@ export function parseOrigins(value: string | undefined): string[] {
 
 export function parseSeed(value: string | undefined): Buffer {
   const seed = Buffer.from(value ?? "", "base64");
-  if (seed.length < 32 || seed.toString("base64").replace(/=+$/, "") !== (value ?? "").replace(/=+$/, "")) {
+  const encoded = seed.toString("base64");
+  const unpadded = encoded.split("=", 1)[0];
+  if (seed.length < 32 || (value !== encoded && value !== unpadded)) {
     throw new Error("NOVA_SELECTION_SEED must be base64 of at least 32 bytes");
   }
   return seed;
@@ -57,7 +59,7 @@ export function catalogReader(env: RuntimeEnv): StorageClient {
   if (claims.role !== "authenticated" || !Number.isSafeInteger(claims.exp) || claims.exp * 1000 <= Date.now()) {
     throw new Error("Invalid reader claims");
   }
-  return createClient(url, key, { accessToken: async () => token });
+  return createClient(url, key, { accessToken: () => Promise.resolve(token) });
 }
 
 export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient | null): Promise<NovaRuntime> {
