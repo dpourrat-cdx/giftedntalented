@@ -35,6 +35,7 @@ const claimsSchema = z.strictObject({
   s: z.array(z.tuple([z.string().regex(/^nq-[a-zA-Z0-9-]{1,73}$/), z.number().int().min(1).max(1_000_000), order])).min(8).max(64),
   k: z.string().regex(/^[1-4]{0,64}$/),
   st: z.enum(["a", "c", "t"]),
+  t0: z.number().int().nonnegative().optional(),
 });
 type Claims = z.infer<typeof claimsSchema>;
 
@@ -99,6 +100,7 @@ export function hydrate(release: LoadedRelease, claims: Claims): RunState {
   const state: RunState = {
     v: 1, runId: claims.run, release: { releaseId: claims.rel[0], manifestHash: claims.rel[1] },
     setup: claims.set, slots, picks: fromDigits(claims.k), status: statusName[claims.st],
+    ...(claims.t0 === undefined ? {} : { startedAt: claims.t0 }),
   };
   if (release.ref.releaseId !== state.release.releaseId) throw new ReceiptError("INVALID_RECEIPT");
   const families = new Set(slots.map(s => s.familyId));
@@ -152,6 +154,7 @@ export class NovaReceiptCodec {
       v: 1, p: NOVA_PROTOCOL, run: state.runId, rel: [state.release.releaseId, state.release.manifestHash], set: state.setup,
       s: state.slots.map(slot => [slot.itemId, slot.revision, toDigits(slot.choiceIds)]),
       k: toDigits(state.picks), st: statusCode[state.status],
+      ...(state.startedAt === undefined ? {} : { t0: state.startedAt }),
     })
       .setProtectedHeader({ alg: RECEIPT_ALG, typ: RECEIPT_TYP, kid: this.signer.kid })
       .setIssuer(RECEIPT_ISSUER)

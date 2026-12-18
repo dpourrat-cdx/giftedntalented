@@ -13,13 +13,17 @@ import { adminRouter } from "./routes/admin.routes.js";
 import { devicesRouter } from "./routes/devices.routes.js";
 import { healthRouter } from "./routes/health.routes.js";
 import { scoresRouter } from "./routes/scores.routes.js";
+import { mountNova, type MountOptions } from "./routes/nova.mount.js";
 
-export function buildApp() {
+export function buildApp(nova: MountOptions = {}) {
   const app = express();
   const pinoHttp = pinoHttpImport as unknown as typeof pinoHttpImport.default;
 
   app.set("trust proxy", 1);
   app.use(requestIdMiddleware);
+  app.use(helmet());
+  // Guest errors and unknown paths must never enter the v1 logger.
+  mountNova(app, nova);
   app.use(
     pinoHttp({
       logger,
@@ -44,7 +48,6 @@ export function buildApp() {
       },
     }),
   );
-  app.use(helmet());
   app.use(corsMiddleware);
   app.use(express.json({ limit: "250kb" }));
 

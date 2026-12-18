@@ -124,14 +124,14 @@ describe("legacy import service", () => {
 describe("POST /resume-legacy over local HTTP", async () => {
   const { privateKey } = await generateKeyPair("EdDSA", { crv: "Ed25519", extractable: true });
   const keys = [{ kid: "syn-a", state: "active" as const, jwk: (await exportJWK(privateKey)) as Record<string, string> }];
-  async function server(mode: "ready" | "disabled" = "ready") {
+  async function server(mode: "ready" | "disabled" = "ready", publicReleases?: ReadonlySet<string>) {
     const registry = new NovaCatalogRegistry(mode === "disabled" ? { mode } : { mode, source: { kind: "file", dir: "/unused" },
       releases: [{ releaseId: exported.manifest.releaseId, manifestHash: exported.manifestHash, state: "active" }] },
     memorySource(exported), DEFAULT_LOAD);
     await registry.start();
     const codec = await NovaReceiptCodec.create(keys, h => registry.forResume(h));
     const app = express();
-    app.use("/api/v2/nova", createNovaRouter({ registry, receipts: codec, seedKey: Buffer.from("seed") }));
+    app.use("/api/v2/nova", createNovaRouter({ registry, receipts: codec, seedKey: Buffer.from("seed"), publicReleases }));
     return app;
   }
   const app = await server();
@@ -139,6 +139,14 @@ describe("POST /resume-legacy over local HTTP", async () => {
     protocol: "nova-guest-2", requestId: "55555555-5555-4555-8555-555555555555", runId: RUN, legacy: V33, setup,
     order: save.order, picks: save.picks, state: "feedback", slot: save.picks.length - 1,
     remaining: setup.mode === "full" && setup.timed ? 1_800_000 : null, ...extra,
+  });
+
+  it("refuses even a valid legacy save outside the public manifest allowlist", async () => {
+    const restricted = await server("ready", new Set());
+    const res = await request(restricted).post("/api/v2/nova/resume-legacy").send(body(quick, v33Save(quick, 1)));
+    expect(res.status).toBe(410);
+    expect(res.body.error.code).toBe("UNSUPPORTED_CHECKPOINT");
+    expect(res.body).not.toHaveProperty("review");
   });
 
   it.each([V33, V32])("accepts a fractional browser clock for $releaseId without signing the timer", async legacy => {

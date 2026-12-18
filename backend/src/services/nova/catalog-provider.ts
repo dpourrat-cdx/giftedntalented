@@ -261,14 +261,25 @@ export class NovaCatalogRegistry {
 
   get lastLoadFailed() { return this.failed; }
 
+  // US18: an on-demand (resume-only) load that failed is not retried by each
+  // request: wait a bounded, doubling interval (1 s to 60 s) before the next try.
+  private readonly backoff = new Map<string, { until: number; delay: number }>();
+
   private ensure(ref: ReleaseRef): Promise<LoadedRelease> {
     const hit = this.loaded.get(ref.manifestHash);
     if (hit) return Promise.resolve(hit);
     let load = this.pending.get(ref.manifestHash);
     if (!load) {
       if (!this.source) return Promise.reject(new NovaCatalogUnavailable("NOT_READY"));
+      const wait = this.backoff.get(ref.manifestHash);
+      if (ref.state !== "active" && wait && Date.now() < wait.until) return Promise.reject(new NovaCatalogUnavailable("NOT_READY"));
       load = loadRelease(this.source, ref, this.options, () => { this.downloads++; })
-        .then(release => { this.loaded.set(ref.manifestHash, release); return release; })
+        .then(release => { this.loaded.set(ref.manifestHash, release); this.backoff.delete(ref.manifestHash); return release; },
+          error => {
+            const delay = Math.min((wait?.delay ?? 500) * 2, 60_000);
+            this.backoff.set(ref.manifestHash, { until: Date.now() + delay, delay });
+            throw error;
+          })
         .finally(() => this.pending.delete(ref.manifestHash));
       this.pending.set(ref.manifestHash, load);
     }

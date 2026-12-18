@@ -8,7 +8,7 @@ import { inventoryHash, staticInventory } from "../../scripts/nova/baseline-audi
 const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const old = "20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9";
-const candidate = "88bd88fe4d83cd8fc6faf0121b3d218c11482d54e335c7bc8c29a40e3ad0509c";
+const candidate = "8e3094654c3d99aa659b4c5460297927d5f3a0e0c49ab87aa80b64f0e1df6513";
 const settings = JSON.parse(read("nova/data/catalog.json"));
 const origin = "https://giftedntalented.onrender.com";
 const api = settings.assetId === candidate;
@@ -18,7 +18,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   const files = await staticInventory(root);
   expect(Object.keys(files)).toHaveLength(api ? 787 : 799);
   expect(inventoryHash(files)).toBe(api
-    ? "0b73c3fa50e61a7a2d746b8d35ce79b2ff97143cd28ebea9d260d085226cee20"
+    ? "74f43bd8c011ef3fde16d974873cf6b84c7cf7599bcc970cfad11ff7fcb4d16a"
     : "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
   for (const key of ["backend", "docs", "scripts", "supabase", "question-bank.js", "render-static"]) {
     expect(read("_config.yml")).toContain("  - " + key + "\n");
@@ -47,6 +47,17 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   }
 });
 
+function checkRecovery(html: string, prefix: string, files: Record<string, string>) {
+  const links = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(match => match[1]);
+  const base = "nova/v/" + settings.assetId + "/";
+  expect(links).toEqual([prefix + base + "css/base.css", prefix + base + "images/logo.webp", prefix]);
+  for (const link of links) expect(files[link.slice(prefix.length) || "index.html"]).toBeTruthy();
+}
+
+it("links the Pages recovery screen to the installed release", async () => {
+  checkRecovery(read("404.html"), "/giftedntalented/", await staticInventory(root));
+});
+
 it("builds only the reviewed static inventory and refuses a stray partition", async () => {
   const tmp = mkdtempSync(join(tmpdir(), "nova-delivery-"));
   try {
@@ -61,6 +72,7 @@ it("builds only the reviewed static inventory and refuses a stray partition", as
     const files = await staticInventory(root);
     const built = await staticInventory(output);
     expect(readFileSync(join(output, "404.html"), "utf8")).toBe(read("404.html").replaceAll("/giftedntalented/", "/"));
+    checkRecovery(readFileSync(join(output, "404.html"), "utf8"), "/", built);
     expect({ ...built, "404.html": files["404.html"] }).toEqual(files);
     writeFileSync(join(tmp, "nova/data", "a".repeat(64) + ".json"), "{}");
     expect(run).toThrow(/content changed/);
