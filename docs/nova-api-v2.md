@@ -211,8 +211,18 @@ at boot (`server.ts`); v1 needs none of them. `NOVA_API_MODE` (default `disabled
 `NOVA_RECEIPT_KEYS` (Ed25519 JWK list), `NOVA_SELECTION_SEED` (base64, at least 32 bytes, must not reuse a
 signing key), `NOVA_ALLOWED_ORIGINS` (exact https origins; default the Pages origin). An enabled but invalid
 configuration disables v2 (503) and logs a generic reason without values. No Render settings are applied by this change.
-Storage requires a separate `NOVA_PUBLISHABLE_KEY` and expiring `NOVA_READER_TOKEN`
-for an authenticated, download-only identity. Never use the v1 service role.
+Storage requires a separate `NOVA_PUBLISHABLE_KEY` and a dedicated authenticated,
+download-only identity. Never use the v1 service role. For a renewable deployment set
+`NOVA_READER_ID` (exact Auth UUID), `NOVA_READER_EMAIL` and `NOVA_READER_PASSWORD`
+(random, 32+ characters) only in the backend's secret settings. Use the project's
+canonical HTTPS Supabase URL. Do not set `NOVA_READER_TOKEN` alongside these values:
+fixed tokens are for short-lived rehearsals only. Do not use a personal account.
+The first read signs in, sharing one request across concurrent reads. Only a short-lived
+access token is cached in memory. A read in the last minute of validity signs in again;
+a 401 clears the cached ticket for the next registry attempt. No client or timer keeps
+the service awake. Rotate the dedicated password and restart before revoking the old
+identity. Keep score procedures restricted to the backend and owner when maintaining
+legacy SQL. Check effective privileges after any changes to those procedures.
 Before activation, verify the bucket policy denies listing, writes and unrelated
 downloads, and rehearse token rotation and restart. Only reviewed v33 pins can
 start or resume. The Pages API origin must match Render. Require #200 or

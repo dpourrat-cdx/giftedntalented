@@ -12,6 +12,7 @@
 //   NOVA_SELECTION_SEED    base64, at least 32 bytes, distinct from signing keys
 //   NOVA_ALLOWED_ORIGINS   comma-separated exact https origins
 import { createClient } from "@supabase/supabase-js";
+import { renewableReader } from "./reader-auth.js";
 import { V33_EXPECTATION } from "./catalog-release.js";
 import type { NovaRouterDeps } from "../../routes/nova.routes.js";
 import { DEFAULT_NOVA_ORIGINS } from "../../routes/nova.mount.js";
@@ -48,10 +49,13 @@ export function catalogReader(env: RuntimeEnv): StorageClient {
   const url = env.SUPABASE_URL;
   const key = env.NOVA_PUBLISHABLE_KEY;
   const token = env.NOVA_READER_TOKEN;
-  if (!url || !ORIGIN.test(url) || !key?.startsWith("sb_publishable_") || !token ||
-      token === env.SUPABASE_SERVICE_ROLE_KEY || key === env.SUPABASE_SERVICE_ROLE_KEY) {
+  if (!url || !ORIGIN.test(url) || !key?.startsWith("sb_publishable_") || key === env.SUPABASE_SERVICE_ROLE_KEY) {
     throw new Error("Missing isolated catalog reader");
   }
+  if (["NOVA_READER_ID", "NOVA_READER_EMAIL", "NOVA_READER_PASSWORD"].some(name => env[name] !== undefined)) {
+    return renewableReader(url, key, env);
+  }
+  if (!token || token === env.SUPABASE_SERVICE_ROLE_KEY) throw new Error("Missing isolated catalog reader");
   const segments = token.split(".");
   if (segments.length !== 3 || !segments.every(part => /^[A-Za-z0-9_-]+$/.test(part))) throw new Error("Invalid reader");
   // Reject obvious misconfiguration. Storage verifies signature and permissions.
