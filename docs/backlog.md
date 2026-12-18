@@ -39,6 +39,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [ ] US20: confirm download-only reader permissions, rotation, proxy settings and parent disclosure before enabling the default-disabled runtime.
 - [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. US18 adds resume-only backoff and isolates guest traffic from v1 logging. Verify proxy hops and obtain approval before mounting.
 - [x] #165 local request-path upgrade: Express 5.3.0, body-parser 2.4.0 and Zod 4.6.7. Locked install and 715 tests passed.
 - [ ] Refresh the separate Dependabot types update #162 on the new lockfile after #200.
