@@ -190,3 +190,57 @@ v33/v32 pending games remain; removing an edition from the manifest makes it 410
 Private re-export with the v32 list (local, 2026-12-16): manifest hash
 `1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40`, 5,040 items, two identical builds,
 0 parity differences, 960/960 v32 items unchanged.
+
+**US18 ([#183](https://github.com/dpourrat-cdx/giftedntalented/issues/183)): protect the guest API.**
+[`routes/nova.mount.ts`](../backend/src/routes/nova.mount.ts) mounts `/api/v2/nova` in `app.ts` *before*
+the v1 CORS and JSON handlers. Without router dependencies (the default) every v2 path returns 503
+`NOT_READY`; v1 is unchanged. CORS allows exact origins only (default `https://dpourrat-cdx.github.io`),
+no credentials, `Vary: Origin`, `Retry-After` exposed, preflight answered in v2. Per-route budgets
+per address and minute (defaults sized for ~30 children behind one NAT): runs 120, answers 1,200,
+resume 240, timeout 120, legacy 60; a stable 429 `RATE_LIMITED` with `Retry-After`. Logs for v2 drop
+headers, IP and forwarded-for by handling all v2 routes before the v1 logger; errors log only a stable
+code and trace ID. **B2:** receipts now carry the run start (`t0`, server milliseconds); `/timeout` on a
+release that is not in the public v33 allowlist is refused (400) until 1,920,000 ms of server wall-clock
+time has passed, which is never shorter than the child's visible time. Receipts without `t0` cannot
+time out a nonpublic release. The legacy bridge rejects targets outside the public manifest allowlist and refuses imports during drain. A failed resume-only load backs off 1-60 s independently of the active-release startup timer.
+
+**US20 ([#185](https://github.com/dpourrat-cdx/giftedntalented/issues/185)): runtime configuration.**
+[`services/nova/runtime.ts`](../backend/src/services/nova/runtime.ts) builds v2 from environment variables
+at boot (`server.ts`); v1 needs none of them. `NOVA_API_MODE` (default `disabled`), `NOVA_RELEASES`,
+`NOVA_CATALOG_SOURCE` (`file` refused in production), `NOVA_BUCKET`, `NOVA_CATALOG_DIR`,
+`NOVA_RECEIPT_KEYS` (Ed25519 JWK list), `NOVA_SELECTION_SEED` (base64, at least 32 bytes, must not reuse a
+signing key), `NOVA_ALLOWED_ORIGINS` (exact https origins; default the Pages origin). An enabled but invalid
+configuration disables v2 (503) and logs a generic reason without values. No Render settings are applied by this change.
+Storage requires a separate `NOVA_PUBLISHABLE_KEY` and expiring `NOVA_READER_TOKEN`
+for an authenticated, download-only identity. Never use the v1 service role.
+Before activation, verify the bucket policy denies listing, writes and unrelated
+downloads, and rehearse token rotation and restart. Only reviewed v33 pins can
+start or resume. The Pages API origin must match Render. Require #200 or
+equivalent dependency fixes before activation.
+
+Parent disclosure (draft for the privacy owner; not shipped): "Answers are checked online by our server,
+one question at a time. Profiles, scores, reports and books stay in this browser on this device; clearing
+site data removes them and they do not follow you to another device. We do not ask for names or emails for
+practice, and the server keeps no record of answers or scores. Practice results are not official test
+scores." Needs the owner's operator name and contact, and both languages, before publication.
+
+**US21/US22 local evidence (loopback; [#186](https://github.com/dpourrat-cdx/giftedntalented/issues/186), [#187](https://github.com/dpourrat-cdx/giftedntalented/issues/187)).**
+`backend/scripts/nova-grading-matrix.ts` grades every published item under all 24 choice orders x 4
+selections through the real `gradeAnswer` (in a valid Quick plan with real neighbours) and checks labels by
+stable ID in English and French against an independent read of the published keys: 5,040 items,
+483,840 grading cases, 967,680 label checks, 0 mismatches (a deliberately corrupted reference key yields
+exactly 96). `backend/scripts/nova-load.ts` runs 30 concurrent players, each a full timed adventure, over
+local HTTP through the hardened app with compressed think times and increased test limits:
+1,950 requests, 0 errors, start p50/p95/p99 58/75/76 ms, answer 1/3/4 ms, catalog load 90 ms
+(Node 22.24). A 30-child classroom answering every 3 s needs ~600 answers/min against the 1,200
+default limit. Neither local harness measures Render latency, cold start, Storage outages, physical
+devices or screen readers. These need approved staging (US22/US23). The separate browser presentation
+matrix is not part of these counts. Before cutover the scripts read v33 from the public tree.
+After cutover they use the pinned historical fixture provider from #204, never an API fetch
+or a copied private bank. Run from the repo root with the locked backend dependencies:
+
+```sh
+backend/node_modules/.bin/tsx backend/scripts/nova-grading-matrix.ts
+backend/node_modules/.bin/tsx backend/scripts/nova-grading-matrix.ts --negative-control # must exit 1
+backend/node_modules/.bin/tsx backend/scripts/nova-load.ts 30
+```

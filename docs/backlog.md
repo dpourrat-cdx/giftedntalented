@@ -21,7 +21,7 @@ Use the durable docs for system details and settled decisions:
 
 ## Priority 1: Security Hardening
 
-- [ ] Node 22 production audit after the proxy-addr and websocket-driver patches: 0 critical, 8 high, 11 moderate, 1 low (2026-12-16). Triage high findings first, especially the Express request parser and Zod. Test any Firebase major change separately; do not force an audit fix.
+- [ ] Node 22 production audit after #200: 0 critical, 0 high, 10 moderate, 1 low (2026-12-17). Triage remaining advisories and test any Firebase major change separately; do not force an audit fix.
 - [ ] Stop returning raw upstream/internal error details in production API responses; keep public error codes stable and log Supabase/provider details server-side with request IDs.
 - [ ] If a header-capable host or proxy is chosen later, add real CSP reporting and frame-ancestor protection there.
 
@@ -40,8 +40,11 @@ Claude owns this priority. Codex should stay out of that implementation track un
 ## Priority 3: Testing And Operations
 
 - [ ] US19: verify the API-only Pages inventory and v33 fixture tests in CI, including a shallow checkout, before any cutover. On a shallow local clone, fetch f0cae4131c90b6f8f17b88ea87daf1503e90fa62 before testing. Only Actions fetches that revision automatically. The historical fixture stays in ignored backend/.nova-v33, never part of Pages or Render static output.
-
-- [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. Check resume-only load throttling in US18.
+- [ ] US21/22: rerun the checked local grading and 30-player harnesses after release changes. Staging performance and real device testing are separate gates.
+- [ ] US20: confirm download-only reader permissions, rotation, proxy settings and parent disclosure before enabling the default-disabled runtime.
+- [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. US18 adds resume-only backoff and isolates guest traffic from v1 logging. Verify proxy hops and obtain approval before mounting.
+- [x] #165 local request-path upgrade: Express 5.3.0, body-parser 2.4.0 and Zod 4.6.7. Locked install and 715 tests passed.
+- [ ] Refresh the separate Dependabot types update #162 on the new lockfile after #200.
 
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.
 

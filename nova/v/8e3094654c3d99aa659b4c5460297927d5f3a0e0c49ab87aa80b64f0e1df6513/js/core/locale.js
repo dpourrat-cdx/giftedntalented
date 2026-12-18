@@ -23,6 +23,7 @@ const en={
     loading:"Loading adventures...",
     loadingStory:"Loading story...",
     loadingPuzzles:"Loading puzzles...",
+    waking:"The puzzle server is waking up. This can take about a minute.",
     startFailed:"Nova Quest couldn't load",
     adventure:"Adventure",
     saveSuperseded:"This game continued in another tab. Your answers here won't be saved.",
@@ -160,6 +161,7 @@ const en={
       alternate:"This reading preview has no puzzles or scores.",
     },
     privacyHeading:"Privacy and progress",
+    online:"Our server checks answers online. To select questions and resume games, it also receives game settings, random game and request IDs, question references and previous answers. No name or email is required. Saved scores, reports and books stay in this browser on this site.",
     privacy:{
       normal:"This browser remembers unlocked stories and their latest endings for everyone using this profile. Clearing site data resets them.",
       alternate:"Storage is unavailable. New books may only stay unlocked until you refresh or close this tab.",
@@ -250,6 +252,7 @@ const fr={
     loading:"Chargement…",
     loadingStory:"Chargement de l’histoire…",
     loadingPuzzles:"Chargement des questions…",
+    waking:"Le serveur de questions se réveille. Cela peut prendre une minute.",
     startFailed:"Impossible d’ouvrir Nova Quest",
     adventure:"Aventure",
     saveSuperseded:"La partie a continué dans un autre onglet. Ici, tes réponses ne seront plus enregistrées.",
@@ -389,6 +392,7 @@ const fr={
       alternate:"Cet aperçu de lecture ne contient ni questions ni résultats.",
     },
     privacyHeading:"Confidentialité et progression",
+    online:"Notre serveur vérifie les réponses en ligne. Pour choisir les questions et reprendre une partie, il reçoit aussi les réglages du jeu, les identifiants aléatoires de la partie et des requêtes, les références des questions et les réponses précédentes. Aucun nom ni aucune adresse électronique ne sont nécessaires. Les scores enregistrés, les bilans et les livres restent dans ce navigateur, sur ce site.",
     privacy:{
       normal:"Les personnes qui utilisent le même profil de navigateur ont accès aux mêmes livres débloqués et à la dernière fin obtenue pour chacun. Effacer les données du site supprime cette progression.",
       alternate:"Le navigateur ne peut pas enregistrer la progression. Si vous actualisez la page ou fermez cet onglet, les livres risquent de se verrouiller à nouveau.",
@@ -480,6 +484,7 @@ const es={
     loading:"Cargando…",
     loadingStory:"Cargando la historia…",
     loadingPuzzles:"Cargando las preguntas…",
+    waking:"El servidor de preguntas se está iniciando. Puede tardar un minuto.",
     startFailed:"No se pudo abrir Nova Quest",
     adventure:"Aventura",
     saveSuperseded:"La partida continuó en otra pestaña. Aquí tus respuestas ya no se guardarán.",
@@ -620,6 +625,7 @@ const es={
       alternate:"Esta vista previa de lectura no tiene preguntas ni resultados.",
     },
     privacyHeading:"Privacidad y progreso",
+    online:"Nuestro servidor comprueba las respuestas en línea. Para elegir las preguntas y reanudar una partida, también recibe la configuración del juego, identificadores aleatorios de la partida y de las solicitudes, referencias de las preguntas y respuestas anteriores. No se necesita nombre ni correo electrónico. Los puntajes guardados, los informes y los libros se conservan en este navegador, en este sitio.",
     privacy:{
       normal:"Las personas que usan el mismo perfil de navegador comparten los libros desbloqueados y el último final obtenido en cada uno. Borrar los datos del sitio elimina este progreso.",
       alternate:"El navegador no puede guardar el progreso. Si actualiza la página o cierra esta pestaña, los libros podrían volver a bloquearse.",

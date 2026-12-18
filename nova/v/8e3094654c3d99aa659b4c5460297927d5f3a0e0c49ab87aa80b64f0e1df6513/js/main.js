@@ -339,7 +339,7 @@ function parentControl(){
       return true;
     },player?playerViews.playerLabel(player,language):null);
     parents(Boolean(config.digest),tabBooks.size>0,language,books,reset,features.bilingual,
-      player && canSave()?insights.familyPanels(player,progress,language):undefined);
+      player && canSave()?insights.familyPanels(player,progress,language):undefined,Boolean(features.guestApi));
   },icon("users-round"),el("span","",label));
   parent.title=label;
   parent.setAttribute("aria-label",label);
@@ -636,6 +636,14 @@ async function launchApi(options,resume,signal) {
   const snapshot=launchSnapshot(options,resume);
   pendingLaunch=snapshot;
   const {setup,valid}=snapshot;
+  // Only starting or reopening a game gets a cold-start allowance.
+  const wakeTimer=setTimeout(()=>{
+    if(pendingLaunch!==snapshot || !valid() || !notice.dataset.loading)return;
+    const t=strings(language);
+    notice.replaceChildren(el("p","",t.app.waking),button("secondary",()=>{
+      if(pendingLaunch===snapshot)void render();
+    },t.cancel));
+  },4000);
   try{
     if(!valid())return render();
     const result=await withDeadline(async request=>{
@@ -664,7 +672,7 @@ async function launchApi(options,resume,signal) {
         }
         throw error;
       }
-    },signal);
+    },signal,80000);
     if(signal.aborted || pendingLaunch!==snapshot)return;
     if(!result || !valid())return render();
     pendingLaunch=null;
@@ -683,6 +691,7 @@ async function launchApi(options,resume,signal) {
     }
     installGame(setup,resume,result.session,result.next);
   }finally{
+    clearTimeout(wakeTimer);
     if(pendingLaunch===snapshot)pendingLaunch=null;
   }
 }

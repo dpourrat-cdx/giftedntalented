@@ -260,7 +260,7 @@ export async function boundedJson(res, limit = 128 * 1024) {
  * a superseded or aborted call rejects with kind "aborted"/"stale"
  * and its late reply is ignored.
  */
-export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = () => crypto.randomUUID(), timeoutMs = 15000 }) {
+export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = () => crypto.randomUUID(), timeoutMs = 15000, launchTimeoutMs = 75000 }) {
   const root = new URL(base);
   const local = root.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(root.hostname);
   if ((!local && root.protocol !== "https:") || root.username || root.password || root.search || root.hash ||
@@ -275,13 +275,13 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
     controller = null;
   }
 
-  async function post(path, payload, signal, limit) {
+  async function post(path, payload, signal, limit, deadline = timeoutMs) {
     if (signal?.aborted) throw new QuestionApiError("aborted");
     cancel();
     const mine = generation;
     const active = new AbortController();
     controller = active;
-    const timeout = setTimeout(() => active.abort(), timeoutMs);
+    const timeout = setTimeout(() => active.abort(), deadline);
     const abort = () => active.abort();
     signal?.addEventListener("abort", abort, { once: true });
     try {
@@ -330,7 +330,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
       const request = { protocol: PROTOCOL, requestId: uuid(), runId: uuid(), release:{...release}, setup:{...setup} };
       if (hints) request.hints = Object.fromEntries(Object.entries(hints).map(([mode, ids]) => [mode, [...ids]]));
       const enabled = [...locales];
-      const body = await post("runs", request, signal);
+      const body = await post("runs", request, signal, undefined, launchTimeoutMs);
       return checkStart(body, request, enabled);
     },
     async answer(run, choiceId, signal, requestId = uuid()) {
@@ -374,7 +374,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
         runId = uuid();
         Object.assign(request, {runId, legacy, setup, order:p.order, picks:p.picks, state:p.state, slot:p.slot, remaining:p.remaining});
       }
-      const body = await post(path, request, signal, 2 * 1024 * 1024);
+      const body = await post(path, request, signal, 2 * 1024 * 1024, launchTimeoutMs);
       return checkResume(body, {release,setup,runId}, locales, p);
     },
     async timeout(run, signal, requestId = uuid()) {

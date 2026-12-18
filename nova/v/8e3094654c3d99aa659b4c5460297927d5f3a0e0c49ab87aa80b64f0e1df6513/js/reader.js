@@ -37,10 +37,10 @@ export function languagePicker(language, change, allowed=languages) {
   return el("div","language-menu",select,icon("chevron-right"));
 }
 
-export async function withDeadline(work,signal) {
+export async function withDeadline(work,signal,timeoutMs=15000) {
   const request=new AbortController();
   const cancel=()=>request.abort();
-  const timeout=setTimeout(cancel,15000);
+  const timeout=setTimeout(cancel,timeoutMs);
   const stopped=new Promise((_,reject)=>{
     request.signal.addEventListener("abort",()=>reject(new Error("Request ended")),{once:true});
   });

@@ -33,7 +33,7 @@ async function stack(keys: ReceiptKeyConfig[] = [keyA]) {
   await registry.start();
   const codec = await NovaReceiptCodec.create(keys, h => registry.forResume(h));
   const app = express();
-  app.use("/api/v2/nova", createNovaRouter({ registry, receipts: codec, seedKey: SEED }));
+  app.use("/api/v2/nova", createNovaRouter({ registry, receipts: codec, seedKey: SEED, publicReleases: new Set([exported.manifestHash]) }));
   return { registry, codec, app, release: registry.forStart() };
 }
 const { release, codec, app } = await stack();
@@ -184,5 +184,34 @@ describe("review payload size", () => {
     const bytes = Buffer.byteLength(JSON.stringify(view));
     expect(view.unanswered).toHaveLength(64);
     expect(bytes).toBeLessThan(256 * 1024);
+  });
+});
+
+describe("B2: timeout bound for nonpublic releases (US18)", () => {
+  it("refuses an early timeout until 32 minutes of server time have passed, then allows it", async () => {
+    const registry = new NovaCatalogRegistry({ mode: "ready", source: { kind: "file", dir: "/unused" },
+      releases: [{ releaseId: exported.manifest.releaseId, manifestHash: exported.manifestHash, state: "active" }] },
+    memorySource(exported), { ...DEFAULT_LOAD, expectation: SYNTHETIC_EXPECTATION });
+    await registry.start();
+    let clock = Date.UTC(2026, 11, 17, 9) + 998;
+    const codec = await NovaReceiptCodec.create([keyA], h => registry.forResume(h), () => clock);
+    const app = express();
+    app.use("/api/v2/nova", createNovaRouter({ registry, receipts: codec, seedKey: SEED, now: () => clock, publicReleases: new Set() }));
+    const start = await request(app).post("/api/v2/nova/runs").send({
+      protocol: "nova-guest-2", requestId: "11111111-1111-4111-8111-111111111111", runId: RUN,
+      release: { releaseId: exported.manifest.releaseId, digest: exported.manifestHash }, setup: full,
+    });
+    const early = await request(app).post("/api/v2/nova/timeout").send(body(start.body.receipt));
+    expect(early.status).toBe(400);
+    expect(JSON.stringify(early.body)).not.toMatch(/solutionId|explanation/);
+    clock += 1_920_000 - 1;
+    expect((await request(app).post("/api/v2/nova/timeout").send(body(start.body.receipt))).status).toBe(400);
+    clock += 1;
+    const late = await request(app).post("/api/v2/nova/timeout").send(body(start.body.receipt));
+    expect(late.status).toBe(200);
+    expect(late.body.unanswered).toHaveLength(64);
+    // A receipt without a start time (older signing) cannot time out a nonpublic release.
+    const legacy = await codec.sign({ ...(await codec.verify(start.body.receipt)), startedAt: undefined });
+    expect((await request(app).post("/api/v2/nova/timeout").send(body(legacy))).status).toBe(400);
   });
 });

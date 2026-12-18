@@ -1,7 +1,8 @@
-// Isolated guest router (US05-US09). Not mounted in app.ts. v1 routes are untouched.
+// Isolated guest router (US05-US09). Enabled only with configured dependencies. v1 routes are untouched.
 import { randomUUID } from "node:crypto";
 import express, { type NextFunction, type Request, type Response, Router } from "express";
 import { NovaCatalogUnavailable, type NovaCatalogRegistry } from "../services/nova/catalog-provider.js";
+import { V33_EXPECTATION } from "../services/nova/catalog-release.js";
 import { GradeError, gradeAnswer } from "../services/nova/grading.js";
 import { ReceiptError } from "../services/nova/receipt.js";
 import { resumeView, timeoutRun } from "../services/nova/resume.js";
@@ -10,6 +11,7 @@ import { createRunState, layoutOf, publicQuestion, type RunState } from "../serv
 import {
   NOVA_MAX_BODY_BYTES,
   NOVA_PROTOCOL,
+  NOVA_TIMED_FULL_MS,
   type NovaErrorCode,
   novaAnswerRequest,
   novaAnswerResponse,
@@ -42,10 +44,19 @@ export type NovaRouterDeps = {
   seedKey: Buffer;
   traceId?: () => string;
   onError?: (code: NovaErrorCode, traceId: string) => void;
+  /** Clock for run start and the timeout bound (tests inject one). */
+  now?: () => number;
+  /**
+   * Manifests whose answers are already public (owner-accepted B2 exception):
+   * only these may time out before the 32-minute wall-clock bound.
+   */
+  publicReleases?: ReadonlySet<string>;
 };
 
 export function createNovaRouter(deps: NovaRouterDeps): Router {
   const router = Router();
+  const now = deps.now ?? (() => Date.now());
+  const publicReleases = deps.publicReleases ?? new Set(V33_EXPECTATION.historicalManifests ?? []);
   const traceId = deps.traceId ?? (() => randomUUID());
   const fail = (res: Response, code: NovaErrorCode) => {
     const { status, body } = novaError(code, traceId());
@@ -77,7 +88,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     try {
       const release = deps.registry.forStart({ releaseId: requested.releaseId });
       if (requested.digest !== release.ref.manifestHash) return fail(res, "STALE_RELEASE");
-      const state = createRunState(release, runId, setup, hints, deps.seedKey);
+      const state = { ...createRunState(release, runId, setup, hints, deps.seedKey), startedAt: now() };
       const body = {
         protocol: NOVA_PROTOCOL,
         runId,
@@ -163,6 +174,13 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     try {
       const state = await deps.receipts.verify(parsed.data.receipt);
       const release = await deps.registry.forResume(state.release.manifestHash);
+      // B2: a timed run cannot end (and reveal its remaining solutions) before
+      // the clock could have run out, measured on the server's wall clock,
+      // which is never shorter than the child's visible time. Public v33 is exempt.
+      const earliest = (state.startedAt ?? Number.POSITIVE_INFINITY) + NOVA_TIMED_FULL_MS;
+      if (state.status === "active" && !publicReleases.has(state.release.manifestHash) && now() < earliest) {
+        return fail(res, "INVALID_REQUEST");
+      }
       const { state: ended, view } = timeoutRun(release, state);
       const receipt = ended === state
         ? await deps.receipts.refresh?.(parsed.data.receipt, ended) ?? parsed.data.receipt
@@ -185,6 +203,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     if (!parsed.success) return fail(res, "INVALID_REQUEST");
     try {
       const release = deps.registry.forStart();
+      if (!publicReleases.has(release.ref.manifestHash)) return fail(res, "UNSUPPORTED_CHECKPOINT");
       const state = importLegacy(release, parsed.data);
       const receipt = await deps.receipts.sign(state);
       const checked = novaResumeResponse.safeParse({ protocol: NOVA_PROTOCOL, ...resumeView(release, state), receipt });
