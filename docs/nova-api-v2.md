@@ -190,3 +190,16 @@ v33/v32 pending games remain; removing an edition from the manifest makes it 410
 Private re-export with the v32 list (local, 2026-12-16): manifest hash
 `1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40`, 5,040 items, two identical builds,
 0 parity differences, 960/960 v32 items unchanged.
+
+**US18 ([#183](https://github.com/dpourrat-cdx/giftedntalented/issues/183)): protect the guest API.**
+[`routes/nova.mount.ts`](../backend/src/routes/nova.mount.ts) mounts `/api/v2/nova` in `app.ts` *before*
+the v1 CORS and JSON handlers. Without router dependencies (the default) every v2 path returns 503
+`NOT_READY`; v1 is unchanged. CORS allows exact origins only (default `https://dpourrat-cdx.github.io`),
+no credentials, `Vary: Origin`, `Retry-After` exposed, preflight answered in v2. Per-route budgets
+per address and minute (defaults sized for ~30 children behind one NAT): runs 120, answers 1,200,
+resume 240, timeout 120, legacy 60; a stable 429 `RATE_LIMITED` with `Retry-After`. Logs for v2 drop
+headers, IP and forwarded-for by handling all v2 routes before the v1 logger; errors log only a stable
+code and trace ID. **B2:** receipts now carry the run start (`t0`, server milliseconds); `/timeout` on a
+release that is not in the public v33 allowlist is refused (400) until 1,920,000 ms of server wall-clock
+time has passed, which is never shorter than the child's visible time. Receipts without `t0` cannot
+time out a nonpublic release. The legacy bridge rejects targets outside the public manifest allowlist and refuses imports during drain. A failed resume-only load backs off 1-60 s independently of the active-release startup timer.

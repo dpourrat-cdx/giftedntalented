@@ -31,6 +31,8 @@ export type RunState = {
   slots: PlannedSlot[];
   picks: ChoiceId[];
   status: "active" | "completed" | "timed-out";
+  /** Server time (milliseconds) when the run started; bounds early timeouts (US18). */
+  startedAt?: number;
 };
 
 export class ShortPoolError extends Error {
