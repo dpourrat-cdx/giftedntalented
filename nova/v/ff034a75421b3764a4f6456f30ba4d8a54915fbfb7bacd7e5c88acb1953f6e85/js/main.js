@@ -853,6 +853,12 @@ async function reconcileConflict(current,signal,active) {
   }
 }
 
+function handleStaleAction(current,error,signal,active) {
+  return isConflict(error) ? followNewerSave(current,signal,active) : leavePending(current);
+}
+
+const isConflict=error=>["SLOT_MISMATCH","RUN_TERMINAL"].includes(error.code);
+
 async function finishAction(current) {
   if(!ownsCheckpoint())return leavePending(current);
   if(engine.phase(current)==="recovery")return actionFailed(current,{});
@@ -868,9 +874,8 @@ async function finishAction(current) {
     next=await sendAction(current,signal,active);
   }catch(error){
     if(!active())return;
-    const conflict=["SLOT_MISMATCH","RUN_TERMINAL"].includes(error.code);
-    if(!ownsCheckpoint())return conflict ? followNewerSave(current,signal,active) : leavePending(current);
-    if(!conflict){
+    if(!ownsCheckpoint())return handleStaleAction(current,error,signal,active);
+    if(!isConflict(error)){
       pendingRequest=null;
       return actionFailed(current,error);
     }
@@ -881,9 +886,8 @@ async function finishAction(current) {
     save();
     if(!ownsCheckpoint())return leavePending(current);
     next=await reconcileConflict(current,signal,active);
-    if(!next)return;
   }
-  if(!active())return;
+  if(!next || !active())return;
   if(!ownsCheckpoint())return leavePending(current);
   acceptAction(next);
 }
