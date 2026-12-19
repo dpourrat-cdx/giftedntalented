@@ -27,6 +27,13 @@ it("localizes the presented choices and feedback by ID, not by position, without
   }
 });
 
+it("speaks a clock time and spaced ratios separately in the shared narration code",()=>{
+  const item={...row,language:"es",skill:"Patterns",prompt:"¿Qué hora es?",stimulus:"3:12  32 : 120  45 : 15  35 : ?"};
+  const view=puzzle({...world,lang:"es"},{...run,state:"question",answers:[],questions:[item]},vi.fn());
+  expect(view.querySelector(".stimulus .sr")!.textContent)
+    .toBe("3 y 12, 32 es a 120, 45 es a 15, 35 es a elemento que falta");
+});
+
 it("holds French quotes and trailing punctuation together without changing the assessed text",()=>{
   for(const prompt of ["Que signifie « fragile » ?","Comment dit-on « A » ?","Quelle heure est-il ?"]){
     const item={...row,language:"fr",prompt};

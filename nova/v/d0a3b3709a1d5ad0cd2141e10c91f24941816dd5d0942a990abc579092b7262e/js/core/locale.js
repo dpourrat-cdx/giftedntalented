@@ -627,9 +627,13 @@ const spanishClock=/(?:^|[^\p{L}])(?:reloj(?:es)?|horas?|minutos?)(?!\p{L})/iu;
 // or ratio. An analogy pair has a spaced colon ("zapato : pie"); a label's colon
 // has no space before it ("Respuesta: "). See docs/nova/spanish-style.md.
 export function spanishNotation(text,row){
+  const stimulus=text===row.stimulus;
+  text=text.replaceAll(/[−–]\s*(?=\d)/g,"menos ");
   if(row.skill==="Analogies")text=text.replaceAll(" : "," es a ");
+  // A spaced numeric pair is a ratio even when the prompt also mentions a clock.
+  text=text.replaceAll(/(\d) : (?=[\d?])/g,"$1 es a ");
   if(/\bc[oó]digo\b/i.test(row.prompt))text=text.replaceAll(/\b[A-Z]{2,}\b/g,word=>[...word].join(" "));
-  if(text===row.stimulus)text=text.replaceAll("?","elemento que falta");
+  if(stimulus)text=text.replaceAll("?","elemento que falta");
   const clock=spanishClock.test(row.prompt);
   return text.replaceAll(/(\d+)(?::(\d+|\?))?/g,(match,a,b)=>{
     if(!b)return match;
