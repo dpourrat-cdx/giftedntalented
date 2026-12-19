@@ -51,6 +51,7 @@ function validStaticOrder(p,total) {
 }
 
 const matchesEdition=(g,edition)=>edition && g.digest===edition.digest && g.releaseId===edition.releaseId;
+const knownEdition=(g,config)=>matchesEdition(g,config) || matchesEdition(g,config.previous);
 
 function restorePending(key,g,config,scope){
   if(config.guestApi && g.pending===null){
@@ -88,7 +89,7 @@ function decode(key,raw,config,scope){
 }
 
 function validAttempt(g,config,total){
-  const api=config.guestApi && (matchesEdition(g,config) || matchesEdition(g,config.previous));
+  const api=config.guestApi && knownEdition(g,config);
   return validPending(g.pending,total,g.mode,api) && (!api || Boolean(g.pending.receipt));
 }
 
@@ -166,8 +167,7 @@ export function saveRun(config,run,expected,scope=""){
     if(expected!==undefined && (!expected || expected.version!==old?.version))return null;
     const {grade,worldId,mode,challenge,releaseId}=run;
     const digest=run.receipt ? run.digest??config.digest : config.digest;
-    if(run.receipt && !matchesEdition({releaseId,digest},config) &&
-       !matchesEdition({releaseId,digest},config.previous))return null;
+    if(run.receipt && !knownEdition({releaseId,digest},config))return null;
     const correct=run.totals?.correct ?? run.answers.filter(a=>a.correct).length;
     const finished=run.state==="ending" || run.state==="results";
     const game={grade,worldId:mode==="quick"?null:worldId,mode,challenge,releaseId,

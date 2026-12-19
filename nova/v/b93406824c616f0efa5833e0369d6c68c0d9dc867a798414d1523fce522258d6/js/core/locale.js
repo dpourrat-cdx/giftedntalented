@@ -631,7 +631,7 @@ export function spanishNotation(text,row){
   text=text.replaceAll(/[−–]\s*(?=\d)/g,"menos ");
   if(row.skill==="Analogies")text=text.replaceAll(" : "," es a ");
   // A spaced numeric pair is a ratio even when the prompt also mentions a clock.
-  text=text.replaceAll(/(\d+) : (\d+|\?)/g,"$1 es a $2");
+  text=text.replaceAll(/(\d) : (?=[\d?])/g,"$1 es a ");
   if(/\bc[oó]digo\b/i.test(row.prompt))text=text.replaceAll(/\b[A-Z]{2,}\b/g,word=>[...word].join(" "));
   if(stimulus)text=text.replaceAll("?","elemento que falta");
   const clock=spanishClock.test(row.prompt);

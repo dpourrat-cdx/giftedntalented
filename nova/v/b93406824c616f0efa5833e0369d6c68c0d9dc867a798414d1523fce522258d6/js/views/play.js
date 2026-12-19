@@ -74,6 +74,20 @@ function printedText(text, grid) {
   return printed;
 }
 
+function sequenceParts(text,language){
+  const words=text.split(/ +/);
+  if(language!=="es")return words;
+  // Read a spaced ratio as one item, even in a sequence containing clock times.
+  const parts=[];
+  for(let i=0;i<words.length;i++){
+    if(words[i+1]===":" && /^\d+$/.test(words[i]) && /^(?:\d+|\?)$/.test(words[i+2])){
+      parts.push(words.slice(i,i+3).join(" "));
+      i+=2;
+    }else if(words[i])parts.push(words[i]);
+  }
+  return parts;
+}
+
 function accessibleText(tag, cls, text, row) {
   if (!text) return null;
   const visual=el(tag,cls,text);
@@ -94,8 +108,7 @@ function accessibleText(tag, cls, text, row) {
     visual.replaceChildren(group,el("span","sr",reading));
     return visual;
   }else if(tag==="pre" && /^[\d A-Z?:]+$/.test(text)){
-    // Preserve Spanish ratio pairs when speaking a numeric sequence.
-    const parts=row.language==="es"?text.match(/\d+ : (?:\d+|\?)|\S+/g):text.split(/ +/);
+    const parts=sequenceParts(text,row.language);
     spoken=parts.map(word=>readNotation(word,row)
       .replace(/\?(?=\d)/,speech.missingDigit).replaceAll("?",speech.missing)).join(", ");
     visual.classList.add("sequence");
