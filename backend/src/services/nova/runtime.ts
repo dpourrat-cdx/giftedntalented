@@ -67,9 +67,20 @@ export function catalogReader(env: RuntimeEnv): StorageClient {
 }
 
 // Deployment approval is explicit in code, not inferred from environment variables.
+// Owner-authorized beta, not an independently reviewed edition. Keep out of PUBLIC_V33.
+const spanishBetaPin = "8f3184cc6fe13c83d170ce8692fab5923cf8c43d55db99363866fe7e6a6e572f";
+const spanishBeta: Expectation = {
+  grades: [1, 2, 3, 4, 5], perCell: 42, locales: ["en", "fr", "es"], maxBytes: 1_000_000,
+  source: {
+    releaseId: "practice-2026-12-es-beta1",
+    digest: "25ff92605b083a4bba084962c2ee7d697654387bd0afb5ca3f441ccef02dd169",
+  },
+  historicalManifests: [spanishBetaPin],
+};
 const approved = new Map<string, Expectation>(
   (V33_EXPECTATION.historicalManifests ?? []).map(pin => [pin, V33_EXPECTATION]),
 );
+approved.set(spanishBetaPin, spanishBeta);
 
 export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient | null): Promise<NovaRuntime> {
   let problem = "INVALID_CONFIGURATION";
