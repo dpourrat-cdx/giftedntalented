@@ -8,7 +8,7 @@ import { inventoryHash, staticInventory } from "../../scripts/nova/baseline-audi
 const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const old = "20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9";
-const candidate = "d0a3b3709a1d5ad0cd2141e10c91f24941816dd5d0942a990abc579092b7262e";
+const candidate = "8aff22ead34597d7427e05af37150294507c391cd725ea0b38bba2c777147bd0";
 const settings = JSON.parse(read("nova/data/catalog.json"));
 const origin = "https://giftedntalented.onrender.com";
 const api = settings.assetId === candidate;
@@ -18,7 +18,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   const files = await staticInventory(root);
   expect(Object.keys(files)).toHaveLength(api ? 787 : 799);
   expect(inventoryHash(files)).toBe(api
-    ? "223cccb06cfb1d3dc20369359df34f3f37942886b73a4c6cbbfaee0e202cf6ab"
+    ? "ec47c801c7076e20055aac777375a4bbc8ad0d725389a46c46fabf0c5d0e3369"
     : "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
   for (const key of ["backend", "docs", "scripts", "supabase", "question-bank.js", "render-static"]) {
     expect(read("_config.yml")).toContain("  - " + key + "\n");
@@ -83,18 +83,40 @@ it("builds only the reviewed static inventory and refuses a stray partition", as
 }, 20000);
 
 if (api) {
+  it("offers a labeled Spanish beta with all 25 books and rejects non-production API clients", async () => {
+    const base = "nova/v/" + candidate + "/";
+    const { createQuestionApi } = await import(join(root, base, "js/core/question-api.js"));
+    const { languageNames } = await import(join(root, base, "js/core/text.js"));
+    expect(languageNames.es).toBe("Español (beta)");
+    for (const url of ["https://example.org", "http://127.0.0.1:4200"]) {
+      expect(() => createQuestionApi({ base: url + "/api/v2/nova/" })).toThrow();
+    }
+    const worlds = JSON.parse(read(base + "data/worlds.json"));
+    expect(worlds).toHaveLength(25);
+    for (const world of worlds) {
+      expect(world.es.title.trim()).toBeTruthy();
+      const story = JSON.parse(read(base + "worlds/" + world.id + "/story.json"));
+      expect(story.es.chapters).toHaveLength(8);
+      expect(story.es.finales).toHaveLength(5);
+    }
+  });
   it("pins the production API and reads only its public catalog pointer, without credentials", async () => {
     const base = join(root, "nova/v", candidate, "js");
     const { validateRelease } = await import(join(base, "release.js"));
     const { verifyApiCatalog } = await import(join(base, "core/api-catalog.js"));
-    const mount = new URL("https://example.test/giftedntalented/nova/");
-    const features = validateRelease(settings, true);
+    const mount = new URL("https://dpourrat-cdx.github.io/giftedntalented/nova/");
+    const features = validateRelease(settings, true, mount);
+    expect(features.previous.digest).toBe("1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40");
+    expect(settings.digest).toBe("8f3184cc6fe13c83d170ce8692fab5923cf8c43d55db99363866fe7e6a6e572f");
+    expect(settings.releaseId).toBe("practice-2026-12-es-beta1");
+    expect(validateRelease(settings,true,new URL("https://giftedntalented-frontend-preview.onrender.com/nova/")).guestApi).toBe(features.guestApi);
+    expect(() => validateRelease(settings,true,new URL("https://example.test/giftedntalented/nova/"))).toThrow();
     expect(features.guestApi).toBe(origin + "/api/v2/nova/");
-    expect(settings.locales).toEqual(["en","fr"]);
-    expect(() => validateRelease({...settings,locales:["en","fr","es"]}, true)).toThrow();
-    expect(() => validateRelease(settings, false)).toThrow();
-    for (const change of [{parts: {}}, {rehearsal: true}, {api: origin + "/extra"}, {digest: "0".repeat(64)}]) {
-      expect(() => validateRelease({ ...settings, ...change }, true)).toThrow();
+    expect(settings.locales).toEqual(["en","fr","es"]);
+    expect(() => validateRelease({...settings,locales:["en","fr"]}, true, mount)).toThrow();
+    expect(() => validateRelease(settings, false, mount)).toThrow();
+    for (const change of [{parts: {}}, {rehearsal: true}, {api: origin + "/extra"}, {api:"https://example.org"}, {digest: "0".repeat(64)}]) {
+      expect(() => validateRelease({ ...settings, ...change }, true, mount)).toThrow();
     }
     const fetch = vi.fn().mockResolvedValueOnce(Response.json(settings))
       .mockResolvedValueOnce(Response.json({...settings, assetId: old}));
