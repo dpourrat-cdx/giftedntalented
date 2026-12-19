@@ -14,6 +14,7 @@ const expected = new Set([
   "bdeeb38a2ac6a17d795835597d806fad0dabcb641d253e1755e746c3bafb0bc3", // Previous bilingual API
   "223cccb06cfb1d3dc20369359df34f3f37942886b73a4c6cbbfaee0e202cf6ab", // Bilingual score guard
   "ec47c801c7076e20055aac777375a4bbc8ad0d725389a46c46fabf0c5d0e3369", // Spanish beta
+  "cf8b5de1f4d5a1a0d07cadaf98018ecfeb4bd54b509baf0173522bba3cacac36", // Plain language names
   "b913390e2e6f6fa9fc2b1012680cf460953c536088f47ede6269d75c6faf2f36", // Bilingual with beta resume
 ]);
 const inventory = {};

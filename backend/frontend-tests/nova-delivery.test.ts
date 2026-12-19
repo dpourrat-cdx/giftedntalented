@@ -8,7 +8,7 @@ import { inventoryHash, staticInventory } from "../../scripts/nova/baseline-audi
 const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const old = "20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9";
-const candidate = "8aff22ead34597d7427e05af37150294507c391cd725ea0b38bba2c777147bd0";
+const candidate = "507c7c4cb4d72ede47560137becf00d2a6c9f25aebb4ce0f719bc5758b859dd1";
 const settings = JSON.parse(read("nova/data/catalog.json"));
 const origin = "https://giftedntalented.onrender.com";
 const api = settings.assetId === candidate;
@@ -18,7 +18,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   const files = await staticInventory(root);
   expect(Object.keys(files)).toHaveLength(api ? 787 : 799);
   expect(inventoryHash(files)).toBe(api
-    ? "ec47c801c7076e20055aac777375a4bbc8ad0d725389a46c46fabf0c5d0e3369"
+    ? "cf8b5de1f4d5a1a0d07cadaf98018ecfeb4bd54b509baf0173522bba3cacac36"
     : "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
   for (const key of ["backend", "docs", "scripts", "supabase", "question-bank.js", "render-static"]) {
     expect(read("_config.yml")).toContain("  - " + key + "\n");
@@ -26,6 +26,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   const base = "nova/v/" + settings.assetId + "/";
   for (const path of ["index.html", "nova/index.html"]) {
     const html = read(path);
+    if (api) expect(html).toContain("in English, French and Spanish.");
     expect(html.includes('data-nova-mount="nova"')).toBe(path === "index.html");
     expect(html).toContain("connect-src 'self'" + (api ? " " + origin : "") + ";");
     const assets = [...html.matchAll(/(?:src|href)="([^"#]+)"/g)];
@@ -83,11 +84,11 @@ it("builds only the reviewed static inventory and refuses a stray partition", as
 }, 20000);
 
 if (api) {
-  it("offers a labeled Spanish beta with all 25 books and rejects non-production API clients", async () => {
+  it("offers three language names with all 25 books and rejects non-production API clients", async () => {
     const base = "nova/v/" + candidate + "/";
     const { createQuestionApi } = await import(join(root, base, "js/core/question-api.js"));
     const { languageNames } = await import(join(root, base, "js/core/text.js"));
-    expect(languageNames.es).toBe("Español (beta)");
+    expect(languageNames).toEqual({ en: "English", fr: "Français", es: "Español" });
     for (const url of ["https://example.org", "http://127.0.0.1:4200"]) {
       expect(() => createQuestionApi({ base: url + "/api/v2/nova/" })).toThrow();
     }
