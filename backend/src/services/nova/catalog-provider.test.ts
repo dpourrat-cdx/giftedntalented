@@ -32,6 +32,44 @@ const ref = (e: typeof active, state: "active" | "resume-only" | "revoked" = "ac
 const enabled = (releases = [ref(active), ref(older, "resume-only")], mode: "ready" | "drain" = "ready"): NovaConfig =>
   ({ mode, releases, source: { kind: "file", dir: root } });
 
+it("uses each pinned layout for heterogeneous releases without falling back to the active model", async () => {
+  const previous = { ...SYNTHETIC_EXPECTATION, grades: [1], perCell: 10 };
+  const other = syntheticExport(previous, "previous-release", "old");
+  const registry = new NovaCatalogRegistry(enabled([ref(active), ref(other, "resume-only")]),
+    memorySource(active, other), { ...OPTIONS, perManifest: new Map([
+      [active.manifestHash, SYNTHETIC_EXPECTATION], [other.manifestHash, previous],
+    ]) });
+  expect(await registry.start()).toBe("ready");
+  const resumed = await registry.forResume(other.manifestHash);
+  expect(resumed.manifest.grades).toEqual([1]);
+  expect(() => registry.forStart({releaseId: other.manifest.releaseId})).toThrow(/STALE_RELEASE/);
+  expect(await registry.forLegacy(new Set([other.manifestHash]))).toBe(resumed);
+  await expect(registry.forLegacy(new Set())).rejects.toMatchObject({code:"UNSUPPORTED_CHECKPOINT"});
+  const denied = new NovaCatalogRegistry(enabled([ref(active), ref(other, "revoked")]), memorySource(active, other), OPTIONS);
+  await denied.start();
+  await expect(denied.forLegacy(new Set([other.manifestHash]))).rejects.toMatchObject({code:"UNSUPPORTED_CHECKPOINT"});
+});
+
+it("does not read an unlisted release when a manifest policy is supplied", async () => {
+  const { source, state } = counting(memorySource(active));
+  await expect(loadRelease(source, ref(active), { ...OPTIONS, perManifest: new Map() }))
+    .rejects.toThrow("Unlisted catalog");
+  expect(state.reads).toBe(0);
+});
+
+it("does not guess between two public resume-only editions or import while draining", async () => {
+  const another = syntheticExport(SYNTHETIC_EXPECTATION, "older-edition", "early");
+  const refs = [ref(active), ref(older, "resume-only"), ref(another, "resume-only")];
+  const source = memorySource(active, older, another);
+  const registry = new NovaCatalogRegistry(enabled(refs), source, OPTIONS);
+  await registry.start();
+  await expect(registry.forLegacy(new Set([older.manifestHash, another.manifestHash])))
+    .rejects.toMatchObject({code:"UNSUPPORTED_CHECKPOINT"});
+  const drain = new NovaCatalogRegistry(enabled(refs, "drain"), source, OPTIONS);
+  await drain.start();
+  await expect(drain.forLegacy(new Set([active.manifestHash]))).rejects.toMatchObject({code:"NOT_READY"});
+});
+
 /** Wraps a source to count reads and inject failures. */
 function counting(inner: CatalogSource) {
   const state = { reads: 0, fail: false };

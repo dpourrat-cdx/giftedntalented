@@ -20,6 +20,10 @@ const enabled = {
 };
 
 describe("Nova runtime configuration", () => {
+  it("rejects a familiar pin paired with another release ID", async () => {
+    const runtime = await buildNovaRuntime({ ...enabled, NOVA_RELEASES: "other-release@" + exported.manifestHash + ":active" }, null);
+    expect(runtime).toMatchObject({mode:"disabled",problem:"UNKNOWN_RELEASE",deps:null});
+  });
   it("is disabled with no Nova variables and needs no secrets", async () => {
     expect(await buildNovaRuntime({}, null)).toMatchObject({ deps: null, problem: null, mode: "disabled", origins: ["https://dpourrat-cdx.github.io"] });
   });

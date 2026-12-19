@@ -75,15 +75,19 @@ export type Expectation = {
   historicalManifests?: readonly string[];
 };
 
+// Already disclosed v33 answers only. Adding a deployable catalog must never
+// expand the legacy-import or early-timeout exception.
+export const PUBLIC_V33 = Object.freeze([
+  "cddebc558b52a63affd25ed72cbc993660e7c88999df8f176a7ea4934b9ee01c",
+  "1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40",
+]);
+
 export const V33_EXPECTATION: Expectation = {
   grades: [1, 2, 3, 4, 5], perCell: 42, locales: ["en", "fr"], maxBytes: 1_000_000,
   source: NOVA_LEGACY_EDITIONS[0],
   // Frozen v33 with and without the exact v32 subset. A new configuration
   // pin alone must never allow regrading an old save against changed content.
-  historicalManifests: [
-    "cddebc558b52a63affd25ed72cbc993660e7c88999df8f176a7ea4934b9ee01c",
-    "1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40",
-  ],
+  historicalManifests: PUBLIC_V33,
 };
 
 export const sha256 = (data: string | Buffer) => createHash("sha256").update(data).digest("hex");

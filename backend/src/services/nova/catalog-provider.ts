@@ -136,7 +136,11 @@ export type LoadedRelease = {
   bytes: number;
 };
 
-export type LoadOptions = { concurrency: number; timeoutMs: number; maxObjectBytes: number; maxManifestBytes: number; expectation: Expectation };
+export type LoadOptions = {
+  concurrency: number; timeoutMs: number; maxObjectBytes: number; maxManifestBytes: number;
+  expectation: Expectation;
+  perManifest?: ReadonlyMap<string, Expectation>;
+};
 export const DEFAULT_LOAD: LoadOptions = { concurrency: 4, timeoutMs: 15_000, maxObjectBytes: 1_000_000, maxManifestBytes: 64 * 1024, expectation: V33_EXPECTATION };
 
 export const objectPath = (ref: Pick<ReleaseRef, "releaseId" | "manifestHash">, name: string) =>
@@ -149,6 +153,8 @@ async function withTimeout<T>(timeoutMs: number, run: (signal: AbortSignal) => P
 }
 
 export async function loadRelease(source: CatalogSource, ref: ReleaseRef, options: LoadOptions = DEFAULT_LOAD, onRead?: () => void): Promise<LoadedRelease> {
+  const expectation = options.perManifest ? options.perManifest.get(ref.manifestHash) : options.expectation;
+  if (!expectation) throw new Error("Unlisted catalog");
   const load = new AbortController();
   const read = (name: string, max: number) => withTimeout(options.timeoutMs, signal => {
     onRead?.();
@@ -156,7 +162,7 @@ export async function loadRelease(source: CatalogSource, ref: ReleaseRef, option
   });
   const manifestBytes = await read("manifest", options.maxManifestBytes);
   const manifest = JSON.parse(manifestBytes.toString("utf8")) as CatalogManifest;
-  verifyManifest(manifest, ref.manifestHash, options.expectation);
+  verifyManifest(manifest, ref.manifestHash, expectation);
   if (manifest.releaseId !== ref.releaseId) throw new Error("Catalog manifest does not match the configured release");
   const entries = Object.entries(manifest.partitions ?? {});
   const files = new Map<string, Buffer>();
@@ -174,7 +180,7 @@ export async function loadRelease(source: CatalogSource, ref: ReleaseRef, option
     load.abort();
     throw error;
   }
-  const verified = verifyExport({ manifest, manifestHash: ref.manifestHash, files }, ref.manifestHash, options.expectation);
+  const verified = verifyExport({ manifest, manifestHash: ref.manifestHash, files }, ref.manifestHash, expectation);
   const items = new Map(verified.map(item => [item.itemId, freezeJson(item)]));
   const cells = new Map<string, CatalogItem[]>();
   for (const item of [...items.values()].sort((a, b) => (a.itemId < b.itemId ? -1 : 1))) {
@@ -292,6 +298,15 @@ export class NovaCatalogRegistry {
     const release = this.loaded.get(this.activeRef()!.manifestHash)!;
     if (requested && requested.releaseId !== release.ref.releaseId) throw new NovaCatalogUnavailable("STALE_RELEASE");
     return release;
+  }
+
+  /** An unsigned historical save is never allowed to select a private catalog. */
+  async forLegacy(allowed: ReadonlySet<string>): Promise<LoadedRelease> {
+    const active = this.forStart();
+    if (allowed.has(active.ref.manifestHash)) return active;
+    const matches = this.readyPayload()?.releases.filter(r => r.state === "resume-only" && allowed.has(r.digest));
+    if (matches?.length !== 1) throw new NovaCatalogUnavailable("UNSUPPORTED_CHECKPOINT");
+    return this.forResume(matches[0].digest);
   }
 
   /** Release pinned by an existing receipt. Revoked and unknown releases are never substituted. */
