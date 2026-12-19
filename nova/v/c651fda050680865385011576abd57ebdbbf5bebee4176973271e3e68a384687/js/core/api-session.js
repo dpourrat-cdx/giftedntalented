@@ -7,6 +7,10 @@ import { localizeRun } from "./api-locale.js";
 // This copy belongs to the opt-in API rehearsal, not the static reader.
 // Only locales enabled by the release gate may reach this screen.
 const pendingLabels={
+  es:{answer:"Comprobando tu respuesta…",timeout:"Preparando tus resultados…",restart:"Empezar de nuevo",
+    conflict:"No pudimos confirmar esta jugada. Puedes empezar otra partida. Tus puntajes anteriores se conservarán.",
+    stale:"Las preguntas cambiaron. Vuelve a cargar la página antes de empezar otra partida.",
+    retired:"Esta serie de preguntas ya no está disponible. Puedes empezar otra partida."},
   en:{answer:"Checking your answer...",timeout:"Preparing your results...",restart:"Start over",
     conflict:"We couldn't confirm this turn. You can start a new game. Your previous scores will stay saved.",
     stale:"The questions have changed. Reload the page before you start a new game.",
@@ -28,7 +32,7 @@ export async function openRun(api, {setup,release,locales,hints,game,signal}) {
   const prior = game?.pending;
   const initialTime = setup.timed ? 1920000 : null;
   return {
-    ...body.setup, id:body.runId, releaseId:body.release.releaseId, receipt:body.receipt,
+    ...body.setup, id:body.runId, releaseId:body.release.releaseId, digest:body.release.digest, receipt:body.receipt,
     families:body.families, total:body.total, locales, questions, totals:body.totals,
     answers:review.map(row => row.feedback), slot:prior?.slot ?? 0,
     state:prior?.state ?? (setup.mode === "quick" ? "question" : "intro"),

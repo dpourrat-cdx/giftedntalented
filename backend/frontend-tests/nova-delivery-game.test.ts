@@ -154,7 +154,8 @@ if (settings.api) describe("packaged guest API app", () => {
           await wait(".journey");
           click(".journey .secondary");
         }
-        click(".feedback .primary");
+        if (full && slot === count - 1) await verifyQueuedCompletion();
+        else click(".feedback .primary");
       }
       if (full) {
         await wait(".finale");
@@ -178,6 +179,40 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(location.hash).toBe("#/read/space-mission/2");
     expect(requests).toHaveLength(74);
   }, 30000);
+
+  async function verifyQueuedCompletion() {
+    const score = "nova-quest:game:v1:3:space-mission:standard";
+    const book = "nova-quest:reader:v1:space-mission";
+    let release: (() => void) | undefined;
+    const request = vi.fn((_name: string, _mode: object, callback: () => void) => {
+      release = callback;
+      return Promise.resolve();
+    });
+    const original = Object.getOwnPropertyDescriptor(navigator, "locks");
+    Object.defineProperty(navigator, "locks", {value: {request}, configurable: true});
+    try {
+      click(".feedback .primary");
+      await wait(".finale");
+      expect(request).toHaveBeenCalledOnce();
+      language("fr");
+      expect(get(".finale .primary")).toHaveProperty("disabled", true);
+      click(".finale .primary");
+      expect(get(".results")).toBeNull();
+      language("en");
+      click("header [title=Pause]");
+      await wait("dialog[open]");
+      expect(JSON.parse(localStorage.getItem(score)!)).toMatchObject({last: null});
+      expect(localStorage.getItem(book)).toBeNull();
+      document.querySelector("dialog")!.close();
+      release!();
+      await wait(".finale .primary:enabled");
+      expect(JSON.parse(localStorage.getItem(score)!)).toMatchObject({last: 48});
+      expect(localStorage.getItem(book)).toBe("finale-3");
+    } finally {
+      if (original) Object.defineProperty(navigator, "locks", original);
+      else Reflect.deleteProperty(navigator, "locks");
+    }
+  }
 
   function language(code: string) {
     const picker = get(".story-language") as HTMLSelectElement;

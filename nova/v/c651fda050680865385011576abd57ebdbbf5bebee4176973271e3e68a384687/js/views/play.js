@@ -94,7 +94,9 @@ function accessibleText(tag, cls, text, row) {
     visual.replaceChildren(group,el("span","sr",reading));
     return visual;
   }else if(tag==="pre" && /^[\d A-Z?:]+$/.test(text)){
-    spoken=text.split(/ +/).map(word=>readNotation(word,row)
+    // Preserve Spanish ratio pairs when speaking a numeric sequence.
+    const parts=row.language==="es"?text.match(/\d+ : (?:\d+|\?)|\S+/g):text.split(/ +/);
+    spoken=parts.map(word=>readNotation(word,row)
       .replace(/\?(?=\d)/,speech.missingDigit).replaceAll("?",speech.missing)).join(", ");
     visual.classList.add("sequence");
   }else if(Object.keys(names).some(glyph=>glyph!=="?" && text.includes(glyph)) || text.includes("\n")){

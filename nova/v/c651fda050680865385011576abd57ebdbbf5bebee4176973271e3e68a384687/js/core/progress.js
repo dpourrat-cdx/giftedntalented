@@ -50,6 +50,8 @@ function validStaticOrder(p,total) {
   return p.picks.every((pick,i)=>p.order[i].includes(pick,1));
 }
 
+const matchesEdition=(g,edition)=>edition && g.digest===edition.digest && g.releaseId===edition.releaseId;
+
 function restorePending(key,g,config,scope){
   if(config.guestApi && g.pending===null){
     const side=JSON.parse(localStorage.getItem(runKey(key)));
@@ -57,10 +59,12 @@ function restorePending(key,g,config,scope){
   }
   // Only an explicit release gate may recognize a preserved subset. Keep the
   // old digest until the run has actually been reconstructed and saved.
-  if(g.digest!==config.digest || g.releaseId!==config.releaseId){
+  if(config.guestApi && g.pending?.receipt && matchesEdition(g,config.previous))return;
+  if(!matchesEdition(g,config)){
     // A sibling cannot inherit a previous guest release. Revisions within
     // the same edition may retain that sibling's own unchanged questions.
-    if((!scope || g.releaseId===config.releaseId) && config.canMigrate?.(g,config.digest)){
+    if((!scope || g.releaseId===config.releaseId || g.releaseId===config.previous?.releaseId) &&
+        config.canMigrate?.(g,config.digest)){
       if(!config.guestApi)g.releaseId=config.releaseId;
     }
     else g.pending=null;
@@ -84,7 +88,7 @@ function decode(key,raw,config,scope){
 }
 
 function validAttempt(g,config,total){
-  const api=config.guestApi && g.digest===config.digest && g.releaseId===config.releaseId;
+  const api=config.guestApi && (matchesEdition(g,config) || matchesEdition(g,config.previous));
   return validPending(g.pending,total,g.mode,api) && (!api || Boolean(g.pending.receipt));
 }
 
@@ -161,10 +165,13 @@ export function saveRun(config,run,expected,scope=""){
     // Don't let a suspended tab overwrite a later save or undo a parent's reset.
     if(expected!==undefined && (!expected || expected.version!==old?.version))return null;
     const {grade,worldId,mode,challenge,releaseId}=run;
+    const digest=run.receipt ? run.digest??config.digest : config.digest;
+    if(run.receipt && !matchesEdition({releaseId,digest},config) &&
+       !matchesEdition({releaseId,digest},config.previous))return null;
     const correct=run.totals?.correct ?? run.answers.filter(a=>a.correct).length;
     const finished=run.state==="ending" || run.state==="results";
     const game={grade,worldId:mode==="quick"?null:worldId,mode,challenge,releaseId,
-      digest:config.digest,version:crypto.randomUUID(),updated:Date.now(),
+      digest,version:crypto.randomUUID(),updated:Date.now(),
       last:finished?correct:old?.last??null,
       best:finished?Math.max(old?.best??0,correct):old?.best??null,
       pending:finished?null:checkpoint(run,correct)};

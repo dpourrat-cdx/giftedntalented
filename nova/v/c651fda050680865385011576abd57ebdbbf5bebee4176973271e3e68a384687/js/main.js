@@ -116,7 +116,9 @@ function saveNotice(reason){
 }
 
 function save(){
-  if(!canSave() || !run || saved===null)return;
+  // While the completion lock is queued, keep final feedback resumable.
+  // Pause and visibility events must not commit a score before its book.
+  if(!canSave() || !run || saved===null || run.earned===null)return;
   const previous=saved;
   saved=progress.saveRun(config,run,previous);
   if(!saved)saveNotice(progress.checkpointConflict(previous)??"storage");
@@ -169,7 +171,7 @@ const pauseReasons=new Set();
 let loadingTimer;
 let lastTap, touchPoint;
 
-let language=savedLanguage(), registry=[], original, readerPage;
+let language=savedLanguage(), registry=[], original, readerPage, suspendedLanguage;
 
 function localize(entry) {
   const localized=language==="en" ? entry : {...entry,...entry[language],lang:language};
@@ -221,14 +223,17 @@ function ensurePlayable(){
   if(allowed.includes(language))return true;
   const next=allowed.includes("en")?"en":allowed[0];
   if(!next)return false;
+  if(run)suspendedLanguage=language;
   language=next;
   document.documentElement.lang=next;
+  document.querySelector(".skip").textContent=strings(next).app.skip;
   worlds=registry.map(localize);
   return true;
 }
 
 async function changeLanguage(value) {
   if(!playable().includes(value))return;
+  suspendedLanguage=undefined;
   language=value;
   document.documentElement.lang=value;
   document.querySelector(".skip").textContent=strings(value).app.skip;
@@ -440,6 +445,13 @@ function endRun() {
     header.replaceChildren();
   }
   run=null;
+  if(suspendedLanguage){
+    language=suspendedLanguage;
+    suspendedLanguage=undefined;
+    document.documentElement.lang=language;
+    document.querySelector(".skip").textContent=strings(language).app.skip;
+    worlds=registry.map(localize);
+  }
   if(player && !progress.exists())usePlayer(roster.defaultPlayer);
 }
 
@@ -521,6 +533,14 @@ function failure() {
 
 function validateStory(data,w,route){
   if (data.id!==w.id || data.chapters.length!==8 || (config.digest && data.finales?.length!==5)) throw new Error("Story mismatch");
+  for(const code of playable()){
+    if(code==="en")continue;
+    const copy=data[code];
+    if(!copy?.ending?.heading || copy.chapters?.length!==8 ||
+       copy.chapters.some(c=>!c.heading?.trim() || !c.readerText?.trim()) ||
+       (config.digest && (copy.finales?.length!==5 || copy.finales.some(f=>!f.heading?.trim()))))
+      throw new Error("Incomplete translation");
+  }
   if (route.page==="read" && data.chapters.some(c=>typeof c.readerText!=="string" || !c.readerText.trim())) {
     throw new Error("Incomplete reader");
   }
@@ -609,6 +629,8 @@ function installGame(options,resume,session,next){
   engine=session;
   run=next;
   if(run.receipt && !ensurePlayable()){endRun();return render();}
+  if(run.receipt && options.mode==="full" && suspendedLanguage)
+    world=localizedStory(original,worlds.find(w=>w.id===options.worldId));
   if((resume || run.receipt) && options.mode==="quick")world={id:null,grade:options.grade,lang:language,bilingual:features.bilingual};
   saveIssue=null;
   saved=resume;
@@ -655,9 +677,13 @@ async function launchApi(options,resume,signal) {
       await verifyApiCatalog(config,request,mount,validateRelease);
       if(!valid() || request.aborted)return null;
       questionApi??=createQuestionApi({base:features.guestApi});
-      const release={releaseId:config.releaseId,digest:config.digest};
+      // A resumed checkpoint keeps its original signed bank and languages.
+      const prior=resume && config.previous && (resume.pending.receipt ?
+        resume.digest===config.previous.digest : features.legacyTarget===config.previous.digest);
+      const edition=prior ? config.previous : config;
+      const release={releaseId:edition.releaseId,digest:edition.digest};
       try{
-        const next=await session.openRun(questionApi,{setup,release,locales:config.locales,
+        const next=await session.openRun(questionApi,{setup,release,locales:edition.locales,
           hints:progress.recent(setup),game:resume,signal:request});
         return {session,next};
       }catch(error){
@@ -719,7 +745,7 @@ async function launch(options,resume) {
 function send({id,slot,state},type,choiceId) {
   if (run?.id!==id || run.slot!==slot || run.state!==state || pauseReasons.size) return;
   countTime();
-  if (!run || run.state!==state || run.pendingAction) return;
+  if (!run || run.state!==state || run.pendingAction || run.earned===null) return;
   if (run.receipt && type==="answer")return void queueAction("answer",choiceId);
   const completed=type==="continue" && (state==="chapter" || state==="feedback") && engine.closesChapter(run);
   const next=engine.transition(run,{type,choiceId,runId:run.id,slot:run.slot});
@@ -818,7 +844,7 @@ async function followNewerSave(current,signal,active) {
       p.picks.at(-1)!==current.pendingAction.choiceId ||
       current.answers.some((a,i)=>a.choiceId!==p.picks[i]))return leavePending(current);
   const {grade,mode,challenge,worldId,timed}=current;
-  const release={releaseId:config.releaseId,digest:config.digest};
+  const release={releaseId:current.releaseId,digest:current.digest};
   let next;
   try{
     next=await engine.openRun(questionApi,{setup:{grade,mode,challenge,worldId,timed},
@@ -842,7 +868,7 @@ async function followNewerSave(current,signal,active) {
 
 async function reconcileConflict(current,signal,active) {
   try{
-    return await engine.reconcile(questionApi,current,config.digest,signal);
+    return await engine.reconcile(questionApi,current,current.digest,signal);
   }catch(error){
     if(active()){
       pendingRequest=null;
@@ -943,7 +969,12 @@ function completeEnding(){
 function showEnding(i,next,refresh){
   const tier=engine.endingIndex(run);
   if(!refresh)playCue(world,8);
-  committed(spread(world,i,{voice:features.voice,ending:true,report:next,tier}));
+  const view=spread(world,i,{voice:features.voice,ending:true,report:next,tier});
+  if(run.earned===null){
+    view.setAttribute("aria-busy","true");
+    view.querySelector(".primary").disabled=true;
+  }
+  committed(view);
 }
 
 function visibleRun(){
@@ -1115,7 +1146,7 @@ async function init() {
       }
       if(signal.aborted)return;
     }
-    config={...settings,canMigrate:features.canMigrate,guestApi:Boolean(features.guestApi)};
+    config={...settings,previous:features.previous,canMigrate:features.canMigrate,guestApi:Boolean(features.guestApi)};
     registry=available;
     if(!ensurePlayable())throw new Error("No playable language");
     worlds=registry.map(localize);
