@@ -5,9 +5,9 @@
 
 // A language is *defined* once its interface text is complete, and *offered*
 // (in the picker, and as a saved choice) once its content is translated too.
-// Spanish is offered in beta.
+// Spanish is offered alongside English and French.
 export const languages=Object.freeze(["en","fr","es"]);
-export const languageNames=Object.freeze({en:"English",fr:"Français",es:"Español (beta)"});
+export const languageNames=Object.freeze({en:"English",fr:"Français",es:"Español"});
 /** Whether players can choose this language. */
 export const supported=code=>languages.includes(code);
 

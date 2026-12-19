@@ -128,6 +128,49 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(failures).toEqual([]);
   });
 
+  it.each([1, 2, 3, 4, 5])("opens story 3 after both grade %i starters, in either order", async grade => {
+    const worlds: {grade: number; id: string}[] = JSON.parse(read(base + "data/worlds.json"));
+    const ids = worlds.filter(w => w.grade === grade).map(w => w.id);
+    expect(ids).toHaveLength(5);
+    const key = (i: number) => "nova-quest:reader:v1:" + ids[i];
+    const shelf = "grade/" + grade;
+    const enabled = () => Array.from(document.querySelectorAll<HTMLButtonElement>(".story:enabled"), b => b.dataset.world);
+    const finish = (i: number) => {
+      localStorage.setItem(key(i), "finale-1");
+      window.dispatchEvent(new StorageEvent("storage", {key: key(i)}));
+    };
+    const before = requests.length;
+    for (const first of [0, 1]) {
+      try {
+        go(shelf);
+        await wait('.story[data-world="' + ids[0] + '"]');
+        expect(enabled()).toEqual(ids.slice(0, 2));
+        finish(first);
+        expect(enabled()).toEqual(ids.slice(0, 2));
+        go("setup/" + ids[2] + "/full");
+        await vi.waitFor(() => expect(location.hash).toBe("#/" + shelf));
+        await wait(".stories");
+        expect(get(".configure")).toBeNull();
+        finish(1 - first);
+        expect(enabled()).toEqual(ids.slice(0, 3));
+        click('.story[data-world="' + ids[2] + '"]');
+        await wait(".mode.reader:disabled");
+        expect(get("[data-mode=full]")).toHaveProperty("disabled", false);
+        go(shelf);
+        await wait(".stories");
+        finish(2);
+        expect(enabled()).toEqual(ids.slice(0, 4));
+        finish(3);
+        expect(enabled()).toEqual(ids);
+      } finally {
+        ids.forEach((_, i) => localStorage.removeItem(key(i)));
+        go("grades");
+        await wait(".grade");
+      }
+    }
+    expect(requests).toHaveLength(before);
+  });
+
   it("plays quick and full, awards the earned finale, and opens scores and reader offline", async () => {
     click(".parents");
     click(".family-settings");
