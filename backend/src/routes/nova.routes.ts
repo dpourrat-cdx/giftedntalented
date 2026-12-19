@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import express, { type NextFunction, type Request, type Response, Router } from "express";
 import { NovaCatalogUnavailable, type NovaCatalogRegistry } from "../services/nova/catalog-provider.js";
-import { V33_EXPECTATION } from "../services/nova/catalog-release.js";
+import { PUBLIC_V33 } from "../services/nova/catalog-release.js";
 import { GradeError, gradeAnswer } from "../services/nova/grading.js";
 import { ReceiptError } from "../services/nova/receipt.js";
 import { resumeView, timeoutRun } from "../services/nova/resume.js";
@@ -56,7 +56,7 @@ export type NovaRouterDeps = {
 export function createNovaRouter(deps: NovaRouterDeps): Router {
   const router = Router();
   const now = deps.now ?? (() => Date.now());
-  const publicReleases = deps.publicReleases ?? new Set(V33_EXPECTATION.historicalManifests ?? []);
+  const publicReleases = deps.publicReleases ?? new Set(PUBLIC_V33);
   const traceId = deps.traceId ?? (() => randomUUID());
   const fail = (res: Response, code: NovaErrorCode) => {
     const { status, body } = novaError(code, traceId());
@@ -196,14 +196,13 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     }
   });
 
-  // Temporary bridge for v33/v32 unfinished games; resumes on the active release only.
+  // Temporary bridge for v33/v32 saves. Import only against a public, non-revoked pin.
   router.post("/resume-legacy", async (req, res) => {
     if (!req.is("application/json")) return fail(res, "UNSUPPORTED_MEDIA_TYPE");
     const parsed = novaLegacyResumeRequest.safeParse(req.body);
     if (!parsed.success) return fail(res, "INVALID_REQUEST");
     try {
-      const release = deps.registry.forStart();
-      if (!publicReleases.has(release.ref.manifestHash)) return fail(res, "UNSUPPORTED_CHECKPOINT");
+      const release = await deps.registry.forLegacy(publicReleases);
       const state = importLegacy(release, parsed.data);
       const receipt = await deps.receipts.sign(state);
       const checked = novaResumeResponse.safeParse({ protocol: NOVA_PROTOCOL, ...resumeView(release, state), receipt });

@@ -13,10 +13,10 @@
 //   NOVA_ALLOWED_ORIGINS   comma-separated exact https origins
 import { createClient } from "@supabase/supabase-js";
 import { renewableReader } from "./reader-auth.js";
-import { V33_EXPECTATION } from "./catalog-release.js";
+import { type Expectation, V33_EXPECTATION } from "./catalog-release.js";
 import type { NovaRouterDeps } from "../../routes/nova.routes.js";
 import { DEFAULT_NOVA_ORIGINS } from "../../routes/nova.mount.js";
-import { FileCatalogSource, NovaCatalogRegistry, StorageCatalogSource, type StorageClient } from "./catalog-provider.js";
+import { DEFAULT_LOAD, FileCatalogSource, NovaCatalogRegistry, StorageCatalogSource, type StorageClient } from "./catalog-provider.js";
 import { parseNovaConfig } from "./config.js";
 import { NovaReceiptCodec, parseReceiptKeys } from "./receipt.js";
 
@@ -66,6 +66,11 @@ export function catalogReader(env: RuntimeEnv): StorageClient {
   return createClient(url, key, { accessToken: () => Promise.resolve(token) });
 }
 
+// Deployment approval is explicit in code, not inferred from environment variables.
+const approved = new Map<string, Expectation>(
+  (V33_EXPECTATION.historicalManifests ?? []).map(pin => [pin, V33_EXPECTATION]),
+);
+
 export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient | null): Promise<NovaRuntime> {
   let problem = "INVALID_CONFIGURATION";
   try {
@@ -74,7 +79,7 @@ export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient 
     const origins = parseOrigins(env.NOVA_ALLOWED_ORIGINS);
     if (config.mode === "disabled") return { deps: null, origins, problem: null, mode };
     if (config.releases.some(ref => ref.state !== "revoked" &&
-        !V33_EXPECTATION.historicalManifests?.includes(ref.manifestHash))) {
+        approved.get(ref.manifestHash)?.source?.releaseId !== ref.releaseId)) {
       return { deps: null, origins, problem: "UNKNOWN_RELEASE", mode: "disabled" };
     }
     problem = "INVALID_SIGNING_CONFIGURATION";
@@ -86,7 +91,7 @@ export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient 
       ? new FileCatalogSource(config.source.dir)
       : new StorageCatalogSource(storage ?? catalogReader(env), config.source.bucket);
     problem = "INVALID_SIGNING_CONFIGURATION";
-    const registry = new NovaCatalogRegistry(config, source);
+    const registry = new NovaCatalogRegistry(config, source, { ...DEFAULT_LOAD, perManifest: approved });
     const receipts = await NovaReceiptCodec.create(keys, hash => registry.forResume(hash));
     void registry.start();
     return { deps: { registry, receipts, seedKey }, origins, problem: null, mode };

@@ -149,6 +149,33 @@ describe("POST /resume-legacy over local HTTP", async () => {
     expect(res.body).not.toHaveProperty("review");
   });
 
+  it("pins an imported public save and its next signed resume to the retained release", async () => {
+    const current = syntheticExport();
+    const registry = new NovaCatalogRegistry({
+      mode: "ready", source: { kind: "file", dir: "/unused" },
+      releases: [
+        { releaseId: current.manifest.releaseId, manifestHash: current.manifestHash, state: "active" },
+        { releaseId: exported.manifest.releaseId, manifestHash: exported.manifestHash, state: "resume-only" },
+      ],
+    }, memorySource(current, exported), { ...DEFAULT_LOAD, perManifest: new Map([
+      [current.manifestHash, SYNTHETIC_EXPECTATION], [exported.manifestHash, V33_EXPECTATION],
+    ]) });
+    expect(await registry.start()).toBe("ready");
+    const receipts = await NovaReceiptCodec.create(keys, h => registry.forResume(h));
+    const mixed = express();
+    mixed.use("/api/v2/nova", createNovaRouter({ registry, receipts, seedKey: Buffer.from("test") }));
+    const saved = body(quick, v33Save(quick, 3));
+    const imported = await request(mixed).post("/api/v2/nova/resume-legacy").send(saved).expect(200);
+    expect(imported.body.release).toEqual({releaseId: V33.releaseId, digest: exported.manifestHash});
+    const resumed = await request(mixed).post("/api/v2/nova/resume").send({
+      protocol: saved.protocol, requestId: saved.requestId, receipt: imported.body.receipt,
+    }).expect(200);
+    expect(resumed.body.release).toEqual(imported.body.release);
+    expect(resumed.body.review).toEqual(imported.body.review);
+    expect(resumed.body.question).toEqual(imported.body.question);
+    expect(registry.forStart().ref.manifestHash).toBe(current.manifestHash);
+  });
+
   it.each([V33, V32])("accepts a fractional browser clock for $releaseId without signing the timer", async legacy => {
     const save = v33Save(full, 3, 7, legacy === V32 ? originalBank : bank);
     for (const remaining of [1_919_748.625, 0.125, 1_920_000]) {
