@@ -8,7 +8,7 @@ import { inventoryHash, staticInventory } from "../../scripts/nova/baseline-audi
 const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const old = "20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9";
-const candidate = "d25d4c7464f89f8e75d6a28b16638e32164b15391d00410f48fd5fbe1a8d0cb8";
+const candidate = "8aff22ead34597d7427e05af37150294507c391cd725ea0b38bba2c777147bd0";
 const settings = JSON.parse(read("nova/data/catalog.json"));
 const origin = "https://giftedntalented.onrender.com";
 const api = settings.assetId === candidate;
@@ -18,7 +18,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   const files = await staticInventory(root);
   expect(Object.keys(files)).toHaveLength(api ? 787 : 799);
   expect(inventoryHash(files)).toBe(api
-    ? "b65fdf09556b2a6b36ee027d5b09f513c5a363d5a560501a8799c3247ed32344"
+    ? "ec47c801c7076e20055aac777375a4bbc8ad0d725389a46c46fabf0c5d0e3369"
     : "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
   for (const key of ["backend", "docs", "scripts", "supabase", "question-bank.js", "render-static"]) {
     expect(read("_config.yml")).toContain("  - " + key + "\n");

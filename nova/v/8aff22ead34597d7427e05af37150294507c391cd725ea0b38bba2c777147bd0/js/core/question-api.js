@@ -320,7 +320,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
       return await send(path, init);
     } catch (error) {
       const wait = error.retryAfter * 1000;
-      if (error.code !== "NOT_READY" || !(wait > 0) || performance.now() + wait >= end) throw error;
+      if (error.code !== "NOT_READY" || !Number.isFinite(wait) || wait <= 0 || performance.now() + wait >= end) throw error;
       await waitForCatalog(init.signal, wait);
       if (init.signal.aborted || performance.now() >= end) throw error;
       return send(path, init);

@@ -13,8 +13,8 @@ const expected = new Set([
   "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2", // v33 rollback
   "bdeeb38a2ac6a17d795835597d806fad0dabcb641d253e1755e746c3bafb0bc3", // Previous bilingual API
   "223cccb06cfb1d3dc20369359df34f3f37942886b73a4c6cbbfaee0e202cf6ab", // Bilingual score guard
-  "b65fdf09556b2a6b36ee027d5b09f513c5a363d5a560501a8799c3247ed32344", // Spanish beta
-  "0f63f89bc6088fe9806379635fb10545ad4e096d08a72b403fcb0b1938ce6e34", // Bilingual with beta resume
+  "ec47c801c7076e20055aac777375a4bbc8ad0d725389a46c46fabf0c5d0e3369", // Spanish beta
+  "b913390e2e6f6fa9fc2b1012680cf460953c536088f47ede6269d75c6faf2f36", // Bilingual with beta resume
 ]);
 const inventory = {};
 async function inspect(relative) {
