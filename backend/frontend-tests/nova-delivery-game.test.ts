@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+// @vitest-environment-options {"url":"https://dpourrat-cdx.github.io/giftedntalented/nova/"}
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { webcrypto } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -56,7 +57,8 @@ if (settings.api) describe("packaged guest API app", () => {
         const target = new URL(String(url), document.baseURI);
         if (target.origin === location.origin) {
           // Vite resolves new URL("../../", import.meta.url) relative to its test server.
-          const path = target.pathname.replace(/^\/nova\/v\//, "/" + base).slice(1);
+          const path = target.pathname.replace(/^\/giftedntalented\/nova\//, "/")
+            .replace(/^\/nova\/v\//, "/" + base).slice(1);
           if (path !== "data/catalog.json" && !path.startsWith(base)) throw Error("unexpected file " + path);
           return Response.json(JSON.parse(read(path)));
         }

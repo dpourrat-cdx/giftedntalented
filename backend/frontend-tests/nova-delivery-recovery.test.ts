@@ -55,7 +55,9 @@ if (settings.api) describe("delivered API recovery contract", async () => {
     expect(next.pendingAction).toBeNull();
     expect(present(next,"fr").answers[0].explanation).toBe(graded.accepted.explanations.fr);
     expect(present(next,"en").questions[1]).not.toHaveProperty("answerId");
-    expect(() => present(next,"es")).toThrow();
+    expect(present(next,"es").answers[0].explanation).toBe("Explicación de prueba.");
+    expect(() => present({...next,locales:["en","fr"]},"es")).toThrow();
+    expect(() => present(next,"de")).toThrow();
     expect(playableLanguages(["en","fr","es"],locales,["fr"])).toEqual(["fr"]);
     expect(effectiveLanguage("es",["fr"])).toBe("fr");
     expect(effectiveLanguage("es",[])).toBeNull();
