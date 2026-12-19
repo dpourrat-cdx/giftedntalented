@@ -39,8 +39,6 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
-- [ ] Spanish beta client: deployment depends on #209, verified hosted catalog access and a coordinated start/rollback window. Keep v33 resumable, preserve signing keys and retain the compatible bilingual rollback build. Independent human review is outstanding for general availability.
-
 - [ ] US19: verify the API-only Pages inventory and v33 fixture tests in CI, including a shallow checkout, before any cutover. On a shallow local clone, fetch f0cae4131c90b6f8f17b88ea87daf1503e90fa62 before testing. Only Actions fetches that revision automatically. The historical fixture stays in ignored backend/.nova-v33, never part of Pages or Render static output.
 - [ ] US21/22: rerun the checked local grading and 30-player harnesses after release changes. Staging performance and real device testing are separate gates.
 - [ ] US20: confirm download-only reader permissions, rotation, proxy settings and parent disclosure before enabling the default-disabled runtime.
@@ -49,6 +47,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [ ] Refresh the separate Dependabot types update #162 on the new lockfile after #200.
 
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.
+
+- [ ] Spanish beta client: deployment depends on #209, verified hosted catalog access and a coordinated start/rollback window. Keep v33 resumable, preserve signing keys and retain the compatible bilingual rollback build. Independent human review is outstanding for general availability.
 
 - [x] Cover PR #163 follow-up: guard against Safari-incompatible lookbehind, test framed startup and verify score recovery and cross-tab resets.
 
