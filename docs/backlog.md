@@ -39,6 +39,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [ ] Spanish beta: runtime pin prepared for `practice-2026-12-es-beta1`; no activation in this change. Before switching starts, verify private storage, retained v33 resume, both client inventories, staging and rollback. Owner accepted beta use without independent human content review; that review remains outstanding for general release.
+
 - [ ] US19: verify the API-only Pages inventory and v33 fixture tests in CI, including a shallow checkout, before any cutover. On a shallow local clone, fetch f0cae4131c90b6f8f17b88ea87daf1503e90fa62 before testing. Only Actions fetches that revision automatically. The historical fixture stays in ignored backend/.nova-v33, never part of Pages or Render static output.
 - [ ] US21/22: rerun the checked local grading and 30-player harnesses after release changes. Staging performance and real device testing are separate gates.
 - [ ] US20: confirm download-only reader permissions, rotation, proxy settings and parent disclosure before enabling the default-disabled runtime.

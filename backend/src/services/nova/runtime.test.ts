@@ -5,6 +5,7 @@ import { exportJWK, generateKeyPair } from "jose";
 import { afterAll, describe, expect, it, vi } from "vitest";
 import { syntheticExport, writeExport } from "../../test/nova-synthetic.js";
 import { publishedV33Export } from "../../test/nova-release.js";
+import { PUBLIC_V33 } from "./catalog-release.js";
 import { buildNovaRuntime, catalogReader, parseOrigins, parseSeed } from "./runtime.js";
 
 const dir = mkdtempSync(path.join(tmpdir(), "nova-runtime-"));
@@ -20,6 +21,29 @@ const enabled = {
 };
 
 describe("Nova runtime configuration", () => {
+  const beta = "practice-2026-12-es-beta1";
+  const pin = "8f3184cc6fe13c83d170ce8692fab5923cf8c43d55db99363866fe7e6a6e572f";
+  it("allows the exact Spanish beta as a retained release, without expanding public v33 exceptions", async () => {
+    expect(PUBLIC_V33).not.toContain(pin);
+    const runtime = await buildNovaRuntime({
+      ...enabled, NOVA_RELEASES: enabled.NOVA_RELEASES + "," + beta + "@" + pin + ":resume-only",
+    }, null);
+    expect(runtime.problem).toBeNull();
+    try {
+      await vi.waitFor(() => expect(runtime.deps!.registry.state).toBe("ready"), { timeout: 5000 });
+      expect(runtime.deps!.registry.forStart().ref.manifestHash).toBe(exported.manifestHash);
+      await expect(runtime.deps!.registry.forResume(pin)).rejects.toMatchObject({ code: "NOT_READY" });
+    } finally {
+      runtime.deps?.registry.stop();
+    }
+  });
+  it.each([
+    [beta, exported.manifestHash], [exported.manifest.releaseId, pin],
+    [beta, "25ff92605b083a4bba084962c2ee7d697654387bd0afb5ca3f441ccef02dd169"], ["private-es-v2", pin],
+  ])("rejects a mismatched beta identity %s @ %s", async (id, hash) => {
+    const runtime = await buildNovaRuntime({ ...enabled, NOVA_RELEASES: id + "@" + hash + ":active" }, null);
+    expect(runtime).toMatchObject({ mode: "disabled", problem: "UNKNOWN_RELEASE", deps: null });
+  });
   it("rejects a familiar pin paired with another release ID", async () => {
     const runtime = await buildNovaRuntime({ ...enabled, NOVA_RELEASES: "other-release@" + exported.manifestHash + ":active" }, null);
     expect(runtime).toMatchObject({mode:"disabled",problem:"UNKNOWN_RELEASE",deps:null});
