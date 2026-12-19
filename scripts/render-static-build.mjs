@@ -12,7 +12,7 @@ const sha = data => createHash("sha256").update(data).digest("hex");
 const expected = new Set([
   "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2", // v33 rollback
   "bdeeb38a2ac6a17d795835597d806fad0dabcb641d253e1755e746c3bafb0bc3", // Previous bilingual API
-  "4425e46f601b485c1c18f043d3594ac43c4d70d3354d8c4dabdb760ffb0af327", // Bilingual score guard
+  "223cccb06cfb1d3dc20369359df34f3f37942886b73a4c6cbbfaee0e202cf6ab", // Bilingual score guard
 ]);
 const inventory = {};
 async function inspect(relative) {

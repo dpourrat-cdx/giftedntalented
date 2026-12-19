@@ -158,6 +158,14 @@ function checkpoint(run,correct){
   };
 }
 
+function writeApiGame(key,game){
+  // Sidecar first: a failed score write leaves an unmatched version, ignored on read.
+  const side=runKey(key);
+  if(game.pending)localStorage.setItem(side,JSON.stringify({schema:2,version:game.version,pending:game.pending}));
+  localStorage.setItem(key,JSON.stringify({...game,pending:null}));
+  if(!game.pending)localStorage.removeItem(side);
+}
+
 export function saveRun(config,run,expected,scope=""){
   try{
     if(Boolean(run.receipt)!==Boolean(config.guestApi))return null;
@@ -175,15 +183,8 @@ export function saveRun(config,run,expected,scope=""){
       last:finished?correct:old?.last??null,
       best:finished?Math.max(old?.best??0,correct):old?.best??null,
       pending:finished?null:checkpoint(run,correct)};
-    if(run.receipt){
-      // Sidecar first: if the score write then fails, the stale sidecar is ignored.
-      const side=runKey(key);
-      if(game.pending)localStorage.setItem(side,JSON.stringify({schema:2,version:game.version,pending:game.pending}));
-      localStorage.setItem(key,JSON.stringify({...game,pending:null}));
-      if(!game.pending)localStorage.removeItem(side);
-      return game;
-    }
-    localStorage.setItem(key,JSON.stringify(game));
+    if(run.receipt)writeApiGame(key,game);
+    else localStorage.setItem(key,JSON.stringify(game));
     return game;
   }catch{return null;}
 }
