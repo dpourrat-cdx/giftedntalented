@@ -23,7 +23,7 @@ letter. Every setup and receipt pins a release `{releaseId, digest}`. World map 
 | Operation | Purpose |
 | --- | --- |
 | `GET /ready` | Safe capabilities: status `ready`/`drain`, start/resume availability, enabled locales, active and resume-only releases. 503 `NOT_READY` otherwise. |
-| `POST /runs` | Start Quick (8, one per skill, no world, untimed) or Full (eight chapters, same-grade world, timed or not). For Full, send top-level `chapterSize: 4` alongside `setup` for 32 questions. Omitting it preserves the original 64. Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
+| `POST /runs` | Start Quick (8, one per skill, no world, untimed) or Full (eight chapters, same-grade world). New Full adventures require top-level `chapterSize: 4` and `setup.timed: true` for 32 questions. Omitting chapter size preserves legacy 64-question starts. Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
 | `POST /answers` | One choice for the receipt's current slot. Returns that slot's feedback, new receipt, cursor = slot + 1 and either the next question or, on completion, terminal totals. |
 | `POST /resume` | Rebuild order, accepted review rows, current question or terminal state from a receipt. Does not advance. |
 | `POST /timeout` | Timed Full only, with at least one unanswered slot. Returns terminal receipt, totals and unanswered rows with solutions for review and print. |

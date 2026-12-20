@@ -83,6 +83,9 @@ describe("phase and release invariants", () => {
 
   it("allows only numeric chapterSize 4 on Full starts, never inside setup or on other requests", () => {
     const full = novaStartRunRequest.parse(fixtures.cases.find(c => c.name === "timed full start")!.data);
+    const untimed = { ...full, setup: { ...full.setup, timed: false } };
+    expect(novaStartRunRequest.safeParse(untimed).success).toBe(true); // Legacy starts
+    expect(novaStartRunRequest.safeParse({ ...untimed, chapterSize: 4 }).success).toBe(false);
     for (const chapterSize of [null, true, "4", 0, 1, 3, 5, 8, 32]) {
       expect(novaStartRunRequest.safeParse({ ...full, chapterSize }).success).toBe(false);
     }

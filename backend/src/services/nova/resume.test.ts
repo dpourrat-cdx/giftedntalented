@@ -112,8 +112,16 @@ describe("HTTP resume and timeout", () => {
     });
   }
 
-  it("grades and resumes 32 questions in four-question chapters without changing setup", async () => {
+  it("rejects untimed 32-question starts but preserves older untimed games", async () => {
     const setup = { ...full, timed: false };
+    expect(await started(setup, 4)).toMatchObject({ error: { code: "INVALID_REQUEST" } });
+    const legacy = await started(setup);
+    expect(legacy.total).toBe(64);
+    expect((await request(app).post("/api/v2/nova/timeout").send(body(legacy.receipt))).status).toBe(400);
+  });
+
+  it("grades and resumes 32 questions in four-question chapters without changing setup", async () => {
+    const setup = full;
     const start = await started(setup, 4);
     const layout = NOVA_SKILLS.map(skill => ({ skill, count: 4 }));
     expect(start).toMatchObject({ total: 32, layout, cursor: 0 });
@@ -123,8 +131,6 @@ describe("HTTP resume and timeout", () => {
     const retry = await started(setup, 4);
     expect(retry.families).toEqual(start.families);
     expect(retry.question).toEqual(start.question);
-    expect((await request(app).post("/api/v2/nova/timeout").send(body(start.receipt))).status).toBe(400);
-
     let { question, receipt } = start;
     for (let slot = 0; slot < 32; slot++) {
       expect(question).toMatchObject({ slot, skill: NOVA_SKILLS[Math.floor(slot / 4)] });

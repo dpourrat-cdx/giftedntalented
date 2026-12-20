@@ -105,14 +105,17 @@ export const novaStartRunRequest = z.strictObject({
   runId: novaRunId,
   release: novaRelease,
   setup: novaSetup,
-  chapterSize: z.literal(4).describe("Full only: four questions per skill (32 total). Omit for 64-question Full or 8-question Quick.").optional(),
+  chapterSize: z.literal(4).describe("Timed Full only: four questions per skill (32 total). Omit for legacy 64-question Full or untimed 8-question Quick.").optional(),
   /** Oldest first; affect freshness only, never grade, item, revision or key. */
   hints: z.strictObject({ quick: familyHints, full: familyHints }).partial().optional(),
-}).refine(body => body.chapterSize === undefined || body.setup.mode === "full", {
-  path: ["chapterSize"], message: "chapterSize is only available for Full Adventure",
+}).refine(body => body.chapterSize === undefined || (body.setup.mode === "full" && body.setup.timed), {
+  path: ["chapterSize"], message: "chapterSize requires a timed Full Adventure",
 }).meta({
   // OpenAPI 3.0 cannot infer the cross-field refinement above.
-  not: { required: ["chapterSize"], properties: { setup: { properties: { mode: { enum: ["quick"] } } } } },
+  not: { required: ["chapterSize"], properties: { setup: { anyOf: [
+    { properties: { mode: { enum: ["quick"] } } },
+    { properties: { timed: { enum: [false] } } },
+  ] } } },
 });
 export type NovaChapterSize = z.infer<typeof novaStartRunRequest>["chapterSize"];
 

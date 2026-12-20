@@ -297,7 +297,7 @@
                     "enum": [
                       4
                     ],
-                    "description": "Full only: four questions per skill (32 total). Omit for 64-question Full or 8-question Quick."
+                    "description": "Timed Full only: four questions per skill (32 total). Omit for legacy 64-question Full or untimed 8-question Quick."
                   },
                   "hints": {
                     "type": "object",
@@ -336,13 +336,26 @@
                   ],
                   "properties": {
                     "setup": {
-                      "properties": {
-                        "mode": {
-                          "enum": [
-                            "quick"
-                          ]
+                      "anyOf": [
+                        {
+                          "properties": {
+                            "mode": {
+                              "enum": [
+                                "quick"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "properties": {
+                            "timed": {
+                              "enum": [
+                                false
+                              ]
+                            }
+                          }
                         }
-                      }
+                      ]
                     }
                   }
                 }
