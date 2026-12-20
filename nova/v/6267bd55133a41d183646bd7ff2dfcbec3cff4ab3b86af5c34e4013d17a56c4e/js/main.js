@@ -1,6 +1,6 @@
 import { definedLanguages, displayRun, strings, languages } from "./core/locale.js";
 import { routeFor } from "./router.js";
-import { gradeByWorld, prerequisites, forGrades } from "./core/catalog.js";
+import { gradeByWorld, prerequisites, forGrades, passesAdventure, focusFields } from "./core/catalog.js";
 import { icon, button, tool, el, readJson, asset } from "./views/dom.js";
 import { libraryShelf } from "./views/books.js";
 import { openDialog, parents } from "./views/dialog.js";
@@ -33,7 +33,6 @@ function switchReading(active) {
 function mayOpenBook(id) {
   return reading || (canPlay(id) && canRead(id));
 }
-// Legacy "1" unlocks have no recorded finale. Keep the neutral ending until replay.
 const tabBooks=new Map();
 const bookKey=id=>progress?.bookKey?.(id)??"nova-quest:reader:v1:"+id;
 function earnedEnding(id) {
@@ -47,6 +46,15 @@ function earnedEnding(id) {
 
 function completed(id) {
   return Boolean(earnedEnding(id));
+}
+
+// Old books may predate stars or only remember the most recent replay.
+// Keep access, but never infer a completion from a score or a reading pass.
+function bestEnding(id){
+  const savedEnding=earnedEnding(id);
+  if(!savedEnding)return null;
+  const stars=progress?.stars?.(id)??0;
+  return Math.max(2,stars+1,Number(savedEnding.at(-1))-1);
 }
 
 function canRead(id) {
@@ -143,22 +151,41 @@ function requestResume(game){
   go(game.mode==="quick"?"practice/"+game.grade:"setup/"+game.worldId+"/full");
 }
 
-function showSetup(mode){
+function bindResumeButtons(section,matching,warning,writable,t){
+  const picker=section.querySelector("select[name=focus]");
+  const updateResumes=()=>{
+    section.querySelectorAll(".resume-game").forEach(btn=>btn.remove());
+    const actions=matching.filter(g=>g.focus===(picker?.value||undefined))
+      .map(g=>scoreViews.resumeButton(g,language,()=>launch(g,g)));
+    section.querySelector("fieldset").before(...actions);
+    if(writable)warning.textContent=actions.length?t.replacesSaved:t.progressSaved;
+  };
+  if(picker){
+    picker.value=matching[0].focus??"";
+    picker.addEventListener("change",updateResumes);
+  }
+  updateResumes();
+}
+
+function showSetup(mode,preferredLevel){
   const view=setup(world,mode,launch);
   const section=view.querySelector(".config-body");
   const t=strings(language).app;
   const matching=games().filter(g=>g.mode===mode && g.grade===world.grade &&
     (mode==="quick" || g.worldId===world.id) && g.pending);
   if(canSave()){
-    if(player)insights.suggestChallenge(section,progress,world.grade,language);
     const warning=view.querySelector(".warning");
     const writable=progress.canPersist();
     if(writable)warning.textContent=t.progressSaved;
     if(matching.length){
-      const actions=matching.map(g=>scoreViews.resumeButton(g,language,()=>launch(g,g)));
-      section.querySelector("fieldset").before(...actions);
-      if(writable)warning.textContent=t.replacesSaved;
+      bindResumeButtons(section,matching,warning,writable,t);
       notice.hidden=true;
+    }
+    if(player)insights.suggestChallenge(section,progress,world.grade,language);
+  }
+  if(preferredLevel){
+    for(const radio of section.querySelectorAll("input[name=challenge]")){
+      if(radio.value===preferredLevel)radio.checked=true;
     }
   }
   committed(view);
@@ -203,7 +230,7 @@ function redrawStory(review){
     if(review)main.querySelector("details.review").open=true;
   }else{
     drawHeader(reading?"grade/"+world.grade:"story/"+world.id);
-    showReader(readerPage,true);
+    showReader(readerPage,true,readerTier);
   }
 }
 
@@ -232,25 +259,28 @@ function ensurePlayable(){
 }
 
 async function changeLanguage(value) {
-  if(!playable().includes(value))return;
+  if(value===language || !playable().includes(value))return;
   suspendedLanguage=undefined;
   language=value;
   document.documentElement.lang=value;
   document.querySelector(".skip").textContent=strings(value).app.skip;
   worlds=registry.map(localize);
   const challenge=main.querySelector("input[name=challenge]:checked")?.value;
-  const timed=main.querySelector(".clock input")?.checked;
+  const focus=main.querySelector("select[name=focus]")?.value;
   const review=main.querySelector("details.review")?.open;
   if(run && saveIssue)saveNotice(saveIssue);
   if(run || (main.querySelector(".book-page") && mayOpenBook(world.id))){
     redrawStory(review);
   }else{
     await render();
+    const picker=main.querySelector("select[name=focus]");
+    if(picker && focus!==undefined){
+      picker.value=focus;
+      picker.dispatchEvent(new Event("change"));
+    }
     for(const radio of main.querySelectorAll("input[name=challenge]")){
       if(radio.value===challenge)radio.checked=true;
     }
-    const clock=main.querySelector(".clock input");
-    if(clock)clock.checked=Boolean(timed);
   }
   header.querySelector(".story-language")?.focus({preventScroll:true});
 }
@@ -366,7 +396,11 @@ function addNavigation(children,back,t){
   }
   if (back) {
     const label=t.back;
-    const btn=button("pill back",()=>go(back),icon("arrow-left"),el("span","",label));
+    const btn=button("pill back",()=>{
+      if(run && run.state!=="results")pauseMenu(back,true);
+      else go(back);
+    },icon("arrow-left"),el("span","",label));
+    btn.title=label;
     btn.setAttribute("aria-label",label);
     btn.lang=language;
     children.push(btn);
@@ -408,7 +442,7 @@ function setPause(reason, paused) {
   return true;
 }
 
-function pauseMenu(destination) {
+function pauseMenu(destination,back=false) {
   if (!setPause("dialog",true)) return;
   const pausedRun=run;
   if(pausedRun.pendingAction){
@@ -419,6 +453,12 @@ function pauseMenu(destination) {
   const quick=run.mode==="quick";
   const t=strings(language).pause;
   const kept=canSave() && saved;
+  // Back can leave in one tap only after the checkpoint was saved.
+  if(back && kept){
+    endRun();
+    go(destination,true);
+    return;
+  }
   const exit=button("secondary",()=>{
     modal.close();
     endRun();
@@ -466,13 +506,13 @@ function countTime() {
   else updateClock(run);
 }
 
-function go(path,replace=false) {
+function go(path,replace,preferredLevel) {
   const hash="#/"+path;
   if (run && run.state!=="results") return pauseMenu(path);
   if (run) endRun();
   if (replace || location.hash===hash) history.replaceState(null,"",hash);
   else history.pushState(null,"",hash);
-  void render();
+  void render(preferredLevel);
 }
 
 function setupState({worldId,grade,mode}) {
@@ -546,7 +586,7 @@ function validateStory(data,w,route){
   }
 }
 
-async function renderStory(route,signal){
+async function renderStory(route,signal,preferredLevel){
   const w=route.world;
   if(!header.childElementCount)drawHeader("grade/"+w.grade);
   loading(strings(language).app.loadingStory);
@@ -564,14 +604,14 @@ async function renderStory(route,signal){
     committed(modeMenu(world,go,Boolean(config.digest),canRead(w.id)));
   } else if (route.page==="setup" && config.digest) {
     drawHeader("story/"+w.id);
-    showSetup(route.mode);
+    showSetup(route.mode,preferredLevel);
   } else if (route.page==="read") {
     drawHeader(reading?"grade/"+w.grade:"story/"+w.id);
     showReader(route.chapter);
   } else go("story/"+w.id,true);
 }
 
-async function render() {
+async function render(preferredLevel) {
   pendingLaunch=null;
   features.voice?.stopNarration();
   navigation?.abort();
@@ -596,14 +636,15 @@ async function render() {
       drawHeader(world.id?"story/"+world.id:"grade/"+world.grade);
       showSetup("quick");
     } else {
-      await renderStory(route,signal);
+      await renderStory(route,signal,preferredLevel);
     }
   } catch {
     if (!signal.aborted) failure();
   }
 }
 
-function showReader(i,refresh=false) {
+let readerTier;
+function showReader(i,refresh,selected) {
   readerPage=i;
   if(i===8 && !refresh)playCue(world,8);
   const page=(n,restart=false)=>{
@@ -611,10 +652,15 @@ function showReader(i,refresh=false) {
     showReader(n);
   };
   const ending=i===8;
-  const image=ending && earnedEnding(world.id);
+  const best=ending?bestEnding(world.id):null;
+  readerTier=best!==null && Number.isInteger(selected) && selected>=0 && selected<=best ? selected : best;
+  const selectEnding=tier=>{
+    if(!mayOpenBook(world.id))return render();
+    if(tier!==readerTier)showReader(8,true,tier);
+  };
   committed(spread(world,i,{voice:features.voice,
     previous:i>0?()=>page(i-1):null,ending,
-    tier:ending ? world.finales?.findIndex(f=>f.image===image) : undefined,
+    tier:readerTier,best,selectEnding,
     next:()=>{play(world.melody.slice(i,i+1),.2,world.wave);if(i===7) showReader(8);else page(i+1);},
     again:()=>page(0,true),exit:()=>go("grade/"+world.grade),
   }));
@@ -644,7 +690,7 @@ function installGame(options,resume,session,next){
 
 function launchSnapshot(options,resume) {
   const {grade,mode,challenge}=options;
-  const setup={grade,mode,challenge,worldId:mode==="quick"?null:options.worldId,
+  const setup={grade,mode,challenge,...focusFields(options),worldId:mode==="quick"?null:options.worldId,
     timed:resume ? resume.pending.remaining!==null : options.timed};
   const owner=progress, profile=player?.id, path=location.hash, before=run, route=navigation;
   const version=owner.saveVersion(setup);
@@ -725,6 +771,8 @@ async function launchApi(options,resume,signal) {
 
 async function launch(options,resume) {
   if(!matchesSetup(options,resume))return;
+  // Replays and restarts use today's rules, not a legacy save's timer setting.
+  if(!resume)options={...options,timed:options.mode==="full"};
   if(options.worldId && !canPlay(options.worldId))return render();
   loading(strings(language).app.loadingPuzzles);
   const signal=navigation.signal;
@@ -803,7 +851,7 @@ function actionFailed(current,error) {
       modal.close();
       if(run!==current || !ownsCheckpoint())return leavePending(current);
       const {worldId,grade,challenge,mode,timed}=current;
-      void launch({worldId,grade,challenge,mode,timed});
+      void launch({worldId,grade,challenge,mode,timed,...focusFields(current)});
     },engine.pendingLabel("restart",language)));
   }else if(error.retryable || error.kind==="invalid"){
     const retry=button("secondary",()=>{
@@ -838,7 +886,7 @@ async function sendAction(current,signal,active) {
 // advanced receipt. Read its verified feedback without writing over it.
 async function followNewerSave(current,signal,active) {
   const newer=games().find(g=>g.pending?.runId===current.id && g.grade===current.grade &&
-    g.mode===current.mode && g.challenge===current.challenge && g.worldId===current.worldId);
+    g.mode===current.mode && g.focus===current.focus && g.challenge===current.challenge && g.worldId===current.worldId);
   const p=newer?.pending;
   if(!progress.exists() || p?.state!=="feedback" || p.slot!==current.slot ||
       p.picks.at(-1)!==current.pendingAction.choiceId ||
@@ -847,7 +895,7 @@ async function followNewerSave(current,signal,active) {
   const release={releaseId:current.releaseId,digest:current.digest};
   let next;
   try{
-    next=await engine.openRun(questionApi,{setup:{grade,mode,challenge,worldId,timed},
+    next=await engine.openRun(questionApi,{setup:{grade,mode,challenge,worldId,timed,...focusFields(current)},
       release,locales:current.locales,game:newer,signal});
   }catch{
     if(active())leavePending(current);
@@ -925,15 +973,21 @@ function acceptAction(next) {
   showRun();
 }
 
-// US16: only a completed Full Adventure can earn or replace a book ending.
+// US16: only a passing Full Adventure can earn or improve a book ending.
 // The book is written before the score record that commits the completion:
 // if the tab closes in between, the checkpoint still holds the final
 // feedback, and replaying it rewrites the same book exactly once.
 function earnEnding(){
+  if(!passesAdventure(engine.result(run))){
+    run={...run,earned:false};
+    return;
+  }
   const tier=engine.endingIndex(run);
   const nextStory=!canRead(run.worldId) && worlds.find(w=>w.grade===world.grade && !canPlay(w.id));
-  const earned=unlockBook(run.worldId,world.finales[tier].image);
-  run={...run,earned};
+  const best=Math.max(tier,bestEnding(run.worldId)??tier);
+  const earned=unlockBook(run.worldId,world.finales[best].image);
+  run={...run,earned,best};
+  if(earned && player && canSave())progress.awardStars(run,tabBooks.has(run.worldId));
   if(earned && nextStory && canPlay(nextStory.id))run={...run,opened:nextStory};
 }
 
@@ -969,7 +1023,8 @@ function completeEnding(){
 function showEnding(i,next,refresh){
   const tier=engine.endingIndex(run);
   if(!refresh)playCue(world,8);
-  const view=spread(world,i,{voice:features.voice,ending:true,report:next,tier});
+  const view=spread(world,i,{voice:features.voice,ending:true,report:next,tier,
+    earned:run.earned,challenge:run.challenge,best:run.best});
   if(run.earned===null){
     view.setAttribute("aria-busy","true");
     view.querySelector(".primary").disabled=true;
@@ -989,20 +1044,22 @@ function showResults(){
   const replay=async btn=>{
     btn.disabled=true;
     const {worldId,grade,challenge,mode,timed}=run;
-    await launch({worldId,grade,challenge,mode,timed});
+    await launch({worldId,grade,challenge,mode,timed,...focusFields(run)});
     btn.disabled=false;
   };
   const scores=engine.result(run);
   const read=run.earned && mayOpenBook(world.id) && scores.unanswered===0 ? ()=>go("read/"+world.id+"/1") : null;
   const nextStory=run.opened && canPlay(run.opened.id) ? ()=>go("story/"+run.opened.id) : null;
-  committed(results(world,visibleRun(),replay,()=>go("grade/"+world.grade),scores,{tier:engine.endingIndex(run),read,nextStory}));
+  const levelUp=level=>go("setup/"+world.id+"/full",false,level);
+  committed(results(world,visibleRun(),replay,()=>go("grade/"+world.grade),scores,
+    {tier:engine.endingIndex(run),read,nextStory,levelUp}));
 }
 
 function showRun(refresh=false) {
   clearInterval(timer);
   if(!refresh && run.state==="ending" && run.earned===undefined)return completeEnding();
   if(!refresh && (run.state!=="results" || saved?.pending))save();
-  drawHeader();
+  drawHeader(run.mode==="full"?"setup/"+run.worldId+"/full":undefined);
   const i=engine.chapter(run);
   const dispatch=send.bind(null,run);
   const next=()=>dispatch("continue");
@@ -1058,6 +1115,7 @@ window.addEventListener("storage",event=>{
   }
   if(!world?.id || !main.querySelector(".configure,.spread"))return;
   if(!canPlay(world.id) || (main.querySelector(".spread") && !canRead(world.id)))return render();
+  if(main.querySelector(".book-page.finale"))return showReader(8,true);
   updateReaderAccess();
 });
 

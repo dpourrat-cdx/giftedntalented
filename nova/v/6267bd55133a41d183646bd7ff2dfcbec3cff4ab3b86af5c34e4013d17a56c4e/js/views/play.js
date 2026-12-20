@@ -1,4 +1,5 @@
-import { button, el, icon, image, title, tool, guide } from "./dom.js";
+import { button, el, icon, image, title, tool, guide, starRow, timeLabel } from "./dom.js";
+import { badgeTarget, starLevels } from "../core/catalog.js";
 import { strings, frenchNotation, spanishNotation } from "../core/locale.js";
 import { bookPage, progressText, scene } from "./books.js";
 
@@ -155,23 +156,55 @@ function collection(world, complete, pending=false) {
   return track;
 }
 
-export function spread(world,i,{previous,next,intro=false,ending=false,report,tier,again,exit,voice}) {
+function endingPicker(t,tier,best,selectEnding){
+  const row=el("div","ending-picker");
+  row.setAttribute("role","group");
+  row.setAttribute("aria-label",t.endings.choose);
+  for(let i=0;i<5;i++){
+    const locked=i>best;
+    const btn=button("",()=>selectEnding(i),String(i+1),locked && icon("lock"));
+    let note=i===best?t.endings.best:null;
+    if(locked)note=t.endings.locked(t.levels[starLevels[i-2]]);
+    const label=[t.endings.label(i+1),note].filter(Boolean).join(" · ");
+    btn.title=label;
+    btn.setAttribute("aria-label",label);
+    btn.disabled=locked;
+    btn.setAttribute("aria-pressed",String(i===tier));
+    row.append(btn);
+  }
+  return el("div","ending-choices",el("div","chapter-label",icon("flag"),t.endings.label(tier+1)),
+    el("strong","",t.endings.choose),row);
+}
+
+function endingMessage(t,tier,best){
+  if(tier<2)return t.endings.retry;
+  if(tier===4)return t.endings.top;
+  if(best>tier)return t.endings.kept(best+1);
+  return t.endings.next(t.levels[starLevels[tier-1]],tier+2);
+}
+
+function readerEndings(t,ending,tier,best,selectEnding){
+  if(!ending || !Number.isInteger(best) || !selectEnding)return null;
+  return endingPicker(t,tier,best,selectEnding);
+}
+
+export function spread(world,i,{previous,next,intro=false,ending=false,report,tier,best,selectEnding,again,exit,voice,earned,challenge}) {
   const t=strings(world.lang);
   const finale=world.finales?.[tier]??world.ending;
   const beat=ending || report?finale:world.chapters[i];
-  if(!intro && !report)return bookPage(world,ending?8:i,{previous,next,again,exit},beat,voice);
+  if(!intro && !report){
+    const endings=readerEndings(t,ending,tier,best,selectEnding);
+    return bookPage(world,ending?8:i,{previous,next,again,exit,endings},beat,voice);
+  }
   const controls=el("div","actions",button("primary",report||next,report?t.play.seeResults:beat.begin,icon("arrow-right")));
-  const mark=ending ? el("div","chapter-label",icon("flag"),t.theEnd) : progressText(world,i);
-  const prize=report && el("strong","prize",image("worlds/"+world.id+"/images/reward.webp"),world.reward);
+  const mark=ending ? el("div","chapter-label",icon("flag"),t.endings.label(tier+1)) : progressText(world,i);
+  const prize=report && earned && el("strong","prize",image("worlds/"+world.id+"/images/reward.webp"),
+    el("span","",world.reward,challenge&&starRow(starLevels.indexOf(challenge)+1,t)));
   const copy=el("div","narrative",mark,collection(world,report?8:i),title(beat.heading),
     beat.speaker && el("strong","speaker",t.play.speaker(beat.speaker)),
-    el("p","",beat.text),voice?.narration?.(world,beat,false),prize,controls);
+    el("p","",beat.text),voice?.narration?.(world,beat,false),
+    report && el("strong","ending-tip",endingMessage(t,tier,best)),prize,controls);
   return el("article","spread"+(ending?" finale":""),scene(world,beat),copy);
-}
-
-function timeLabel(ms) {
-  const seconds=Math.ceil(ms/1000);
-  return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
 }
 
 export function updateClock(run) {
@@ -360,8 +393,19 @@ function resultActions(run,t,{replay,change,read,nextStory}){
     button("secondary",change,quick?t.results.chooseActivity:t.changeStory),tool("printer",t.results.print,()=>window.print()));
 }
 
-function appendAdventureSummary(summary,world,run,t,tier,scores){
+function appendAdventureSummary(summary,world,run,t,tier,scores,levelUp){
   if (run.mode==="full") {
+    if(Number.isInteger(tier)){
+      const target=run.earned && levelUp && starLevels[(run.best??tier)-1];
+      const next=target && button("level-up",()=>levelUp(target),
+        t.endings.next(t.levels[target],(run.best??tier)+2),icon("arrow-right"));
+      summary.append(el("div","ending-result",icon("flag"),el("strong","",t.endings.label(tier+1)),
+        tier>=2 && (!next || run.best>tier) && el("span","",endingMessage(t,tier,run.best)),next));
+    }
+    const missing=badgeTarget(scores.total)-scores.correct;
+    if(!scores.unanswered && missing>0){
+      summary.append(el("div","badge-goal",icon("target"),t.results.shortfall(missing, badgeTarget(scores.total))));
+    }
     if(run.timed && run.remaining===0){
       const end=world.finales[tier];
       summary.append(el("div","time-ending",scene(world,end),
@@ -379,18 +423,19 @@ function appendAdventureSummary(summary,world,run,t,tier,scores){
 
 function resultHeading(world,run,scores,quick,t){
   return el("section",quick?"results practice-results":"results",
-    el("div","config-top",el("div","kicker",icon(quick?"zap":"star"),t.grade(world.grade)+" / "+t.modes[run.mode]+" / "+t.levels[run.challenge]),
+    el("div","config-top",el("div","kicker",icon(quick?"zap":"compass"),t.grade(world.grade)+" / "+t.modes[run.mode]+" / "+t.levels[run.challenge]),
       !quick&&guide(world,"cheer")),
     title(t.results.score(scores.correct,scores.total)),
     !quick && el("p","",world.title),
+    run.focus && el("p","",t.skills[run.focus]),
     el("p","counts",t.results.counts(scores)));
 }
 
-export function results(world,run,replay,change,scores,{tier,read,nextStory}={}) {
+export function results(world,run,replay,change,scores,{tier,read,nextStory,levelUp}={}) {
   const quick=run.mode==="quick";
   const t=strings(world.lang);
   const summary=resultHeading(world,run,scores,quick,t);
-  appendAdventureSummary(summary,world,run,t,tier,scores);
+  appendAdventureSummary(summary,world,run,t,tier,scores,levelUp);
   summary.append(resultActions(run,t,{replay,change,read,nextStory}));
   if (scores.correct<scores.total) {
     // The review stays in the language of the questions themselves.

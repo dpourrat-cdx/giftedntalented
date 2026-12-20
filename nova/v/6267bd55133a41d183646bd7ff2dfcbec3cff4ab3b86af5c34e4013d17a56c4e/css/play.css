@@ -18,6 +18,29 @@
 .memory .scene{height:auto;aspect-ratio:1.7;border-radius:8px}
 .prize{display:grid;grid-template-columns:90px 1fr;gap:16px;font-size:1.2rem}
 .prize img{width:90px;height:90px;animation:pop .45s ease-out}
+.prize .story-stars{justify-content:flex-start}
+.ending-tip,.ending-result{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;background:#fff4c8;color:#513405;border-radius:8px;padding:10px 13px;font:800 .98rem/1.35 Nunito,sans-serif}
+.ending-result .icon{width:20px;height:20px}
+.ending-result .level-up{flex:1 1 15rem;justify-content:space-between;background:#fff;color:#583907;border:2px solid #996400;border-radius:8px;font-size:1rem;padding:8px 12px;text-align:left}
+.ending-result .level-up:hover{background:#fffaf0;border-color:currentColor}
+.ending-choices{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.ending-choices .chapter-label{justify-self:start;align-self:center}
+.ending-choices>strong{justify-self:end;font-size:.96rem;text-align:right}
+.ending-picker{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px}
+.ending-picker button{min-width:0;min-height:48px;gap:3px;border:2px solid #315072;border-radius:10px;background:white;color:#152750;font-size:1.17rem}
+.ending-picker button:disabled{background:#e9eef4;color:#47586a;border-color:#acbac9}
+.ending-picker button[aria-pressed=true]{background:#17356a;color:white;box-shadow:inset 0 -5px #ffc943}
+.ending-picker button:enabled:hover{border-color:#157784;background:#d6f7f5;color:#152750}
+.ending-picker .icon{width:15px;height:15px}
+.book-page.finale{container:ending / inline-size}
+@container ending (width < 23rem){
+  .ending-choices{grid-template-columns:minmax(0,1fr);gap:9px}
+  .ending-choices>strong{justify-self:start}
+  .ending-picker{gap:4px}
+  .ending-picker button{font-size:1rem;flex-wrap:wrap}
+}
+@media(forced-colors:active){.ending-picker button[aria-pressed=true]{outline:3px solid Highlight}}
+.results .badge-goal{background:#fff6d9;padding:10px 14px;border-radius:8px;width:fit-content}
 .route-progress{display:flex;align-items:center;position:relative}
 .connection.pending{outline:3px solid var(--accent);outline-offset:2px}
 @media(forced-colors:active){

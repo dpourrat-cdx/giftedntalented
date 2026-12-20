@@ -6,7 +6,7 @@
 // are validated before use and any reply from a superseded request is dropped.
 // Story Only and score views must not call this module.
 
-import { gradeByWorld, levels, questionCount, skills } from "./catalog.js";
+import { focusFields, plannedSkills, validFocus, chapterSize, gradeByWorld, levels, questionCount, savedTotal, skills } from "./catalog.js";
 export const PROTOCOL = "nova-guest-2";
 const CHOICES = ["c01", "c02", "c03", "c04"];
 const HEX64 = /^[a-f0-9]{64}$/;
@@ -15,6 +15,7 @@ const ITEM = /^nq-[a-zA-Z0-9-]{1,73}$/;
 const FAMILY = /^[a-z0-9][a-z0-9-]{0,79}$/;
 const UUID = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const SETUP = ["grade","mode","challenge","worldId","timed"];
+const setupKeys = setup => setup?.focus === undefined ? SETUP : [...SETUP,"focus"];
 const RELEASE = ["releaseId","digest"];
 const errorStatus = {
   INVALID_REQUEST:400, PAYLOAD_TOO_LARGE:413, UNSUPPORTED_MEDIA_TYPE:415,
@@ -92,18 +93,18 @@ function waitForCatalog(signal, delay) {
 function checkOptions(release, setup, locales) {
   if (!exact(release, RELEASE) || !matches(release.releaseId, /^[a-z0-9][a-z0-9.-]{2,63}$/) ||
       !matches(release.digest, HEX64)) fail();
-  if (!exact(setup, SETUP) || !Number.isInteger(setup.grade) || setup.grade < 1 || setup.grade > 5 ||
+  if (!exact(setup, setupKeys(setup)) || !validFocus(setup) || !Number.isInteger(setup.grade) || setup.grade < 1 || setup.grade > 5 ||
       !Object.hasOwn(levels, setup.challenge) || typeof setup.challenge !== "string" || typeof setup.timed !== "boolean") fail();
   if (setup.mode === "quick" ? (setup.worldId !== null || setup.timed) :
       (setup.mode !== "full" || typeof setup.worldId !== "string" || gradeByWorld[setup.worldId] !== setup.grade)) fail();
   if (!distinct(locales, lang => ["en","fr","es"].includes(lang)) || !locales.length) fail();
 }
 
-export function checkQuestion(q, slot, locales, total) {
+export function checkQuestion(q, slot, locales, total, focus) {
   // Allow only public fields, including at each localized level.
   if (!exact(q, ["slot","itemId","revision","skill","choiceIds","locales"]) ||
       q.slot !== slot || !matches(q.itemId, ITEM) || !Number.isInteger(q.revision) || q.revision < 1 ||
-      q.revision > 1000000 || q.skill !== skills[Math.floor(slot * skills.length / total)]) fail();
+      q.revision > 1000000 || q.skill !== (focus ?? skills[Math.floor(slot * skills.length / total)])) fail();
   if (!distinct(q.choiceIds, id => CHOICES.includes(id)) || q.choiceIds.length !== 4 || !exact(q.locales, locales)) fail();
   for (const locale of locales) {
     const text = q.locales[locale];
@@ -116,21 +117,21 @@ export function checkQuestion(q, slot, locales, total) {
 }
 
 const planKeys = ["protocol","runId","release","setup","total","families","layout","receipt","cursor","status","question"];
-function checkPlan(body, request, locales) {
+function checkPlan(body, request, locales, total) {
   checkOptions(request.release, request.setup, locales);
-  const total = questionCount[request.setup.mode];
+  const plan = plannedSkills(request.setup);
   if (body.protocol !== PROTOCOL || !matches(body.runId, UUID) || body.runId !== request.runId ||
-      !same(body.release, request.release, RELEASE) || !same(body.setup, request.setup, SETUP) ||
+      !same(body.release, request.release, RELEASE) || !same(body.setup, request.setup, setupKeys(request.setup)) ||
       body.total !== total || !receiptOK(body.receipt)) fail();
   if (!familiesOK(body.families) || body.families.length !== total || !Array.isArray(body.layout) ||
-      body.layout.length !== skills.length || !body.layout.every((row, i) => exact(row, ["skill","count"]) &&
-        row.skill === skills[i] && row.count === total / skills.length)) fail();
+      body.layout.length !== plan.length || !body.layout.every((row, i) => exact(row, ["skill","count"]) &&
+        row.skill === plan[i] && row.count === total / plan.length)) fail();
 }
 
 export function checkStart(body, request, locales) {
   if (!exact(body, planKeys) || body.status !== "active" || body.cursor !== 0) fail();
-  checkPlan(body, request, locales);
-  checkQuestion(body.question, 0, locales, body.total);
+  checkPlan(body, request, locales, questionCount[request.setup.mode]);
+  checkQuestion(body.question, 0, locales, body.total, request.setup.focus);
   return body;
 }
 
@@ -147,7 +148,7 @@ function checkFeedback(feedback, q, pick, locales) {
 }
 
 // Verify server tallies against accepted verdicts, never against a browser key.
-function checkTotals(totals, answers, total) {
+function checkTotals(totals, answers, total, focus) {
   const keys = ["total","answered","correct","unanswered"];
   function tally(row, count, accepted, fields) {
     if (!exact(row, fields) || row.total !== count || row.answered !== accepted.length ||
@@ -155,6 +156,12 @@ function checkTotals(totals, answers, total) {
   }
   tally(totals, total, answers, [...keys,"bySkill"]);
   if (!exact(totals.bySkill, skills)) fail();
+  if (focus) {
+    for (const skill of skills) {
+      tally(totals.bySkill[skill], skill === focus ? total : 0, skill === focus ? answers : [], keys);
+    }
+    return;
+  }
   const count = total / skills.length;
   skills.forEach((skill,i) => tally(totals.bySkill[skill], count, answers.slice(i*count,(i+1)*count), keys));
 }
@@ -164,6 +171,10 @@ function checkAnswer(body, run, choiceId) {
   const cursor = slot + 1;
   const done = cursor === total;
   const fields = ["protocol","runId","status","receipt","cursor","accepted","next"];
+  if (run.focus) {
+    fields.push("setup");
+    if (!same(body?.setup, run, setupKeys(run))) fail();
+  }
   if (done) fields.push("totals");
   if (!exact(body, fields) || body.protocol !== PROTOCOL || body.runId !== run.id ||
       body.status !== (done ? "completed" : "active") || body.cursor !== cursor ||
@@ -171,9 +182,9 @@ function checkAnswer(body, run, choiceId) {
   checkFeedback(body.accepted, questions[slot], choiceId, locales);
   if (done) {
     if (body.next !== null) fail();
-    checkTotals(body.totals, [...run.answers,body.accepted], total);
+    checkTotals(body.totals, [...run.answers,body.accepted], total, run.focus);
   } else {
-    checkQuestion(body.next, cursor, locales, total);
+    checkQuestion(body.next, cursor, locales, total, run.focus);
     if (questions.some(q => q.itemId === body.next.itemId)) fail();
   }
   return body;
@@ -187,19 +198,20 @@ function resumeStatus(timeout, done) {
 function checkResume(body, request, locales, pending, recovery) {
   const timeout = recovery?.pendingAction.type === "timeout";
   const picks = recovery && !timeout ? [...pending.picks,recovery.pendingAction.choiceId] : pending.picks;
-  const done = picks.length === questionCount[request.setup.mode];
+  const total = savedTotal(request.setup.mode, recovery?.total ?? pending.total);
+  const done = picks.length === total;
   const keys = [...planKeys,"review"];
   if (done || timeout) keys.push("totals");
   if (timeout) keys.push("unanswered");
   const status = resumeStatus(timeout, done);
   if (!exact(body, keys) || body.status !== status ||
       !Array.isArray(body.review) || body.cursor !== picks.length || body.review.length !== body.cursor) fail();
-  checkPlan(body, request, locales);
+  checkPlan(body, request, locales, total);
   if (recovery && (body.receipt === recovery.receipt ||
       body.families.some((id,i) => id !== recovery.families[i]))) fail();
   const seen = new Set();
   function verify(q, i) {
-    checkQuestion(q, i, locales, body.total);
+    checkQuestion(q, i, locales, body.total, request.setup.focus);
     if (seen.has(q.itemId)) fail();
     seen.add(q.itemId);
     const original = pending.order?.[i];
@@ -221,7 +233,7 @@ function checkResume(body, request, locales, pending, recovery) {
   if (done || timeout) {
     if (body.question !== null) fail();
     if (timeout) checkUnanswered(body,recovery);
-    checkTotals(body.totals, answers, body.total);
+    checkTotals(body.totals, answers, body.total, request.setup.focus);
   } else verify(body.question, body.cursor);
   return body;
 }
@@ -371,6 +383,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
       if (hints !== undefined && (!isObject(hints) || !Object.keys(hints).every(mode =>
         ["quick","full"].includes(mode) && familiesOK(hints[mode])))) fail();
       const request = { protocol: PROTOCOL, requestId: uuid(), runId: uuid(), release:{...release}, setup:{...setup} };
+      if (setup.mode === "full") request.chapterSize = chapterSize;
       if (hints) request.hints = Object.fromEntries(Object.entries(hints).map(([mode, ids]) => [mode, [...ids]]));
       const enabled = [...locales];
       const body = await post("runs", request, signal, undefined, launchTimeoutMs, waitForBoot);
@@ -388,7 +401,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
     // restore still requires an exact match to the saved cursor and score.
     async reconcile(run, release, signal) {
       const {grade,mode,challenge,worldId,timed,id:runId,receipt,locales,pendingAction} = run;
-      const setup = {grade,mode,challenge,worldId,timed};
+      const setup = {grade,mode,challenge,worldId,timed,...focusFields(run)};
       checkOptions(release,setup,locales);
       if (!receiptOK(receipt) || !matches(runId,UUID) || run.state !== "question" ||
           run.slot !== run.answers.length || !pendingAction?.conflicted ||
@@ -410,7 +423,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
       } else {
         const legacy = {releaseId:game.releaseId, digest:game.digest};
         checkOptions(legacy, setup, locales);
-        if (!Array.isArray(p.order) || p.order.length !== questionCount[setup.mode] ||
+        if (!Array.isArray(p.order) || p.order.length !== savedTotal(setup.mode) ||
             !p.order.every(row => Array.isArray(row) && row.length === 5 && matches(row[0],ITEM) &&
               distinct(row.slice(1),id => CHOICES.includes(id))) || !p.picks.every(id => CHOICES.includes(id))) fail();
         path = "resume-legacy";

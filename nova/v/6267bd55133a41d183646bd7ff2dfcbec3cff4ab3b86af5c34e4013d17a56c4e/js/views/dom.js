@@ -24,6 +24,26 @@ export function icon(name) {
   return svg;
 }
 
+export function timeLabel(ms) {
+  const seconds=Math.ceil(ms/1000);
+  return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+}
+
+export function starRow(count,t){
+  const row=el("span","story-stars");
+  const max=Object.keys(t.levels).length;
+  if(count){
+    row.setAttribute("role","img");
+    row.setAttribute("aria-label",t.report.starCount(count,max));
+  }
+  for(let i=0;i<max;i++){
+    const star=icon("star");
+    if(i<count)star.classList.add("filled");
+    row.append(star);
+  }
+  return row;
+}
+
 export function image(src, alt="", className="") {
   const node = el("img",className);
   node.src = asset(src);

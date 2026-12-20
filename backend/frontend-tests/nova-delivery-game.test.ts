@@ -30,6 +30,8 @@ it("uses the current delivery mode, not the historical fixture", () => {
 if (settings.api) describe("packaged guest API app", () => {
   const requests: string[] = [];
   let nextChoice: number;
+  const answerCorrectly = (state: RunState, slot: number) => state.setup.mode === "quick"
+    ? slot % 4 !== 0 : slot < (state.setup.challenge === "advanced" ? 25 : 26);
   const failures: string[] = [];
   let fault: "malformed" | "conflict" | "retired" | undefined;
   const answerIds: string[] = [];
@@ -48,7 +50,7 @@ if (settings.api) describe("packaged guest API app", () => {
       const q = publicQuestion(catalog, cursor, planned);
       const answer = catalog.items.get(q.itemId)!.answerId;
       const correct = q.choiceIds.indexOf(answer);
-      nextChoice = (correct + (cursor % 4 === 0 ? 1 : 0)) % 4 + 1;
+      nextChoice = (correct + (answerCorrectly(state, cursor) ? 0 : 1)) % 4 + 1;
       return q;
     }
     vi.stubGlobal("crypto", webcrypto);
@@ -69,6 +71,8 @@ if (settings.api) describe("packaged guest API app", () => {
         requests.push(target.pathname);
         if (target.pathname === "/api/v2/nova/runs") {
           expect(release.digest).toBe(settings.digest);
+          expect(body.chapterSize).toBe(setup.mode === "full" ? 4 : undefined);
+          expect(setup.timed).toBe(setup.mode === "full");
           const state = createRunState(catalog, runId, setup, hints, Buffer.from("test-only"), body.chapterSize);
           return Response.json({protocol, runId, setup, release, total: state.slots.length, status: "active",
             layout: layoutOf(state), families: state.slots.map(slot => slot.familyId), cursor: 0,
@@ -94,14 +98,15 @@ if (settings.api) describe("packaged guest API app", () => {
           return Response.json({protocol, runId});
         }
         const {state, ...result} = gradeAnswer(catalog, receipts.get(body.receipt)!, body);
-        expect(result.accepted.correct).toBe(body.slot % 4 !== 0);
+        expect(result.accepted.correct).toBe(answerCorrectly(state, body.slot));
         expect(result.next).toEqual(show(state));
         if (fault === "conflict") {
           fault = undefined;
           receipts.set(body.receipt, state);
           return Response.json({error:{code:"SLOT_MISMATCH",retryable:false,traceId:"test-conflict"}},{status:409});
         }
-        return Response.json({protocol, runId, ...result, receipt: sign(state)});
+        const focused = state.setup.focus ? {setup:state.setup} : {};
+        return Response.json({protocol, runId, ...focused, ...result, receipt: sign(state)});
       } catch (error) {
         failures.push(String(error));
         throw error;
@@ -175,8 +180,9 @@ if (settings.api) describe("packaged guest API app", () => {
     click(".parents");
     click(".family-settings");
     document.querySelector("dialog")!.dispatchEvent(new Event("cancel", {cancelable:true}));
-    for (const full of [false, true]) {
-      const count = full ? 64 : 8;
+    for (const [full,challenge,correct] of [[false,"standard",6],[true,"advanced",25],[true,"standard",26]] as const) {
+      const count = full ? 32 : 8;
+      const passing = correct >= 26;
       const before = requests.length;
       if (full) {
         go("read/space-mission/1");
@@ -184,45 +190,57 @@ if (settings.api) describe("packaged guest API app", () => {
         click("[data-mode=full]");
       } else go("practice/3");
       await wait(".configure .primary");
+      click('.configure input[value="' + challenge + '"]');
       click(".configure .primary");
       for (let slot = 0; slot < count; slot++) {
-        if (full && slot % 8 === 0) {
+        if (full && slot % 4 === 0) {
           await wait(".spread .primary");
           click(".spread .primary");
         }
         await wait(".answer:not(:disabled)");
+        expect(Boolean(get("time"))).toBe(full);
         click(".answer:nth-child(" + nextChoice + ")");
         await wait(".feedback");
         expect(document.querySelectorAll(".answer:disabled")).toHaveLength(4);
-        if (full && slot % 8 === 7) {
+        if (full && slot % 4 === 3) {
           click(".feedback .secondary");
           await wait(".journey");
           click(".journey .secondary");
         }
-        if (full && slot === count - 1) await verifyQueuedCompletion();
+        if (passing && slot === count - 1) await verifyQueuedCompletion();
         else click(".feedback .primary");
       }
       if (full) {
-        await wait(".finale");
-        expect(localStorage.getItem("nova-quest:reader:v1:space-mission")).toBe("finale-3");
+        await wait(".finale .primary:enabled");
+        expect(get(".chapter-label").textContent).toBe(passing ? "Ending 3 of 5" : "Ending 2 of 5");
+        expect(get(".ending-tip").textContent).toContain(passing ? "Advanced" : "Try again");
+        expect(localStorage.getItem("nova-quest:reader:v1:space-mission")).toBe(passing ? "finale-3" : null);
+        expect(document.querySelectorAll(".finale .prize")).toHaveLength(Number(passing));
         click(".finale .primary");
       }
       await wait(".results");
-      const key = "nova-quest:game:v1:3:" + (full ? "space-mission" : "practice") + ":standard";
-      expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({last: count * 3 / 4, pending: null});
-      expect(document.querySelectorAll(".review-row")).toHaveLength(count / 4);
+      expect(Boolean(get(".level-up"))).toBe(passing);
+      const key = "nova-quest:game:v1:3:" + (full ? "space-mission" : "practice") + ":" + challenge;
+      expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({last: correct, lastTotal: count, pending: null});
+      expect(document.querySelectorAll(".review-row")).toHaveLength(count - correct);
+      expect(document.querySelectorAll(".read-story")).toHaveLength(Number(passing));
+      expect(document.querySelectorAll(".badge-goal")).toHaveLength(Number(full && !passing));
       expect(requests.length - before).toBe(count + 1);
     }
     go("grades");
     await wait(".grade");
     click(".scores");
     await wait("dialog[open]");
+    click(".collection-tab");
+    expect(document.querySelectorAll(".souvenir.earned")).toHaveLength(1);
+    expect(document.querySelectorAll(".souvenir .filled")).toHaveLength(1);
+    expect(get(".star-total").textContent).toBe("1/75");
     document.querySelector("dialog")!.close();
     go("read/space-mission/1");
     await wait(".spread");
     click(".spread .primary");
     expect(location.hash).toBe("#/read/space-mission/2");
-    expect(requests).toHaveLength(74);
+    expect(requests).toHaveLength(75);
   }, 30000);
 
   async function verifyQueuedCompletion() {
@@ -251,7 +269,7 @@ if (settings.api) describe("packaged guest API app", () => {
       document.querySelector("dialog")!.close();
       release!();
       await wait(".finale .primary:enabled");
-      expect(JSON.parse(localStorage.getItem(score)!)).toMatchObject({last: 48});
+      expect(JSON.parse(localStorage.getItem(score)!)).toMatchObject({last: 26, lastTotal: 32});
       expect(localStorage.getItem(book)).toBe("finale-3");
     } finally {
       if (original) Object.defineProperty(navigator, "locks", original);
@@ -296,7 +314,37 @@ if (settings.api) describe("packaged guest API app", () => {
     click(".player-switch");
     click(".pick-player");
     await vi.waitFor(() => expect(get(".player-switch").textContent).not.toContain("Comet"));
-    expect(requests).toHaveLength(74);
+    expect(requests).toHaveLength(75);
+  });
+
+  it("keeps the best reader ending across legacy replays, language changes and lower selections", async () => {
+    const before = requests.length;
+    const book = "nova-quest:reader:v1:space-mission";
+    const mark = "nova-quest:stars:v1:space-mission:advanced";
+    expect(localStorage.getItem(book)).toBe("finale-3");
+    for (const best of [3,4,5]) {
+      if (best === 4) localStorage.setItem(mark,"1");
+      if (best === 5) localStorage.setItem(book,"finale-5");
+      go("read/space-mission/8");
+      await wait(".book-page:not(.finale) .primary");
+      click(".book-page .primary");
+      expect(get(".ending-picker [aria-pressed=true]").textContent).toBe(String(best));
+      expect(document.querySelectorAll(".ending-picker button:enabled")).toHaveLength(best);
+      for (let i=1; i<=5; i++) {
+        click(".ending-picker button:nth-child("+i+")");
+        expect(get(".ending-picker [aria-pressed=true]").textContent).toBe(String(Math.min(i,best)));
+      }
+      click(".ending-picker button");
+      language("fr");
+      expect(get(".chapter-label").textContent).toBe("Fin 1 sur 5");
+      language("en");
+      expect(localStorage.getItem(book)).toBe(best===5 ? "finale-5" : "finale-3");
+      go("grades");
+      await wait(".grade");
+    }
+    localStorage.removeItem(mark);
+    localStorage.setItem(book,"finale-3");
+    expect(requests.length).toBe(before);
   });
 
   it("persists the same choice on manual retry and resumes a server-accepted conflict once", async () => {
@@ -360,16 +408,56 @@ if (settings.api) describe("packaged guest API app", () => {
     await wait(".story");
   });
 
-  it("stops a timed game only once and prints the full missed-question review", async () => {
+  it("scores a single skill separately from mixed practice and shows it in My Scores", async () => {
+    go("practice/3");
+    await wait(".configure select[name=focus]");
+    const picker = get(".configure select[name=focus]") as HTMLSelectElement;
+    expect(picker.options).toHaveLength(9);
+    picker.value = "Logic";
+    picker.dispatchEvent(new Event("change"));
+    click(".configure .primary");
+    for (let i=0; i<8; i++) {
+      await wait(".answer:enabled");
+      expect(get(".skill").textContent).toBe("Logic");
+      expect(get("time")).toBeNull();
+      click(".answer:nth-child(" + nextChoice + ")");
+      await wait(".feedback");
+      click(".feedback .primary");
+    }
+    await wait(".practice-results");
+    expect(get(".practice-results").textContent).toContain("Logic");
+    expect(get(".story-stars,.read-story,.next-story")).toBeNull();
+    const key = "nova-quest:game:v1:3:practice-Logic:standard";
+    expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({focus:"Logic",last:6,best:6,pending:null});
+    go("grades");
+    await wait(".scores");
+    click(".scores");
+    await wait("dialog[open] .score-list");
+    expect(get(".score-list").textContent).toContain("Logic");
+    document.querySelector("dialog")!.dispatchEvent(new Event("cancel", {cancelable:true}));
+  });
+
+  it("saves the clock on Back, resumes the question and handles timeout only once", async () => {
     go("setup/egyptian-pyramid/full");
-    await wait(".clock input");
-    click(".clock input");
+    await wait(".clock");
+    expect(get(".clock input")).toBeNull();
     click(".configure .primary");
     await wait(".spread .primary");
     click(".spread .primary");
     await wait(".answer:enabled");
+    const order = () => Array.from(document.querySelectorAll(".answer"), b => b.textContent);
+    const prior = order();
+    const clock = vi.spyOn(performance,"now").mockReturnValue(performance.now()+24*60000);
+    try { click("header .back"); } finally { clock.mockRestore(); }
+    await wait(".resume-game");
+    expect(get("dialog[open]")).toBeNull();
+    expect(get(".resume-game .remaining").textContent).toContain("8:00");
+    click(".resume-game");
+    await wait(".answer:enabled");
+    expect(order()).toEqual(prior);
+    expect(get("time").textContent).toBe("8:00");
     const now = performance.now();
-    const spy = vi.spyOn(performance,"now").mockReturnValue(now + 1920001);
+    const spy = vi.spyOn(performance,"now").mockReturnValue(now + 480001);
     try {
       click("[title=Pause]");
       expect(get("dialog[open]")).toBeNull();

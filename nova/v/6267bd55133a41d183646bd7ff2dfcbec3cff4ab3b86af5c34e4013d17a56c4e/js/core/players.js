@@ -1,4 +1,4 @@
-import { gradeByWorld } from "./catalog.js";
+import { gradeByWorld, passesAdventure, starLevels } from "./catalog.js";
 import { learningStore } from "./learning.js";
 import * as progress from "./progress.js";
 
@@ -112,9 +112,34 @@ export function playerStore(id){
     if(!Object.hasOwn(gradeByWorld,world))throw new Error("Unknown world");
     return scope+"nova-quest:reader:v1:"+world;
   };
+  // A separate mark per level keeps replays monotonic even in tabs without
+  // Web Locks. Like books, marks survive a score reset but not profile removal.
+  const starKey=(world,level)=>scope+"nova-quest:stars:v1:"+world+":"+level;
+  const tabStars=new Map();
+  function stars(world){
+    const here=tabStars.get(world)??0;
+    try{
+      const best=starLevels.findLastIndex(level=>localStorage.getItem(starKey(world,level))==="1");
+      return Math.max(here,best+1);
+    }catch{return here;}
+  }
+  // An incomplete timed game can score well but never earns a badge.
+  function awardStars(run,tabOnly){
+    const {worldId,challenge}=run;
+    const count=starLevels.indexOf(challenge)+1;
+    if(run.earned!==true || run.mode!=="full" || run.state!=="ending" || !count ||
+        !passesAdventure({total:run.total??run.questions?.length,answered:run.answers.length,
+          correct:run.answers.filter(a=>a.correct).length}) ||
+        gradeByWorld[worldId]!==run.grade || !exists())return;
+    if(!tabOnly){
+      try{localStorage.setItem(starKey(worldId,challenge),"1");return;}
+      catch{ /* Keep the award in this tab without interrupting the ending. */ }
+    }
+    tabStars.set(worldId,Math.max(count,tabStars.get(worldId)??0));
+  }
   const {note,clearHistory,...learning}=learningStore(scope,exists);
   return {
-    id,bookKey,exists,...learning,
+    id,bookKey,stars,awardStars,exists,...learning,
     savedGames:config=>progress.savedGames(config,scope),
     saveVersion:setup=>progress.saveVersion(setup,scope),
     canPersist:progress.canPersist,
