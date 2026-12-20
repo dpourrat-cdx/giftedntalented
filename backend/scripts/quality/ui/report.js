@@ -26,7 +26,7 @@ if (session) {
   $("logout").onclick = async () => {
     try {
       const response = await fetch("./logout", { method:"POST", redirect:"error" });
-      if (!response.ok) throw Error();
+      if (!response.ok) throw new Error("Sign out failed");
       channel?.postMessage("logout");
       if (!channel) {
         try { localStorage.setItem("nova-dq-signout", String(Date.now())); } catch { /* Visibility check still applies. */ }
@@ -73,7 +73,7 @@ async function api(path) {
     deadline = Date.now() + remaining;
     setTimeout(lock, remaining);
   }
-  if (!response.ok) throw Error("Report unavailable");
+  if (!response.ok) throw new Error("Report unavailable");
   return response.json();
 }
 
@@ -119,7 +119,10 @@ function renderRow(row) {
   const more = element("td");
   more.append(icon("chevron-right"));
   tr.append(title,element("td",languages[row.lang]),correct,success,timed,badge,more);
-  tr.addEventListener("click",()=>{button.focus({preventScroll:true}); inspect(row);});
+  tr.addEventListener("click", async ()=>{
+    button.focus({preventScroll:true});
+    await inspect(row);
+  });
   return tr;
 }
 
@@ -141,9 +144,14 @@ function render() {
   selected = tab === "all" ? results : results.filter(row => row.status === tab);
   for (const btn of $("tabs").children) btn.setAttribute("aria-pressed",String(btn.dataset.tab === tab));
   showPage();
-  message(loadError ? "Could not load results. Check the report server and refresh." :
-    selected.length ? "" : rows.length ? "No matching results." : source === "Local play"
-    ? "No local attempts yet. Play a question, then refresh this report." : "No attempts in this period.");
+  message(resultNotice());
+}
+function resultNotice() {
+  if (loadError) return "Could not load results. Check the report server and refresh.";
+  if (selected.length) return "";
+  if (rows.length) return "No matching results.";
+  if (source === "Local play") return "No local attempts yet. Play a question, then refresh this report.";
+  return "No attempts in this period.";
 }
 function reset() {
   tab = "all";
@@ -162,8 +170,8 @@ async function reload() {
     const data = await api("report?" + new URLSearchParams({ source, days:$("days").value }));
     if (mine !== generation) return;
     rows = assess(data);
-    $("asof").textContent = (source === "Sample data" ? "Illustrative counts only" : source === "Local play"
-      ? "This local session only" : "Live aggregate counts") + " · Updated " + new Date().toLocaleTimeString();
+    const label = {"Sample data":"Illustrative counts only","Local play":"This local session only",Live:"Live aggregate counts"};
+    $("asof").textContent = label[source] + " · Updated " + new Date().toLocaleTimeString();
     render();
   } catch {
     if (mine !== generation) return;
@@ -258,7 +266,7 @@ async function start() {
   for (const name of names) {
     const button = element("button", name);
     button.dataset.source = name;
-    button.onclick = ()=>{source=name;reset();reload();};
+    button.onclick = async ()=>{source=name;reset();await reload();};
     $("sources").append(button);
   }
   const options = {lang:languages,challenge:levels,grade:Object.fromEntries([1,2,3,4,5].map(i=>[i,"Grade "+i])),
@@ -278,7 +286,9 @@ async function start() {
   $("reset").onclick = event=>{event.preventDefault(); reset(); render();};
   await reload();
 }
-start().catch(()=>{
+try {
+  await start();
+} catch {
   $("asof").textContent = "Report locked";
   message(session ? "Refresh to reconnect." : "Open the current link from the local report server.");
-});
+}

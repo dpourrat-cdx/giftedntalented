@@ -31,7 +31,7 @@ login.form.addEventListener("submit", async event => {
       notice.textContent = "Incorrect administrator password. Your reading code is different.";
       password.select();
     } else {
-      throw Error("Login unavailable");
+      throw new Error("Login unavailable");
     }
   } catch {
     notice.textContent = "Sign in is unavailable. Check your connection and try again.";

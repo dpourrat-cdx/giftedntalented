@@ -20,7 +20,7 @@
 </header>
 <main class="wrap">
   <div class="title">
-    <div><h1>Question quality</h1><p id="asof" role="status">Loading results...</p></div>
+    <div><h1>Question quality</h1><output id="asof">Loading results...</output></div>
     <div class="actions">
       <select aria-label="Period" id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
       <button id="refresh" aria-label="Refresh" title="Refresh"><img src="./icons/refresh-cw.svg" alt=""></button>
@@ -35,11 +35,11 @@
     <div><span>For review</span><strong id="flagged">-</strong></div>
   </section>
   <div class="bar">
-    <div id="tabs" aria-label="Status" role="group">
+    <fieldset id="tabs" aria-label="Status">
       <button data-tab="all" aria-pressed="true">All results</button>
       <button data-tab="review" aria-pressed="false">For review</button>
       <button data-tab="small" aria-pressed="false">Small samples</button>
-    </div>
+    </fieldset>
     <label class="search"><img src="./icons/search.svg" alt=""><input type="search" id="search" aria-label="Search question or ID" placeholder="Search question or ID"></label>
   </div>
   <form class="filters">

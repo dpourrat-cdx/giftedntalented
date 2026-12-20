@@ -23,17 +23,24 @@ function endsDialogue(before){
   return /[”»]|".+"| —\p{Ll}/u.test(before) && !before.endsWith("—.");
 }
 
+function* naturalSpaces(text){
+  for(const {index,0:gap} of text.slice(0,limit+1).matchAll(/\s+/gu)){
+    const next=index+gap.length;
+    if(!index || next===text.length)continue;
+    const paragraph=gap.includes("\n");
+    const before=text.slice(0,index);
+    const after=text.slice(next);
+    if(!paragraph && (/^[!?;:»]/.test(after) || /[«—]$/.test(before)))continue;
+    yield {index,next,paragraph,before,after};
+  }
+}
+
 // Let the voice phrase ordinary sentences together. Start a new utterance
 // for a paragraph or a change of speaker, keeping "said" / "—dijo" attached.
 function breakAt(text){
   let sentence,clause,word;
-  for(const {index,0:gap} of text.slice(0,limit+1).matchAll(/\s+/gu)){
-    const next=index+gap.length;
-    if(!index || next===text.length)continue;
-    if(gap.includes("\n"))return index;
-    const before=text.slice(0,index);
-    const after=text.slice(next);
-    if(/^[!?;:»]/.test(after) || /[«—]$/.test(before))continue;
+  for(const {index,next,paragraph,before,after} of naturalSpaces(text)){
+    if(paragraph)return index;
     word=Math.min(next,limit);
     const complete=/[.!?…](?:["”]|\s?»)?$/u.test(before);
     if(!complete && !/[,;:]$/.test(before))continue;
