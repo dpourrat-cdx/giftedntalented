@@ -71,3 +71,19 @@ replace it, copy saves across origins or treat it as a Nova staging site.
   continuation and both entry points before allowing new starts again.
   Do not clear browser storage, replace the Classic service or rotate keys
   just to roll back a code revision.
+
+## Hosting checks
+
+Render built the backend from master with Node 22.22.0 on 2026-12-20.
+Check the deployed revision and runtime again for every rollout. The
+service returned independent Render and application request IDs, exact
+Pages CORS and no-store on readiness. The app trusts one hop. Response
+headers alone cannot establish the effective client IP; test throttling
+with synthetic clients in an authorized environment before enabling owner
+access. Do not issue a rate-limit burst against production.
+
+Guest and owner routes run before the v1 request logger. This does not
+prevent provider logging. The observed Render workspace offered seven
+days of logs and no default external log stream. Recheck the service
+and workspace after plan changes. [Render log visibility](https://render.com/docs/logging)
+and provider retention are distinct from the 90-day database cleanup.
