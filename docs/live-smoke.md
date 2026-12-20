@@ -12,6 +12,8 @@ The monitor makes only unauthenticated GET requests. It refuses redirects and do
 - [Pages root](https://dpourrat-cdx.github.io/giftedntalented/) and [Nova](https://dpourrat-cdx.github.io/giftedntalented/nova/) serve Nova Quest shells pointing at the version in `nova/data/catalog.json`. The catalog must specify the production API, grades 1-5 and English, French and Spanish. The versioned entry module must load as JavaScript and contain the catalog bootstrap.
 - [Nova v2 readiness](https://giftedntalented.onrender.com/api/v2/nova/ready) allows the Pages origin, satisfies the guest protocol and world map contract, and advertises start and resume. Drain mode fails. Only the active release counts when matching the catalog ID and digest. All Pages locales must be supported.
 
+- The previous bilingual release must remain available with its exact digest in resume-only mode. Change that pin only during a reviewed migration or retirement.
+
 This replaces the Classic write-and-cleanup test. It never calls v1 health (which queries the scores table), connects to a database, opens a run, submits answers or reads a question bank. A pass does not verify browser execution, grading or storage.
 
 ## Failure handling

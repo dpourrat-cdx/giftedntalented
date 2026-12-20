@@ -46,7 +46,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [ ] US20: keep reader privileges, rotation, proxy setup and disclosures aligned with [operations](nova-operations.md).
 - [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. US18 adds resume-only backoff and isolates guest traffic from v1 logging. Verify proxy hops on the deployed service.
 - [x] #165 local request-path upgrade: Express 5.3.0, body-parser 2.4.0 and Zod 4.6.7. Locked install and 715 tests passed.
-- [x] Reproduced the two #162 type updates on the current lockfile in #212. [Audit and follow-up](nova-dependencies.md).
+- [x] Reproduced the two #162 type updates on the current lockfile in #213. [Audit and follow-up](nova-dependencies.md).
 - [ ] #143: verify the [read-only monitor](live-smoke.md) on Actions after restoring its schedule.
 
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.

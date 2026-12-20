@@ -130,6 +130,12 @@ export async function runSmoke() {
   if (active?.releaseId !== catalog.releaseId || active.digest !== catalog.digest) {
     throw new ProbeError("Nova v2 active release ID or digest differs from the Pages catalog");
   }
+  const recovery = service.value.releases.find(release => release.releaseId === "practice-2026-12-v2");
+  if (recovery?.state !== "resume-only" ||
+      recovery.digest !== "1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40") {
+    throw new ProbeError("Nova v2 is missing the pinned bilingual recovery release in resume-only mode");
+  }
+  console.log("OK Nova v2: pinned bilingual recovery release available for existing games");
   if (!catalog.locales.every(locale => service.value.locales.includes(locale))) {
     throw new ProbeError("Nova v2 does not support every Pages locale");
   }

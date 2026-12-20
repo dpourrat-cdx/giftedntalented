@@ -10,7 +10,10 @@ const read = (path: string) => readFileSync(new URL("../../" + path, import.meta
 const catalog = JSON.parse(read("nova/data/catalog.json"));
 const modulePath = `nova/v/${catalog.assetId}/js/main.js`;
 const active = { state: "active", digest: catalog.digest, releaseId: catalog.releaseId };
-const previous = { state: "resume-only", digest: "a".repeat(64), releaseId: "previous" };
+const previous = {
+  state: "resume-only", releaseId: "practice-2026-12-v2",
+  digest: "1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40",
+};
 const ready = {
   protocol: "nova-guest-2", worldMap: "worlds-2026-12", status: "ready", start: true, resume: true,
   locales: ["en", "fr", "es"], releases: [previous, active],
@@ -71,6 +74,9 @@ describe("production smoke", () => {
     [{ releases: [{ ...active, releaseId: "wrong-version" }] }, "active release"],
     [{ releases: [{ ...active, state: "resume-only" }, { ...previous, state: "active" }] }, "active release"],
     [{ releases: [{ ...active, digest: previous.digest }] }, "digest"],
+    [{ releases: [active] }, "bilingual recovery"],
+    [{ releases: [active, { ...previous, releaseId: "wrong-version" }] }, "bilingual recovery"],
+    [{ releases: [active, { ...previous, digest: "a".repeat(64) }] }, "bilingual recovery"],
   ] as const)("rejects incompatible readiness %j without retrying", async (changes, message) => {
     const probe = vi.fn(() => Response.json({ ...ready, ...changes }, { headers: cors }));
     mockSite({ [readyUrl]: probe });
