@@ -1,4 +1,10 @@
-# Nova Quest static release
+# Nova Quest static release (historical)
+
+**Do not use this procedure for a live rollout or rollback.** The current
+English, French and Spanish clients require the guest API. Start with
+[Nova guest release operations](nova-operations.md), including the current
+and recovery catalogs. Restoring these historical static files could
+strand browser saves and re-publish the old question bank.
 
 This runbook covers the bilingual **practice game**. A hash or a passing
 automated score check is not independent approval of a question, its

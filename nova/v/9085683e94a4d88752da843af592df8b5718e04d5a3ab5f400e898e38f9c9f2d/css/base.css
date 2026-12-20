@@ -92,7 +92,7 @@ body[data-nova-library] .story{transition:transform .18s ease}
 .practice-name{font:600 1rem var(--round);color:#164990}
 .practice-name .icon{fill:#ffdc4d;stroke:#142756}
 .shelf-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 22px;text-align:left}
-.shelf-top .kicker{background:#fff;padding:4px 14px;border-radius:18px;color:#164990;margin-bottom:7px}
+.shelf-top .kicker{background:#fff;padding:4px 14px;border-radius:18px;color:#164990;margin-bottom:7px;flex-wrap:wrap;justify-content:center;max-width:100%}
 .completed-count{border-left:2px solid #accae5;padding-left:10px;margin-left:3px;font-weight:800}
 .shelf-top .practice-link{margin-top:0}
 .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
@@ -106,7 +106,7 @@ body[data-nova-library] .story{transition:transform .18s ease}
 .story strong{display:block;font-size:1.37rem}
 .story:enabled .story-status{color:var(--accent);position:absolute;right:14px;top:50%;translate:0 -50%}
 .story:enabled .story-status .icon{width:28px;height:28px;display:block}
-.slot{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:37px;height:37px;color:white;background:var(--navy);border:2px solid white;box-shadow:0 2px 4px #14275655;border-radius:50%}
+.slot{position:absolute;top:10px;left:10px;display:grid;place-items:center;width:37px;height:37px;min-width:1.6em;min-height:1.6em;line-height:1;color:white;background:var(--navy);border:2px solid white;box-shadow:0 2px 4px #14275655;border-radius:50%}
 .finished .slot{background:#08735e}
 .slot .icon{stroke-width:3}
 .expanded .story:nth-child(n+3){grid-column:span 2}
@@ -183,6 +183,7 @@ dialog{border:3px solid var(--navy);max-width:min(540px,94%);padding:28px 32px 3
 dialog::backdrop{background:#061131a8}
 dialog h2{padding:10px 54px 14px 0}
 dialog button{max-width:100%}
+dialog .secondary{padding-block:.4em}
 dialog .tool{position:absolute;top:16px;right:16px}
 .copy>*{margin:12px 0}
 dialog .primary{margin-top:14px}
