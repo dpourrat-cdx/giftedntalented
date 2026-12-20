@@ -42,7 +42,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [x] Support timed 32-question adventures and focused Quick Practice in the Nova API while preserving legacy receipts.
 - [x] Package the matching Nova client with difficulty endings, Collection stars, checkpointed clocks and focused practice.
 - [ ] For any rollback after the shorter adventures launch, retain support for both 32- and 64-question saves, scores and receipts. Do not restore a 64-only client.
-- [ ] Scope the narrow reader ending-picker rules to a container that includes finales. Existing mobile layouts pass the layout checks.
+- [x] Scope narrow reader ending-picker rules to the finale container.
 
 - [ ] Spanish: independent native-language content review remains outstanding. The language picker uses the language name only; keep the deployed `practice-2026-12-es-beta1` ID for save compatibility.
 

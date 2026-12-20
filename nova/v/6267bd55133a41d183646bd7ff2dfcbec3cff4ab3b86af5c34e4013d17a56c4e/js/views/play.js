@@ -163,7 +163,8 @@ function endingPicker(t,tier,best,selectEnding){
   for(let i=0;i<5;i++){
     const locked=i>best;
     const btn=button("",()=>selectEnding(i),String(i+1),locked && icon("lock"));
-    const note=locked?t.endings.locked(t.levels[starLevels[i-2]]):i===best?t.endings.best:null;
+    let note=i===best?t.endings.best:null;
+    if(locked)note=t.endings.locked(t.levels[starLevels[i-2]]);
     const label=[t.endings.label(i+1),note].filter(Boolean).join(" · ");
     btn.title=label;
     btn.setAttribute("aria-label",label);
@@ -182,12 +183,17 @@ function endingMessage(t,tier,best){
   return t.endings.next(t.levels[starLevels[tier-1]],tier+2);
 }
 
+function readerEndings(t,ending,tier,best,selectEnding){
+  if(!ending || !Number.isInteger(best) || !selectEnding)return null;
+  return endingPicker(t,tier,best,selectEnding);
+}
+
 export function spread(world,i,{previous,next,intro=false,ending=false,report,tier,best,selectEnding,again,exit,voice,earned,challenge}) {
   const t=strings(world.lang);
   const finale=world.finales?.[tier]??world.ending;
   const beat=ending || report?finale:world.chapters[i];
   if(!intro && !report){
-    const endings=ending && Number.isInteger(best) && selectEnding ? endingPicker(t,tier,best,selectEnding) : null;
+    const endings=readerEndings(t,ending,tier,best,selectEnding);
     return bookPage(world,ending?8:i,{previous,next,again,exit,endings},beat,voice);
   }
   const controls=el("div","actions",button("primary",report||next,report?t.play.seeResults:beat.begin,icon("arrow-right")));

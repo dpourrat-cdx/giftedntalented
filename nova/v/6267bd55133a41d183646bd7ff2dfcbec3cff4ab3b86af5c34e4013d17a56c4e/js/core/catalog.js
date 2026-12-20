@@ -38,7 +38,7 @@ export function adventureEnding(challenge,scores) {
 export function savedTotal(mode,total) {
   const legacy=mode==="full"?64:questionCount[mode];
   if(total===undefined)return legacy;
-  return total===legacy || total===questionCount[mode] ? total : NaN;
+  return total===legacy || total===questionCount[mode] ? total : Number.NaN;
 }
 export { gradeByWorld, prerequisites, forGrades } from "./shelves.js";
 

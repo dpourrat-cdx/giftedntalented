@@ -32,7 +32,8 @@ function valid(entry,grade){
   if(!validFocus(entry))return false;
   let seen=0,right=0;
   for(const [index,row] of entry.points.entries()){
-    const max=entry.focus ? (skills[index]===entry.focus ? size(entry) : 0) : size(entry)/skills.length;
+    const perSkill=entry.focus ? size(entry) : size(entry)/skills.length;
+    const max=entry.focus && skills[index]!==entry.focus ? 0 : perSkill;
     if(!Array.isArray(row)||row.length!==2||!count(row[0],max)||!count(row[1],row[0]))return false;
     seen+=row[0];
     right+=row[1];

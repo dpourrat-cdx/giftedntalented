@@ -172,6 +172,17 @@ function writeApiGame(key,game){
   if(!game.pending)localStorage.removeItem(side);
 }
 
+function recordScores(old,mode,correct,total,finished){
+  const previousTotal=savedTotal(mode,old?.bestTotal);
+  const newBest=finished && (old?.best==null || correct*previousTotal>=old.best*total);
+  return {
+    last:finished?correct:old?.last??null,
+    lastTotal:finished?total:savedTotal(mode,old?.lastTotal),
+    best:newBest?correct:old?.best??null,
+    bestTotal:newBest?total:previousTotal
+  };
+}
+
 export function saveRun(config,run,expected,scope=""){
   try{
     if(Boolean(run.receipt)!==Boolean(config.guestApi))return null;
@@ -186,14 +197,9 @@ export function saveRun(config,run,expected,scope=""){
     const finished=run.state==="ending" || run.state==="results";
     const total=savedTotal(mode,run.total ?? run.families?.length ?? run.questions.length);
     if(!bounded(correct,total))return null;
-    const previousTotal=savedTotal(mode,old?.bestTotal);
-    const newBest=finished && (old?.best==null || correct*previousTotal>=old.best*total);
     const game={...focusFields(run),grade,worldId:mode==="quick"?null:worldId,mode,challenge,releaseId,
       digest,version:crypto.randomUUID(),updated:Date.now(),
-      last:finished?correct:old?.last??null,
-      lastTotal:finished?total:savedTotal(mode,old?.lastTotal),
-      best:newBest?correct:old?.best??null,
-      bestTotal:newBest?total:previousTotal,
+      ...recordScores(old,mode,correct,total,finished),
       pending:finished?null:checkpoint(run,correct,total)};
     if(run.receipt)writeApiGame(key,game);
     else localStorage.setItem(key,JSON.stringify(game));

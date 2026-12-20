@@ -32,7 +32,8 @@
 .ending-picker button[aria-pressed=true]{background:#17356a;color:white;box-shadow:inset 0 -5px #ffc943}
 .ending-picker button:enabled:hover{border-color:#157784;background:#d6f7f5;color:#152750}
 .ending-picker .icon{width:15px;height:15px}
-@container book (width < 23rem){
+.book-page.finale{container:ending / inline-size}
+@container ending (width < 23rem){
   .ending-choices{grid-template-columns:minmax(0,1fr);gap:9px}
   .ending-choices>strong{justify-self:start}
   .ending-picker{gap:4px}

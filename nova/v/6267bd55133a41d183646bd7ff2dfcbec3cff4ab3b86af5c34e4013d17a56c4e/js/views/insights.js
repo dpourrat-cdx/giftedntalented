@@ -58,7 +58,8 @@ function feedback({strength,practice,trend},t){
   if(trend){
     const {previous,latest,total}=trend;
     const arrow=previous===latest?"equal":previous<latest?"trending-up":"trending-down";
-    const which=trend.focus?t.skills[trend.focus]:total===8?t.report.practiceRounds:t.report.adventures;
+    const mode=total===8?t.report.practiceRounds:t.report.adventures;
+    const which=trend.focus?t.skills[trend.focus]:mode;
     const scores=previous+"/"+total+" → "+latest+"/"+total;
     notes.append(el("p","progress-trend",icon(arrow),t.report.trend(which,scores)));
   }

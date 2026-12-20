@@ -151,6 +151,22 @@ function requestResume(game){
   go(game.mode==="quick"?"practice/"+game.grade:"setup/"+game.worldId+"/full");
 }
 
+function bindResumeButtons(section,matching,warning,writable,t){
+  const picker=section.querySelector("select[name=focus]");
+  const updateResumes=()=>{
+    section.querySelectorAll(".resume-game").forEach(btn=>btn.remove());
+    const actions=matching.filter(g=>g.focus===(picker?.value||undefined))
+      .map(g=>scoreViews.resumeButton(g,language,()=>launch(g,g)));
+    section.querySelector("fieldset").before(...actions);
+    if(writable)warning.textContent=actions.length?t.replacesSaved:t.progressSaved;
+  };
+  if(picker){
+    picker.value=matching[0].focus??"";
+    picker.addEventListener("change",updateResumes);
+  }
+  updateResumes();
+}
+
 function showSetup(mode,preferredLevel){
   const view=setup(world,mode,launch);
   const section=view.querySelector(".config-body");
@@ -162,19 +178,7 @@ function showSetup(mode,preferredLevel){
     const writable=progress.canPersist();
     if(writable)warning.textContent=t.progressSaved;
     if(matching.length){
-      const picker=section.querySelector("select[name=focus]");
-      const updateResumes=()=>{
-        section.querySelectorAll(".resume-game").forEach(btn=>btn.remove());
-        const actions=matching.filter(g=>g.focus===(picker?.value||undefined))
-          .map(g=>scoreViews.resumeButton(g,language,()=>launch(g,g)));
-        section.querySelector("fieldset").before(...actions);
-        if(writable)warning.textContent=actions.length?t.replacesSaved:t.progressSaved;
-      };
-      if(picker){
-        picker.value=matching[0].focus??"";
-        picker.addEventListener("change",updateResumes);
-      }
-      updateResumes();
+      bindResumeButtons(section,matching,warning,writable,t);
       notice.hidden=true;
     }
     if(player)insights.suggestChallenge(section,progress,world.grade,language);
@@ -502,7 +506,7 @@ function countTime() {
   else updateClock(run);
 }
 
-function go(path,replace=false,preferredLevel) {
+function go(path,replace,preferredLevel) {
   const hash="#/"+path;
   if (run && run.state!=="results") return pauseMenu(path);
   if (run) endRun();
@@ -640,7 +644,7 @@ async function render(preferredLevel) {
 }
 
 let readerTier;
-function showReader(i,refresh=false,selected) {
+function showReader(i,refresh,selected) {
   readerPage=i;
   if(i===8 && !refresh)playCue(world,8);
   const page=(n,restart=false)=>{
