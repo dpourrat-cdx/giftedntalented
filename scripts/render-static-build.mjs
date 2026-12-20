@@ -15,6 +15,7 @@ const expected = new Set([
   "223cccb06cfb1d3dc20369359df34f3f37942886b73a4c6cbbfaee0e202cf6ab", // Bilingual score guard
   "ec47c801c7076e20055aac777375a4bbc8ad0d725389a46c46fabf0c5d0e3369", // Spanish beta
   "cf8b5de1f4d5a1a0d07cadaf98018ecfeb4bd54b509baf0173522bba3cacac36", // Plain language names
+  "e814cde687085f0067312335407a671a5e7181ba1a6c3dee2418132340ad5a54", // Large-text shelf and pause controls
   "1c73b627e728d8bf60f170fee4608d81f63b26d1a64cbb82d26dd5350252dbd1", // Read-along, answer language and parent dashboard link
   "b913390e2e6f6fa9fc2b1012680cf460953c536088f47ede6269d75c6faf2f36", // Bilingual with beta resume
 ]);
