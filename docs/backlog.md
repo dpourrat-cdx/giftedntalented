@@ -39,6 +39,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [x] Open My Collection first, link earned rewards to Story Only, and keep saved runs on the second Scores tab.
+
 - [x] Use a 700 ms delay for correct answers in Nova practice and adventures, with manual advance and pause protection.
 
 - [x] Support timed 32-question adventures and focused Quick Practice in the Nova API while preserving legacy receipts.

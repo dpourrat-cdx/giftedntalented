@@ -82,6 +82,7 @@ function edition(language) {
         "Una partida nueva reemplaza la partida guardada de esa dificultad."
       ),
       myScores:pick("My scores", "Mes scores", "Mis puntajes"),
+      myCollection:pick("My Collection", "Ma collection", "Mi colección"),
       backToGame:pick("Back to game", "Retour au jeu", "Volver al juego"),
       backToAdventure:pick("Back to adventure", "Retour à l’aventure", "Volver a la aventura"),
       routeUnavailable:pick(

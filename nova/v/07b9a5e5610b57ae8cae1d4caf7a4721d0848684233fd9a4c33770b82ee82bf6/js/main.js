@@ -388,10 +388,10 @@ function parentControl(){
 function addNavigation(children,back,t){
   if(canSave() && !back && !run){
     if(player)children.push(playerViews.playerButton(player,worlds,language,switchPlayer));
-    const label=t.app.myScores;
+    const label=player?t.app.myCollection:t.app.myScores;
     const scores=button("pill scores",()=>scoreViews.showScores(games(),worlds,language,requestResume,
       player?insights.scorePanels(player,progress,worlds,completed,language):undefined),
-      icon("trophy"),el("span","",label));
+      icon(player?"medal":"trophy"),el("span","",label));
     scores.title=label;
     scores.setAttribute("aria-label",label);
     children.push(scores);

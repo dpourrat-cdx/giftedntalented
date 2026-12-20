@@ -176,6 +176,23 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(requests).toHaveLength(before);
   });
 
+  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("opens Collection first in %s", async (lang,label) => {
+    language(lang);
+    const control = get("header .scores");
+    expect(control.textContent).toBe(label);
+    expect(control.getAttribute("aria-label")).toBe(label);
+    control.click();
+    expect(get("#dialog-title").textContent).toBe(label);
+    expect(get(".panel-switch button:first-child")).toBe(get(".collection-tab[aria-pressed=true]"));
+    expect(get(".panel-switch button:last-child")).toBe(get(".score-tab[aria-pressed=false]"));
+    expect(document.querySelectorAll(".souvenir")).toHaveLength(25);
+    expect(get(".souvenir a")).toBeNull();
+    click(".score-tab");
+    expect(get(".collection-page")).toBeNull();
+    document.querySelector("dialog")!.close();
+    language("en");
+  });
+
   it("plays quick and full, awards the earned finale, and opens scores and reader offline", async () => {
     click(".parents");
     click(".family-settings");
@@ -231,13 +248,17 @@ if (settings.api) describe("packaged guest API app", () => {
     await wait(".grade");
     click(".scores");
     await wait("dialog[open]");
-    click(".collection-tab");
     expect(document.querySelectorAll(".souvenir.earned")).toHaveLength(1);
     expect(document.querySelectorAll(".souvenir .filled")).toHaveLength(1);
     expect(get(".star-total").textContent).toBe("1/75");
-    document.querySelector("dialog")!.close();
-    go("read/space-mission/1");
-    await wait(".spread");
+    expect(get(".souvenir:not(.earned) a")).toBeNull();
+    expect(get(".souvenir.earned a").getAttribute("href")).toBe("#/read/space-mission/1");
+    const countBeforeRead = requests.length;
+    click(".souvenir.earned img");
+    await wait(".book-page");
+    expect(get("dialog[open]")).toBeNull();
+    expect(location.hash).toBe("#/read/space-mission/1");
+    expect(requests.length).toBe(countBeforeRead);
     click(".spread .primary");
     expect(location.hash).toBe("#/read/space-mission/2");
     expect(requests).toHaveLength(75);
@@ -376,6 +397,7 @@ if (settings.api) describe("packaged guest API app", () => {
     go("grades");
     await wait(".scores");
     click(".scores");
+    click(".score-tab");
     click("dialog .resume-game");
     await wait(".feedback");
     expect(get(".feedback").textContent).toBe(feedback);
@@ -432,6 +454,7 @@ if (settings.api) describe("packaged guest API app", () => {
     go("grades");
     await wait(".scores");
     click(".scores");
+    click(".score-tab");
     await wait("dialog[open] .score-list");
     expect(get(".score-list").textContent).toContain("Logic");
     document.querySelector("dialog")!.dispatchEvent(new Event("cancel", {cancelable:true}));
