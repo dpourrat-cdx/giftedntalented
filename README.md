@@ -1,6 +1,6 @@
 # Nova Quest
 
-Choose a grade (1-5) for an eight-question Quick Practice or five illustrated adventures in English, French or Spanish. Full Adventure has eight chapters of four puzzles and five score-based endings. Answer all 32 and get at least 26 right (80% or more) to earn the story badge and unlock the book. Pass both opening adventures in either order, then each following adventure in sequence. Collection keeps the highest star rating for each badge: Standard (1), Advanced (2) or Gifted Challenge (3).
+Choose a grade (1-5) for an eight-question Quick Practice or five illustrated adventures. Switch between English and French for the menus, questions, explanations, stories and books. Full Adventure has eight chapters, 64 puzzles and five score-based endings. Finish both opening adventures, then each next one to unlock the following story. Finishing a story also unlocks its book.
 
 **Live app:** `https://dpourrat-cdx.github.io/giftedntalented/`
 **Backend health:** `https://giftedntalented.onrender.com/api/v1/health`
