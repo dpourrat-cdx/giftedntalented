@@ -4,6 +4,7 @@ import express, { type NextFunction, type Request, type Response, Router } from 
 import { NovaCatalogUnavailable, type NovaCatalogRegistry } from "../services/nova/catalog-provider.js";
 import { PUBLIC_V33 } from "../services/nova/catalog-release.js";
 import { GradeError, gradeAnswer } from "../services/nova/grading.js";
+import { observe, type QualityWriter } from "../services/nova/quality.js";
 import { ReceiptError } from "../services/nova/receipt.js";
 import { resumeView, timeoutRun } from "../services/nova/resume.js";
 import { LegacyError, importLegacy } from "../services/nova/legacy.js";
@@ -40,6 +41,7 @@ export interface ReceiptCodec {
 export type NovaRouterDeps = {
   registry: NovaCatalogRegistry;
   receipts: ReceiptCodec;
+  quality?: QualityWriter;
   /** Selection seed key: server-only, separate from the receipt signing key. */
   seedKey: Buffer;
   traceId?: () => string;
@@ -134,6 +136,8 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
       const checked = novaAnswerResponse.safeParse(body);
       if (!checked.success) return fail(res, "INTERNAL");
       res.json(checked.data);
+      observe(deps.quality, state, graded.accepted.correct ? "correct" : "incorrect",
+        release.manifest.locales, req.get("Content-Language"));
     } catch (error) {
       return failKnown(res, error);
     }
@@ -191,6 +195,8 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
       });
       if (!checked.success) return fail(res, "INTERNAL");
       res.json(checked.data);
+      // The remaining unseen questions are not attempts.
+      observe(deps.quality, state, "timeout", release.manifest.locales, req.get("Content-Language"));
     } catch (error) {
       return failKnown(res, error);
     }

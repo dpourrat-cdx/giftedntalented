@@ -11,8 +11,11 @@
 //   NOVA_RECEIPT_KEYS      JSON Ed25519 key list (see receipt.ts)
 //   NOVA_SELECTION_SEED    base64, at least 32 bytes, distinct from signing keys
 //   NOVA_ALLOWED_ORIGINS   comma-separated exact https origins
+//   NOVA_QUALITY_ENABLED   off unless "true"; see scripts/quality/README.md
+//   NOVA_QUALITY_WRITER_URL  optional, dedicated login; never a catalog reader or owner
 import { createClient } from "@supabase/supabase-js";
 import { renewableReader } from "./reader-auth.js";
+import { configuredWriter } from "./quality.js";
 import { type Expectation, V33_EXPECTATION } from "./catalog-release.js";
 import type { NovaRouterDeps } from "../../routes/nova.routes.js";
 import { DEFAULT_NOVA_ORIGINS } from "../../routes/nova.mount.js";
@@ -105,7 +108,7 @@ export async function buildNovaRuntime(env: RuntimeEnv, storage?: StorageClient 
     const registry = new NovaCatalogRegistry(config, source, { ...DEFAULT_LOAD, perManifest: approved });
     const receipts = await NovaReceiptCodec.create(keys, hash => registry.forResume(hash));
     void registry.start();
-    return { deps: { registry, receipts, seedKey }, origins, problem: null, mode };
+    return { deps: { registry, receipts, seedKey, quality: configuredWriter(env) }, origins, problem: null, mode };
   } catch {
     // Never log the value or the parser detail: they can contain key material.
     return { deps: null, origins: [...DEFAULT_NOVA_ORIGINS], problem, mode: "disabled" };

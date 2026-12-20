@@ -8,6 +8,7 @@ import { createNovaRouter } from "../../routes/nova.routes.js";
 import { DEFAULT_LOAD, NovaCatalogRegistry } from "./catalog-provider.js";
 import type { NovaConfig, ReleaseState } from "./config.js";
 import { gradeAnswer } from "./grading.js";
+import type { Observation } from "./quality.js";
 import { NovaReceiptCodec, RECEIPT_ALG, RECEIPT_AUDIENCE, RECEIPT_ISSUER, RECEIPT_TYP, type ReceiptKeyConfig, parseReceiptKeys } from "./receipt.js";
 import { createRunState, type RunState } from "./selection.js";
 import type { NovaSetup } from "../../validators/nova.validators.js";
@@ -179,6 +180,42 @@ describe("signing and verifying", () => {
 });
 
 describe("routes with signed receipts", () => {
+  it("counts only accepted submissions and the current timeout, never recovery or unseen slots", async () => {
+    const events: Observation[] = [];
+    const app = express();
+    app.use(createNovaRouter({ registry: reg, receipts: codec, seedKey: SEED,
+      publicReleases: new Set([current.manifestHash]), quality: async event => { events.push(event); } }));
+    const state = fresh();
+    const requestBody = { protocol: "nova-guest-2", requestId: RUN, receipt: await codec.sign(state) };
+    const { itemId, revision } = state.slots[0];
+    const choiceId = release.items.get(itemId)!.answerId;
+    const data = { ...requestBody, runId: RUN, itemId, revision, slot: 0, choiceId };
+    await request(app).post("/answers").send({ ...data, slot: 1 }).expect(409);
+    await request(app).post("/resume").send(requestBody).expect(200);
+    expect(events).toHaveLength(0);
+    const first = await request(app).post("/answers").set("Content-Language", "fr").send(data).expect(200);
+    await request(app).post("/answers").set("Content-Language", "en-GB")
+      .send({ ...data, choiceId: choiceId === "c01" ? "c02" : "c01" }).expect(200);
+    const timed = await request(app).post("/timeout").send({ ...requestBody, receipt: first.body.receipt }).expect(200);
+    await request(app).post("/timeout").send({ ...requestBody, receipt: timed.body.receipt }).expect(200);
+    expect(events).toHaveLength(3);
+    expect(events[0]).toEqual({ token: expect.stringMatching(/^[a-f0-9]{64}$/), catalog: current.manifestHash,
+      itemId, revision, lang: "fr", grade: 3, challenge: "standard", skill: state.slots[0].skill, result: "correct" });
+    expect(events[1]).toMatchObject({ token: events[0].token, lang: "unknown", result: "incorrect" });
+    expect(events[2]).toMatchObject({ itemId: state.slots[1].itemId, result: "timeout" });
+    expect(JSON.stringify(events)).not.toContain(RUN);
+  });
+
+  it("still grades when the optional report store is unavailable", async () => {
+    const app = express();
+    app.use(createNovaRouter({ registry: reg, receipts: codec, seedKey: SEED,
+      quality: async () => { throw new Error("offline"); } }));
+    const state = fresh();
+    const { itemId, revision } = state.slots[0];
+    await request(app).post("/answers").send({ protocol: "nova-guest-2", requestId: RUN,
+      runId: RUN, receipt: await codec.sign(state), slot: 0, itemId, revision, choiceId: "c01" }).expect(200);
+  });
+
   it("plays, retries and rejects forks on an advanced cursor without logging receipts", async () => {
     const logged: unknown[] = [];
     const app = express();

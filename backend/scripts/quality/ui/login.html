@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administrator sign in | Nova Quest</title>
+  <link rel="icon" href="./icons/orbit.svg">
+  <link rel="stylesheet" href="./report.css">
+  <script type="module" src="./login.js"></script>
+</head>
+<body class="login">
+<header>
+  <div class="wrap top">
+    <span class="brand"><img alt="" src="./icons/orbit.svg">Nova Quest</span>
+    <span class="divider"></span><span class="owner">Administration</span>
+  </div>
+</header>
+<main>
+  <h1>Question quality</h1>
+  <p class="meta">Administrator sign in</p>
+  <form method="post" action="./login">
+    <label for="password">Administrator password</label>
+    <div class="password">
+      <input id="password" type="password" required autocomplete="current-password" maxlength="72" aria-describedby="notice">
+      <button type="button" id="show" aria-label="Show password" title="Show password"><img src="./icons/eye.svg" alt=""></button>
+    </div>
+    <button id="login" type="submit" disabled>Sign in <img alt="" src="./icons/arrow-right.svg"></button>
+    <p role="alert" id="notice"></p>
+  </form>
+  <p class="small"><img alt="" src="./icons/lock-keyhole.svg">Read-only access &middot; 15-minute session</p>
+  <noscript>JavaScript is required to sign in.</noscript>
+</main>
+</body>
+</html>
