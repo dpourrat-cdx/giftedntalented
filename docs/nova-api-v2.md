@@ -1,8 +1,10 @@
 # Nova Quest guest API contract (`/api/v2/nova`)
 
 Story [#167](https://github.com/dpourrat-cdx/giftedntalented/issues/167) (US02), epic
-[#165](https://github.com/dpourrat-cdx/giftedntalented/issues/165). **Local implementation.** US04-US09
-provide an isolated router and services. The router is not mounted in production; v2 defaults to disabled.
+[#165](https://github.com/dpourrat-cdx/giftedntalented/issues/165). **Live guest API.** On 2026-12-20,
+[Render readiness](https://giftedntalented.onrender.com/api/v2/nova/ready) advertised start and resume,
+with trilingual `practice-2026-12-es-beta1` active and bilingual `practice-2026-12-v2` resume-only.
+Unconfigured servers still default to disabled. See [operations and rollback](nova-operations.md).
 
 - Source of truth: [`backend/src/validators/nova.validators.ts`](../backend/src/validators/nova.validators.ts) (strict Zod).
 - Generated OpenAPI: [`docs/api/nova-v2.openapi.json`](api/nova-v2.openapi.json). Regenerate with
@@ -101,21 +103,20 @@ score, nor log bodies, tokens, selections, IPs or headers (US18).
 | v32 `family-2026-12` (`fb04676f…`) | Original guest only (client enforces scope); same shape rules; server maps only verified unchanged items | Same as above, or `UNSUPPORTED_CHECKPOINT` |
 | Anything else, claimed correctness, whole profiles | Never | 400 or 410; local data preserved |
 
-## Locale map (coordination with Spanish)
+## Locale map
 
 Responses key localized text by locale code (`en`, `fr`, `es`) under `locales`/`explanations`, with
-choices keyed by stable ID. `/ready` declares which locales the active release enables; Spanish stays
-off until the release carries complete Spanish questions and feedback. The unpublished
-`claude/nova-i18n-table` and `claude/nova-spanish-ui` branches were not modified; US12 reconciles them
-with this shape.
+choices keyed by stable ID. `/ready` declares active locales. The active release offers all three;
+resumed older runs retain their own text and feedback. The `Content-Language` header on an
+answer or timeout is an optional reporting hint, never an input to grading or selection.
 
 ## Implementation status
 
 **US05 ([#170](https://github.com/dpourrat-cdx/giftedntalented/issues/170)): selection and `POST /runs`.**
 [`services/nova/selection.ts`](../backend/src/services/nova/selection.ts) and
 [`routes/nova.routes.ts`](../backend/src/routes/nova.routes.ts) (`GET /ready`, `POST /runs`). The
-router is built by `createNovaRouter` and is **not mounted** in `app.ts` until receipts are signed
-(US07) and the owner enables v2. Selection keeps the shipped `session.js` rules: the eight skills in
+router is built by `createNovaRouter` and mounted by `mountNova` before v1 in `app.ts`.
+Selection keeps the shipped `session.js` rules: the eight skills in
 catalog order, unseen families first, then oldest in the requested mode, then the other mode, unique
 family and item, independent choice shuffles. Hints are filtered to this grade and difficulty and
 bounded to 336. Randomness is HMAC-SHA256 over a canonical seed (run UUID, setup, hints, manifest hash)
@@ -224,15 +225,14 @@ the service awake. Rotate the dedicated password and restart before revoking the
 identity. Keep score procedures restricted to the backend and owner when maintaining
 legacy SQL. Check effective privileges after any changes to those procedures.
 Before activation, verify the bucket policy denies listing, writes and unrelated
-downloads, and rehearse token rotation and restart. Only reviewed v33 pins can
-start or resume. The Pages API origin must match Render. Require #200 or
-equivalent dependency fixes before activation.
+downloads, and rehearse token rotation and restart. Keep both approved releases and their distinct
+start and resume permissions. The Pages API origin must match Render. See [dependency triage](nova-dependencies.md).
 
-Parent disclosure (draft for the privacy owner; not shipped): "Answers are checked online by our server,
-one question at a time. Profiles, scores, reports and books stay in this browser on this device; clearing
-site data removes them and they do not follow you to another device. We do not ask for names or emails for
-practice, and the server keeps no record of answers or scores. Practice results are not official test
-scores." Needs the owner's operator name and contact, and both languages, before publication.
+Parent disclosure: the localized For parents view describes online verification, game settings,
+random IDs, question references, prior answers for recovery, and on-device profiles, scores,
+reports and books. The quality build also describes aggregate counts by question and language.
+This is separate from personal scores. The [reporting runbook](../backend/scripts/quality/README.md)
+defines retention, retry handling and permissions. No public operator contact was added.
 
 **US21/US22 local evidence (loopback; [#186](https://github.com/dpourrat-cdx/giftedntalented/issues/186), [#187](https://github.com/dpourrat-cdx/giftedntalented/issues/187)).**
 `backend/scripts/nova-grading-matrix.ts` grades every published item under all 24 choice orders x 4
