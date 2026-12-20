@@ -21,7 +21,7 @@ Use the durable docs for system details and settled decisions:
 
 ## Priority 1: Security Hardening
 
-- [ ] Track the remaining Firebase/UUID advisory and re-audit after updates. [Scope and tests](nova-dependencies.md).
+- [ ] Plan migration off deprecated Firebase token messaging before removing support. Re-audit after dependency changes. [Scope and tests](nova-dependencies.md).
 - [ ] Stop returning raw upstream/internal error details in production API responses; keep public error codes stable and log Supabase/provider details server-side with request IDs.
 - [ ] If a header-capable host or proxy is chosen later, add real CSP reporting and frame-ancestor protection there.
 

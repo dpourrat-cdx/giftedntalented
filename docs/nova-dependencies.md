@@ -1,16 +1,19 @@
 # Nova backend dependency review
 
-Local snapshot, 2026-12-20, based on `70e5da4`. Node 22.24.0, npm 10.9.9.
-This covers the dependency portion of #185 only. It is not a deployment check
-or an owner decision on residual risk.
+Audit as of 2026-12-20. Node 22.24.0, npm 10.9.9. The Render build at
+`5b01975` used the repository pin, Node 22.22.0. Keep Node >=22.13 and <23:
+the dev tools already require 22.13 and the production JWKS dependency
+requires at least 22.12 in this line. No change to Render's runtime pin.
 
 | npm audit scope | Critical | High | Moderate | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Production, before | 0 | 0 | 10 | 1 |
-| Production, updated lock | 0 | 0 | 8 | 0 |
-| Including development, updated lock | 0 | 0 | 8 | 0 |
+| Production, #213 | 0 | 0 | 8 | 0 |
+| Including development, #213 | 0 | 0 | 8 | 0 |
+| Production, Admin 14.7.0 | 0 | 0 | 0 | 0 |
+| Including development, Admin 14.7.0 | 0 | 0 | 0 | 0 |
 
-## Changes
+## Changes in #213
 
 - Reproduced #162 on the current lock: `@types/node` 25.6.0 to 26.1.1
   and `@types/supertest` 7.2.0 to 7.2.1. The runtime remains Node 22.
@@ -22,49 +25,35 @@ or an owner decision on residual risk.
   Vitest and coverage 4.1.12, PostCSS 8.5.35 and Undici 7.30.5.
   This cleared the additional full-tree findings.
 
-## Proposed disposition for #185
+## Follow-up for #185
 
-**Defer the Firebase major upgrade for owner review before activation.**
-The eight moderate entries represent one [UUID advisory, CVE-2026-41907](https://github.com/advisories/GHSA-w5hq-g745-h8pq)
-and seven dependent packages, not eight independent flaws.
-
-- `firebase-admin` 13.10.0 installs optional `@google-cloud/firestore`
-  7.11.6 and `@google-cloud/storage` 7.22.0. Their dependency chains
-  include `google-gax`, `gaxios`, `retry-request` and `teeny-request`.
-  The three direct consumers of `uuid` resolve 9.0.1.
-- The advisory concerns partial writes with caller-provided output buffers
-  in UUID v3, v5 or v6 methods. In the installed JavaScript,
-  `google-gax/build/src/util.js`, `gaxios/build/src/gaxios.js` and
-  `teeny-request/build/src/index.js` call `v4()` without a buffer.
-  [Firebase setup](../backend/src/lib/firebase.ts) and the
-  [push service](../backend/src/services/push.service.ts) use Admin app
-  and Messaging, not Firestore or Cloud Storage. No affected call was
-  identified in this tree; the vulnerable package is still installed.
-- The fix starts at `uuid` 11.1.1, outside all three 9.x ranges.
-  npm flags `gaxios` as fixable, but Storage requires 6.x and the
-  compatible resolution still uses UUID 9. npm proposes Admin 14.7.0
-  for the chain. Do not force that migration or override UUID across majors.
-- Recheck when the lock or Firebase usage changes, or before activation,
-  whichever comes first. Prefer a compatible upstream fix. Otherwise test
-  Admin 14 separately on Node 22, including startup without credentials,
-  mocked messaging success and failure, and both audit scopes. Escalate
-  immediately if an affected call appears or severity increases.
+- Upgraded Firebase Admin to 14.7.0 separately. This removes the vulnerable
+  UUID dependency chain ([advisory](https://github.com/advisories/GHSA-w5hq-g745-h8pq)).
+  Eight audit entries previously referred to one advisory through dependent packages.
+  No forced major override or disabled optional dependencies.
+- Lockfile deduplication matters: recheck clean installs with strict engines,
+  including after regenerating the lock. Keep the test and build environments
+  on compatible Node versions.
+- The application uses app initialization and messaging only. Tests mock both
+  Firebase entry points and cover missing configuration, lazy initialization,
+  app reuse, batching, invalid registrations and provider failure. No live
+  notification is sent. Track migration off deprecated token messaging before
+  a future breaking release; see [Firebase release notes](https://firebase.google.com/support/release-notes/admin/node).
+- Roll back the manifest and lock together if notification behavior regresses.
+  Re-run both audits and re-open the UUID finding in that case.
 
 ## Recheck locally
 
 Run from `backend/` with Node 22:
 
 ```sh
-npm ci
+npm ci --engine-strict
 npm ls --all
-npm ls --omit=dev --all uuid
-npm audit --omit=dev --audit-level=high
-npm audit --audit-level=high
+npm audit --omit=dev
+npm audit
 npm run check
 npm run test:coverage
 ```
 
-The audit threshold controls exit status, not which findings are reported.
-The coverage script also runs the backend build and quality tests.
-Local results: 780 tests across 66 files and 6 quality tests passed.
-No special install flags are required for peer resolution.
+Local results: 811 tests across 68 files plus six reporting tests passed.
+An install with the Render build flags made no further dependency changes.
