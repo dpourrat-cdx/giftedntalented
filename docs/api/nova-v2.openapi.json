@@ -292,6 +292,13 @@
                     ],
                     "additionalProperties": false
                   },
+                  "chapterSize": {
+                    "type": "number",
+                    "enum": [
+                      4
+                    ],
+                    "description": "Full only: four questions per skill (32 total). Omit for 64-question Full or 8-question Quick."
+                  },
                   "hints": {
                     "type": "object",
                     "properties": {
@@ -322,7 +329,23 @@
                   "release",
                   "setup"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "not": {
+                  "required": [
+                    "chapterSize"
+                  ],
+                  "properties": {
+                    "setup": {
+                      "properties": {
+                        "mode": {
+                          "enum": [
+                            "quick"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
               }
             }
           }
@@ -412,19 +435,11 @@
                       ]
                     },
                     "total": {
-                      "anyOf": [
-                        {
-                          "type": "number",
-                          "enum": [
-                            8
-                          ]
-                        },
-                        {
-                          "type": "number",
-                          "enum": [
-                            64
-                          ]
-                        }
+                      "type": "number",
+                      "enum": [
+                        8,
+                        32,
+                        64
                       ]
                     },
                     "layout": {
@@ -448,9 +463,12 @@
                             ]
                           },
                           "count": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 8
+                            "type": "number",
+                            "enum": [
+                              1,
+                              4,
+                              8
+                            ]
                           }
                         },
                         "required": [
@@ -993,9 +1011,12 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            8,
+                            32,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
@@ -1309,19 +1330,11 @@
                       ]
                     },
                     "total": {
-                      "anyOf": [
-                        {
-                          "type": "number",
-                          "enum": [
-                            8
-                          ]
-                        },
-                        {
-                          "type": "number",
-                          "enum": [
-                            64
-                          ]
-                        }
+                      "type": "number",
+                      "enum": [
+                        8,
+                        32,
+                        64
                       ]
                     },
                     "layout": {
@@ -1345,9 +1358,12 @@
                             ]
                           },
                           "count": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 8
+                            "type": "number",
+                            "enum": [
+                              1,
+                              4,
+                              8
+                            ]
                           }
                         },
                         "required": [
@@ -1825,9 +1841,12 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            8,
+                            32,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
@@ -2249,9 +2268,11 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            32,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
@@ -2719,19 +2740,10 @@
                       ]
                     },
                     "total": {
-                      "anyOf": [
-                        {
-                          "type": "number",
-                          "enum": [
-                            8
-                          ]
-                        },
-                        {
-                          "type": "number",
-                          "enum": [
-                            64
-                          ]
-                        }
+                      "type": "number",
+                      "enum": [
+                        8,
+                        64
                       ]
                     },
                     "layout": {
@@ -2755,9 +2767,11 @@
                             ]
                           },
                           "count": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 8
+                            "type": "number",
+                            "enum": [
+                              1,
+                              8
+                            ]
                           }
                         },
                         "required": [
@@ -3235,9 +3249,11 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            8,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",

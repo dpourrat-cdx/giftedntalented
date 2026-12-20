@@ -142,6 +142,9 @@ describe("signing and verifying", () => {
       { ...base, extra: "field" },
       { ...base, name: "Synthetic Child" },
       { ...base, s: base.s.slice(1) },
+      { ...base, s: base.s.slice(0, 32) }, // four skills of eight, not eight of four
+      { ...base, s: base.s.filter((_: unknown, i: number) => i % 8 < 3) },
+      { ...base, set: { ...base.set, chapterSize: 4 } },
       { ...base, s: base.s.map((row: unknown[], i: number) => (i === 0 ? [row[0], 2, row[2]] : row)) },
       { ...base, s: base.s.map((row: unknown[], i: number) => (i === 0 ? ["nq-unknown-item", 1, row[2]] : row)) },
       { ...base, s: base.s.map((row: unknown[], i: number) => (i === 0 ? [row[0], 1, "1123"] : row)) },

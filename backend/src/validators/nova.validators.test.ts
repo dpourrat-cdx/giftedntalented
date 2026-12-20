@@ -12,10 +12,13 @@ import {
   novaError,
   novaErrorResponse,
   novaGradeForWorld,
+  novaLegacyResumeRequest,
+  novaLegacyResumeResponse,
   novaPublicQuestion,
   novaAnswerResponse,
   novaReadyResponse,
   novaResumeResponse,
+  novaStartRunRequest,
   novaStartRunResponse,
   novaTimeoutResponse,
 } from "./nova.validators.js";
@@ -78,6 +81,31 @@ describe("phase and release invariants", () => {
     return structuredClone(fixtures.cases.find(c => c.name === name && c.kind === "response" && c.valid)!.data);
   }
 
+  it("allows only numeric chapterSize 4 on Full starts, never inside setup or on other requests", () => {
+    const full = novaStartRunRequest.parse(fixtures.cases.find(c => c.name === "timed full start")!.data);
+    for (const chapterSize of [null, true, "4", 0, 1, 3, 5, 8, 32]) {
+      expect(novaStartRunRequest.safeParse({ ...full, chapterSize }).success).toBe(false);
+    }
+    expect(novaStartRunRequest.safeParse({ ...full, setup: { ...full.setup, chapterSize: 4 } }).success).toBe(false);
+    for (const c of fixtures.cases.filter(c => c.valid && c.kind === "request" && c.op !== "POST /runs")) {
+      expect(schemaFor(c).safeParse({ ...c.data as object, chapterSize: 4 }).success, c.name).toBe(false);
+    }
+  });
+
+  it("binds the 32-question plan to Full and excludes it from legacy imports", () => {
+    const start = novaStartRunResponse.parse(example("32-question Full start"));
+    const quick = novaStartRunResponse.parse(example("start"));
+    for (const changes of [
+      { setup: quick.setup }, { layout: start.layout.map(row => ({ ...row, count: 8 })) },
+      { families: start.families.slice(1) }, { setup: { ...start.setup, chapterSize: 4 } },
+    ]) expect(novaStartRunResponse.safeParse({ ...start, ...changes }).success).toBe(false);
+    const resume = { ...start, review: [] };
+    expect(novaResumeResponse.safeParse(resume).success).toBe(true);
+    expect(novaLegacyResumeResponse.safeParse(resume).success).toBe(false);
+    const legacy = novaLegacyResumeRequest.parse(fixtures.cases.find(c => c.name === "v32 guest timed full question")!.data);
+    expect(novaLegacyResumeRequest.safeParse({ ...legacy, order: legacy.order.slice(0, 32), picks: [], slot: 0 }).success).toBe(false);
+  });
+
   it("requires an active release and consistent start and drain capabilities", () => {
     const ready = novaReadyResponse.parse(example("ready"));
     const noActive = ready.releases.map(r => ({ ...r, state: "resume-only" }));
@@ -104,12 +132,18 @@ describe("phase and release invariants", () => {
     expect(novaAnswerResponse.safeParse({ ...completed, cursor: 7, accepted: { ...completed.accepted, slot: 6 } }).success).toBe(false);
   });
 
-  it("checks the next skill against both possible layouts before the mode is known", () => {
+  it("checks the next skill against all possible layouts before the mode is known", () => {
     const active = novaAnswerResponse.parse(example("accepted with next"));
     const withSkill = (skill: string) => novaAnswerResponse.safeParse({ ...active, next: { ...active.next, skill } }).success;
     expect(withSkill("Math")).toBe(true); // Quick, slot 1
     expect(withSkill("Verbal")).toBe(true); // Full, slot 1
     expect(withSkill("Logic")).toBe(false);
+    const boundary = { ...active, cursor: 4, accepted: { ...active.accepted, slot: 3 } };
+    const atFour = (skill: string) => novaAnswerResponse.safeParse({ ...boundary, next: { ...active.next, slot: 4, skill } }).success;
+    expect(atFour("Patterns")).toBe(true); // Quick
+    expect(atFour("Math")).toBe(true); // 32
+    expect(atFour("Verbal")).toBe(true); // 64
+    expect(atFour("Nonverbal")).toBe(false);
   });
 
   it("cannot contradict the last verdict in the final skill's total", () => {

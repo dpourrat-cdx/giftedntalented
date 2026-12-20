@@ -18,6 +18,7 @@ import {
   novaAnswerResponse,
   novaError,
   novaLegacyResumeRequest,
+  novaLegacyResumeResponse,
   novaReadyResponse,
   novaResumeRequest,
   novaResumeResponse,
@@ -86,19 +87,19 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
     if (!req.is("application/json")) return fail(res, "UNSUPPORTED_MEDIA_TYPE");
     const parsed = novaStartRunRequest.safeParse(req.body);
     if (!parsed.success) return fail(res, "INVALID_REQUEST");
-    const { runId, release: requested, setup, hints } = parsed.data;
+    const { runId, release: requested, setup, hints, chapterSize } = parsed.data;
     try {
       const release = deps.registry.forStart({ releaseId: requested.releaseId });
       if (requested.digest !== release.ref.manifestHash) return fail(res, "STALE_RELEASE");
-      const state = { ...createRunState(release, runId, setup, hints, deps.seedKey), startedAt: now() };
+      const state = { ...createRunState(release, runId, setup, hints, deps.seedKey, chapterSize), startedAt: now() };
       const body = {
         protocol: NOVA_PROTOCOL,
         runId,
         release: { releaseId: release.ref.releaseId, digest: release.ref.manifestHash },
         setup,
         status: "active" as const,
-        total: state.slots.length as 8 | 64,
-        layout: layoutOf(setup),
+        total: state.slots.length,
+        layout: layoutOf(state),
         families: state.slots.map(slot => slot.familyId),
         receipt: await deps.receipts.sign(state),
         cursor: 0 as const,
@@ -211,7 +212,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
       const release = await deps.registry.forLegacy(publicReleases);
       const state = importLegacy(release, parsed.data);
       const receipt = await deps.receipts.sign(state);
-      const checked = novaResumeResponse.safeParse({ protocol: NOVA_PROTOCOL, ...resumeView(release, state), receipt });
+      const checked = novaLegacyResumeResponse.safeParse({ protocol: NOVA_PROTOCOL, ...resumeView(release, state), receipt });
       if (!checked.success) return fail(res, "INTERNAL");
       res.json(checked.data);
     } catch (error) {

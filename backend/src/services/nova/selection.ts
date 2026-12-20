@@ -4,7 +4,7 @@
 // cell per skill, unseen families first, then the oldest in the requested
 // mode, then in the other mode; unique family and item per run; each set of
 // four choices shuffled independently. Randomness is a deterministic, keyed
-// stream so an identical start (same run UUID, setup, hints and release)
+// stream so an identical start (same run UUID, setup, chapter size, hints and release)
 // returns the identical plan. History is a preference, never authority.
 import { createHmac } from "node:crypto";
 import type { CatalogItem, Locale } from "./catalog-release.js";
@@ -13,6 +13,7 @@ import {
   NOVA_MAX_FAMILY_HINTS,
   NOVA_QUESTION_COUNT,
   NOVA_SKILLS,
+  type NovaChapterSize,
   type NovaSetup,
 } from "../../validators/nova.validators.js";
 
@@ -82,11 +83,13 @@ export class KeyedRandom {
 }
 
 /** Seed binds every input that may change the plan, in a canonical order. */
-export function startSeed(runId: string, setup: NovaSetup, hints: Hints | undefined, manifestHash: string): string {
+export function startSeed(runId: string, setup: NovaSetup, hints: Hints | undefined, manifestHash: string, chapterSize?: NovaChapterSize): string {
   return JSON.stringify([
     "nova-start-1", runId, manifestHash,
     setup.grade, setup.mode, setup.challenge, setup.worldId, setup.timed,
     hints?.quick ?? [], hints?.full ?? [],
+    // Keep the original seed byte-for-byte for clients that omit chapterSize.
+    ...(chapterSize === undefined ? [] : [chapterSize]),
   ]);
 }
 
@@ -98,14 +101,15 @@ export function relevantHints(release: LoadedRelease, setup: NovaSetup, hints: H
   return { quick: keep(hints?.quick), full: keep(hints?.full) };
 }
 
-export function selectPlan(release: LoadedRelease, setup: NovaSetup, hints: Hints | undefined, random: KeyedRandom): PlannedSlot[] {
+export function selectPlan(release: LoadedRelease, setup: NovaSetup, hints: Hints | undefined, random: KeyedRandom, chapterSize?: NovaChapterSize): PlannedSlot[] {
   const history = relevantHints(release, setup, hints);
   const rankMap = (ids: string[]) => new Map(ids.map((id, i) => [id, i + 1]));
   const own = rankMap(history[setup.mode]);
   const other = rankMap(history[setup.mode === "quick" ? "full" : "quick"]);
   const rank = (map: Map<string, number>, item: CatalogItem) => map.get(item.familyId) ?? 0;
   const compare = (a: CatalogItem, b: CatalogItem) => rank(own, a) - rank(own, b) || rank(other, a) - rank(other, b);
-  const perSkill = NOVA_QUESTION_COUNT[setup.mode] / NOVA_SKILLS.length;
+  const perSkill = setup.mode === "full" && chapterSize !== undefined
+    ? chapterSize : NOVA_QUESTION_COUNT[setup.mode] / NOVA_SKILLS.length;
   const used = new Set<string>();
   const plan: PlannedSlot[] = [];
   for (const skill of NOVA_SKILLS) {
@@ -146,18 +150,18 @@ export function publicQuestion(release: LoadedRelease, slot: number, planned: Pl
   return { slot, itemId: item.itemId, revision: item.revision, skill: item.skill, choiceIds: [...planned.choiceIds], locales };
 }
 
-export function createRunState(release: LoadedRelease, runId: string, setup: NovaSetup, hints: Hints | undefined, seedKey: Buffer): RunState {
-  const random = new KeyedRandom(seedKey, startSeed(runId, setup, hints, release.ref.manifestHash));
+export function createRunState(release: LoadedRelease, runId: string, setup: NovaSetup, hints: Hints | undefined, seedKey: Buffer, chapterSize?: NovaChapterSize): RunState {
+  const random = new KeyedRandom(seedKey, startSeed(runId, setup, hints, release.ref.manifestHash, chapterSize));
   return {
     v: 1,
     runId,
     release: { releaseId: release.ref.releaseId, manifestHash: release.ref.manifestHash },
     setup,
-    slots: selectPlan(release, setup, hints, random),
+    slots: selectPlan(release, setup, hints, random, chapterSize),
     picks: [],
     status: "active",
   };
 }
 
-export const layoutOf = (setup: NovaSetup) =>
-  NOVA_SKILLS.map(skill => ({ skill, count: NOVA_QUESTION_COUNT[setup.mode] / NOVA_SKILLS.length }));
+export const layoutOf = (state: RunState) =>
+  NOVA_SKILLS.map(skill => ({ skill, count: state.slots.length / NOVA_SKILLS.length }));
