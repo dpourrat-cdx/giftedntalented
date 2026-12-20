@@ -34,13 +34,16 @@ Current hosting/security decision:
 
 ## Quick Start
 
+Use Node 22.13 or newer in the 22.x line. The deployed runtime is pinned in
+`.node-version`. Use `npm ci` so production and tests use the reviewed tree.
+
 1. Copy `backend/.env.example` to `backend/.env`
 2. Fill in the required environment variables
 3. Apply `backend/supabase/backend_schema.sql` to the target Supabase project
 4. Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 5. Start local development:
@@ -131,21 +134,10 @@ Run it with:
 npm run smoke:live
 ```
 
-What it checks:
-
-- health endpoint
-- legacy score-write endpoint is disabled with `410`
-- attempt start
-- answer submission
-- finalize flow
-- replay-safe answer/finalize behavior
-- record lookup after finalize
-
-Notes:
-
-- it targets `https://giftedntalented.onrender.com/api/v1` by default
-- override with `BACKEND_BASE_URL` when needed
-- it creates temporary smoke records and then cleans them up
+The [read-only Nova monitor](../docs/live-smoke.md) checks the two public
+entry points, asset and catalog agreement, v2 readiness, Pages CORS and the
+pinned bilingual recovery release. It does not submit answers or create
+score records. Verify v1 health separately when deploying the shared service.
 
 ## Current API Surface
 

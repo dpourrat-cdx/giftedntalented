@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22 <23"
+    "node": ">=22.13 <23"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -28,7 +28,7 @@
     "dotenv": "^17.4.2",
     "express": "^5.3.0",
     "express-rate-limit": "^8.5.2",
-    "firebase-admin": "^13.10.0",
+    "firebase-admin": "^14.7.0",
     "helmet": "^8.2.0",
     "jose": "^6.3.1",
     "lucide-static": "^1.94.0",

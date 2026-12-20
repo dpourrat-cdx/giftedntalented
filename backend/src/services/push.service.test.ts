@@ -99,6 +99,15 @@ describe("PushService", () => {
     expect(deviceService.deactivateInvalidTokens).toHaveBeenCalledWith(["bad1", "bad2"]);
   });
 
+  it("does not mark any device invalid on a messaging outage", async () => {
+    const failure = new Error("Messaging unavailable");
+    mockGetFirebaseMessaging.mockReturnValue({ sendEachForMulticast: vi.fn().mockRejectedValue(failure) });
+    vi.mocked(deviceService.getActiveAndroidTokensForTarget).mockResolvedValue(["target"]);
+
+    await expect(pushService.sendPush(basePushInput)).rejects.toBe(failure);
+    expect(deviceService.deactivateInvalidTokens).not.toHaveBeenCalled();
+  });
+
   it("chunks tokens into batches of 500", async () => {
     const tokens = Array.from({ length: 750 }, (_, i) => `tok${i}`);
     const mockMessaging = {
