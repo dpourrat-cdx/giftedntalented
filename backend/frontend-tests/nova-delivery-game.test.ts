@@ -437,7 +437,7 @@ if (settings.api) describe("packaged guest API app", () => {
     document.querySelector("dialog")!.dispatchEvent(new Event("cancel", {cancelable:true}));
   });
 
-  it("waits on mistakes, advances correct feedback once at 1000 ms and defers while paused", async () => {
+  it("waits on mistakes, advances correct feedback once at 700 ms and defers while paused", async () => {
     go("practice/4");
     await wait(".configure .primary");
     click(".configure .primary");
@@ -455,7 +455,7 @@ if (settings.api) describe("packaged guest API app", () => {
       expect(get(".feedback")).toBeTruthy();
       click(".feedback .primary");
       await answer();
-      await vi.advanceTimersByTimeAsync(999);
+      await vi.advanceTimersByTimeAsync(699);
       expect(get(".feedback")).toBeTruthy();
       await vi.advanceTimersByTimeAsync(1);
       expect(get(".answer:enabled")).toBeTruthy();
@@ -465,12 +465,12 @@ if (settings.api) describe("packaged guest API app", () => {
       await vi.advanceTimersByTimeAsync(1500);
       expect(get(".feedback")).toBeTruthy();
       document.querySelector("dialog")!.close();
-      await vi.advanceTimersByTimeAsync(999);
+      await vi.advanceTimersByTimeAsync(699);
       expect(get(".feedback")).toBeTruthy();
       await vi.advanceTimersByTimeAsync(1);
       expect(get(".answer:enabled")).toBeTruthy();
       await answer();
-      await vi.advanceTimersByTimeAsync(999);
+      await vi.advanceTimersByTimeAsync(699);
       click(".feedback .primary");
       await answer(); // Slot four is wrong. No stale timer may advance it.
       await vi.advanceTimersByTimeAsync(1500);

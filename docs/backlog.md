@@ -39,7 +39,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
-- [x] Restore Classic's 1,000 ms delay for correct answers in Nova practice and adventures, with manual advance and pause protection.
+- [x] Use a 700 ms delay for correct answers in Nova practice and adventures, with manual advance and pause protection.
 
 - [x] Support timed 32-question adventures and focused Quick Practice in the Nova API while preserving legacy receipts.
 - [x] Package the matching Nova client with difficulty endings, Collection stars, checkpointed clocks and focused practice.
