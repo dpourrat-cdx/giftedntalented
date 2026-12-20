@@ -20,8 +20,7 @@ const quick: NovaSetup = { grade: 3, mode: "quick", challenge: "standard", world
 const full: NovaSetup = { grade: 3, mode: "full", challenge: "advanced", worldId: "space-mission", timed: true };
 const release = await loadExport(syntheticExport(), SYNTHETIC_EXPECTATION);
 
-function checkPlan(plan: PlannedSlot[], setup: NovaSetup) {
-  const total = setup.mode === "quick" ? 8 : 64;
+function checkPlan(plan: PlannedSlot[], total: number) {
   expect(plan).toHaveLength(total);
   expect(new Set(plan.map(s => s.itemId)).size).toBe(total);
   expect(new Set(plan.map(s => s.familyId)).size).toBe(total);
@@ -54,12 +53,12 @@ describe("keyed random stream", () => {
 
 describe("selection on a synthetic release", () => {
   it("plans legal Quick and Full runs without keys", () => {
-    for (const setup of [quick, full]) {
-      const state = createRunState(release, RUN, setup, undefined, KEY);
-      checkPlan(state.slots, setup);
+    for (const [setup, chapterSize, total] of [[quick, undefined, 8], [full, 4, 32], [full, undefined, 64]] as const) {
+      const state = createRunState(release, RUN, setup, undefined, KEY, chapterSize);
+      checkPlan(state.slots, total);
       expect(state).toMatchObject({ v: 1, picks: [], status: "active", release: { manifestHash: release.ref.manifestHash } });
       expect(JSON.stringify(state)).not.toMatch(/answerId|explanation|prompt|correct/);
-      expect(layoutOf(setup).every(row => row.count === (setup.mode === "quick" ? 1 : 8))).toBe(true);
+      expect(layoutOf(state)).toEqual(NOVA_SKILLS.map(skill => ({ skill, count: total / 8 })));
     }
   });
 
@@ -68,6 +67,10 @@ describe("selection on a synthetic release", () => {
     expect(createRunState(release, RUN, full, { full: [] }, KEY)).toEqual(first);
     expect(createRunState(release, "33333333-3333-4333-8333-333333333333", full, undefined, KEY).slots).not.toEqual(first.slots);
     expect(startSeed(RUN, full, undefined, "h")).toBe(startSeed(RUN, full, { quick: [], full: [] }, "h"));
+    expect(JSON.parse(startSeed(RUN, full, undefined, "h"))).toEqual([
+      "nova-start-1", RUN, "h", 3, "full", "advanced", "space-mission", true, [], [],
+    ]);
+    expect(startSeed(RUN, full, undefined, "h", 4)).not.toBe(startSeed(RUN, full, undefined, "h"));
   });
 
   it("prefers unseen families, then the oldest in this mode, then in the other mode", () => {
@@ -122,12 +125,13 @@ describe("selection on the published v33 release (all 15 partitions)", () => {
     const v33 = await v33Promise;
     const worlds: Record<number, string> = { 1: "enchanted-forest", 2: "pirate-treasure", 3: "sky-buffalo", 4: "glassback-whale", 5: "two-skies" };
     for (const grade of [1, 2, 3, 4, 5]) for (const challenge of NOVA_CHALLENGES) {
-      checkPlan(createRunState(v33, RUN, { grade, mode: "quick", challenge, worldId: null, timed: false }, undefined, KEY).slots,
-        { grade, mode: "quick", challenge, worldId: null, timed: false });
+      checkPlan(createRunState(v33, RUN, { grade, mode: "quick", challenge, worldId: null, timed: false }, undefined, KEY).slots, 8);
       const setup: NovaSetup = { grade, mode: "full", challenge, worldId: worlds[grade], timed: false };
-      const plan = createRunState(v33, RUN, setup, undefined, KEY).slots;
-      checkPlan(plan, setup);
-      expect(plan.every(slot => v33.items.get(slot.itemId)?.grade === grade && v33.items.get(slot.itemId)?.challenge === challenge)).toBe(true);
+      for (const [chapterSize, total] of [[4, 32], [undefined, 64]] as const) {
+        const plan = createRunState(v33, RUN, setup, undefined, KEY, chapterSize).slots;
+        checkPlan(plan, total);
+        expect(plan.every(slot => v33.items.get(slot.itemId)?.grade === grade && v33.items.get(slot.itemId)?.challenge === challenge)).toBe(true);
+      }
     }
   });
 

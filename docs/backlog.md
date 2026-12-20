@@ -39,6 +39,9 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
+- [x] Support timed 32-question adventures and focused Quick Practice in the Nova API while preserving legacy receipts.
+- [ ] Release the matching Nova client after live compatibility checks, then verify play and recovery on Pages.
+
 - [ ] Spanish: independent native-language content review remains outstanding. The language picker uses the language name only; keep the deployed `practice-2026-12-es-beta1` ID for save compatibility.
 
 - [x] US19: checked the Pages inventory and pinned v33 fixture in CI. The fixture stays in ignored backend/.nova-v33.

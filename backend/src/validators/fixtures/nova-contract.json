@@ -88,6 +88,91 @@
   {
    "op": "POST /runs",
    "kind": "request",
+   "name": "four-question Full chapters",
+   "valid": true,
+   "data": {
+    "protocol": "nova-guest-2",
+    "requestId": "11111111-1111-4111-8111-111111111111",
+    "runId": "22222222-2222-4222-8222-222222222222",
+    "release": {
+     "releaseId": "synthetic-2026-12",
+     "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "setup": {
+     "grade": 3,
+     "mode": "full",
+     "challenge": "advanced",
+     "worldId": "space-mission",
+     "timed": true
+    },
+    "hints": {
+     "full": [
+      "syn-family-9"
+     ]
+    },
+    "chapterSize": 4
+   }
+  },
+  {
+   "op": "POST /runs",
+   "kind": "request",
+   "name": "chapter size on Quick",
+   "valid": false,
+   "data": {
+    "protocol": "nova-guest-2",
+    "requestId": "11111111-1111-4111-8111-111111111111",
+    "runId": "22222222-2222-4222-8222-222222222222",
+    "release": {
+     "releaseId": "synthetic-2026-12",
+     "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "setup": {
+     "grade": 2,
+     "mode": "quick",
+     "challenge": "standard",
+     "worldId": null,
+     "timed": false
+    },
+    "hints": {
+     "quick": [
+      "syn-family-1",
+      "syn-family-2"
+     ]
+    },
+    "chapterSize": 4
+   }
+  },
+  {
+   "op": "POST /runs",
+   "kind": "request",
+   "name": "explicit eight-question chapters",
+   "valid": false,
+   "data": {
+    "protocol": "nova-guest-2",
+    "requestId": "11111111-1111-4111-8111-111111111111",
+    "runId": "22222222-2222-4222-8222-222222222222",
+    "release": {
+     "releaseId": "synthetic-2026-12",
+     "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "setup": {
+     "grade": 3,
+     "mode": "full",
+     "challenge": "advanced",
+     "worldId": "space-mission",
+     "timed": true
+    },
+    "hints": {
+     "full": [
+      "syn-family-9"
+     ]
+    },
+    "chapterSize": 8
+   }
+  },
+  {
+   "op": "POST /runs",
+   "kind": "request",
    "name": "story only is not a practice mode",
    "valid": false,
    "data": {
@@ -2473,6 +2558,133 @@
      "syn-family-5",
      "syn-family-6",
      "syn-family-7"
+    ],
+    "receipt": "eyJhbGciOiJFZERTQSIsImtpZCI6InN5bi0xIiwidHlwIjoibm92YS1yZWNlaXB0K2p3dCJ9.eyJzeW50aGV0aWMiOnRydWV9.c3ludGhldGljLXNpZ25hdHVyZQ",
+    "cursor": 0,
+    "question": {
+     "slot": 0,
+     "itemId": "nq-syn-0",
+     "revision": 1,
+     "skill": "Verbal",
+     "choiceIds": [
+      "c03",
+      "c01",
+      "c04",
+      "c02"
+     ],
+     "locales": {
+      "en": {
+       "prompt": "Synthetic prompt?",
+       "stimulus": null,
+       "choices": {
+        "c01": "one",
+        "c02": "two",
+        "c03": "three",
+        "c04": "four"
+       }
+      },
+      "fr": {
+       "prompt": "Question synthétique ?",
+       "stimulus": null,
+       "choices": {
+        "c01": "un",
+        "c02": "deux",
+        "c03": "trois",
+        "c04": "quatre"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "op": "POST /runs",
+   "kind": "response",
+   "name": "32-question Full start",
+   "valid": true,
+   "data": {
+    "protocol": "nova-guest-2",
+    "runId": "22222222-2222-4222-8222-222222222222",
+    "release": {
+     "releaseId": "synthetic-2026-12",
+     "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "setup": {
+     "grade": 3,
+     "mode": "full",
+     "challenge": "advanced",
+     "worldId": "space-mission",
+     "timed": true
+    },
+    "status": "active",
+    "total": 32,
+    "layout": [
+     {
+      "skill": "Verbal",
+      "count": 4
+     },
+     {
+      "skill": "Math",
+      "count": 4
+     },
+     {
+      "skill": "Nonverbal",
+      "count": 4
+     },
+     {
+      "skill": "Spatial",
+      "count": 4
+     },
+     {
+      "skill": "Patterns",
+      "count": 4
+     },
+     {
+      "skill": "Analogies",
+      "count": 4
+     },
+     {
+      "skill": "Categories",
+      "count": 4
+     },
+     {
+      "skill": "Logic",
+      "count": 4
+     }
+    ],
+    "families": [
+     "syn-family-0",
+     "syn-family-1",
+     "syn-family-2",
+     "syn-family-3",
+     "syn-family-4",
+     "syn-family-5",
+     "syn-family-6",
+     "syn-family-7",
+     "syn-family-8",
+     "syn-family-9",
+     "syn-family-10",
+     "syn-family-11",
+     "syn-family-12",
+     "syn-family-13",
+     "syn-family-14",
+     "syn-family-15",
+     "syn-family-16",
+     "syn-family-17",
+     "syn-family-18",
+     "syn-family-19",
+     "syn-family-20",
+     "syn-family-21",
+     "syn-family-22",
+     "syn-family-23",
+     "syn-family-24",
+     "syn-family-25",
+     "syn-family-26",
+     "syn-family-27",
+     "syn-family-28",
+     "syn-family-29",
+     "syn-family-30",
+     "syn-family-31"
     ],
     "receipt": "eyJhbGciOiJFZERTQSIsImtpZCI6InN5bi0xIiwidHlwIjoibm92YS1yZWNlaXB0K2p3dCJ9.eyJzeW50aGV0aWMiOnRydWV9.c3ludGhldGljLXNpZ25hdHVyZQ",
     "cursor": 0,

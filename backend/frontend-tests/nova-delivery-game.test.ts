@@ -69,9 +69,9 @@ if (settings.api) describe("packaged guest API app", () => {
         requests.push(target.pathname);
         if (target.pathname === "/api/v2/nova/runs") {
           expect(release.digest).toBe(settings.digest);
-          const state = createRunState(catalog, runId, setup, hints, Buffer.from("test-only"));
+          const state = createRunState(catalog, runId, setup, hints, Buffer.from("test-only"), body.chapterSize);
           return Response.json({protocol, runId, setup, release, total: state.slots.length, status: "active",
-            layout: layoutOf(setup), families: state.slots.map(slot => slot.familyId), cursor: 0,
+            layout: layoutOf(state), families: state.slots.map(slot => slot.familyId), cursor: 0,
             receipt: sign(state), question: show(state)});
         }
         if (target.pathname === "/api/v2/nova/resume") {

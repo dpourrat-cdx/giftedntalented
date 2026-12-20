@@ -39,6 +39,7 @@ export function legacyItems(release: LoadedRelease, edition: { releaseId: string
 }
 
 export function importLegacy(release: LoadedRelease, input: LegacyImport): RunState {
+  if (input.setup.focus !== undefined) throw new LegacyError("INVALID_REQUEST");
   const allowed = legacyItems(release, input.legacy);
   if (!allowed) throw new LegacyError("UNSUPPORTED_CHECKPOINT");
   const total = NOVA_QUESTION_COUNT[input.setup.mode];

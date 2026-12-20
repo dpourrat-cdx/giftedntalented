@@ -281,6 +281,20 @@
                       },
                       "timed": {
                         "type": "boolean"
+                      },
+                      "focus": {
+                        "type": "string",
+                        "enum": [
+                          "Verbal",
+                          "Math",
+                          "Nonverbal",
+                          "Spatial",
+                          "Patterns",
+                          "Analogies",
+                          "Categories",
+                          "Logic"
+                        ],
+                        "description": "Quick only: eight distinct questions in this skill. Omit for mixed practice."
                       }
                     },
                     "required": [
@@ -290,7 +304,26 @@
                       "worldId",
                       "timed"
                     ],
-                    "additionalProperties": false
+                    "additionalProperties": false,
+                    "not": {
+                      "required": [
+                        "focus"
+                      ],
+                      "properties": {
+                        "mode": {
+                          "enum": [
+                            "full"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "chapterSize": {
+                    "type": "number",
+                    "enum": [
+                      4
+                    ],
+                    "description": "Timed Full only: four questions per skill (32 total). Omit for legacy 64-question Full or untimed 8-question Quick."
                   },
                   "hints": {
                     "type": "object",
@@ -322,7 +355,36 @@
                   "release",
                   "setup"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "not": {
+                  "required": [
+                    "chapterSize"
+                  ],
+                  "properties": {
+                    "setup": {
+                      "anyOf": [
+                        {
+                          "properties": {
+                            "mode": {
+                              "enum": [
+                                "quick"
+                              ]
+                            }
+                          }
+                        },
+                        {
+                          "properties": {
+                            "timed": {
+                              "enum": [
+                                false
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
               }
             }
           }
@@ -394,6 +456,20 @@
                         },
                         "timed": {
                           "type": "boolean"
+                        },
+                        "focus": {
+                          "type": "string",
+                          "enum": [
+                            "Verbal",
+                            "Math",
+                            "Nonverbal",
+                            "Spatial",
+                            "Patterns",
+                            "Analogies",
+                            "Categories",
+                            "Logic"
+                          ],
+                          "description": "Quick only: eight distinct questions in this skill. Omit for mixed practice."
                         }
                       },
                       "required": [
@@ -403,7 +479,19 @@
                         "worldId",
                         "timed"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "focus"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "enum": [
+                              "full"
+                            ]
+                          }
+                        }
+                      }
                     },
                     "status": {
                       "type": "string",
@@ -412,53 +500,86 @@
                       ]
                     },
                     "total": {
-                      "anyOf": [
-                        {
-                          "type": "number",
-                          "enum": [
-                            8
-                          ]
-                        },
-                        {
-                          "type": "number",
-                          "enum": [
-                            64
-                          ]
-                        }
+                      "type": "number",
+                      "enum": [
+                        8,
+                        32,
+                        64
                       ]
                     },
                     "layout": {
-                      "minItems": 8,
-                      "maxItems": 8,
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "skill": {
-                            "type": "string",
-                            "enum": [
-                              "Verbal",
-                              "Math",
-                              "Nonverbal",
-                              "Spatial",
-                              "Patterns",
-                              "Analogies",
-                              "Categories",
-                              "Logic"
-                            ]
-                          },
-                          "count": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 8
+                      "anyOf": [
+                        {
+                          "minItems": 8,
+                          "maxItems": 8,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skill": {
+                                "type": "string",
+                                "enum": [
+                                  "Verbal",
+                                  "Math",
+                                  "Nonverbal",
+                                  "Spatial",
+                                  "Patterns",
+                                  "Analogies",
+                                  "Categories",
+                                  "Logic"
+                                ]
+                              },
+                              "count": {
+                                "type": "number",
+                                "enum": [
+                                  1,
+                                  4,
+                                  8
+                                ]
+                              }
+                            },
+                            "required": [
+                              "skill",
+                              "count"
+                            ],
+                            "additionalProperties": false
                           }
                         },
-                        "required": [
-                          "skill",
-                          "count"
-                        ],
-                        "additionalProperties": false
-                      }
+                        {
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skill": {
+                                "type": "string",
+                                "enum": [
+                                  "Verbal",
+                                  "Math",
+                                  "Nonverbal",
+                                  "Spatial",
+                                  "Patterns",
+                                  "Analogies",
+                                  "Categories",
+                                  "Logic"
+                                ]
+                              },
+                              "count": {
+                                "type": "number",
+                                "enum": [
+                                  8
+                                ]
+                              }
+                            },
+                            "required": [
+                              "skill",
+                              "count"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      ]
                     },
                     "families": {
                       "minItems": 8,
@@ -802,6 +923,60 @@
                       "format": "uuid",
                       "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                     },
+                    "setup": {
+                      "type": "object",
+                      "properties": {
+                        "grade": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        },
+                        "mode": {
+                          "type": "string",
+                          "enum": [
+                            "quick"
+                          ]
+                        },
+                        "challenge": {
+                          "type": "string",
+                          "enum": [
+                            "standard",
+                            "advanced",
+                            "gifted-challenge"
+                          ]
+                        },
+                        "worldId": {
+                          "nullable": true,
+                          "type": "string",
+                          "pattern": "^[a-z0-9-]{1,40}$"
+                        },
+                        "timed": {
+                          "type": "boolean"
+                        },
+                        "focus": {
+                          "type": "string",
+                          "enum": [
+                            "Verbal",
+                            "Math",
+                            "Nonverbal",
+                            "Spatial",
+                            "Patterns",
+                            "Analogies",
+                            "Categories",
+                            "Logic"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "grade",
+                        "mode",
+                        "challenge",
+                        "worldId",
+                        "timed",
+                        "focus"
+                      ],
+                      "additionalProperties": false
+                    },
                     "status": {
                       "type": "string",
                       "enum": [
@@ -993,9 +1168,12 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            8,
+                            32,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
@@ -1289,6 +1467,20 @@
                         },
                         "timed": {
                           "type": "boolean"
+                        },
+                        "focus": {
+                          "type": "string",
+                          "enum": [
+                            "Verbal",
+                            "Math",
+                            "Nonverbal",
+                            "Spatial",
+                            "Patterns",
+                            "Analogies",
+                            "Categories",
+                            "Logic"
+                          ],
+                          "description": "Quick only: eight distinct questions in this skill. Omit for mixed practice."
                         }
                       },
                       "required": [
@@ -1298,7 +1490,19 @@
                         "worldId",
                         "timed"
                       ],
-                      "additionalProperties": false
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "focus"
+                        ],
+                        "properties": {
+                          "mode": {
+                            "enum": [
+                              "full"
+                            ]
+                          }
+                        }
+                      }
                     },
                     "status": {
                       "type": "string",
@@ -1309,53 +1513,86 @@
                       ]
                     },
                     "total": {
-                      "anyOf": [
-                        {
-                          "type": "number",
-                          "enum": [
-                            8
-                          ]
-                        },
-                        {
-                          "type": "number",
-                          "enum": [
-                            64
-                          ]
-                        }
+                      "type": "number",
+                      "enum": [
+                        8,
+                        32,
+                        64
                       ]
                     },
                     "layout": {
-                      "minItems": 8,
-                      "maxItems": 8,
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "skill": {
-                            "type": "string",
-                            "enum": [
-                              "Verbal",
-                              "Math",
-                              "Nonverbal",
-                              "Spatial",
-                              "Patterns",
-                              "Analogies",
-                              "Categories",
-                              "Logic"
-                            ]
-                          },
-                          "count": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 8
+                      "anyOf": [
+                        {
+                          "minItems": 8,
+                          "maxItems": 8,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skill": {
+                                "type": "string",
+                                "enum": [
+                                  "Verbal",
+                                  "Math",
+                                  "Nonverbal",
+                                  "Spatial",
+                                  "Patterns",
+                                  "Analogies",
+                                  "Categories",
+                                  "Logic"
+                                ]
+                              },
+                              "count": {
+                                "type": "number",
+                                "enum": [
+                                  1,
+                                  4,
+                                  8
+                                ]
+                              }
+                            },
+                            "required": [
+                              "skill",
+                              "count"
+                            ],
+                            "additionalProperties": false
                           }
                         },
-                        "required": [
-                          "skill",
-                          "count"
-                        ],
-                        "additionalProperties": false
-                      }
+                        {
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "skill": {
+                                "type": "string",
+                                "enum": [
+                                  "Verbal",
+                                  "Math",
+                                  "Nonverbal",
+                                  "Spatial",
+                                  "Patterns",
+                                  "Analogies",
+                                  "Categories",
+                                  "Logic"
+                                ]
+                              },
+                              "count": {
+                                "type": "number",
+                                "enum": [
+                                  8
+                                ]
+                              }
+                            },
+                            "required": [
+                              "skill",
+                              "count"
+                            ],
+                            "additionalProperties": false
+                          }
+                        }
+                      ]
                     },
                     "families": {
                       "minItems": 8,
@@ -1825,9 +2062,12 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            8,
+                            32,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
@@ -2249,9 +2489,11 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            32,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
@@ -2719,19 +2961,10 @@
                       ]
                     },
                     "total": {
-                      "anyOf": [
-                        {
-                          "type": "number",
-                          "enum": [
-                            8
-                          ]
-                        },
-                        {
-                          "type": "number",
-                          "enum": [
-                            64
-                          ]
-                        }
+                      "type": "number",
+                      "enum": [
+                        8,
+                        64
                       ]
                     },
                     "layout": {
@@ -2755,9 +2988,11 @@
                             ]
                           },
                           "count": {
-                            "type": "integer",
-                            "minimum": 1,
-                            "maximum": 8
+                            "type": "number",
+                            "enum": [
+                              1,
+                              8
+                            ]
                           }
                         },
                         "required": [
@@ -3235,9 +3470,11 @@
                       "type": "object",
                       "properties": {
                         "total": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 64
+                          "type": "number",
+                          "enum": [
+                            8,
+                            64
+                          ]
                         },
                         "answered": {
                           "type": "integer",
