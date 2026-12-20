@@ -41,7 +41,7 @@ replace it, copy saves across origins or treat it as a Nova staging site.
    credentials or private catalog in the release. Compare the [dependency
    review](nova-dependencies.md). Confirm the actual dashboard and backend
    branch settings; render.yaml alone is not evidence of the running service.
-2. Follow the [separate activation checklist](../backend/scripts/quality/README.md#hosted-activation-checklist-not-performed)
+2. Follow the [separate activation checklist](../backend/scripts/quality/README.md#hosted-activation-checklist)
    for permissions, automatic cleanup and capacity. Keep the writer off until
    the disclosure is present and permissions verified. Deploy the API first.
    Check health, readiness and allowed Pages CORS, then authenticated reporting.
