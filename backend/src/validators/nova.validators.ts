@@ -106,7 +106,8 @@ export function novaLayout(total: number, focus?: NovaSetup["focus"]) {
 }
 
 export function validNovaTotal(mode: NovaSetup["mode"], total: number) {
-  return mode === "quick" ? total === NOVA_QUESTION_COUNT.quick : fullTotals.some(n => n === total);
+  const allowed: readonly number[] = mode === "quick" ? [NOVA_QUESTION_COUNT.quick] : fullTotals;
+  return allowed.includes(total);
 }
 
 const familyHints = z.array(novaFamilyId).max(NOVA_MAX_FAMILY_HINTS)
