@@ -8,7 +8,7 @@ import { inventoryHash, staticInventory } from "../../scripts/nova/baseline-audi
 const root = resolve(import.meta.dirname, "../..");
 const read = (path: string) => readFileSync(join(root, path), "utf8");
 const old = "20f8108aecf3b9aac2b23bb9773a178be2cc475edcc5b0aa7a12144c063926b9";
-const candidate = "9085683e94a4d88752da843af592df8b5718e04d5a3ab5f400e898e38f9c9f2d";
+const candidate = "39ba5830fd79c6f43c753502b5a88c850e1940187fef4e89c7682c489d77764c";
 const settings = JSON.parse(read("nova/data/catalog.json"));
 const origin = "https://giftedntalented.onrender.com";
 const api = settings.assetId === candidate;
@@ -18,7 +18,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
   const files = await staticInventory(root);
   expect(Object.keys(files)).toHaveLength(api ? 787 : 799);
   expect(inventoryHash(files)).toBe(api
-    ? "e814cde687085f0067312335407a671a5e7181ba1a6c3dee2418132340ad5a54"
+    ? "1c73b627e728d8bf60f170fee4608d81f63b26d1a64cbb82d26dd5350252dbd1"
     : "f5f6efeb13583699696a91b99bf2778c144a1ed78c42cafda2b94e785dea75f2");
   for (const key of ["backend", "docs", "scripts", "supabase", "question-bank.js", "render-static"]) {
     expect(read("_config.yml")).toContain("  - " + key + "\n");
@@ -41,6 +41,7 @@ it("accepts only the pinned live or replacement tree, independent of the histori
     expect(readdirSync(join(root, "nova/data"))).toEqual(["catalog.json"]);
     expect(readdirSync(join(root, "nova/v"))).toEqual([candidate]);
     for (const file of Object.keys(files)) {
+      expect(file).not.toMatch(/(?:\.(?:mp3|m4a)$|\/(?:quality|audition|report)(?:\.js|\/))/);
       expect(file).not.toMatch(/\/core\/(bank|session|score|restore)\.js$/);
       if (file.endsWith(".json")) expect(read(file)).not.toMatch(/"(answerId|solutionId|explanations?|questions|parts)"\s*:/);
       if (file.endsWith(".js")) expect(read(file)).not.toMatch(/@local|@device|features\.preview|\(\?<(!|=)/);
@@ -113,6 +114,7 @@ if (api) {
     expect(validateRelease(settings,true,new URL("https://giftedntalented-frontend-preview.onrender.com/nova/")).guestApi).toBe(features.guestApi);
     expect(() => validateRelease(settings,true,new URL("https://example.test/giftedntalented/nova/"))).toThrow();
     expect(features.guestApi).toBe(origin + "/api/v2/nova/");
+    expect(features.adminUrl).toBe(origin + "/nova-admin/");
     expect(settings.locales).toEqual(["en","fr","es"]);
     expect(() => validateRelease({...settings,locales:["en","fr"]}, true, mount)).toThrow();
     expect(() => validateRelease(settings, false, mount)).toThrow();

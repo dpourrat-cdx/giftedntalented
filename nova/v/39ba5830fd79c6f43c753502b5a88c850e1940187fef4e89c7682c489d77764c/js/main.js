@@ -344,7 +344,7 @@ function parentControl(){
       return true;
     },player?playerViews.playerLabel(player,language):null);
     parents(Boolean(config.digest),tabBooks.size>0,language,books,reset,{
-      bilingual:features.bilingual,online:Boolean(features.guestApi),
+      bilingual:features.bilingual,online:Boolean(features.guestApi),adminUrl:features.adminUrl,
       wrap:player && canSave()?insights.familyPanels(player,progress,language):undefined,
     });
   },icon("users-round"),el("span","",label));
@@ -603,16 +603,18 @@ async function render() {
   }
 }
 
-function showReader(i,refresh=false) {
+function showReader(i,refresh=false,autoplay=false) {
   readerPage=i;
-  if(i===8 && !refresh)playCue(world,8);
-  const page=(n,restart=false)=>{
+  if(i===8 && !refresh && !autoplay)playCue(world,8);
+  const page=(n,restart=false,listen=false)=>{
     bookmarkReader("#/read/"+world.id+"/"+(n+1),restart,navigation.signal,hash=>{currentHash=hash;});
-    showReader(n);
+    showReader(n,false,listen);
   };
   const ending=i===8;
   const image=ending && earnedEnding(world.id);
-  committed(spread(world,i,{voice:features.voice,
+  const turnPage=()=>i===7?showReader(8,false,true):page(i+1,false,true);
+  const voice=features.voice?.bookVoice?.(ending?null:turnPage,autoplay)??features.voice;
+  committed(spread(world,i,{voice,
     previous:i>0?()=>page(i-1):null,ending,
     tier:ending ? world.finales?.findIndex(f=>f.image===image) : undefined,
     next:()=>{play(world.melody.slice(i,i+1),.2,world.wave);if(i===7) showReader(8);else page(i+1);},
@@ -762,7 +764,7 @@ function send({id,slot,state},type,choiceId) {
 function queueAction(type,choiceId) {
   clearInterval(timer);
   features.voice?.stopNarration();
-  const pendingAction={type,requestId:crypto.randomUUID(),choiceId};
+  const pendingAction={type,requestId:crypto.randomUUID(),choiceId,language};
   run={...run,pendingAction};
   save();
   return finishAction(run);

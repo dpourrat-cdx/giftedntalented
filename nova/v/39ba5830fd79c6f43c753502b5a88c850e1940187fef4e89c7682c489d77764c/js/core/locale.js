@@ -38,6 +38,13 @@ function edition(language) {
       ["Écouter la page","Mettre en pause","Reprendre la lecture","Recommencer la lecture","Arrêter la lecture","Lecture indisponible."],
       ["Escuchar la página","Pausar la lectura","Reanudar la lectura","Volver a empezar la lectura","Detener la lectura","Lectura no disponible."]
     ),
+    voiceSettings:pick("Voice and speed","Voix et vitesse","Voz y velocidad"),
+    keepReading:pick("Read to the end","Lire jusqu’à la fin","Leer hasta el final"),
+    voiceOptions:pick(
+      ["Voice","Speed","Slower","Normal","Faster"],
+      ["Voix","Vitesse","Lente","Normale","Rapide"],
+      ["Voz","Velocidad","Lenta","Normal","Rápida"]
+    ),
     app:{
       skip:pick("Skip to adventure", "Aller au jeu", "Ir al juego"),
       pause:pick("Pause", "Pause", "Pausar"),
@@ -339,6 +346,8 @@ function edition(language) {
     },
     parents:{
       title:pick("For parents", "Pour les parents", "Para las familias"),
+      administration:pick("Administration", "Administration", "Administración"),
+      quality:pick("Question quality dashboard", "Qualité des questions", "Calidad de las preguntas"),
       close:pick("Back to adventure", "Retour", "Volver"),
       readingCode:pick("Reading code", "Code de lecture", "Código de lectura"),
       codeMismatch:pick(
@@ -377,9 +386,9 @@ function edition(language) {
       },
       privacyHeading:pick("Privacy and progress", "Confidentialité et progression", "Privacidad y progreso"),
       online:pick(
-        "Our server checks answers online. To select questions and resume games, it also receives game settings, random game and request IDs, question references and previous answers. No name or email is required. Saved scores, reports and books stay in this browser on this site.",
-        "Notre serveur vérifie les réponses en ligne. Pour choisir les questions et reprendre une partie, il reçoit aussi les réglages du jeu, les identifiants aléatoires de la partie et des requêtes, les références des questions et les réponses précédentes. Aucun nom ni aucune adresse électronique ne sont nécessaires. Les scores enregistrés, les bilans et les livres restent dans ce navigateur, sur ce site.",
-        "Nuestro servidor comprueba las respuestas en línea. Para elegir las preguntas y reanudar una partida, también recibe la configuración del juego, identificadores aleatorios de la partida y de las solicitudes, referencias de las preguntas y respuestas anteriores. No se necesita nombre ni correo electrónico. Los puntajes guardados, los informes y los libros se conservan en este navegador, en este sitio."
+        "Our server checks answers online. To select questions and resume games, it also receives game settings, random game and request IDs, question references and previous answers. No name or email is required. To spot confusing questions, we may count correct answers, mistakes and timeouts by question and language, without player profiles. Saved scores, reports and books stay in this browser on this site.",
+        "Notre serveur vérifie les réponses en ligne. Pour choisir les questions et reprendre une partie, il reçoit aussi les réglages du jeu, les identifiants aléatoires de la partie et des requêtes, les références des questions et les réponses précédentes. Aucun nom ni aucune adresse électronique ne sont nécessaires. Pour repérer les questions qui prêtent à confusion, nous pouvons compter les bonnes réponses, les erreurs et les dépassements de temps par question et par langue, sans y associer de profil. Les scores enregistrés, les bilans et les livres restent dans ce navigateur, sur ce site.",
+        "Nuestro servidor comprueba las respuestas en línea. Para elegir las preguntas y reanudar una partida, también recibe la configuración del juego, identificadores aleatorios de la partida y de las solicitudes, referencias de las preguntas y respuestas anteriores. No se necesita nombre ni correo electrónico. Para detectar preguntas confusas, podemos contar los aciertos, los errores y las veces que se agotó el tiempo por pregunta e idioma, sin vincular estos datos a ningún perfil. Los puntajes guardados, los informes y los libros se conservan en este navegador, en este sitio."
       ),
       privacy:{
         normal:pick(

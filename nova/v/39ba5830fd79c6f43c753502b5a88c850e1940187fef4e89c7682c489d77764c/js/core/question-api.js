@@ -327,7 +327,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
     }
   }
 
-  async function post(path, payload, signal, limit, deadline = timeoutMs, waitForBoot = false) {
+  async function post(path, payload, signal, limit, {deadline = timeoutMs, waitForBoot = false, language} = {}) {
     if (signal?.aborted) throw new QuestionApiError("aborted");
     cancel();
     const mine = generation;
@@ -339,7 +339,8 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
     try {
       const init = {
         method: "POST", body: JSON.stringify(payload), signal: active.signal,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json",
+          ...(["en","fr","es"].includes(language) ? {"Content-Language":language} : {}) },
         credentials: "omit", referrerPolicy: "no-referrer", redirect: "error", cache: "no-store",
       };
       const res = waitForBoot ? await sendLaunch(path, init, deadline) : await send(path, init);
@@ -373,7 +374,7 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
       const request = { protocol: PROTOCOL, requestId: uuid(), runId: uuid(), release:{...release}, setup:{...setup} };
       if (hints) request.hints = Object.fromEntries(Object.entries(hints).map(([mode, ids]) => [mode, [...ids]]));
       const enabled = [...locales];
-      const body = await post("runs", request, signal, undefined, launchTimeoutMs, waitForBoot);
+      const body = await post("runs", request, signal, undefined, {deadline:launchTimeoutMs, waitForBoot});
       return checkStart(body, request, enabled);
     },
     async answer(run, choiceId, signal, requestId = uuid()) {
@@ -382,7 +383,8 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
       if (run.state !== "question" || slot !== run.answers.length || !q?.choiceIds.includes(choiceId) ||
           !receiptOK(receipt) || !matches(runId, UUID) || !matches(requestId, UUID)) fail();
       const request = {protocol:PROTOCOL, requestId, runId, receipt, slot, itemId:q.itemId, revision:q.revision, choiceId};
-      return checkAnswer(await post("answers", request, signal), run, choiceId);
+      const language = run.pendingAction?.language;
+      return checkAnswer(await post("answers", request, signal, undefined, {language}), run, choiceId);
     },
     // A conflict may advance exactly the pending operation. Ordinary
     // restore still requires an exact match to the saved cursor and score.
@@ -417,13 +419,14 @@ export function createQuestionApi({ base, fetchImpl = globalThis.fetch, uuid = (
         runId = uuid();
         Object.assign(request, {runId, legacy, setup, order:p.order, picks:p.picks, state:p.state, slot:p.slot, remaining:p.remaining});
       }
-      const body = await post(path, request, signal, 2 * 1024 * 1024, launchTimeoutMs, waitForBoot);
+      const body = await post(path, request, signal, 2 * 1024 * 1024, {deadline:launchTimeoutMs, waitForBoot});
       return checkResume(body, {release,setup,runId}, locales, p);
     },
     async timeout(run, signal, requestId = uuid()) {
       if (!run.timed || run.remaining !== 0 || run.state !== "question" || !receiptOK(run.receipt) ||
           !matches(requestId, UUID)) fail();
-      const body = await post("timeout", {protocol:PROTOCOL,requestId,receipt:run.receipt}, signal, 2 * 1024 * 1024);
+      const body = await post("timeout", {protocol:PROTOCOL,requestId,receipt:run.receipt}, signal, 2 * 1024 * 1024,
+        {language:run.pendingAction?.language});
       return checkTimeout(body,run);
     },
   };

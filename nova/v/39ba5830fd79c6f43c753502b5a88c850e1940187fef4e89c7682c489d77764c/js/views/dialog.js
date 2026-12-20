@@ -56,6 +56,36 @@ function readingAccess({hash,open},t) {
     input,status,unlock);
 }
 
+// This only reveals a link. The reporting service authenticates every visit.
+function ownerShortcut(title,copy,url){
+  const dialog=title.closest("dialog");
+  function reveal(focus){
+    if(!title.isConnected || dialog.querySelector(".owner-link"))return;
+    const link=el("a","owner-link",icon("chart-no-axes-combined"),copy.quality);
+    link.href=url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    title.after(el("section","owner-tools",el("h3","",copy.administration),link));
+    if(focus)link.focus();
+  }
+  let taps=0,until=0;
+  title.classList.add("parent-heading");
+  title.addEventListener("click",()=>{
+    const now=performance.now();
+    if(now>=until){taps=0;until=now+4000;}
+    if(++taps===5)reveal(true);
+  });
+  const shortcut=event=>{
+    if(event.ctrlKey && event.shiftKey && event.key.toLowerCase()==="a"){
+      event.preventDefault();
+      reveal(true);
+    }
+  };
+  dialog.addEventListener("keydown",shortcut);
+  dialog.addEventListener("close",()=>dialog.removeEventListener("keydown",shortcut),{once:true});
+  if(new URLSearchParams(location.search).get("admin")==="1")reveal(false);
+}
+
 export function parents(playable, temporary, language="en",  reading=null, reset=null, options={}) {
   const {bilingual=false,wrap=body=>body,online=false}=options;
   const t=strings(language);
@@ -67,7 +97,7 @@ export function parents(playable, temporary, language="en",  reading=null, reset
   let closing=copy.closing.guest;
   if(bilingual)closing=copy.closing.bilingual;
   else if(reset)closing=copy.closing.saved;
-  openDialog(copy.title,wrap(el("div","copy",
+  const content=wrap(el("div","copy",
     reading && readingAccess(reading,t),
     el("p","",copy.intro(bilingual)),
     el("h3","",copy.paceHeading),
@@ -77,6 +107,9 @@ export function parents(playable, temporary, language="en",  reading=null, reset
     playable && el("p","",bilingual && !temporary?copy.profiles:privacy),
     reset,
     reset && el("p","",copy.safari),
-    el("p","",closing))),
-    null,copy.close,language);
+    el("p","",closing)));
+  openDialog(copy.title,content,null,copy.close,language);
+  if(online && options.adminUrl && content.isConnected){
+    ownerShortcut(document.getElementById("dialog-title"),copy,options.adminUrl);
+  }
 }
