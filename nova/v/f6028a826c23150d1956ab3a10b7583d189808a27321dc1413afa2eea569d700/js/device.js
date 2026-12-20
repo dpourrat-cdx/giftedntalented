@@ -35,6 +35,10 @@ function* naturalSpaces(text){
   }
 }
 
+function speakerChanges(before,after,complete){
+  return dialogue.test(after) || (complete && endsDialogue(before));
+}
+
 // Let the voice phrase ordinary sentences together. Start a new utterance
 // for a paragraph or a change of speaker, keeping "said" / "—dijo" attached.
 function breakAt(text){
@@ -46,7 +50,7 @@ function breakAt(text){
     if(!complete && !/[,;:]$/.test(before))continue;
     if(!complete)clause=word;
     if(/^—?\p{Ll}/u.test(after))continue;
-    if(dialogue.test(after) || (complete && endsDialogue(before)))return index;
+    if(speakerChanges(before,after,complete))return index;
     if(complete)sentence=word;
   }
   return text.length<=limit?text.length:sentence??clause??word??limit;
