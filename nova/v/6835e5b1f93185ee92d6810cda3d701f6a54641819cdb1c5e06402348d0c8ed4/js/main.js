@@ -195,6 +195,8 @@ function showSetup(mode,preferredLevel){
 }
 let navigation, currentHash="", timer, lastTick;
 const pauseReasons=new Set();
+const correctFeedbackMs=1000;
+let advanceTimer;
 let loadingTimer;
 let lastTap, touchPoint;
 
@@ -426,6 +428,16 @@ function drawHeader(back) {
   header.replaceChildren(...children);
 }
 
+// Match Classic's dwell time, starting only once graded feedback is visible.
+function scheduleAdvance(){
+  clearTimeout(advanceTimer);
+  if(run?.state!=="feedback" || !run.answers[run.slot]?.correct || document.hidden || pauseReasons.size)return;
+  const current=run;
+  advanceTimer=setTimeout(()=>{
+    if(run===current && !document.hidden && !modal.open)send(current,"continue");
+  },correctFeedbackMs);
+}
+
 function setPause(reason, paused) {
   if (paused) {
     if (!pauseReasons.size) countTime();
@@ -433,11 +445,13 @@ function setPause(reason, paused) {
     if (reason==="dialog" && (run?.state==="results" || run?.pendingAction?.type==="timeout")) return false;
     if(run && !pauseReasons.size && run.state!=="results")save();
     pauseReasons.add(reason);
+    clearTimeout(advanceTimer);
     features.voice?.stopNarration();
     stopSound();
   } else {
     pauseReasons.delete(reason);
     lastTick=performance.now();
+    scheduleAdvance();
   }
   return true;
 }
@@ -473,6 +487,7 @@ function pauseMenu(destination,back=false) {
 }
 
 function endRun() {
+  clearTimeout(advanceTimer);
   pendingRequest=null;
   questionApi?.cancel();
   lastTap=null;
@@ -1056,6 +1071,7 @@ function showResults(){
 }
 
 function showRun(refresh=false) {
+  clearTimeout(advanceTimer);
   clearInterval(timer);
   if(!refresh && run.state==="ending" && run.earned===undefined)return completeEnding();
   if(!refresh && (run.state!=="results" || saved?.pending))save();
@@ -1072,6 +1088,7 @@ function showRun(refresh=false) {
     case "feedback":
       committed(puzzle(world,visibleRun(),dispatch,i,engine.closesChapter(run)));
       lastTick=performance.now();
+      scheduleAdvance();
       if(run.timed && run.state==="question" && !run.pendingAction) timer=setInterval(countTime,200);
       break;
     case "chapter":
