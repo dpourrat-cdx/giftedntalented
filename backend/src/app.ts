@@ -15,13 +15,15 @@ import { healthRouter } from "./routes/health.routes.js";
 import { scoresRouter } from "./routes/scores.routes.js";
 import { mountNova, type MountOptions } from "./routes/nova.mount.js";
 
-export function buildApp(nova: MountOptions = {}) {
+export function buildApp(nova: MountOptions = {}, dashboard?: express.Router) {
   const app = express();
   const pinoHttp = pinoHttpImport as unknown as typeof pinoHttpImport.default;
 
   app.set("trust proxy", 1);
   app.use(requestIdMiddleware);
   app.use(helmet());
+  // No v1 logs, request bodies, CORS or admin credentials on owner routes.
+  app.use("/nova-admin", dashboard ?? ((_req, res) => res.sendStatus(404)));
   // Guest errors and unknown paths must never enter the v1 logger.
   mountNova(app, nova);
   app.use(

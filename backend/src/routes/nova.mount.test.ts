@@ -41,7 +41,7 @@ describe("v2 mount (disabled by default)", () => {
     expect(ok.status).toBe(204);
     expect(ok.headers["access-control-allow-origin"]).toBe(PAGES);
     expect(ok.headers["access-control-allow-credentials"]).toBeUndefined();
-    expect(ok.headers["access-control-allow-headers"]).toBe("Content-Type");
+    expect(ok.headers["access-control-allow-headers"]).toBe("Content-Type,Content-Language");
     expect(ok.headers.vary).toMatch(/Origin/);
     for (const origin of ["https://dpourrat-cdx.github.io.evil.test", "https://example.test", "http://dpourrat-cdx.github.io", "null"]) {
       const res = await request(app).options("/api/v2/nova/answers").set("Origin", origin).set("Access-Control-Request-Method", "POST");

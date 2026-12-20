@@ -12,6 +12,7 @@ export function validateRelease(settings,versioned,mount){
     throw new Error("Unrecognized Nova Quest release");
   return {voice,saveGames:true,bilingual:true,profiles:true,previous,legacyTarget:"1b23373f8be2b072b28ada68c07099c0e7fe9b37378c98aad74abf3b1d530a40",
     guestApi:new URL("/api/v2/nova/",expected.api).href,
+    adminUrl:new URL("/nova-admin/",expected.api).href,
     canMigrate:(game,destination)=>destination===expected.digest && Object.hasOwn(legacy,game.releaseId) &&
       game.digest===legacy[game.releaseId] && Array.isArray(game.pending?.order)};
 }

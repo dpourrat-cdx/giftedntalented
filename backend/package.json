@@ -9,11 +9,15 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "dev": "tsx watch src/server.ts",
+    "quality:report": "node scripts/quality/serve.mjs",
+    "quality:test": "node --test scripts/quality/report.test.mjs",
+    "quality:preview": "node scripts/quality/preview.mjs",
     "smoke:live": "tsx scripts/smoke-live-backend.ts",
     "start": "node dist/server.js",
     "check": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
+    "posttest:coverage": "npm run build && npm run quality:test",
     "coverage:report": "tsx scripts/report-coverage.ts",
     "test:watch": "vitest"
   },
@@ -27,12 +31,15 @@
     "firebase-admin": "^13.10.0",
     "helmet": "^8.2.0",
     "jose": "^6.3.1",
+    "lucide-static": "^1.94.0",
     "pino": "^10.0.0",
     "pino-http": "^11.0.0",
+    "postgres": "^4.3.0",
     "typescript": "^6.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
     "@types/node": "^25.6.0",

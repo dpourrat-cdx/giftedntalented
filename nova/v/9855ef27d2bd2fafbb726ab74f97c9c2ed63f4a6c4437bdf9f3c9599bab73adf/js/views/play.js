@@ -165,7 +165,7 @@ export function spread(world,i,{previous,next,intro=false,ending=false,report,ti
   const prize=report && el("strong","prize",image("worlds/"+world.id+"/images/reward.webp"),world.reward);
   const copy=el("div","narrative",mark,collection(world,report?8:i),title(beat.heading),
     beat.speaker && el("strong","speaker",t.play.speaker(beat.speaker)),
-    el("p","",beat.text),voice?.narration?.(world,beat,false),prize,controls);
+    el("p","",beat.text),voice?.narration?.(world,beat,false),prize,controls,voice?.pageControls?.(world,beat.text));
   return el("article","spread"+(ending?" finale":""),scene(world,beat),copy);
 }
 

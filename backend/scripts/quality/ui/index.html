@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Question quality | Nova Quest</title>
+  <link rel="icon" href="./icons/orbit.svg">
+  <link rel="stylesheet" href="./report.css">
+  <script type="module" src="./report.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <span class="brand"><img alt="" src="./icons/orbit.svg">Nova Quest</span>
+    <span class="divider"></span><span class="owner">Owner report</span>
+    <nav id="sources" aria-label="Data source"></nav>
+    <a id="game" target="_blank" rel="noreferrer" hidden>Play locally <img src="./icons/arrow-up-right.svg" alt=""></a>
+    <button hidden type="button" id="logout" title="Sign out" aria-label="Sign out"><img alt="" src="./icons/log-out.svg"></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="title">
+    <div><h1>Question quality</h1><p id="asof" role="status">Loading results...</p></div>
+    <div class="actions">
+      <select aria-label="Period" id="days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+      <button id="refresh" aria-label="Refresh" title="Refresh"><img src="./icons/refresh-cw.svg" alt=""></button>
+      <button id="export" title="Export filtered results" disabled><img src="./icons/arrow-down-to-line.svg" alt="">CSV</button>
+    </div>
+  </div>
+  <section class="stats" aria-label="Filtered totals">
+    <div><span>Question versions</span><strong id="count">-</strong></div>
+    <div><span>Answers</span><strong id="answers">-</strong></div>
+    <div><span>Success rate</span><strong id="percent">-</strong></div>
+    <div><span>Timeouts</span><strong id="timeouts">-</strong></div>
+    <div><span>For review</span><strong id="flagged">-</strong></div>
+  </section>
+  <div class="bar">
+    <div id="tabs" aria-label="Status" role="group">
+      <button data-tab="all" aria-pressed="true">All results</button>
+      <button data-tab="review" aria-pressed="false">For review</button>
+      <button data-tab="small" aria-pressed="false">Small samples</button>
+    </div>
+    <label class="search"><img src="./icons/search.svg" alt=""><input type="search" id="search" aria-label="Search question or ID" placeholder="Search question or ID"></label>
+  </div>
+  <form class="filters">
+    <select id="lang" aria-label="Language"><option value="">All languages</option></select>
+    <select id="grade" aria-label="Grade"><option value="">All grades</option></select>
+    <select id="challenge" aria-label="Difficulty"><option value="">All levels</option></select>
+    <select id="skill" aria-label="Skill"><option value="">All skills</option></select>
+    <select id="sort" aria-label="Sort results">
+      <option value="priority">Review first</option>
+      <option value="gap">Language gaps</option>
+      <option value="low">Lowest success</option>
+      <option value="high">Highest success</option>
+      <option value="volume">Most answers</option>
+      <option value="timeouts">Most timeouts</option>
+    </select>
+    <button type="reset" id="reset">Reset</button>
+  </form>
+  <p id="message" role="alert" hidden></p>
+  <table aria-label="Results by question and language">
+    <thead><tr><th>Question</th><th>Language</th><th>Correct / answered</th><th>Success</th><th>Timeouts</th><th colspan="2">Status</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pages">
+    <span id="page" aria-live="polite"></span>
+    <button id="prev" title="Previous page" aria-label="Previous page"><img src="./icons/chevron-left.svg" alt=""></button>
+    <button id="next" title="Next page" aria-label="Next page"><img src="./icons/chevron-right.svg" alt=""></button>
+  </div>
+  <footer>
+    <p>Success = correct answers divided by all submitted answers. Timeouts are separate. Each question counts once per run, not once per child.</p>
+    <p>For review: below 40% success, or at least 25 percentage points below another language on the same question. Each version needs at least 20 answers. Different groups of players can affect results. Dates use UTC.</p>
+  </footer>
+</main>
+<dialog aria-labelledby="detail-heading">
+  <div class="panel">
+    <div class="panel-top"><h2 id="detail-heading">Question details</h2><button id="close" aria-label="Close" title="Close"><img src="./icons/x.svg" alt=""></button></div>
+    <div id="detail"></div>
+  </div>
+</dialog>
+</body>
+</html>
