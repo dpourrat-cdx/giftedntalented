@@ -25,7 +25,7 @@ export function novaCors(origins: readonly string[]): RequestHandler {
     // Unknown origins get no CORS headers (the browser blocks them); no error body echo.
     origin: (origin, callback) => callback(null, origin !== undefined && allowed.has(origin)),
     methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type"],
+    allowedHeaders: ["Content-Type", "Content-Language"],
     exposedHeaders: ["Retry-After"],
     credentials: false,
     maxAge: 600,
