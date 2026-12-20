@@ -100,15 +100,17 @@ describe("Grade and mode views",()=>{
       }
     }
   });
-  it("separates challenge from time",()=>{
+  it("times every adventure and keeps practice untimed and star-free",()=>{
     const start=vi.fn();
     const v=mount(setup(world,"full",start));
     v.querySelectorAll("input")[2].click();
-    v.querySelector("[type=checkbox]").click();
+    expect(v.querySelector("[type=checkbox]")).toBeNull();
+    expect(v.querySelector(".clock").textContent).toContain("32");
     click(v,"Start");
     expect(start).toHaveBeenCalledWith({worldId:world.id,grade:3,mode:"full",timed:true,challenge:"gifted-challenge"});
     expect(setup(world,"quick",start).querySelector("[type=checkbox]")).toBeNull();
     const practice=mount(setup({id:null,grade:3},"quick",start));
+    expect(practice.querySelector(".clock,.story-stars")).toBeNull();
     expect(practice.querySelector("img")).toBeNull();
     expect(practice.textContent).not.toContain(world.title);
     click(practice,"Start practice");
@@ -154,7 +156,7 @@ describe("Accessible story and assessment surfaces",()=>{
     expect(texts(last)).toContain("Read again");
     expect(last.textContent).toContain(w.ending.text);
     for(const [tier,finale] of w.finales.entries()){
-      const scored=spread(w,8,{ending:true,report:noop,tier});
+      const scored=spread(w,8,{ending:true,report:noop,tier,earned:true});
       const book=spread(w,8,{ending:true,again:noop,exit:noop,tier});
       expect(book.querySelector("p").textContent).toBe(finale.text+"\n\n"+finale.after);
       expect(book.querySelector(".scene").alt).toBe(finale.description);

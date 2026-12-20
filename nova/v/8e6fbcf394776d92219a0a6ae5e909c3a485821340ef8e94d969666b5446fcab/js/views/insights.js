@@ -1,8 +1,8 @@
-import { skills } from "../core/catalog.js";
+import { skills, starLevels } from "../core/catalog.js";
 import { known, strings } from "../core/locale.js";
-import { dayStamp, summarize, suggestion } from "../core/learning.js";
+import { missionComplete, dayStamp, summarize, suggestion } from "../core/learning.js";
 import { playerLabel, portrait } from "./players.js";
-import { el, button, icon, image } from "./dom.js";
+import { el, button, icon, image, starRow } from "./dom.js";
 
 function sections(first,second,t){
   const box=el("div","panels");
@@ -58,7 +58,7 @@ function feedback({strength,practice,trend},t){
   if(trend){
     const {previous,latest,total}=trend;
     const arrow=previous===latest?"equal":previous<latest?"trending-up":"trending-down";
-    const which=total===8?t.report.practiceRounds:t.report.adventures;
+    const which=trend.focus?t.skills[trend.focus]:total===8?t.report.practiceRounds:t.report.adventures;
     const scores=previous+"/"+total+" → "+latest+"/"+total;
     notes.append(el("p","progress-trend",icon(arrow),t.report.trend(which,scores)));
   }
@@ -146,37 +146,58 @@ export function familyPanels(player,store,language){
 
 export function suggestChallenge(section,store,grade,language){
   if(!store.adaptive())return;
-  const next=suggestion(store.history(),grade);
-  if(!next)return;
-  const radio=section.querySelector('input[value="'+next+'"]');
-  radio.checked=true;
-  radio.nextElementSibling.append(el("span","suggested",icon("badge-check"),strings(language).report.suggested));
+  const picker=section.querySelector("select[name=focus]");
+  let manual=false;
+  section.addEventListener("change",event=>{
+    if(event.target.matches("input[name=challenge]"))manual=true;
+  });
+  function refresh(){
+    section.querySelector(".suggested")?.remove();
+    const next=suggestion(store.history(),grade,picker?.value||undefined);
+    const radio=section.querySelector('input[value="'+(next??"standard")+'"]');
+    if(!manual)radio.checked=true;
+    if(next)radio.nextElementSibling.append(el("span","suggested",icon("badge-check"),strings(language).report.suggested));
+  }
+  picker?.addEventListener("change",refresh);
+  refresh();
 }
 
 function today(history,t){
-  const done=history.some(h=>h.day===dayStamp() && h.answered===(h.mode==="quick"?8:64));
+  const done=history.some(h=>h.day===dayStamp() && missionComplete(h));
   return el("div","today"+(done?" achieved":""),icon(done?"badge-check":"calendar-check"),
     el("span","",el("strong","",t.report.today),el("small","",
       done?t.report.todayDone:t.report.todayTask)));
 }
 
-function prizes(worlds,completed,t){
+function prizes(worlds,completed,store,t){
   const list=el("ol","souvenirs");
-  let count=0;
+  let count=0,total=0;
   const sorted=worlds.map(world=>({world,earned:completed(world.id)})).sort((a,b)=>Number(b.earned)-Number(a.earned));
   for(const {world,earned} of sorted){
-    if(earned)count++;
     const art=earned?image("worlds/"+world.id+"/images/reward.webp"):icon("lock");
-    list.append(el("li","souvenir"+(earned?" earned":""),el("div","",art),
-      el("span","sr",earned?t.report.earned:t.report.locked),world.title));
+    const item=el("li","souvenir"+(earned?" earned":""),el("div","",art),
+      el("span","",el("span","sr",earned?t.report.earned:t.report.locked),world.title));
+    if(earned){
+      count++;
+      // Legacy books have no difficulty. Scores include timeouts, so can't fill that gap.
+      const stars=store.stars(world.id);
+      total+=stars;
+      const level=stars?t.levels[starLevels[stars-1]]:t.report.levelUnknown;
+      item.append(starRow(stars,t),el("small","story-level",level));
+    }
+    list.append(item);
   }
-  const label=t.report.keepsakes;
-  return el("section","prizes",el("h3","",label+" · "+count+"/"+worlds.length),list);
+  const max=worlds.length*starLevels.length;
+  const tally=el("span","star-total",icon("star"),total+"/"+max);
+  tally.setAttribute("role","img");
+  tally.setAttribute("aria-label",t.report.starCount(total,max));
+  const title=el("h3","",t.report.keepsakes+" · "+count+"/"+worlds.length);
+  return el("section","prizes",el("div","prize-heading",title,tally),list);
 }
 
 export function scorePanels(player,store,worlds,completed,language){
   const t=strings(language);
-  const rewards=el("div","collection-page",today(store.history(),t),prizes(worlds,completed,t));
+  const rewards=el("div","collection-page",today(store.history(),t),prizes(worlds,completed,store,t));
   return body=>el("div","",el("div","score-owner",portrait(player.avatar),el("strong","",playerLabel(player,language))),
     sections({name:"score-tab",title:t.report.scores,icon:"trophy",body},
     {name:"collection-tab",title:t.report.collection,icon:"medal",body:rewards},t));

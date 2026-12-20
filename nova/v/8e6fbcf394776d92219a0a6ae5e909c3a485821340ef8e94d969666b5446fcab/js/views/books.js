@@ -84,7 +84,7 @@ export function bookPage(world,i,actions,beat,voice) {
   const ending=i===8;
   const controls=pageControls(i,actions,t);
   const endLabel=t.theEnd;
-  const mark=ending ? el("div","chapter-label",icon("flag"),endLabel) : progressText(world,i);
+  const mark=ending ? actions.endings??el("div","chapter-label",icon("flag"),endLabel) : progressText(world,i);
   const finale=beat.after?beat.text+"\n\n"+beat.after:beat.text;
   const text=ending?finale:beat.readerText;
   const copy=el("div","narrative",ending && mark,title(beat.heading),

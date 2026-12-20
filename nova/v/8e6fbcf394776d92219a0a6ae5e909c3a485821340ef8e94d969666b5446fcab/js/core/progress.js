@@ -1,11 +1,12 @@
-import { gradeByWorld, levels, questionCount } from "./catalog.js";
+import { focusFields, validFocus, gradeByWorld, levels, savedTotal, skills } from "./catalog.js";
 
 const prefix=scope=>scope+"nova-quest:game:v1:";
+const practiceKey=g=>g.focus?"practice-"+g.focus:"practice";
 // US14: guest API checkpoints live in a scoped sidecar tagged with the game
 // record's version. A sidecar whose version no longer matches is ignored.
 const runPrefix=scope=>scope+"nova-quest:run:v2:";
 const runKey=key=>key.replace("nova-quest:game:v1:","nova-quest:run:v2:");
-const keyFor=(g,scope)=>prefix(scope)+[g.grade,g.mode==="quick"?"practice":g.worldId,g.challenge].join(":");
+const keyFor=(g,scope)=>prefix(scope)+[g.grade,g.mode==="quick"?practiceKey(g):g.worldId,g.challenge].join(":");
 const bounded=(n,max)=>Number.isInteger(n) && n>=0 && n<=max;
 const validWorld=g=>g.mode==="quick" ? g.worldId===null :
   g.mode==="full" && Object.hasOwn(gradeByWorld,g.worldId) && gradeByWorld[g.worldId]===g.grade;
@@ -29,8 +30,9 @@ export function validPending(p,total,mode,api) {
   if(!p || !Array.isArray(p.picks))return false;
   if(!bounded(p.slot,total-1) || !bounded(p.correct,p.picks.length))return false;
   if(!["intro","question","feedback","chapter"].includes(p.state))return false;
-  if(p.state==="intro" && (mode!=="full" || p.slot%8!==0))return false;
-  if(p.state==="chapter" && (mode!=="full" || p.slot%8!==7))return false;
+  const perChapter=total/skills.length;
+  if(p.state==="intro" && (mode!=="full" || p.slot%perChapter!==0))return false;
+  if(p.state==="chapter" && (mode!=="full" || (p.slot+1)%perChapter!==0))return false;
   if(p.remaining!==null && (mode!=="full" || !Number.isFinite(p.remaining) || p.remaining<0 || p.remaining>1920000))return false;
   if(p.picks.length!==p.slot+Number(["feedback","chapter"].includes(p.state)))return false;
   if(Object.hasOwn(p,"receipt"))return api && validReceipt(p) && !Object.hasOwn(p,"order");
@@ -77,18 +79,22 @@ function decode(key,raw,config,scope){
     const g=JSON.parse(raw);
     if(typeof g?.digest!=="string" || typeof g.releaseId!=="string" || key!==keyFor(g,scope))return null;
     restorePending(key,g,config,scope);
-    if(!validWorld(g) || !bounded(g.grade,5) || !g.grade || !Object.hasOwn(levels,g.challenge))return null;
+    if(!validFocus(g) || !validWorld(g) || !bounded(g.grade,5) || !g.grade || !Object.hasOwn(levels,g.challenge))return null;
     if(typeof g.version!=="string" || !Number.isSafeInteger(g.updated))return null;
-    const total=questionCount[g.mode];
-    if(g.last===null ? g.best!==null : !bounded(g.last,total) || !bounded(g.best,total) || g.best<g.last)return null;
+    const lastTotal=savedTotal(g.mode,g.lastTotal);
+    const bestTotal=savedTotal(g.mode,g.bestTotal);
+    if(g.last===null ? g.best!==null : !bounded(g.last,lastTotal) || !bounded(g.best,bestTotal) ||
+      g.best*lastTotal<g.last*bestTotal)return null;
     // A damaged attempt must not hide or replace a previously completed score.
-    if(g.pending!==null && !validAttempt(g,config,total))g.pending=null;
+    if(g.pending!==null && !validAttempt(g,config))g.pending=null;
     if(g.pending===null && g.last===null)return null;
     return g;
   }catch{return null;}
 }
 
-function validAttempt(g,config,total){
+function validAttempt(g,config){
+  if(config.guestApi && g.focus && !g.pending?.receipt)return false;
+  const total=savedTotal(g.mode,g.pending?.total);
   const api=config.guestApi && knownEdition(g,config);
   return validPending(g.pending,total,g.mode,api) && (!api || Boolean(g.pending.receipt));
 }
@@ -146,13 +152,13 @@ export function forgetGames(scope=""){
 
 // Only IDs and order are needed for an unfinished game. Never cache question
 // text, explanations, answer keys, or a reading code in the progress record.
-function checkpoint(run,correct){
+function checkpoint(run,correct,total){
   if(run.receipt)return {
-    slot:run.slot,state:run.state,remaining:run.remaining,correct,runId:run.id,
+    slot:run.slot,state:run.state,remaining:run.remaining,correct,runId:run.id,total,
     receipt:run.receipt,action:run.pendingAction,picks:run.answers.map(a=>a.choiceId),
   };
   return {
-    slot:run.slot,state:run.state,remaining:run.remaining,correct,
+    slot:run.slot,state:run.state,remaining:run.remaining,correct,total,
     order:run.questions.map(q=>[q.itemId,...q.choices.map(c=>c.id)]),
     picks:run.answers.map(a=>a.choiceId),
   };
@@ -178,11 +184,17 @@ export function saveRun(config,run,expected,scope=""){
     if(run.receipt && !knownEdition({releaseId,digest},config))return null;
     const correct=run.totals?.correct ?? run.answers.filter(a=>a.correct).length;
     const finished=run.state==="ending" || run.state==="results";
-    const game={grade,worldId:mode==="quick"?null:worldId,mode,challenge,releaseId,
+    const total=savedTotal(mode,run.total ?? run.families?.length ?? run.questions.length);
+    if(!bounded(correct,total))return null;
+    const previousTotal=savedTotal(mode,old?.bestTotal);
+    const newBest=finished && (old?.best==null || correct*previousTotal>=old.best*total);
+    const game={...focusFields(run),grade,worldId:mode==="quick"?null:worldId,mode,challenge,releaseId,
       digest,version:crypto.randomUUID(),updated:Date.now(),
       last:finished?correct:old?.last??null,
-      best:finished?Math.max(old?.best??0,correct):old?.best??null,
-      pending:finished?null:checkpoint(run,correct)};
+      lastTotal:finished?total:savedTotal(mode,old?.lastTotal),
+      best:newBest?correct:old?.best??null,
+      bestTotal:newBest?total:previousTotal,
+      pending:finished?null:checkpoint(run,correct,total)};
     if(run.receipt)writeApiGame(key,game);
     else localStorage.setItem(key,JSON.stringify(game));
     return game;

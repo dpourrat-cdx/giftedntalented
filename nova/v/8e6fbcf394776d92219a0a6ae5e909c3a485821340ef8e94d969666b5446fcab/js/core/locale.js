@@ -85,14 +85,14 @@ function edition(language) {
       backToGame:pick("Back to game", "Retour au jeu", "Volver al juego"),
       backToAdventure:pick("Back to adventure", "Retour à l’aventure", "Volver a la aventura"),
       routeUnavailable:pick(
-        "Finish the earlier Full Adventures to unlock this story.",
-        "Termine les aventures précédentes pour débloquer cette histoire.",
-        "Termina las aventuras anteriores para desbloquear esta historia."
+        "Earn the earlier adventure badges to unlock this story.",
+        "Gagne les badges des aventures précédentes pour débloquer cette histoire.",
+        "Gana las insignias de las aventuras anteriores para desbloquear esta historia."
       ),
       routeLocked:pick(
-        "Finish this story's Full Adventure to unlock Story Only.",
-        "Termine l’aventure complète pour débloquer ce livre.",
-        "Termina la aventura completa para desbloquear este libro."
+        "Score at least 80% in this story’s Full Adventure to unlock Story Only.",
+        "Obtiens au moins 80 % de bonnes réponses dans l’aventure complète pour débloquer ce livre.",
+        "Acierta al menos el 80 % de las preguntas de la aventura completa para desbloquear este libro."
       ),
       routeExpired:pick(
         "That guest run has ended. Start a new one.",
@@ -118,9 +118,9 @@ function edition(language) {
       ),
       readerUnlocked:pick("Story Only unlocked!", "Lecture débloquée\u00a0!", "¡Lectura desbloqueada!"),
       readerLocked:pick(
-        "Finish Full Adventure to unlock Story Only.",
-        "Termine l’aventure complète pour débloquer ce livre.",
-        "Termina la aventura completa para desbloquear este libro."
+        "Score at least 80% in Full Adventure to unlock Story Only.",
+        "Obtiens au moins 80 % de bonnes réponses dans l’aventure complète pour débloquer ce livre.",
+        "Acierta al menos el 80 % de las preguntas de la aventura completa para desbloquear este libro."
       ),
     },
     pause:{
@@ -157,8 +157,8 @@ function edition(language) {
     },
     stories:{
       pickAdventure:pick("Pick your adventure", "Choisis ton aventure", "Elige tu aventura"),
-      finishFirstTwo:pick("Finish stories 1 and 2", "Termine les histoires 1 et 2", "Termina las historias 1 y 2"),
-      finishStory:pick(n=>"Finish story "+n, n=>"Termine l’histoire "+n, n=>"Termina la historia "+n),
+      finishFirstTwo:pick("Earn badges 1 and 2", "Gagne les badges 1 et 2", "Gana las insignias 1 y 2"),
+      finishStory:pick(n=>"Earn badge "+n, n=>"Gagne le badge "+n, n=>"Gana la insignia "+n),
       storyComplete:pick(n=>"Story "+n+" complete", n=>"Histoire "+n+" terminée", n=>"Historia "+n+" terminada"),
       locked:pick("Locked. ", "Verrouillée. ", "Bloqueada. "),
       completed:pick(
@@ -175,21 +175,26 @@ function edition(language) {
     setup:{
       modeCopy:{
         full:pick(
-          "A story in 8 chapters, 64 puzzles and 5 possible endings",
-          "8 chapitres, 64 questions et 5 fins possibles",
-          "8 capítulos, 64 preguntas y 5 finales posibles"
+          "A story in 8 chapters, 32 puzzles and 5 possible endings",
+          "8 chapitres, 32 questions et 5 fins possibles",
+          "8 capítulos, 32 preguntas y 5 finales posibles"
         ),
         reader:pick("About 10 minutes without puzzles", "Environ 10 minutes, sans questions", "Unos 10 minutos, sin preguntas"),
       },
       fullEnglishPuzzles:pick(
-        "A story in 8 chapters, 64 puzzles and 5 possible endings",
-        "8 chapitres, 64 questions en anglais et 5 fins possibles",
-        "8 capítulos, 64 preguntas en inglés y 5 finales posibles"
+        "A story in 8 chapters, 32 puzzles and 5 possible endings",
+        "8 chapitres, 32 questions en anglais et 5 fins possibles",
+        "8 capítulos, 32 preguntas en inglés y 5 finales posibles"
       ),
       readerTask:pick(
-        "Finish Full Adventure to unlock",
-        "Termine l’aventure complète pour lire le livre",
-        "Termina la aventura completa para leer el libro"
+        "Score 80% in Full Adventure to unlock",
+        "Obtiens 80 % de bonnes réponses dans l’aventure complète",
+        "Acierta el 80 % en la aventura completa"
+      ),
+      badgeGoal:pick(
+        (n,total)=>"Get "+n+" of "+total+" right to earn your badge.",
+        (n,total)=>n+" bonnes réponses sur "+total+" pour gagner ton badge.",
+        (n,total)=>n+" aciertos de "+total+" para ganar tu insignia."
       ),
       inReview:pick("Puzzles in review", "Questions en cours de révision", "Preguntas en revisión"),
       chooseChallenge:pick("Choose your challenge", "Choisis ta difficulté", "Elige tu dificultad"),
@@ -200,8 +205,26 @@ function edition(language) {
         "Actualiser la page met fin à la partie.",
         "Si actualizas la página, la partida termina."
       ),
-      practiceSummary:pick("8 puzzles, one per skill", "8 questions, une par compétence", "8 preguntas, una por habilidad"),
+      practiceSummary:pick("8 puzzles · No timer", "8 questions · Sans chrono", "8 preguntas · Sin cronómetro"),
+      chooseSkill:pick("Choose a skill", "Choisis une compétence", "Elige una habilidad"),
+      mixed:pick("Mix all 8 skills", "Les 8 compétences", "Las 8 habilidades"),
       timer:pick("32-minute timer", "Chronomètre de 32\u00a0minutes", "Cronómetro de 32\u00a0minutos"),
+    },
+    endings:{
+      label:pick(n=>"Ending "+n+" of 5",n=>"Fin "+n+" sur 5",n=>"Final "+n+" de 5"),
+      choose:pick("Choose an ending","Choisis une fin","Elige un final"),
+      locked:pick(level=>"Locked: "+level,level=>"À débloquer : "+level,level=>"Por desbloquear: "+level),
+      best:pick("Your best ending","Ta meilleure fin","Tu mejor final"),
+      retry:pick("Try again to earn your badge and discover a new ending!",
+        "Réessaie pour gagner ton badge et découvrir une autre fin !",
+        "¡Vuelve a intentarlo para ganar tu insignia y descubrir otro final!"),
+      next:pick(
+        (level,n)=>"Try "+level+" to unlock ending "+n+"!",
+        (level,n)=>"Essaie le niveau « "+level+" » pour débloquer la fin "+n+" !",
+        (level,n)=>"¡Prueba el nivel "+level+" para desbloquear el final "+n+"!"),
+      top:pick("You found the best ending!","Tu as découvert la meilleure fin !","¡Descubriste el mejor final!"),
+      kept:pick(n=>"Your best ending is still "+n+".",n=>"Tu gardes ta meilleure fin : la fin "+n+".",
+        n=>"Conservas tu mejor final: el "+n+"."),
     },
     play:{
       seeResults:pick("See results", "Voir les résultats", "Ver los resultados"),
@@ -229,6 +252,11 @@ function edition(language) {
       ),
     },
     results:{
+      shortfall:pick(
+        (n,goal)=>n===1?"Just one more correct answer for your badge!":n+" more correct answers to reach "+goal+" and earn your badge.",
+        (n,goal)=>n===1?"Il te manquait une seule bonne réponse pour gagner ton badge !":"Il te manquait "+n+" bonnes réponses pour atteindre "+goal+" et gagner ton badge.",
+        (n,goal)=>n===1?"¡Te faltó solo un acierto para ganar tu insignia!":"Te faltaron "+n+" aciertos para llegar a "+goal+" y ganar tu insignia."
+      ),
       yourChoice:pick("Your choice: ", "Ton choix : ", "Tu elección: "),
       unanswered:pick("Unanswered", "Sans réponse", "Sin responder"),
       answer:pick("Answer: ", "Réponse : ", "Respuesta: "),
@@ -266,6 +294,7 @@ function edition(language) {
     },
     scores:{
       resume:pick("Resume", "Reprendre", "Continuar"),
+      timeLeft:pick(time=>time+" left", time=>"Temps restant : "+time, time=>"Tiempo restante: "+time),
       score:pick(" · Score: ", " · Score : ", " · Puntaje: "),
       quickPractice:pick("Quick Practice", "Entraînement", "Práctica rápida"),
       last:pick("Last: ", "Dernier score : ", "Último puntaje: "),
@@ -283,9 +312,9 @@ function edition(language) {
       clearFailed:pick("Could not clear scores.", "Effacement impossible.", "No se pudieron borrar los puntajes."),
       confirmClear:pick("Yes, clear", "Oui, effacer", "Sí, borrar"),
       clearPlayer:pick(
-        "Clear scores, reports and unfinished games for this player only? Their books will stay unlocked.",
-        "Effacer les scores, le bilan et les parties en cours de ce profil uniquement ? Les livres resteront débloqués.",
-        "¿Borrar los puntajes, el informe y las partidas en curso solo de este perfil? Los libros seguirán desbloqueados."
+        "Clear scores, reports and unfinished games for this player only? They’ll keep their unlocked books and stars.",
+        "Effacer les scores, le bilan et les parties en cours de ce profil uniquement ? Les livres débloqués et les étoiles seront conservés.",
+        "¿Borrar los puntajes, el informe y las partidas en curso solo de este perfil? Se conservarán los libros desbloqueados y las estrellas."
       ),
       clearBrowser:pick(
         "Clear scores and unfinished games in this browser? Unlocked books will stay available.",
@@ -301,9 +330,9 @@ function edition(language) {
       picture:pick("Your picture", "Ton portrait", "Tu retrato"),
       remove:pick("Remove player", "Supprimer le profil", "Eliminar el perfil"),
       removeConfirm:pick(
-        "Remove this player, their scores, games and unlocked books from this browser?",
-        "Supprimer ce profil, ses scores, ses parties et ses livres débloqués de ce navigateur ?",
-        "¿Eliminar este perfil, sus puntajes, sus partidas y sus libros desbloqueados de este navegador?"
+        "Remove this player, their scores, games, unlocked books and stars from this browser?",
+        "Supprimer ce profil, ses scores, ses parties, ses livres débloqués et ses étoiles de ce navigateur ?",
+        "¿Eliminar este perfil, sus puntajes, sus partidas, sus libros desbloqueados y sus estrellas de este navegador?"
       ),
       removeFailed:pick("Could not remove this player.", "Impossible de supprimer ce profil.", "No se pudo eliminar este perfil."),
       removeButton:pick("Remove", "Supprimer", "Eliminar"),
@@ -365,9 +394,9 @@ function edition(language) {
       paceHeading:pick("Choose a pace", "À chacun son rythme", "A cada quien su ritmo"),
       pace:{
         normal:pick(
-          "Quick Practice has eight puzzles without a story. Full Adventure has eight puzzles per chapter and an optional 32-minute timer. Your score selects one of five endings. Finish all eight chapters at any difficulty to unlock that book in Story Only. Finish the first two adventures in a grade in either order. Then each new adventure opens the next.",
-          "L’entraînement propose huit questions, sans histoire. L’aventure complète compte huit chapitres de huit questions. Le chronomètre de 32 minutes est facultatif. Selon son score, votre enfant découvre l’une des cinq fins. Une fois l’aventure terminée, le livre est débloqué, quelle que soit la difficulté choisie. Les deux premières aventures de chaque niveau se jouent dans l’ordre de votre choix. Les suivantes se débloquent une à une.",
-          "La práctica rápida tiene ocho preguntas, sin historia. La aventura completa tiene ocho capítulos de ocho preguntas y un cronómetro opcional de 32\u00a0minutos. Según su puntaje, su hijo o hija descubre uno de los cinco finales. Al terminar la aventura, en cualquier dificultad, se desbloquea el libro. Las dos primeras aventuras de cada grado se juegan en el orden que usted prefiera. Las siguientes se desbloquean una por una."
+          "Quick Practice has eight untimed puzzles and no stars. Choose one skill or mix all eight. Full Adventure has four puzzles per chapter and a 32-minute timer. Only time spent answering counts. Back saves your place and remaining time in this browser. 0–19 right gives ending 1, and 20–25 gives ending 2. An unfinished game can only reach ending 1 or 2. Answer all 32 puzzles and get at least 26 right (80% or more) to unlock the book. Standard earns one star and ending 3, Advanced two stars and ending 4, Gifted Challenge three stars and ending 5. Story Only opens with the best ending earned and lets you read the earlier ones. Finish the first two adventures in a grade in either order. Then each new adventure opens the next.",
+          "L’entraînement propose huit questions sans chronomètre et ne rapporte pas d’étoiles. Votre enfant peut travailler une seule compétence ou les huit. L’aventure complète compte huit chapitres de quatre questions. Votre enfant dispose de 32 minutes pour répondre. Le bouton Retour enregistre sa progression et le temps restant dans ce navigateur. De 0 à 19 bonnes réponses, votre enfant découvre la fin 1. De 20 à 25, il découvre la fin 2. Si le temps est écoulé avant la dernière réponse, seules ces deux fins sont possibles. Pour débloquer le livre, il faut répondre aux 32 questions et donner au moins 26 bonnes réponses (80 % ou plus). Le niveau Standard donne une étoile et la fin 3, le niveau Avancé deux étoiles et la fin 4, et le Grand défi trois étoiles et la fin 5. En lecture seule, le livre propose d’abord la meilleure fin obtenue. Votre enfant peut aussi lire les fins précédentes. Les deux premières aventures de chaque niveau se jouent dans l’ordre de votre choix. Les suivantes se débloquent une à une.",
+          "La práctica rápida tiene ocho preguntas sin límite de tiempo y no otorga estrellas. Se puede practicar una sola habilidad o combinar las ocho. La aventura completa tiene ocho capítulos de cuatro preguntas. Su hijo o hija tiene 32\u00a0minutos para responder. El botón Volver guarda el progreso y el tiempo restante en este navegador. Con 0 a 19 aciertos se llega al final 1 y con 20 a 25, al final 2. Si se acaba el tiempo antes de responder todas las preguntas, solo se puede llegar a uno de estos dos finales. Para desbloquear el libro, hay que responder las 32 preguntas y acertar al menos 26 (un 80 % o más). El nivel Estándar da una estrella y el final 3, el Avanzado dos estrellas y el final 4, y el Gran desafío tres estrellas y el final 5. En Solo lectura se muestra el mejor final conseguido y también se pueden leer los anteriores. Las dos primeras aventuras de cada grado se juegan en el orden que usted prefiera. Las siguientes se desbloquean una por una."
         ),
         alternate:pick(
           "This reading preview has no puzzles or scores.",
@@ -383,9 +412,9 @@ function edition(language) {
       ),
       privacy:{
         normal:pick(
-          "This browser remembers unlocked stories and their latest endings for everyone using this profile. Clearing site data resets them.",
-          "Les personnes qui utilisent le même profil de navigateur ont accès aux mêmes livres débloqués et à la dernière fin obtenue pour chacun. Effacer les données du site supprime cette progression.",
-          "Las personas que usan el mismo perfil de navegador comparten los libros desbloqueados y el último final obtenido en cada uno. Borrar los datos del sitio elimina este progreso."
+          "This browser remembers unlocked stories and their best endings for everyone using this profile. Clearing site data resets them.",
+          "Les personnes qui utilisent le même profil de navigateur ont accès aux mêmes livres débloqués et à la meilleure fin obtenue pour chacun. Effacer les données du site supprime cette progression.",
+          "Las personas que usan el mismo perfil de navegador comparten los libros desbloqueados y el mejor final obtenido en cada uno. Borrar los datos del sitio elimina este progreso."
         ),
         alternate:pick(
           "Storage is unavailable. New books may only stay unlocked until you refresh or close this tab.",
@@ -500,15 +529,21 @@ function edition(language) {
       settings:pick("Settings", "Réglages", "Ajustes"),
       suggested:pick("Suggested", "Suggestion", "Sugerencia"),
       todayTask:pick(
-        "Finish a practice round or an adventure.",
-        "Termine un entraînement ou une aventure.",
-        "Termina una práctica o una aventura."
+        "Finish a practice round or earn an adventure badge.",
+        "Termine un entraînement ou gagne un badge d’aventure.",
+        "Termina una práctica o gana una insignia de aventura."
       ),
       today:pick("Today’s mission", "Mission du jour", "Misión del día"),
       todayDone:pick("Mission complete!", "Mission accomplie !", "¡Misión cumplida!"),
       earned:pick("Earned: ", "Gagné : ", "Ganado: "),
       locked:pick("Locked: ", "À gagner : ", "Por ganar: "),
       keepsakes:pick("Keepsakes", "Souvenirs", "Recuerdos"),
+      starCount:pick(
+        (n,max)=>n+" of "+max+" stars",
+        (n,max)=>n+(n>1?" étoiles sur ":" étoile sur ")+max,
+        (n,max)=>n+" de "+max+" estrellas"
+      ),
+      levelUnknown:pick("Level not recorded", "Niveau non enregistré", "Nivel sin registrar"),
       scores:pick("Scores", "Scores", "Puntajes"),
       collection:pick("Collection", "Collection", "Colección"),
     },

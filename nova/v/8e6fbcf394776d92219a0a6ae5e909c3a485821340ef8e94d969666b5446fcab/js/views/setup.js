@@ -1,5 +1,5 @@
-import { button, el, icon, title, guide } from "./dom.js";
-import { prerequisites } from "../core/catalog.js";
+import { button, el, icon, title, guide, starRow } from "./dom.js";
+import { prerequisites, badgeTarget, questionCount, starLevels, skills } from "../core/catalog.js";
 import { strings } from "../core/locale.js";
 import { cover, bookCards } from "./books.js";
 export { cover, grades } from "./books.js";
@@ -93,9 +93,21 @@ function layout(world, heading, ...children) {
     title(heading), ...children));
 }
 
+function skillPicker(t){
+  const picker=el("select");
+  picker.name="focus";
+  for(const skill of ["",...skills]){
+    const option=el("option","",skill?t.skills[skill]:t.setup.mixed);
+    option.value=skill;
+    picker.append(option);
+  }
+  return picker;
+}
+
 export function setup(world, mode, start) {
   const quick=mode==="quick";
   const t=strings(world.lang);
+  const picker=quick && skillPicker(t);
   const group=el("fieldset","options",el("legend","",t.setup.chooseChallenge));
   for (const [key, label] of Object.entries(t.levels)) {
     const radio=el("input");
@@ -103,20 +115,23 @@ export function setup(world, mode, start) {
     radio.name="challenge";
     radio.value=key;
     radio.checked=key==="standard";
-    group.append(el("label","level",radio,el("span","",el("strong","",label),el("small","",t.levelHints[key]))));
+    const hint=quick?t.levelHints[key]:t.endings.label(starLevels.indexOf(key)+3);
+    group.append(el("label","level",radio,el("span","",el("strong","",label),el("small","",hint)),
+      !quick && starRow(starLevels.indexOf(key)+1,t)));
   }
-  const clock=el("input");
-  clock.type="checkbox";
   const launch=button("primary",async btn=>{
     btn.disabled=true;
-    await start({grade:world.grade, worldId:world.id, mode,
-      challenge:group.querySelector("input:checked").value, timed:clock.checked});
+    await start({grade:world.grade, worldId:world.id, mode,...(picker?.value?{focus:picker.value}:{}),
+      challenge:group.querySelector("input:checked").value, timed:!quick});
     btn.disabled=false;
   },quick?t.setup.startPractice:t.setup.startAdventure,icon("arrow-right"));
   const warning=el("small","warning",t.setup.guestWarning);
   if(quick) return el("section","configure practice-setup",configBody(
     el("div","practice-name",icon("zap"),t.grade(world.grade)),title(t.modes.quick),
-    el("p","",t.setup.practiceSummary),group,launch,warning));
-  return layout(world,t.modes[mode],el("strong","world-name",world.title),group,
-    el("label","clock",clock,t.setup.timer),launch,warning);
+    el("p","",t.setup.practiceSummary),
+    el("label","skill-picker",el("strong","",icon("target"),t.setup.chooseSkill),picker),group,launch,warning));
+  const target=t.setup.badgeGoal(badgeTarget(questionCount.full),questionCount.full);
+  return layout(world,t.modes[mode],el("strong","world-name",world.title),
+    el("div","badge-goal",icon("medal"),target),group,
+    el("div","clock",icon("timer"),t.setup.timer),launch,warning);
 }

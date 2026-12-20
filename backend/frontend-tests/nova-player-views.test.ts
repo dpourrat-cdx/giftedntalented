@@ -130,7 +130,7 @@ const record=(correct:number,mode="quick")=>{
 };
 it.each([false,true])("shows scoped progress, suggestions, trends and earned art (French: %s)",fr=>{
   const history=[record(7),record(8),record(5)];
-  const store={history:()=>history,adaptive:()=>true,setAdaptive:vi.fn(()=>false)};
+  const store={history:()=>history,adaptive:()=>true,setAdaptive:vi.fn(()=>false),stars:()=>2};
   const print=vi.spyOn(window,"print").mockImplementation(()=>{});
   const report=familyPanels(defaultPlayer,store,languageArg(fr))(document.createElement("div"));
   document.body.replaceChildren(report);
@@ -171,6 +171,11 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   expect(document.querySelectorAll(".souvenir img")).toHaveLength(1);
   expect(get(".souvenir:first-child").classList.contains("earned")).toBe(true);
   expect(get(".prizes h3").textContent).toContain("1/25");
+  if(typeof languageArg(fr)==="string"){
+    expect(get(".star-total").textContent).toBe("2/75");
+    expect(document.querySelectorAll(".souvenir .story-stars .filled")).toHaveLength(2);
+    expect(get(".story-level").textContent).toBe(fr?"Avancé":"Advanced");
+  }
   click(".score-tab");
   expect(get(".prizes")).toBeNull();
 });

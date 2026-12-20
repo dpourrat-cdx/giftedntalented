@@ -158,6 +158,13 @@ body[data-nova-library] .story{transition:transform .18s ease}
 .practice-setup{max-width:500px;grid-template-columns:1fr;box-shadow:0 6px var(--navy),inset 0 7px #ffdf49,0 22px 45px #18427e35}
 .practice-setup h1{font-size:2rem}
 .practice-setup .config-body>p{margin-top:-10px}
+.skill-picker{display:grid;gap:7px;min-width:0}
+.skill-picker strong{display:flex;align-items:center;gap:7px}
+.skill-picker .icon{color:#1557a3}
+.skill-picker select{width:100%;min-width:0;min-height:48px;cursor:pointer;border:2px solid #16766d;border-radius:12px;background:#d9faf1;color:#083f48;padding:6px 10px;font:600 1.05rem var(--round)}
+@container setup (width < 21rem){
+  .skill-picker select{font-size:.95rem;padding-inline:5px}
+}
 .configure .cover{height:100%}
 .config-body{padding:32px;align-self:center;display:grid;gap:16px;min-width:0}
 .config-body h1{font-size:1.9rem}
@@ -174,8 +181,18 @@ body[data-nova-library] .story{transition:transform .18s ease}
 legend{font-weight:900;padding:0 0 6px}
 .level{padding:8px 12px;line-height:1.1;min-height:54px}
 .level:has(input:checked){border-color:#1869a8;background:#e5f7ff}
+.badge-goal{display:flex;align-items:center;gap:8px;font:800 .94rem/1.35 Nunito,sans-serif;color:#154b78}
+.badge-goal .icon{flex:none;stroke:#874b09;fill:#ffda65}
+.level .story-stars{flex:none;margin:0 0 0 auto;padding:0}
+.level .story-stars .icon{width:1rem;height:1rem}
+@container setup (max-width:360px){
+  .level{gap:8px;padding:8px}
+  .level .story-stars{gap:1px}
+}
 input{width:21px;height:21px;accent-color:#185da4;margin:0;flex-shrink:0}
-.clock{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.clock,.resume-game .remaining{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.clock{font-weight:700;font-size:.96rem;min-height:28px}
+.clock .icon,.resume-game .remaining .icon{width:1.12em;height:1.12em;flex:none}
 .primary{padding:13px 24px;border-radius:40px;background:#ffdb40;color:var(--navy);border:2px solid var(--navy);box-shadow:0 4px #ef9c22,0 6px var(--navy);min-height:52px;line-height:1.2}
 .primary:disabled{opacity:.6}
 .warning{font-size:.81rem;text-align:center}
@@ -322,7 +339,7 @@ body[data-reading] .shelf-top{justify-content:center;text-align:center}
     .configure .level small{font-size:.82rem}
     .configure .world-name{line-height:1.1}
     .config-body:has(.options)::before{display:none}
-    .practice-setup .config-body .options{grid-row:1/span 5}
+    .practice-setup .config-body .options{grid-row:1/span 6}
     .practice-setup .config-body>p{margin-top:0}
   }
 }
@@ -353,7 +370,7 @@ header .scores{background:#ffe167}
 .score-heading h3{font-size:1.12rem;margin-top:4px}
 .score-pair{justify-content:space-between;flex-wrap:wrap;margin-top:10px;font-size:.93rem}
 .score-pair strong{gap:4px;color:#094b5e}
-.score-pair .icon{fill:#ffe167;width:20px}
+.score-pair .icon{width:20px}
 .resume-game{width:100%;background:#d6f8f6;border:2px solid #136578;color:#102c46;padding:10px 12px;
   text-align:left;border-radius:14px;margin-top:12px;font-size:1rem;box-shadow:0 3px #136578}
 .resume-game span{flex:1}
@@ -444,11 +461,24 @@ dialog:has(.panels){width:min(620px,94%);max-width:94%;padding:20px 26px 26px}
 .today .icon{width:34px;height:34px;color:#135998}
 .today.achieved .icon{color:#096959;fill:#aff7e0}
 .today small{display:block;font-size:.9rem}
+.prize-heading,.star-total,.story-stars{display:flex;align-items:center}
+.prize-heading{justify-content:space-between;flex-wrap:wrap;gap:6px}
+.star-total{gap:5px;padding:4px 10px 4px 7px;background:#fff5c4;border-radius:16px;font:600 1rem/1.15 var(--round);font-variant-numeric:tabular-nums}
 .souvenirs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
 .souvenir{text-align:center;font:800 .85rem/1.2 Nunito,sans-serif}
 .souvenir div{display:grid;place-items:center;width:min(100%,105px);margin:0 auto 7px;aspect-ratio:1;border-radius:50%;background:#e1eef9;color:#40567e}
+.souvenir.earned{display:flex;flex-direction:column}
 .souvenir.earned div{background:#fff5c4;outline:3px solid #e4ac20}
 .souvenir img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:contain}
+.story-stars{justify-content:center;gap:3px;margin-top:auto;padding:7px 0 3px}
+.story-stars .icon,.star-total .icon{stroke:#a5680b;stroke-width:1.9}
+.story-stars .icon:nth-child(2){transform:translateY(-2px)}
+.story-stars .filled,.star-total .icon{fill:#ffcf32;stroke:#91540a;filter:drop-shadow(0 1px #eda729)}
+.story-level{color:#415373;font-size:.78rem}
+@media(forced-colors:active){
+  .story-stars .icon,.star-total .icon{stroke:CanvasText;filter:none}
+  .story-stars .filled,.star-total .icon{fill:CanvasText}
+}
 .print-subject{display:none}
 @media(max-width:480px){
   dialog:has(.panels){padding:15px 14px 21px}
@@ -461,6 +491,7 @@ dialog:has(.panels){width:min(620px,94%);max-width:94%;padding:20px 26px 26px}
   .skill-bars li{grid-template-columns:1fr auto;gap:4px}
   .skill-track{grid-column:1/-1;grid-row:2}
   .skill-track span{height:8px}
+  .prize-heading h3{font-size:1.05rem}
   .souvenirs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media print{

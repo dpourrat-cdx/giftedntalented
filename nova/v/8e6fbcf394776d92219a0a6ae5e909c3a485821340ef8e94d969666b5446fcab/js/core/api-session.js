@@ -1,6 +1,6 @@
 // The server owns the cursor. The presentation can still be one screen
 // behind it (feedback, map or final feedback) when a child leaves.
-import { skills } from "./catalog.js";
+import { adventureEnding, skills } from "./catalog.js";
 import { rotationHints } from "./question-api.js";
 import { localizeRun } from "./api-locale.js";
 
@@ -84,8 +84,7 @@ export const closesChapter = run => run.mode === "full" && (run.slot+1) % (run.t
 export const result = run => run.totals;
 export function endingIndex(run) {
   if (run.mode !== "full" || !run.totals || !["ending","results"].includes(run.state)) return null;
-  const percent = Math.round(100 * run.totals.correct / run.total);
-  return [60,75,85,95,101].findIndex(limit => percent < limit);
+  return adventureEnding(run.challenge,run.totals);
 }
 
 export function transition(run, {runId,slot,type,ms}) {
