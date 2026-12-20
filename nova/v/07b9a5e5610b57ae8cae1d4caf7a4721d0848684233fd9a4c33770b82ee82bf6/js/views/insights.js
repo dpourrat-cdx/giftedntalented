@@ -170,21 +170,30 @@ function today(history,t){
       done?t.report.todayDone:t.report.todayTask)));
 }
 
+function rewardLink(world,t){
+  const art=el("div","",image("worlds/"+world.id+"/images/reward.webp"),icon("book-open"));
+  const link=el("a","reward-link",art,el("span","",world.title));
+  link.href="#/read/"+world.id+"/1";
+  link.title=t.results.readStory;
+  link.setAttribute("aria-label",t.results.readStory+": "+world.title);
+  return link;
+}
+
 function prizes(worlds,completed,store,t){
   const list=el("ol","souvenirs");
   let count=0,total=0;
   const sorted=worlds.map(world=>({world,earned:completed(world.id)})).sort((a,b)=>Number(b.earned)-Number(a.earned));
   for(const {world,earned} of sorted){
-    const art=earned?image("worlds/"+world.id+"/images/reward.webp"):icon("lock");
-    const item=el("li","souvenir"+(earned?" earned":""),el("div","",art),
-      el("span","",el("span","sr",earned?t.report.earned:t.report.locked),world.title));
+    const item=el("li","souvenir"+(earned?" earned":""));
     if(earned){
       count++;
       // Legacy books have no difficulty. Scores include timeouts, so can't fill that gap.
       const stars=store.stars(world.id);
       total+=stars;
       const level=stars?t.levels[starLevels[stars-1]]:t.report.levelUnknown;
-      item.append(starRow(stars,t),el("small","story-level",level));
+      item.append(el("span","sr",t.report.earned),rewardLink(world,t),starRow(stars,t),el("small","story-level",level));
+    }else{
+      item.append(el("div","",icon("lock")),el("span","",el("span","sr",t.report.locked),world.title));
     }
     list.append(item);
   }
@@ -200,6 +209,6 @@ export function scorePanels(player,store,worlds,completed,language){
   const t=strings(language);
   const rewards=el("div","collection-page",today(store.history(),t),prizes(worlds,completed,store,t));
   return body=>el("div","",el("div","score-owner",portrait(player.avatar),el("strong","",playerLabel(player,language))),
-    sections({name:"score-tab",title:t.report.scores,icon:"trophy",body},
-    {name:"collection-tab",title:t.report.collection,icon:"medal",body:rewards},t));
+    sections({name:"collection-tab",title:t.report.collection,icon:"medal",body:rewards},
+    {name:"score-tab",title:t.report.scores,icon:"trophy",body},t));
 }

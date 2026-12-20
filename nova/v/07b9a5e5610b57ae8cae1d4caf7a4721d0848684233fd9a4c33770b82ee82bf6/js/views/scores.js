@@ -33,7 +33,7 @@ function card(game,world,language,resume){
     pending && resumeButton(game,language,resume));
 }
 
-export function showScores(games,worlds,language,launch,wrap=body=>body){
+export function showScores(games,worlds,language,launch,wrap){
   const t=strings(language);
   const dialog=document.querySelector("dialog");
   const resume=game=>{
@@ -45,7 +45,8 @@ export function showScores(games,worlds,language,launch,wrap=body=>body){
     const world=worlds.find(w=>w.id===game.worldId);
     list.append(card(game,world,language,resume));
   }
-  openDialog(t.app.myScores,wrap(games.length?list:el("p","",t.scores.empty)),
+  const body=games.length?list:el("p","",t.scores.empty);
+  openDialog(wrap?t.app.myCollection:t.app.myScores,wrap?wrap(body):body,
     null,t.back,language);
 }
 

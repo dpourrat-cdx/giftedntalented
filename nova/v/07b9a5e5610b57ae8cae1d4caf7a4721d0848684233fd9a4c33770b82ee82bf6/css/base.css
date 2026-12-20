@@ -468,7 +468,11 @@ dialog:has(.panels){width:min(620px,94%);max-width:94%;padding:20px 26px 26px}
 .souvenir{text-align:center;font:800 .85rem/1.2 Nunito,sans-serif}
 .souvenir div{display:grid;place-items:center;width:min(100%,105px);margin:0 auto 7px;aspect-ratio:1;border-radius:50%;background:#e1eef9;color:#40567e}
 .souvenir.earned{display:flex;flex-direction:column}
-.souvenir.earned div{background:#fff5c4;outline:3px solid #e4ac20}
+.reward-link{display:block;color:inherit;text-decoration:none;border-radius:8px}
+.reward-link div{position:relative;background:#fff5c4;outline:3px solid #e4ac20}
+.reward-link .icon{position:absolute;right:0;bottom:0;width:32px;height:32px;padding:5px;background:#17356a;color:white;border-radius:50%;border:2px solid white}
+.reward-link:is(:hover,:focus-visible) span{text-decoration:underline}
+.reward-link:is(:hover,:focus-visible) div{outline-color:#17356a}
 .souvenir img{width:100%;aspect-ratio:1;border-radius:50%;object-fit:contain}
 .story-stars{justify-content:center;gap:3px;margin-top:auto;padding:7px 0 3px}
 .story-stars .icon,.star-total .icon{stroke:#a5680b;stroke-width:1.9}
