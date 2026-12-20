@@ -21,7 +21,7 @@ Use the durable docs for system details and settled decisions:
 
 ## Priority 1: Security Hardening
 
-- [ ] Node 22 production audit after #200: 0 critical, 0 high, 10 moderate, 1 low (2026-12-17). Triage remaining advisories and test any Firebase major change separately; do not force an audit fix.
+- [ ] Track the remaining Firebase/UUID advisory and re-audit after updates. [Scope and tests](nova-dependencies.md).
 - [ ] Stop returning raw upstream/internal error details in production API responses; keep public error codes stable and log Supabase/provider details server-side with request IDs.
 - [ ] If a header-capable host or proxy is chosen later, add real CSP reporting and frame-ancestor protection there.
 
@@ -41,12 +41,13 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Spanish: independent native-language content review remains outstanding. The language picker uses the language name only; keep the deployed `practice-2026-12-es-beta1` ID for save compatibility.
 
-- [ ] US19: verify the API-only Pages inventory and v33 fixture tests in CI, including a shallow checkout, before any cutover. On a shallow local clone, fetch f0cae4131c90b6f8f17b88ea87daf1503e90fa62 before testing. Only Actions fetches that revision automatically. The historical fixture stays in ignored backend/.nova-v33, never part of Pages or Render static output.
+- [x] US19: checked the Pages inventory and pinned v33 fixture in CI. The fixture stays in ignored backend/.nova-v33.
 - [ ] US21/22: rerun the checked local grading and 30-player harnesses after release changes. Staging performance and real device testing are separate gates.
-- [ ] US20: confirm download-only reader permissions, rotation, proxy settings and parent disclosure before enabling the default-disabled runtime.
-- [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. US18 adds resume-only backoff and isolates guest traffic from v1 logging. Verify proxy hops and obtain approval before mounting.
+- [ ] US20: keep reader privileges, rotation, proxy setup and disclosures aligned with [operations](nova-operations.md).
+- [ ] US22: exercise #194 automatic catalog recovery in staging with an interrupted boot, verify drain mode and measure time to readiness. Local backoff and outage tests passed. US18 adds resume-only backoff and isolates guest traffic from v1 logging. Verify proxy hops on the deployed service.
 - [x] #165 local request-path upgrade: Express 5.3.0, body-parser 2.4.0 and Zod 4.6.7. Locked install and 715 tests passed.
-- [ ] Refresh the separate Dependabot types update #162 on the new lockfile after #200.
+- [x] Reproduced the two #162 type updates on the current lockfile in #212. [Audit and follow-up](nova-dependencies.md).
+- [ ] #143: verify the [read-only monitor](live-smoke.md) on Actions after restoring its schedule.
 
 - [ ] PR #164: review the remaining Sonar maintainability findings in a dedicated pass on the authoring source, then rebuild the versioned assets. Extract nested display conditionals (S3358) and split complex render and session helpers (S3776) in main, core/progress and views (dialog, insights, play, players, scores and setup); combine adjacent pushes in main (S7778). These are intentional readability follow-ups, not reliability exemptions. Keep the tested bilingual answer, navigation and saved-game behavior intact. The release patch handles the bank ordering, narration scan and explicit error constructors separately.
 
@@ -63,21 +64,9 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 - [ ] Nova question backend (epic #165): US01 [baseline and follow-up](nova-question-backend-baseline.md). Open: confirm the deployed Render revision, auto-deploy, rollback controls, service limits and cost with the owner. Recheck a real next-day return on the approved candidate.
 
-- [ ] Nova question backend (epic #165): US02 guest contract in [docs/nova-api-v2.md](nova-api-v2.md) and `backend/src/validators/nova.validators.ts`. Numeric HTTP status grouping and final-skill validation covered. Spanish ownership agreed; preserve stable IDs and the existing notation helpers. Owner sign-off required for validators. Keep the isolated router disabled until activation gates pass.
-
-- [ ] Nova question backend (epic #165): US03 [private catalog export and validation](nova-catalog-release.md) uses an owner-only scratch directory. Open: store the export in approved storage and route any future content change through QA, not automatic repair.
-
-- [ ] Nova question backend (epic #165): US04 catalog provider (file and Storage sources, disabled by default) in [docs/nova-catalog-release.md](nova-catalog-release.md#loading-into-server-memory-us04). Open, owner-gated: private bucket, reader/publisher credentials, upload and read-back on authorized staging, Render memory and cold-load measurement.
-
-- [ ] Nova question backend (epic #165): US05 server selection and `POST /runs` (router not mounted; see [docs/nova-api-v2.md](nova-api-v2.md#implementation-status)). Open: verify a delayed duplicate start cannot replace the active plan or record rotation twice for one run UUID (US10/US16); seed key provisioning (owner).
-
-- [ ] Nova question backend (epic #165): US06 grading and `POST /answers` (router still unmounted). Missing items and revision drift fail closed. Repeat all 96 server/legacy combinations per question against the integrated browser candidate in US21.
-
-- [ ] Nova question backend (epic #165): US07 signed receipts (direct `jose` 6.x, Ed25519). Open, owner-gated: review the dependency change, generate and store `NOVA_RECEIPT_KEYS` and `NOVA_SELECTION_SEED` separately in secret management, and rehearse retained public-key rotation.
-
-- [ ] Nova question backend (epic #165): US08 resume and timeout. Open: client presentation state at chapter/final boundaries and pending timeout recovery (US11, US16).
-
-- [ ] Nova question backend (epic #165): US09 legacy import bridge. Local synthetic v32/v33 saves passed the isolated bridge. Open: browser migration (US15), anonymous usage counts and an owner retirement decision for the bridge.
+- [x] [Epic #165](https://github.com/dpourrat-cdx/giftedntalented/issues/165): US01-US19 delivered. See [contract](nova-api-v2.md) and [catalog](nova-catalog-release.md). Keep private exports out of Git and route all content changes through QA.
+- [ ] Retain support for v32/v33 saves until an explicit retirement decision. Rehearse receipt key rotation without dropping retained verification keys.
+- [ ] US20-US24: complete the outstanding checks in [#185](https://github.com/dpourrat-cdx/giftedntalented/issues/185) through [#189](https://github.com/dpourrat-cdx/giftedntalented/issues/189). Distinguish local tests, staging, manual device checks and live verification.
 
 - [ ] Add backend observability for unusual public write bursts, repeated reset failures, and backend error spikes, starting with request/error telemetry and searchable logs rather than child-level product analytics.
 - [ ] Add a lightweight CI check that compares the frontend-generated question bank with `backend/src/lib/question-bank.data.json` so backend answer validation cannot drift from the rendered questions.
