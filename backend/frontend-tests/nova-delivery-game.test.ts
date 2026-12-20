@@ -437,6 +437,54 @@ if (settings.api) describe("packaged guest API app", () => {
     document.querySelector("dialog")!.dispatchEvent(new Event("cancel", {cancelable:true}));
   });
 
+  it("waits on mistakes, advances correct feedback once at 1000 ms and defers while paused", async () => {
+    go("practice/4");
+    await wait(".configure .primary");
+    click(".configure .primary");
+    await wait(".answer:enabled");
+    const before = requests.length;
+    vi.useFakeTimers({toFake:["setTimeout","clearTimeout"]});
+    const answer = async () => {
+      click(".answer:nth-child(" + nextChoice + ")");
+      await vi.advanceTimersByTimeAsync(0);
+      expect(get(".feedback")).toBeTruthy();
+    };
+    try {
+      await answer(); // Quick slot zero is an incorrect pick in this fixture.
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(get(".feedback")).toBeTruthy();
+      click(".feedback .primary");
+      await answer();
+      await vi.advanceTimersByTimeAsync(999);
+      expect(get(".feedback")).toBeTruthy();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(get(".answer:enabled")).toBeTruthy();
+      await answer();
+      await vi.advanceTimersByTimeAsync(500);
+      click("header [title=Pause]");
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(get(".feedback")).toBeTruthy();
+      document.querySelector("dialog")!.close();
+      await vi.advanceTimersByTimeAsync(999);
+      expect(get(".feedback")).toBeTruthy();
+      await vi.advanceTimersByTimeAsync(1);
+      expect(get(".answer:enabled")).toBeTruthy();
+      await answer();
+      await vi.advanceTimersByTimeAsync(999);
+      click(".feedback .primary");
+      await answer(); // Slot four is wrong. No stale timer may advance it.
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(get(".feedback")).toBeTruthy();
+      expect(requests.slice(before)).toEqual(Array(5).fill("/api/v2/nova/answers"));
+    } finally {
+      vi.useRealTimers();
+    }
+    go("grades");
+    await wait("dialog[open]");
+    click("dialog .secondary");
+    await wait(".grade");
+  });
+
   it("saves the clock on Back, resumes the question and handles timeout only once", async () => {
     go("setup/egyptian-pyramid/full");
     await wait(".clock");
