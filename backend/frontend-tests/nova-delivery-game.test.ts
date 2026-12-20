@@ -467,13 +467,15 @@ if (settings.api) describe("packaged guest API app", () => {
       document.querySelector("dialog")!.close();
       await vi.advanceTimersByTimeAsync(999);
       expect(get(".feedback")).toBeTruthy();
-      click(".feedback .primary");
-      await answer();
-      await vi.advanceTimersByTimeAsync(999);
-      expect(get(".feedback")).toBeTruthy();
       await vi.advanceTimersByTimeAsync(1);
       expect(get(".answer:enabled")).toBeTruthy();
-      expect(requests.slice(before)).toEqual(Array(4).fill("/api/v2/nova/answers"));
+      await answer();
+      await vi.advanceTimersByTimeAsync(999);
+      click(".feedback .primary");
+      await answer(); // Slot four is wrong. No stale timer may advance it.
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(get(".feedback")).toBeTruthy();
+      expect(requests.slice(before)).toEqual(Array(5).fill("/api/v2/nova/answers"));
     } finally {
       vi.useRealTimers();
     }
