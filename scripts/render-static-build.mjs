@@ -18,6 +18,7 @@ const expected = new Set([
   "e814cde687085f0067312335407a671a5e7181ba1a6c3dee2418132340ad5a54", // Large-text shelf and pause controls
   "d431f3cfb6ffa230e2b5a5e6eea76f4ac689df6fa019cad84e2ca911da83983e", // Difficulty endings and reader choices
   "2bd84c623a42772e955a3085ed5de10a8d868d1cf2d8c762263cc0f0b0ac9ca3", // Correct-answer auto-advance
+  "9f4fedc5a0c806db1105d9587e9911318a856bc4fc53caf92568df3d505d1e0f", // 700 ms correct feedback
   "b913390e2e6f6fa9fc2b1012680cf460953c536088f47ede6269d75c6faf2f36", // Bilingual with beta resume
 ]);
 const inventory = {};

@@ -195,7 +195,7 @@ function showSetup(mode,preferredLevel){
 }
 let navigation, currentHash="", timer, lastTick;
 const pauseReasons=new Set();
-const correctFeedbackMs=1000;
+const correctFeedbackMs=700;
 let advanceTimer;
 let loadingTimer;
 let lastTap, touchPoint;
@@ -428,7 +428,7 @@ function drawHeader(back) {
   header.replaceChildren(...children);
 }
 
-// Match Classic's dwell time, starting only once graded feedback is visible.
+// Start the delay only once graded feedback is visible.
 function scheduleAdvance(){
   clearTimeout(advanceTimer);
   if(run?.state!=="feedback" || !run.answers[run.slot]?.correct || document.hidden || pauseReasons.size)return;
