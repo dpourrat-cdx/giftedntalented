@@ -23,7 +23,7 @@ letter. Every setup and receipt pins a release `{releaseId, digest}`. World map 
 | Operation | Purpose |
 | --- | --- |
 | `GET /ready` | Safe capabilities: status `ready`/`drain`, start/resume availability, enabled locales, active and resume-only releases. 503 `NOT_READY` otherwise. |
-| `POST /runs` | Start Quick (8, one per skill, no world, untimed) or Full (64, eight blocks of eight, world of the same grade, timed or not). Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
+| `POST /runs` | Start Quick (8, one per skill, no world, untimed) or Full (eight chapters, same-grade world, timed or not). For Full, send top-level `chapterSize: 4` alongside `setup` for 32 questions. Omitting it preserves the original 64. Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
 | `POST /answers` | One choice for the receipt's current slot. Returns that slot's feedback, new receipt, cursor = slot + 1 and either the next question or, on completion, terminal totals. |
 | `POST /resume` | Rebuild order, accepted review rows, current question or terminal state from a receipt. Does not advance. |
 | `POST /timeout` | Timed Full only, with at least one unanswered slot. Returns terminal receipt, totals and unanswered rows with solutions for review and print. |
@@ -124,8 +124,12 @@ with a server-only seed key separate from the signing key, and rejection samplin
 so a duplicate start returns the identical plan and family list (the client records rotation once per
 run UUID). A short cell fails with `INTERNAL`, never by repeating or changing level. Each response is
 checked against the US02 schema before it is sent. Verified across all 15 published partitions: legal
-Quick and Full plans, and 42 Quick runs use all 336 items of each partition; 5 Full runs use 320 and
-two Quick runs then use the remaining 16.
+Quick and Full plans, and 42 Quick runs use all 336 items of each partition; 10 Full runs of 32
+(or 5 legacy runs of 64) use 320 and two Quick runs then use the remaining 16.
+
+Deploy server support before updating clients. Resume uses the original signed length. The client
+awards a badge only after every question is answered and the correct count reaches 80% rounded up
+(26/32 or 52/64). All scores remain visible, including attempts that earned no badge.
 
 **US06 ([#171](https://github.com/dpourrat-cdx/giftedntalented/issues/171)): grading and `POST /answers`.**
 [`services/nova/grading.ts`](../backend/src/services/nova/grading.ts) grades by stable choice ID against
