@@ -225,6 +225,8 @@ describe("POST /resume-legacy over local HTTP", async () => {
 
   it("rejects unknown digests, client totals, profiles and changed keys with stable codes", async () => {
     const save = v33Save(quick, 2);
+    const focused = body({ ...quick, focus: "Math" }, save);
+    expect((await request(app).post("/api/v2/nova/resume-legacy").send(focused)).status).toBe(400);
     const unknown = await request(app).post("/api/v2/nova/resume-legacy").send(body(quick, save, { legacy: { ...V33, digest: "a".repeat(64) } }));
     expect(unknown.status).toBe(400);
     expect((await request(app).post("/api/v2/nova/resume-legacy").send(body(quick, save, { correct: 2 }))).status).toBe(400);

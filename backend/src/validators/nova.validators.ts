@@ -72,7 +72,7 @@ const choiceIdList = z.array(novaChoiceId).length(4)
 
 // ---------- setup ----------
 
-export const novaSetup = z.strictObject({
+const legacySetup = z.strictObject({
   grade: novaGrade,
   mode: z.enum(["quick", "full"]),
   challenge: novaChallenge,
@@ -88,7 +88,22 @@ export const novaSetup = z.strictObject({
     ctx.addIssue({ code: "custom", path: ["worldId"], message: "world does not belong to this grade" });
   }
 });
+export const novaSetup = legacySetup.safeExtend({
+  focus: novaSkill.describe("Quick only: eight distinct questions in this skill. Omit for mixed practice.").optional(),
+}).refine(s => s.focus === undefined || s.mode === "quick", {
+  path: ["focus"], message: "Focus requires Quick Practice",
+}).meta({ not: { required: ["focus"], properties: { mode: { enum: ["full"] } } } });
 export type NovaSetup = z.infer<typeof novaSetup>;
+
+export function novaSkillAt(total: number, slot: number, focus?: NovaSetup["focus"]) {
+  if (slot >= total) return undefined;
+  return focus ?? NOVA_SKILLS[Math.floor(slot * NOVA_SKILLS.length / total)];
+}
+
+export function novaLayout(total: number, focus?: NovaSetup["focus"]) {
+  const skills = focus === undefined ? NOVA_SKILLS : [focus];
+  return skills.map(skill => ({ skill, count: total / skills.length }));
+}
 
 export function validNovaTotal(mode: NovaSetup["mode"], total: number) {
   return mode === "quick" ? total === NOVA_QUESTION_COUNT.quick : fullTotals.some(n => n === total);
@@ -141,7 +156,7 @@ export const novaLegacyResumeRequest = z.strictObject({
   requestId: novaRequestId,
   runId: novaRunId,
   legacy: novaRelease,
-  setup: novaSetup,
+  setup: legacySetup,
   order: z.array(legacyRow).min(NOVA_QUESTION_COUNT.quick).max(NOVA_QUESTION_COUNT.full),
   picks: z.array(novaChoiceId).max(NOVA_QUESTION_COUNT.full),
   state: z.enum(["intro", "question", "feedback", "chapter"]),
@@ -207,6 +222,10 @@ export const novaAcceptedFeedback = z.strictObject({
 const count = z.number().int().min(0).max(NOVA_QUESTION_COUNT.full);
 const tally = z.strictObject({ total: count, answered: count, correct: count, unanswered: count })
   .refine(t => t.answered + t.unanswered === t.total && t.correct <= t.answered, "inconsistent tally");
+function totalsFocus(t: { total: number; bySkill: Record<string, { total: number }> }) {
+  return t.total === NOVA_QUESTION_COUNT.quick
+    ? NOVA_SKILLS.find(skill => t.bySkill[skill].total === t.total) : undefined;
+}
 export const novaTotals = z.strictObject({
   total: runTotal, answered: count, correct: count, unanswered: count,
   bySkill: z.record(novaSkill, tally),
@@ -217,6 +236,8 @@ export const novaTotals = z.strictObject({
     return sum("total") === t.total && sum("answered") === t.answered && sum("correct") === t.correct;
   }, "skill totals must add up")
   .refine(t => {
+    // With one row holding all eight, the sum and tally checks force every other row to zero.
+    if (totalsFocus(t)) return true;
     const perSkill = t.total / NOVA_SKILLS.length;
     return NOVA_SKILLS.every((skill, i) =>
       t.bySkill[skill].total === perSkill &&
@@ -224,20 +245,24 @@ export const novaTotals = z.strictObject({
   }, "skill counts must match the answered prefix");
 
 export const novaRunStatus = z.enum(["active", "completed", "timed-out"]);
-const layout = z.array(z.strictObject({ skill: novaSkill, count: z.literal([1, 4, 8]) })).length(NOVA_SKILLS.length);
+const layout = z.union([
+  z.array(z.strictObject({ skill: novaSkill, count: z.literal([1, 4, 8]) })).length(NOVA_SKILLS.length),
+  z.array(z.strictObject({ skill: novaSkill, count: z.literal(8) })).length(1),
+]);
 
 type Question = z.infer<typeof novaPublicQuestion>;
 type Plan = { setup: NovaSetup; total: number; layout: z.infer<typeof layout>; families: string[] };
 function validPlan(plan: Plan) {
+  const expected = novaLayout(plan.total, plan.setup.focus);
   return validNovaTotal(plan.setup.mode, plan.total) &&
     plan.families.length === plan.total && new Set(plan.families).size === plan.total &&
-    plan.layout.every((row, i) => row.skill === NOVA_SKILLS[i] && row.count === plan.total / NOVA_SKILLS.length);
+    plan.layout.length === expected.length &&
+    plan.layout.every((row, i) => row.skill === expected[i].skill && row.count === expected[i].count);
 }
 
-function validSequence(rows: Question[], total: number, offset = 0) {
-  const perSkill = total / NOVA_SKILLS.length;
+function validSequence(rows: Question[], total: number, offset = 0, focus?: NovaSetup["focus"]) {
   return new Set(rows.map(q => q.itemId)).size === rows.length &&
-    rows.every((q, i) => q.slot === offset + i && q.skill === NOVA_SKILLS[Math.floor(q.slot / perSkill)] &&
+    rows.every((q, i) => q.slot === offset + i && q.skill === novaSkillAt(total, q.slot, focus) &&
       sameLocales(q.locales, rows[0].locales));
 }
 
@@ -252,10 +277,11 @@ export const novaStartRunResponse = z.strictObject({
   cursor: z.literal(0),
   question: novaPublicQuestion,
 }).refine(validPlan, "inconsistent start layout")
-  .refine(r => validSequence([r.question], r.total), "expected the first question");
+  .refine(r => validSequence([r.question], r.total, 0, r.setup.focus), "expected the first question");
 
 export const novaAnswerResponse = z.strictObject({
   protocol, runId: novaRunId,
+  setup: novaSetup.safeExtend({ mode: z.literal("quick"), focus: novaSkill }).optional(),
   status: novaRunStatus.exclude(["timed-out"]),
   receipt: novaReceipt,
   /** Accepted answers after this one, i.e. slot + 1. */
@@ -268,18 +294,20 @@ export const novaAnswerResponse = z.strictObject({
   if (terminal !== (r.next === null)) ctx.addIssue({ code: "custom", path: ["next"], message: "next is null only when completed" });
   if (terminal !== (r.totals !== undefined)) ctx.addIssue({ code: "custom", path: ["totals"], message: "totals only on completion" });
   if (r.cursor !== r.accepted.slot + 1) ctx.addIssue({ code: "custom", path: ["cursor"], message: "cursor must follow the accepted slot" });
-  // An answer response doesn't repeat the setup. The slot must fit at least one mode.
+  // Only focused answers repeat setup. Older responses must still fit a mixed plan.
+  const focus = r.setup?.focus;
   const next = r.next;
-  if (next && !runTotals.some(total => validSequence([next], total, r.cursor))) {
+  const possibleTotals = focus ? [NOVA_QUESTION_COUNT.quick] : runTotals;
+  if (next && !possibleTotals.some(total => validSequence([next], total, r.cursor, focus))) {
     ctx.addIssue({ code: "custom", path: ["next"], message: "next slot or skill does not fit the cursor" });
   }
   if (r.next && (r.next.itemId === r.accepted.itemId || !sameLocales(r.next.locales, r.accepted.explanations))) {
     ctx.addIssue({ code: "custom", path: ["next"], message: "repeated item or inconsistent languages" });
   }
   if (r.totals) {
-    const last = r.totals.bySkill[NOVA_SKILLS.at(-1)!];
+    const last = r.totals.bySkill[focus ?? NOVA_SKILLS.at(-1)!];
     const verdictPossible = r.accepted.correct ? last.correct > 0 : last.correct < last.answered;
-    if (r.totals.total !== r.cursor || r.totals.answered !== r.cursor || !verdictPossible) {
+    if (totalsFocus(r.totals) !== focus || r.totals.total !== r.cursor || r.totals.answered !== r.cursor || !verdictPossible) {
       ctx.addIssue({ code: "custom", path: ["totals"], message: "completion must count every slot and include the last verdict" });
     }
   }
@@ -326,14 +354,16 @@ export const novaResumeResponse = z.strictObject({
   const rows = r.review.map(row => row.question);
   if (r.question) rows.push(r.question);
   if (r.unanswered) rows.push(...r.unanswered.map(row => row.question));
-  if (!validSequence(rows, r.total)) issue("review", "invalid question order or languages");
-  if (r.totals && (r.totals.total !== r.total || r.totals.answered !== r.cursor || !reviewMatchesTotals(r.review, r.totals))) {
+  if (!validSequence(rows, r.total, 0, r.setup.focus)) issue("review", "invalid question order or languages");
+  if (r.totals && (totalsFocus(r.totals) !== r.setup.focus || r.totals.total !== r.total ||
+    r.totals.answered !== r.cursor || !reviewMatchesTotals(r.review, r.totals))) {
     issue("totals", "terminal score must match the review");
   }
 });
 
 const legacyTotal = z.literal([NOVA_QUESTION_COUNT.quick, NOVA_QUESTION_COUNT.full]);
 export const novaLegacyResumeResponse = novaResumeResponse.safeExtend({
+  setup: legacySetup,
   total: legacyTotal,
   layout: z.array(z.strictObject({ skill: novaSkill, count: z.literal([1, 8]) })).length(NOVA_SKILLS.length),
   totals: novaTotals.safeExtend({ total: legacyTotal }).optional(),

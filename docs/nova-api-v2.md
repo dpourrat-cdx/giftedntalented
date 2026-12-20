@@ -23,7 +23,7 @@ letter. Every setup and receipt pins a release `{releaseId, digest}`. World map 
 | Operation | Purpose |
 | --- | --- |
 | `GET /ready` | Safe capabilities: status `ready`/`drain`, start/resume availability, enabled locales, active and resume-only releases. 503 `NOT_READY` otherwise. |
-| `POST /runs` | Start Quick (8, one per skill, no world, untimed) or Full (eight chapters, same-grade world). New Full adventures require top-level `chapterSize: 4` and `setup.timed: true` for 32 questions. Omitting chapter size preserves legacy 64-question starts. Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
+| `POST /runs` | Start Quick (8, mixed or focused, no world, untimed) or Full (eight chapters, same-grade world). New Full adventures require top-level `chapterSize: 4` and `setup.timed: true` for 32 questions. Omitting chapter size preserves legacy 64-question starts. Returns layout, assigned family IDs, receipt at cursor 0 and **only** question 0. |
 | `POST /answers` | One choice for the receipt's current slot. Returns that slot's feedback, new receipt, cursor = slot + 1 and either the next question or, on completion, terminal totals. |
 | `POST /resume` | Rebuild order, accepted review rows, current question or terminal state from a receipt. Does not advance. |
 | `POST /timeout` | Timed Full only, with at least one unanswered slot. Returns terminal receipt, totals and unanswered rows with solutions for review and print. |
@@ -31,6 +31,23 @@ letter. Every setup and receipt pins a release `{releaseId, digest}`. World map 
 
 Story Only (`reader`) is not a practice mode and is rejected. Story locks are local practice rules,
 not API authorization.
+
+## Quick Practice
+
+Omit `setup.focus` for one question per skill in catalog order. To practice one skill,
+set `setup.focus` on `POST /runs` to exactly one case-sensitive code: `Verbal`, `Math`,
+`Nonverbal`, `Spatial`, `Patterns`, `Analogies`, `Categories` or `Logic`. For example:
+
+```json
+{"grade":3,"mode":"quick","challenge":"standard","worldId":null,"timed":false,"focus":"Math"}
+```
+
+This setup selects eight distinct Math items and families. Start and resume return
+`layout: [{"skill":"Math","count":8}]`. The signed receipt preserves focus; do not
+resubmit setup on answers or resume. Focused responses include the setup on start,
+answer and resume. Mixed and Full answers still omit setup. Terminal `totals.bySkill`
+includes all eight skills, with every count zero for unused skills. Full runs and
+`/resume-legacy` reject focus. Existing receipts without focus retain their original layout.
 
 ## Inputs that are never accepted
 
@@ -116,16 +133,16 @@ answer or timeout is an optional reporting hint, never an input to grading or se
 [`services/nova/selection.ts`](../backend/src/services/nova/selection.ts) and
 [`routes/nova.routes.ts`](../backend/src/routes/nova.routes.ts) (`GET /ready`, `POST /runs`). The
 router is built by `createNovaRouter` and mounted by `mountNova` before v1 in `app.ts`.
-Selection keeps the shipped `session.js` rules: the eight skills in
-catalog order, unseen families first, then oldest in the requested mode, then the other mode, unique
+Selection uses the eight skills in catalog order or the single Quick focus, with
+unseen families first, then oldest in the requested mode, then the other mode, unique
 family and item, independent choice shuffles. Hints are filtered to this grade and difficulty and
 bounded to 336. Randomness is HMAC-SHA256 over a canonical seed (run UUID, setup, hints, manifest hash)
 with a server-only seed key separate from the signing key, and rejection sampling for unbiased draws,
 so a duplicate start returns the identical plan and family list (the client records rotation once per
 run UUID). A short cell fails with `INTERNAL`, never by repeating or changing level. Each response is
 checked against the US02 schema before it is sent. Verified across all 15 published partitions: legal
-Quick and Full plans, and 42 Quick runs use all 336 items of each partition; 10 Full runs of 32
-(or 5 legacy runs of 64) use 320 and two Quick runs then use the remaining 16.
+Quick and Full plans, and 42 mixed Quick runs use all 336 items of each partition; 10 Full runs of 32
+(or 5 legacy runs of 64) use 320 and two mixed Quick runs then use the remaining 16.
 
 Deploy server support before updating clients. Resume uses the original signed length. The client
 awards a badge only after every question is answered and the correct count reaches 80% rounded up

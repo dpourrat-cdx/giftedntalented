@@ -1,6 +1,6 @@
 // Server-side question selection for Nova v2 runs (US05, epic #165).
 //
-// Mirrors the shipped session.js rules: eight skills in catalog order, one
+// Eight skills in catalog order or one focused Quick skill, one
 // cell per skill, unseen families first, then the oldest in the requested
 // mode, then in the other mode; unique family and item per run; each set of
 // four choices shuffled independently. Randomness is a deterministic, keyed
@@ -13,6 +13,7 @@ import {
   NOVA_MAX_FAMILY_HINTS,
   NOVA_QUESTION_COUNT,
   NOVA_SKILLS,
+  novaLayout,
   type NovaChapterSize,
   type NovaSetup,
 } from "../../validators/nova.validators.js";
@@ -88,8 +89,9 @@ export function startSeed(runId: string, setup: NovaSetup, hints: Hints | undefi
     "nova-start-1", runId, manifestHash,
     setup.grade, setup.mode, setup.challenge, setup.worldId, setup.timed,
     hints?.quick ?? [], hints?.full ?? [],
-    // Keep the original seed byte-for-byte for clients that omit chapterSize.
+    // Keep prior seeds byte-for-byte when optional inputs are absent.
     ...(chapterSize === undefined ? [] : [chapterSize]),
+    ...(setup.focus === undefined ? [] : [setup.focus]),
   ]);
 }
 
@@ -108,11 +110,11 @@ export function selectPlan(release: LoadedRelease, setup: NovaSetup, hints: Hint
   const other = rankMap(history[setup.mode === "quick" ? "full" : "quick"]);
   const rank = (map: Map<string, number>, item: CatalogItem) => map.get(item.familyId) ?? 0;
   const compare = (a: CatalogItem, b: CatalogItem) => rank(own, a) - rank(own, b) || rank(other, a) - rank(other, b);
-  const perSkill = setup.mode === "full" && chapterSize !== undefined
-    ? chapterSize : NOVA_QUESTION_COUNT[setup.mode] / NOVA_SKILLS.length;
+  const total = setup.mode === "full" && chapterSize !== undefined
+    ? chapterSize * NOVA_SKILLS.length : NOVA_QUESTION_COUNT[setup.mode];
   const used = new Set<string>();
   const plan: PlannedSlot[] = [];
-  for (const skill of NOVA_SKILLS) {
+  for (const { skill, count: perSkill } of novaLayout(total, setup.focus)) {
     const cell = `${setup.grade}/${setup.challenge}/${skill}`;
     // Shuffle first, then a stable sort: equal ranks keep their random order.
     const ordered = random.shuffle(release.cells.get(cell) ?? []).sort(compare);
@@ -164,4 +166,4 @@ export function createRunState(release: LoadedRelease, runId: string, setup: Nov
 }
 
 export const layoutOf = (state: RunState) =>
-  NOVA_SKILLS.map(skill => ({ skill, count: state.slots.length / NOVA_SKILLS.length }));
+  novaLayout(state.slots.length, state.setup.focus);

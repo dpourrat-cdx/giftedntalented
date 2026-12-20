@@ -10,7 +10,9 @@ import { GradeError, gradeAnswer } from "./grading.js";
 import { NovaReceiptCodec, type ReceiptKeyConfig } from "./receipt.js";
 import { resumeView, timeoutRun, unansweredRows } from "./resume.js";
 import { type ChoiceId, createRunState, type RunState } from "./selection.js";
-import { NOVA_SKILLS, novaResumeResponse, novaTimeoutResponse, type NovaSetup } from "../../validators/nova.validators.js";
+import {
+  NOVA_SKILLS, novaAnswerResponse, novaResumeResponse, novaStartRunResponse, novaTimeoutResponse, type NovaSetup,
+} from "../../validators/nova.validators.js";
 
 const SEED = Buffer.from("synthetic-selection-seed");
 const RUN = "22222222-2222-4222-8222-222222222222";
@@ -98,12 +100,14 @@ describe("resume service", () => {
 });
 
 describe("HTTP resume and timeout", () => {
-  async function started(setup: NovaSetup = full, chapterSize?: 4) {
-    const res = await request(app).post("/api/v2/nova/runs").send({
+  function startRequest(setup: unknown, chapterSize?: 4) {
+    return request(app).post("/api/v2/nova/runs").send({
       protocol: "nova-guest-2", requestId: "11111111-1111-4111-8111-111111111111", runId: RUN,
       release: { releaseId: exported.manifest.releaseId, digest: exported.manifestHash }, setup, chapterSize,
     });
-    return res.body;
+  }
+  async function started(setup: NovaSetup = full, chapterSize?: 4) {
+    return (await startRequest(setup, chapterSize)).body;
   }
   async function answer(receipt: string, q: { slot: number; itemId: string; revision: number }, choiceId: string) {
     return request(app).post("/api/v2/nova/answers").send({
@@ -111,6 +115,93 @@ describe("HTTP resume and timeout", () => {
       slot: q.slot, itemId: q.itemId, revision: q.revision, choiceId,
     });
   }
+
+  it.each(NOVA_SKILLS)("signs, grades and resumes focused Quick: %s", async focus => {
+    const setup = { ...quick, focus };
+    const layout = [{ skill: focus, count: 8 }];
+    const start = await started(setup);
+    expect(start).toMatchObject({ setup, layout, total: 8, cursor: 0 });
+    expect(new Set(start.families).size).toBe(8);
+    expect((await started(setup)).families).toEqual(start.families);
+    expect((await codec.verify(start.receipt)).setup).toEqual(setup);
+    const items = new Set<string>();
+    let { question, receipt } = start;
+    for (let slot = 0; slot < 8; slot++) {
+      expect(question).toMatchObject({ slot, skill: focus });
+      items.add(question.itemId);
+      const key = oracle(question.itemId);
+      const choice = slot % 2 ? (key === "c01" ? "c02" : "c01") : key;
+      const res = await answer(receipt, question, choice);
+      expect(res.status).toBe(200);
+      expect(res.body).toMatchObject({ setup, cursor: slot + 1, accepted: { slot, correct: slot % 2 === 0 } });
+      receipt = res.body.receipt;
+      question = res.body.next;
+      if (slot < 7) expect(res.body.totals).toBeUndefined();
+      else {
+        const bySkill = Object.fromEntries(NOVA_SKILLS.map(skill => [skill, skill === focus
+          ? { total: 8, answered: 8, correct: 4, unanswered: 0 }
+          : { total: 0, answered: 0, correct: 0, unanswered: 0 }]));
+        expect(res.body.status).toBe("completed");
+        expect(question).toBeNull();
+        expect(res.body.totals).toEqual({ total: 8, answered: 8, correct: 4, unanswered: 0, bySkill });
+      }
+      if (slot === 3 || slot === 7) {
+        const resumed = await request(app).post("/api/v2/nova/resume").send(body(receipt)).expect(200);
+        expect(resumed.body).toMatchObject({ setup, layout, question, cursor: slot + 1, families: start.families });
+        expect(resumed.body.review.map((row: { question: { itemId: string } }) => row.question.itemId)).toEqual([...items]);
+        expect(resumed.body.totals).toEqual(res.body.totals);
+      }
+    }
+    expect(items.size).toBe(8);
+  });
+
+  it("rejects malformed focus, Full focus and incompatible Quick settings", async () => {
+    for (const focus of [null, "", "math", "Math ", "Science", ["Math"], ["Math", "Logic"], 1, {}]) {
+      const res = await startRequest({ ...quick, focus }).expect(400);
+      expect(res.body.error.code, JSON.stringify(focus)).toBe("INVALID_REQUEST");
+    }
+    for (const setup of [full, { ...full, timed: false }, { ...quick, timed: true }, { ...quick, worldId: "dinosaur-island" }]) {
+      await startRequest({ ...setup, focus: "Math" }).expect(400);
+    }
+    await startRequest({ ...quick, focus: "Math" }, 4).expect(400);
+  });
+
+  it("rejects signed mismatches between focus and the pinned slots", async () => {
+    const s = await started({ ...quick, focus: "Math" });
+    const state = await codec.verify(s.receipt);
+    const mixed = await codec.verify((await started(quick)).receipt);
+    for (const change of [
+      { setup: quick }, { setup: { ...quick, focus: "Logic" as const } }, { slots: mixed.slots },
+      { slots: [state.slots[1], ...state.slots.slice(1)] },
+    ]) {
+      const receipt = await codec.sign({ ...state, ...change });
+      const res = await request(app).post("/api/v2/nova/resume").send(body(receipt)).expect(403);
+      expect(res.body.error.code).toBe("INVALID_RECEIPT");
+      expect((await answer(receipt, s.question, "c01")).status).toBe(403);
+    }
+    await request(app).post("/api/v2/nova/timeout").send(body(s.receipt)).expect(400);
+  });
+
+  it("binds focused layouts, next skill, final verdict and totals to setup", async () => {
+    const s = await started({ ...quick, focus: "Spatial" });
+    const mixed = await started(quick);
+    expect(novaStartRunResponse.safeParse({ ...s, layout: mixed.layout }).success).toBe(false);
+    expect(novaStartRunResponse.safeParse({ ...s, question: mixed.question }).success).toBe(false);
+    const a = (await answer(s.receipt, s.question, "c01")).body;
+    expect(novaAnswerResponse.safeParse({ ...a, next: { ...a.next, skill: "Math" } }).success).toBe(false);
+    expect(novaAnswerResponse.safeParse({ ...a, setup: undefined }).success).toBe(false);
+    const state = answered(await codec.verify(s.receipt), 7);
+    const q = state.slots[7];
+    const end = (await answer(await codec.sign(state), { ...q, slot: 7 }, oracle(q.itemId))).body;
+    expect(novaAnswerResponse.safeParse(end).success).toBe(true);
+    const wrong = { ...end.accepted, correct: false, choiceId: end.accepted.solutionId === "c01" ? "c02" : "c01" };
+    expect(novaAnswerResponse.safeParse({ ...end, accepted: wrong }).success).toBe(false);
+    const totals = structuredClone(end.totals);
+    [totals.bySkill.Math, totals.bySkill.Spatial] = [totals.bySkill.Spatial, totals.bySkill.Math];
+    expect(novaAnswerResponse.safeParse({ ...end, totals }).success).toBe(false);
+    const resume = await request(app).post("/api/v2/nova/resume").send(body(end.receipt)).expect(200);
+    expect(novaResumeResponse.safeParse({ ...resume.body, totals }).success).toBe(false);
+  });
 
   it("rejects untimed 32-question starts but preserves older untimed games", async () => {
     const setup = { ...full, timed: false };

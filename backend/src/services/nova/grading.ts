@@ -7,7 +7,7 @@
 import type { CatalogItem, Locale } from "./catalog-release.js";
 import type { LoadedRelease } from "./catalog-provider.js";
 import { type ChoiceId, type PlannedSlot, type RunState, publicQuestion } from "./selection.js";
-import { NOVA_SKILLS, validNovaTotal } from "../../validators/nova.validators.js";
+import { NOVA_SKILLS, novaSkillAt, validNovaTotal } from "../../validators/nova.validators.js";
 
 export type GradeCode = "SLOT_MISMATCH" | "RUN_TERMINAL" | "INVALID_CHOICE" | "STATE_MISMATCH" | "NOT_TIMED";
 export class GradeError extends Error {
@@ -61,11 +61,16 @@ export function assertConsistent(release: LoadedRelease, state: RunState) {
   if (state.release.manifestHash !== release.ref.manifestHash) throw new GradeError("STATE_MISMATCH");
   const total = state.slots.length;
   if (!validNovaTotal(state.setup.mode, total) || state.picks.length > total) throw new GradeError("STATE_MISMATCH");
+  if (state.setup.focus !== undefined && state.setup.mode !== "quick") throw new GradeError("STATE_MISMATCH");
   if (state.status === "completed" && state.picks.length !== total) throw new GradeError("STATE_MISMATCH");
   if (state.status === "active" && state.picks.length === total) throw new GradeError("STATE_MISMATCH");
+  const families = new Set<string>();
   state.slots.forEach((planned, i) => {
-    pinnedItem(release, planned);
-    if (planned.skill !== NOVA_SKILLS[Math.floor((i * NOVA_SKILLS.length) / total)]) throw new GradeError("STATE_MISMATCH");
+    const item = pinnedItem(release, planned);
+    if (planned.skill !== novaSkillAt(total, i, state.setup.focus) || families.has(item.familyId)) {
+      throw new GradeError("STATE_MISMATCH");
+    }
+    families.add(item.familyId);
   });
 }
 

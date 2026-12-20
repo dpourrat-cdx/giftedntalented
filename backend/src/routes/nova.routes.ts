@@ -128,6 +128,7 @@ export function createNovaRouter(deps: NovaRouterDeps): Router {
         protocol: NOVA_PROTOCOL,
         runId,
         status: graded.status,
+        ...(state.setup.focus === undefined ? {} : { setup: state.setup }),
         receipt: await deps.receipts.sign(graded.state),
         cursor: graded.cursor,
         accepted: graded.accepted,
