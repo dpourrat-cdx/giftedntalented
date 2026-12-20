@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import postgres from "postgres";
 import type { RunState } from "./selection.js";
 
@@ -36,8 +37,11 @@ export function qualityDatabase(url: string, role: "writer" | "reader") {
       !target.password || target.username.split(".")[0] !== "nova_quality_" + role) {
     throw new Error("Expected a dedicated quality login");
   }
+  const ssl = target.hostname.endsWith(".pooler.supabase.com")
+    ? { ca: readFileSync(new URL("../../../scripts/quality/prod-ca-2021.crt", import.meta.url), "utf8"), rejectUnauthorized: true }
+    : "verify-full";
   return postgres(url, {
-    ssl: "verify-full", prepare: false, max: 2, connect_timeout: 3, idle_timeout: 15,
+    ssl, prepare: false, max: 2, connect_timeout: 3, idle_timeout: 15,
     onnotice: () => {},
   });
 }

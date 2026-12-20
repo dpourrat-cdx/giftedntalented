@@ -74,7 +74,14 @@ it does not clear browser storage. No cloud configuration is required.
   run IDs, scores, receipts, IPs or other device identifiers are stored by
   this feature. Review provider logging separately.
 
-## Hosted activation checklist (not performed)
+## Hosted activation checklist
+
+For Supabase shared poolers only, the reporting clients use the public
+[Supabase Root 2021 CA](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt)
+from Database Settings. Keep hostname verification on. Check for rotation
+before 26 April 2031; verify the replacement fingerprint from the project
+dashboard and update the certificate and regression test together. Never
+disable TLS verification or extend trust for the entire Node process.
 
 1. Review the parent notice, data minimization, access, retention, log settings,
    expected row counts, backup retention and no-cost headroom. Get explicit

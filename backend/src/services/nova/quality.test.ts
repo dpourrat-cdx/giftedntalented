@@ -1,3 +1,4 @@
+import { X509Certificate } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { describe, expect, it } from "vitest";
@@ -11,6 +12,22 @@ const base: Observation = {
 const report = "select * from nova_quality.report(30)";
 
 describe("private question counts", () => {
+  it("uses the verified Supabase root only for hosted pooler connections", async () => {
+    const connect = (host: string) => qualityDatabase("postgres://nova_quality_reader.project:test@" + host + "/db", "reader");
+    const hosted = connect("aws-0-us-west-2.pooler.supabase.com");
+    const other = connect("pooler.supabase.com.example.org");
+    try {
+      const tls = hosted.options.ssl;
+      expect(tls).toMatchObject({ rejectUnauthorized: true });
+      const cert = new X509Certificate((tls as { ca: string }).ca);
+      expect(cert.fingerprint256).toBe("80:70:25:AD:50:D4:ED:21:9D:2C:9C:7D:29:9C:00:4F:82:4E:B0:0C:F7:F6:5A:FE:F6:07:D0:7B:72:E6:CA:FA");
+      expect(other.options.ssl).toBe("verify-full");
+    } finally {
+      await hosted.end();
+      await other.end();
+    }
+  });
+
   it("requires an explicit switch and isolated role", () => {
     expect(configuredWriter({ NOVA_QUALITY_WRITER_URL: "not-used" })).toBeUndefined();
     expect(configuredWriter({ NOVA_QUALITY_ENABLED: "true" })).toBeUndefined();
