@@ -116,12 +116,22 @@ function missions(store,books,t,actions,grade){
     if(gear)reward(gear);
     else view.replaceWith(missions(store,books,t,actions,grade));
   }
-  let action=button("primary mission-practice",()=>actions.practice(grade),t.modes.quick,icon("zap"));
-  if(ready)action=button("primary claim",claim,x.chest,icon("gift"));
-  if(claimed)action=button("secondary try-on",()=>actions.wear(status.reward),x.wear,icon("shirt"));
+  let heading,detail,action;
+  if(claimed){
+    heading=x.found;
+    detail=x.todayCrown(x.items[status.reward]);
+    action=button("secondary try-on",()=>actions.wear(status.reward),x.wear,icon("shirt"));
+  }else if(ready){
+    heading=t.report.todayDone;
+    detail=x.treasure;
+    action=button("primary claim",claim,x.chest,icon("gift"));
+  }else{
+    heading=x.treasure;
+    detail=x.crownTask;
+    action=button("primary mission-practice",()=>actions.practice(grade),t.modes.quick,icon("zap"));
+  }
   const intro=el("div","daily",el("div","",el("strong","kicker",t.report.today),
-    el("h3","",claimed?x.found:ready?t.report.todayDone:x.treasure),
-    el("p","",claimed?x.todayCrown(x.items[status.reward]):ready?x.treasure:x.crownTask),crownProgress(x,status),action),
+    el("h3","",heading),el("p","",detail),crownProgress(x,status),action),
     token(claimed?status.reward:"chest"));
   view.append(intro,
     milestone("calendar-days",space?x.spaceWon:x.weekly+" · "+x.worldCount(visits),space?x.spaceEarned:x.weeklyTask,space),

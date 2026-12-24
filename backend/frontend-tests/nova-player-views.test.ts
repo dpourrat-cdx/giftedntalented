@@ -4,6 +4,7 @@ import {afterEach,expect,it,vi} from "vitest";
 import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "@delivered/js/core/players.js";
 import {playerButton,playerLabel} from "@delivered/js/views/players.js";
 import {familyPanels,collectionPanel,suggestChallenge} from "@delivered/js/views/insights.js";
+import {introduction} from "@delivered/js/views/explorer.js";
 import {dayStamp} from "@delivered/js/core/learning.js";
 import {skills} from "@delivered/js/core/catalog.js";
 import worlds from "@delivered/data/worlds.json";
@@ -30,8 +31,49 @@ function open(player=defaultPlayer,lang="en"){
 }
 afterEach(()=>{
   document.body.replaceChildren();
+  vi.useRealTimers();
   vi.restoreAllMocks();
   localStorage.clear();
+});
+
+it("keeps earned and selected items across a weekly reset without storing prior visits",()=>{
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026,11,27,23,55));
+  const store=playerStore(defaultPlayer.id);
+  const done=vi.fn();
+  const practice={mode:"quick",total:8,answered:8,correct:6,day:dayStamp()};
+  const openWardrobe=()=>{
+    const draft={look:store.explorer.look()};
+    const view=introduction({page:"closet",player:defaultPlayer,worlds,language:"en",draft,done,
+      store:{...store,history:()=>[practice]},show:vi.fn(),update:vi.fn()});
+    document.body.replaceChildren(view);
+  };
+  openWardrobe();
+  expect(get(".look-total").textContent).toContain("16/24");
+  expect(document.querySelectorAll(".look-lock")).toHaveLength(8);
+  expect(get(".edit-explorer")).toBeNull();
+  click(".claim");
+  expect(get(".claim")).toBeNull();
+  expect(get(".look-total").textContent).toContain("17/24");
+  expect(get(".outfit .kit-crown")).toBeTruthy();
+  click(".scarf-colors [value=rainbow]");
+  click(".gear [value=rocket]");
+  click(".skies [value=reef]");
+  expect(get(".outfit[data-sky=reef] .scarf-rainbow .kit-rocket")).toBeTruthy();
+  click(".save-look");
+  expect(done).toHaveBeenCalledOnce();
+  for(const id of ["dinosaur-island","space-mission","dragon-academy"])store.explorer.visit(id);
+  expect(store.explorer.status([])).toMatchObject({visits:3,space:true,claimed:true});
+  const key="nova-quest:explorer:v1:week";
+  expect(localStorage.getItem(key)).toContain("space-mission");
+  vi.setSystemTime(new Date(2026,11,28,0,5));
+  const returning=playerStore(defaultPlayer.id).explorer;
+  expect(localStorage.getItem(key)).toBeNull();
+  expect(returning.status([])).toMatchObject({visits:0,space:true,claimed:false,unlocked:["crown"]});
+  expect(returning.look()).toMatchObject({gear:"rocket",scarf:"rainbow",sky:"reef"});
+  openWardrobe();
+  expect(get(".look-total").textContent).toContain("18/24");
+  expect(get(".claim")).toBeNull();
 });
 
 it.each(["en","fr"])("adds and switches players by keyboard in %s without sharing progress",lang=>{

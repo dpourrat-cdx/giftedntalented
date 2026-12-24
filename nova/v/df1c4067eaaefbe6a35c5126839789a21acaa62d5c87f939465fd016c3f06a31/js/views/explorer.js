@@ -93,7 +93,10 @@ function options(group,name,items,current,t,onPick,locks=new Map()){
     const lock=locks.get(item);
     radio.disabled=Boolean(lock);
     radio.addEventListener("change",()=>onPick(item));
-    const art=item==="none"?icon("x"):group==="gear"?token(item):el("span","swatch swatch-"+item);
+    let art;
+    if(item==="none")art=icon("x");
+    else if(group==="gear")art=token(item);
+    else art=el("span","swatch swatch-"+item);
     const label=el("label","",radio,art,el("span","gear-name",t.items[item]));
     if(lock){
       label.title=lock;

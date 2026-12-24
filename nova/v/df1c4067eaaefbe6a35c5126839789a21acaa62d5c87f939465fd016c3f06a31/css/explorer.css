@@ -81,7 +81,6 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .identity-sheet .profile-editor .actions{justify-content:space-between;gap:12px;display:flex;flex-wrap:wrap}
 .identity-sheet .name-tip{display:block;margin:6px 0;color:#3c5370}
 .identity-sheet input[type=text]{background:white;color:#16284f}
-.look-group label{display:flex;align-items:center;gap:9px}
 .explorer-face{position:relative;display:inline-block;flex:none;isolation:isolate}
 .explorer-face .kit,.explorer-face .scarf{position:absolute}
 .kit:has(.grade-pin){background:none}
@@ -126,7 +125,7 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .look-group{border:0;margin:10px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
 .look-group.scarf-colors{grid-template-columns:repeat(6,minmax(0,1fr))}
 .look-group legend{font:600 1.04rem var(--round);margin-bottom:5px}
-.look-group label{position:relative;flex-direction:column;background:white;border:2px solid #65789d;border-radius:10px;text-align:center;min-width:0;justify-content:center;cursor:pointer;padding:5px;gap:4px}
+.look-group label{position:relative;display:flex;align-items:center;flex-direction:column;background:white;border:2px solid #65789d;border-radius:10px;text-align:center;min-width:0;justify-content:center;cursor:pointer;padding:5px;gap:4px}
 .look-group label:has(:checked),.skill-tile[aria-pressed=true]{border-color:#00665c;color:#064e47;background:#d0faf0;box-shadow:inset 0 -2px #00665c}
 .look-group label:has(:focus-visible){outline:3px solid #143160;outline-offset:2px}
 .look-group input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -203,7 +202,7 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .temporary-look{display:inline-block;background:white;color:#152750;border-radius:8px;padding:4px;margin-top:14px}
 .story-copy .story-stars{justify-content:flex-start;padding:5px 0 0;margin:0}
 .story-copy .story-stars .icon{width:17px;height:17px}
-.direct-adventure .config-body{padding-block:18px;gap:12px}
+.direct-adventure .config-body{padding-block:18px;gap:10px}
 .direct-adventure .mode{padding:10px 14px}
 .direct-adventure .mode strong,.direct-adventure .mode small{display:block}
 .direct-adventure .mode strong{font-size:1.06rem}
@@ -231,17 +230,16 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .skill-tile:enabled:hover{background:#e0fff7}
 @media(max-width:780px){
  .focused-practice{max-width:540px}
- .focused-practice .config-body:has(.options){grid-template-columns:minmax(0,1fr);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ .focused-practice .config-body:has(.options){grid-template-columns:minmax(0,1fr);display:flex;flex-direction:column;gap:9px;align-items:stretch}
  .focused-practice .config-body .options{grid-row:auto}
  .practice-tiles{gap:6px}
  .skill-tile{font-size:.9rem;flex-direction:row;min-height:48px;padding:6px 4px}
- .focused-practice .config-body:has(.options){gap:9px}
  .focused-practice .config-body>p{font-size:.94rem}
  .focused-practice .skill-picker{gap:5px}
  .focused-practice .level small{display:block;font-size:.8rem}
  .focused-practice .level{min-height:48px;padding-block:6px}
  .focused-practice .options{gap:5px}
- .direct-adventure .config-body{padding-block:15px;gap:12px}
+ .direct-adventure .config-body{padding-block:15px}
 }
 @media(max-width:660px){
  .base-camp .grade::before{bottom:2.65rem}
@@ -305,7 +303,6 @@ dialog:has(.collection-page) .score-owner{margin-block:6px 10px}
 .prizes .rank-2 .reward-link div{outline-color:#6b83a0;background:#e1f1fa}
 .prizes .rank-3 .reward-link div{outline-color:#ca8c01;background:#ffef93}
 .milestone,.daily,.result-treasure{display:flex;align-items:center;text-align:left;gap:14px;padding:12px 14px}
-.daily h3{display:block;margin-bottom:5px}
 .empty-shelf,.treasure-open{text-align:center;display:grid;justify-items:center;gap:12px;padding:16px}
 .empty-shelf .kit,.treasure-open .kit{width:138px;animation:pop .5s ease-out}
 .bookshelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px 14px;padding:10px 2px}
@@ -316,7 +313,7 @@ dialog:has(.collection-page) .score-owner{margin-block:6px 10px}
 .daily{justify-content:space-around;gap:18px;background:#fffae8;padding:22px;border:2px solid #e9dcb9;border-radius:16px}
 .daily>.kit{width:min(152px,37%)}
 .daily .kicker{color:#07594c}
-.daily h3{font-size:1.42rem;margin-top:5px}
+.daily h3{display:block;font-size:1.42rem;margin-block:5px}
 .milestone{margin-top:5px;border-bottom:2px dashed #dbe3eb}
 .milestone p,.daily p{line-height:1.3;font-size:.92rem}
 .milestone>.icon{color:#116678;width:32px;height:32px}
@@ -372,7 +369,6 @@ dialog:has(.collection-page) .score-owner{margin-block:6px 10px}
 dialog:has(.discovery-detail){width:min(600px,96%);max-width:96%;padding:18px 24px 28px}
 .discovery-detail{display:grid;place-items:center;gap:8px}
 .discovery-detail .map-art{width:min(436px,100%);overflow:visible}
-.discovery-detail .world-model{width:min(300px,95%)}
 .discovery-detail .map-copy{padding:0;gap:9px;width:100%;min-width:0}
 .discovery-detail .map-copy p{font-size:1rem;line-height:1.4}
 .chapter-note{display:grid;gap:7px}
@@ -386,11 +382,14 @@ dialog:has(.discovery-detail){width:min(600px,96%);max-width:96%;padding:18px 24
 .earned-finale .story-stars .filled:nth-child(3){animation-delay:.4s}
 @keyframes badge-arrival{from{opacity:0;transform:scale(.55) rotate(-17deg)}}
 .victory{font-size:1.42rem;line-height:1.2}
-.confetti i{position:absolute;top:-17px;width:8px;height:13px;border-radius:2px;background:#00bda0;animation:confetti-toss 1.85s ease-in forwards}
+.confetti i{position:absolute;top:-17px;width:8px;height:13px;border-radius:2px;background:#00bda0}
 .confetti i:nth-child(3n){background:#f5525f}
 .confetti i:nth-child(3n+1){background:#fac123}
 .confetti i:nth-child(4n){background:#579bff}
-@keyframes confetti-toss{0%{top:0;opacity:1}80%{opacity:.85}100%{transform:translateX(26px) rotate(460deg);top:95%;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ .confetti i{animation:confetti-toss 1.85s ease-in forwards}
+ @keyframes confetti-toss{0%{top:0;opacity:1}80%{opacity:.85}100%{transform:translateX(26px) rotate(460deg);top:95%;opacity:0}}
+}
 .puzzle-copy .feedback:has(.chapter-close){border-radius:14px}
 .puzzle-copy .feedback h2:has(.icon){animation:response-mark .22s ease-out}
 @keyframes response-mark{from{opacity:.45;transform:translateY(4px)}}
@@ -405,7 +404,6 @@ dialog:has(.discovery-detail){width:min(600px,96%);max-width:96%;padding:18px 24
 @media(max-width:540px){
  dialog:has(.discovery-detail){padding:12px 12px 24px}
  .discovery-detail .map-copy p{font-size:.94rem}
- .discovery-detail .world-model{width:min(226px,77%)}
  .discovery-tabs button{font-size:.92rem;gap:5px}
  .discovery-link,.earned-stamp{gap:8px;padding:6px 8px;font-size:.92rem}
  .discovery-link .world-model,.discovery-link img,.earned-stamp img{width:47px;height:47px}
@@ -432,7 +430,6 @@ dialog:has(.discovery-detail){width:min(600px,96%);max-width:96%;padding:18px 24
 .atlas .story.finished .mission{display:none}
 .direct-adventure .clock{min-height:44px;width:fit-content;max-width:100%;background:#f1f6ff;color:#15395b;padding:5px 14px;border-radius:18px;font-weight:900;line-height:1.1}
 .direct-adventure .setup-mission{line-height:1.25}
-.direct-adventure .config-body{gap:10px}
 .direct-adventure .config-body .kicker{font-size:.95rem}
 .direct-adventure .world-name{font-size:1.24rem}
 @media(max-width:620px){

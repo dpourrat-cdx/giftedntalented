@@ -169,6 +169,19 @@ function bindResumeButtons(section,matching,warning,writable,t){
   updateResumes();
 }
 
+function setupForPlayer(view,section,mode){
+  insights.suggestChallenge(section,progress,world.grade,language);
+  if(mode==="quick"){
+    discovery.practiceTiles(view,language,requestedFocus);
+    requestedFocus=undefined;
+    return;
+  }
+  view.classList.add("direct-adventure");
+  section.querySelector(".primary").dataset.mode="full";
+  discovery.customizeSetup(view,world);
+  section.append(readerChoice(world,go,canRead(world.id)));
+}
+
 function showSetup(mode,preferredLevel){
   const view=setup(world,mode,launch);
   const section=view.querySelector(".config-body");
@@ -183,18 +196,7 @@ function showSetup(mode,preferredLevel){
       bindResumeButtons(section,matching,warning,writable,t);
       notice.hidden=true;
     }
-    if(player){
-      insights.suggestChallenge(section,progress,world.grade,language);
-      if(mode==="quick"){
-        discovery.practiceTiles(view,language,requestedFocus);
-        requestedFocus=undefined;
-      }else{
-        view.classList.add("direct-adventure");
-        section.querySelector(".primary").dataset.mode="full";
-        discovery.customizeSetup(view,world);
-        section.append(readerChoice(world,go,canRead(world.id)));
-      }
-    }
+    if(player)setupForPlayer(view,section,mode);
   }
   if(preferredLevel){
     for(const radio of section.querySelectorAll("input[name=challenge]")){
@@ -682,6 +684,11 @@ async function renderStory(route,signal,preferredLevel){
   validateStory(data,w,route);
   original=data;
   world=localizedStory(data,w);
+  showStoryPage(route,preferredLevel);
+}
+
+function showStoryPage(route,preferredLevel){
+  const w=route.world;
   if (route.page==="story") {
     drawHeader("grade/"+w.grade);
     committed(modeMenu(world,go,Boolean(config.digest),canRead(w.id)));
@@ -714,6 +721,16 @@ function shelfFor(grade){
   return view;
 }
 
+function applyScene(route){
+  if(reading || route.page!=="grades")visit=undefined;
+  if(player && !reading && ["grades","grade"].includes(route.page)){
+    document.body.dataset.sky=visit?.draft.winter?"winter":progress.explorer.look().sky;
+  }else delete document.body.dataset.sky;
+  if(visit)document.body.dataset.visit=visit.page;
+  else delete document.body.dataset.visit;
+  setTheme(route.mode==="quick"?null:route.world);
+}
+
 async function render(preferredLevel) {
   pendingLaunch=null;
   features.voice?.stopNarration();
@@ -725,13 +742,7 @@ async function render(preferredLevel) {
   stopSound();
   try {
     const route=resolveRoute();
-    if(reading || route.page!=="grades")visit=undefined;
-    if(player && !reading && ["grades","grade"].includes(route.page)){
-      document.body.dataset.sky=visit?.draft.winter?"winter":progress.explorer.look().sky;
-    }else delete document.body.dataset.sky;
-    if(visit)document.body.dataset.visit=visit.page;
-    else delete document.body.dataset.visit;
-    setTheme(route.mode==="quick"?null:route.world);
+    applyScene(route);
     if (route.page==="grades") {
       drawHeader();
       committed(home());
@@ -1178,6 +1189,15 @@ function showResults(){
   committed(view);
 }
 
+function showPuzzle(i,dispatch){
+  const view=puzzle(world,visibleRun(),dispatch,i,engine.closesChapter(run));
+  if(player)discovery.customizePuzzle(view,world,run,i,player,()=>pauseMenu());
+  committed(view);
+  lastTick=performance.now();
+  scheduleAdvance();
+  if(run.timed && run.state==="question" && !run.pendingAction) timer=setInterval(countTime,200);
+}
+
 function showRun(refresh=false) {
   clearTimeout(advanceTimer);
   clearInterval(timer);
@@ -1196,15 +1216,9 @@ function showRun(refresh=false) {
       break;
     }
     case "question":
-    case "feedback":{
-      const view=puzzle(world,visibleRun(),dispatch,i,engine.closesChapter(run));
-      if(player)discovery.customizePuzzle(view,world,run,i,player,()=>pauseMenu());
-      committed(view);
-      lastTick=performance.now();
-      scheduleAdvance();
-      if(run.timed && run.state==="question" && !run.pendingAction) timer=setInterval(countTime,200);
+    case "feedback":
+      showPuzzle(i,dispatch);
       break;
-    }
     case "chapter":{
       const view=journey(world,i,next,index=>{
         stopSound();

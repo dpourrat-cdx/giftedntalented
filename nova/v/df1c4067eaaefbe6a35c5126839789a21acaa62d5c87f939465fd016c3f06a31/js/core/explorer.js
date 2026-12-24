@@ -4,7 +4,7 @@ import { dayStamp, missionComplete } from "./learning.js";
 export const scarves=["none","ocean","sunset","forest","rainbow","checkers"];
 export const skies=["islands","winter","reef","space"];
 export const treasures=["crown","emerald","ruby","violet","rose","midnight","ice"];
-const pins=["compass","snowflake"];
+const pins=new Set(["compass","snowflake"]);
 export const gradePins=["dino","shell","rocket","dragon","watch"];
 export const starterGear=["none",...pins,"star",...gradePins];
 
@@ -55,7 +55,7 @@ export function explorerStore(scope,exists){
     const raw=read("look");
     return {
       started:raw?.started===true,
-      pin:pins.includes(raw?.pin)?raw.pin:"compass",
+      pin:pins.has(raw?.pin)?raw.pin:"compass",
       scarf:scarves.includes(raw?.scarf)?raw.scarf:"none",
       gear:allowedGear().includes(raw?.gear)?raw.gear:"none",
       sky:skies.includes(raw?.sky) && (raw.sky!=="space" || read("space")===true)?raw.sky:"islands",
@@ -71,10 +71,14 @@ export function explorerStore(scope,exists){
       (sky==="space" && read("space")!==true))return false;
     return write("look",{...look(),started:true,sky,scarf,gear});
   }
-  function visited(date){
-    const monday=weekStart(date);
+  function weekRecord(monday){
     const row=read("week");
-    if(row?.monday!==monday||!Array.isArray(row.worlds))return [];
+    if(typeof row?.monday==="string" && row.monday<monday)removeWeek();
+    return row?.monday===monday ? row : null;
+  }
+  function visited(date){
+    const row=weekRecord(weekStart(date));
+    if(!Array.isArray(row?.worlds))return [];
     return [...new Set(row.worlds.filter(id=>typeof id==="string" && Object.hasOwn(gradeByWorld,id)))];
   }
   function visit(world,date=new Date()){
@@ -101,11 +105,16 @@ export function explorerStore(scope,exists){
     write("chest",{day:dayStamp(date),count});
     return treasures[(count-1)%treasures.length];
   }
-  function clearVisits(){
-    trip.clear();
+  function removeWeek(){
     temporary.delete("week");
     try{localStorage.removeItem(prefix+"week");return true;}catch{return false;}
   }
+  function clearVisits(){
+    trip.clear();
+    return removeWeek();
+  }
+  // Retire last week's IDs on return, even if the player never opens Missions.
+  weekRecord(weekStart(new Date()));
   return {look,welcome,setLook,status,claim,visit,clearVisits,
     temporary:()=>temporary.size>0,changed:key=>key===null||key.startsWith(prefix)};
 }
