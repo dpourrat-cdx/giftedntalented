@@ -179,10 +179,6 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
   .scarf-colors .gear-name{min-width:0}
   .look-group.scarf-colors .locked-look{padding-right:18px}
 }
-@media(min-height:600px){
-  .outfit{position:sticky;top:0;z-index:2;border-bottom:2px solid var(--navy)}
-  .wardrobe :is(input,button,.look-hint){scroll-margin-top:132px}
-}
 @media(max-width:480px){
   .look-group.scarf-colors{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
