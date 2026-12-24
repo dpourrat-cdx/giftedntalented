@@ -72,9 +72,8 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .kit-rose{filter:hue-rotate(284deg)}
 .kit-midnight{filter:hue-rotate(185deg) brightness(.72)}
 .kit-ice{filter:hue-rotate(164deg) saturate(.68) brightness(1.15)}
-.identity-sheet,.wardrobe{width:min(588px,100%);background:#fffcf5;border:3px solid #14274a;border-radius:24px;box-shadow:0 7px #14274a,0 18px 28px #0a205036;padding:32px;min-width:0}
-.identity-sheet h1,.wardrobe h1{font-size:1.8rem}
-.identity-sheet h1{margin-bottom:18px}
+.identity-sheet{width:min(588px,100%);background:#fffcf5;border:3px solid #14274a;border-radius:24px;box-shadow:0 7px #14274a,0 18px 28px #0a205036;padding:32px;min-width:0}
+.identity-sheet h1{font-size:1.8rem;margin-bottom:18px}
 .identity-sheet .portraits{padding-bottom:18px;gap:14px}
 .identity-sheet .profile-editor .actions{justify-content:space-between;gap:12px;display:flex;flex-wrap:wrap}
 .identity-sheet .name-tip{display:block;margin:6px 0;color:#3c5370}
@@ -90,22 +89,12 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .scarf-sunset,.swatch-sunset{--scarf:#ef443c}
 .scarf-forest,.swatch-forest{--scarf:#0f9871}
 .player-switch .explorer-face,.player-switch .explorer-face span{display:inline-block}
-@media(max-width:400px){
-  header:has(.closet-link){gap:4px;padding-inline:6px}
-  header:has(.closet-link) :is(.pill,.tool):not(.player-switch){width:44px;min-width:44px;min-height:44px}
-  header:has(.closet-link) .story-language{min-height:44px;font-size:.8rem}
-}
-@media(max-width:347px){
-  header:has(.closet-link){gap:3px;padding-inline:4px}
-  header:has(.closet-link) .story-language{padding-inline:5px}
-  header:has(.closet-link) .language-menu .icon{display:none}
-}
-.wardrobe{width:min(936px,100%);padding:0;display:grid;grid-template-columns:30% minmax(0,1fr);overflow:clip}
-.outfit{margin:0;display:grid;align-content:center;justify-items:center;gap:20px;padding:54px 10px 24px}
-.outfit .explorer-face{width:min(158px,75%)}
+.outfit{margin:0;display:flex;justify-content:center;align-items:center;padding:32px 16px 12px;gap:18px;border-radius:8px}
+.outfit .explorer-face{width:72px;flex:none}
 .outfit .portrait{width:100%;height:auto;border:4px solid white;box-shadow:0 0 0 3px var(--navy)}
 .outfit figcaption{background:#fff;padding:8px 18px;border-radius:24px;border:2px solid var(--navy);font:600 1.15rem var(--round);max-width:100%;text-align:center}
-.wardrobe-choices{padding:18px 22px;min-width:0}
+.wardrobe-choices{padding-top:12px}
+.look-heading h3{font-size:1.4rem;margin:0}
 .look-heading,.crown-progress{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
 .look-total{color:#03554b;background:#c9f4e9;border-radius:24px;padding:7px 12px;font-size:.87rem}
 .crown-goal,.sky-progress{border-radius:10px;padding:10px 12px;font:800 .87rem/1.3 Nunito,sans-serif}
@@ -167,15 +156,11 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 }
 @media(max-width:730px){
   .identity-sheet{padding:23px}
-  .identity-sheet h1,.wardrobe h1{font-size:1.52rem}
+  .identity-sheet h1{font-size:1.52rem}
   .identity-sheet .portraits{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
   .identity-sheet .profile-editor .actions{flex-direction:column-reverse}
   .identity-sheet .actions button{width:100%}
-  .wardrobe{grid-template-columns:minmax(0,1fr);max-width:490px}
-  .outfit{display:flex;justify-content:center;align-items:center;padding:31px 16px 10px;gap:14px}
-  .outfit .explorer-face{width:72px}
   .outfit figcaption{padding:6px 12px;font-size:1rem}
-  .wardrobe-choices{padding:12px}
   .look-total{font-size:.8rem;padding:6px 10px}
   .crown-progress{font-size:.88rem}
   .sky-progress,.crown-goal{font-size:.82rem;padding:8px 10px}
@@ -192,7 +177,7 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
   .scarf-colors .gear-name{min-width:0}
   .look-group.scarf-colors .locked-look{padding-right:18px}
 }
-@media(max-width:730px) and (min-height:600px){
+@media(min-height:600px){
   .outfit{position:sticky;top:0;z-index:2;border-bottom:2px solid var(--navy)}
   .wardrobe :is(input,button,.look-hint){scroll-margin-top:132px}
 }
@@ -279,17 +264,31 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
  .base-camp .grades{margin-top:36px}
 }
 
-/* Passport, books and missions share the existing collection dialog. */
+/* Collection dialog */
 dialog:has(.collection-page){width:min(730px,96%);max-width:96%;max-height:94svh;padding:18px 24px 28px}
-dialog:has(.collection-page) h2{padding-block:8px}
+dialog:has(.collection-page) h2{padding-block:8px;min-height:56px}
+.collection-page{container-type:inline-size}
 dialog:has(.collection-page) .score-owner{margin-block:6px 10px}
+dialog:has(.wardrobe) .score-owner{display:none}
 .panel-switch:has(.score-tab){grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:580px){
   .panel-switch:has(.score-tab) button{flex-direction:column;font-size:.87rem;gap:3px}
 }
 .passport-nav,.discovery-tabs,.region-tabs{display:flex;align-items:stretch;gap:4px;justify-content:center}
-.passport-nav{gap:6px;margin-block:8px 12px}
+.passport-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:8px 12px}
+@container (max-width:22rem){
+ .passport-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .passport-nav button,.discovery-tabs button{flex:1;border-radius:12px;font-size:.98rem;gap:6px;padding:4px;min-width:0}
+@container (max-width:35rem){
+ .passport-nav button{font-size:.82rem;line-height:1.25;flex-direction:column;gap:2px}
+}
+@container (max-width:22rem){
+ .passport-nav button{flex-direction:row;gap:5px}
+}
+@container (max-width:14rem){
+ .passport-nav button{flex-direction:column}
+}
 .passport-nav button[aria-pressed=true],.discovery-tabs button[aria-pressed=true]{background:#d3f9ec;color:#06554c;box-shadow:inset 0 -3px #086357}
 .passport-nav button:hover,.region-tabs button:hover,.discovery-tabs button:hover{background:#edf6ff}
 .passport-pane .prizes{margin:0;border:2px solid #17375b;border-radius:18px;overflow:hidden;padding:0;background:#fff9e9;color:#122648}
@@ -350,7 +349,6 @@ dialog:has(.collection-page) .score-owner{margin-block:6px 10px}
 .treasure-open h3{font-size:1.5rem}
 @media(max-width:610px){
  dialog:has(.collection-page){padding:12px 10px 22px;width:96%;max-height:96svh}
- .passport-nav button{font-size:.84rem;line-height:1.25;flex-direction:column;gap:2px}
  .passport-mark{padding:13px 10px;gap:7px}
  .passport-mark>.kit{width:46px}
  .passport-mark h3{font-size:.95rem}

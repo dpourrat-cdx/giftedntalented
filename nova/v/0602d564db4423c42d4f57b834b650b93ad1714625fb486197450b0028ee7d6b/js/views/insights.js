@@ -172,5 +172,5 @@ export function suggestChallenge(section,store,grade,language){
 
 export function collectionPanel(player,store,worlds,completed,language,actions){
   const owner=el("div","score-owner",actions?.portrait??portrait(player.avatar),el("strong","",playerLabel(player,language)));
-  return el("div","",owner,collection(store,worlds,completed,strings(language),actions));
+  return el("div","",owner,collection(store,worlds,completed,strings(language),actions,player,language));
 }
