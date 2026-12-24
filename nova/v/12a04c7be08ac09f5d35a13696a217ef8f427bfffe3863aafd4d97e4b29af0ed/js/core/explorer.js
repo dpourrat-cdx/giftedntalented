@@ -27,6 +27,10 @@ export function coachFor(rows){
   return {practice:attempts.find(k=>rate(k)<1),strength:attempts.findLast(k=>rate(k)>=.8)};
 }
 
+function validId(id){
+  return typeof id==="string" && id.length>0 && id.length<=64;
+}
+
 // Cosmetics have their own namespace. They never imply a score, a star, or access to a book.
 export function explorerStore(scope,exists,stampCount){
   const prefix=scope+"nova-quest:explorer:v1:";
@@ -57,9 +61,6 @@ export function explorerStore(scope,exists,stampCount){
   }
   // Keep at most fourteen run IDs so a restored result or a second tab cannot pay twice.
   // A score reset drops these IDs, not the items already earned.
-  function validId(id){
-    return typeof id==="string" && id.length>0 && id.length<=64;
-  }
   function rounds(){
     const record=read("rounds");
     if(!Number.isInteger(record?.count)||record.count<0||record.count>roundPrizes.length||

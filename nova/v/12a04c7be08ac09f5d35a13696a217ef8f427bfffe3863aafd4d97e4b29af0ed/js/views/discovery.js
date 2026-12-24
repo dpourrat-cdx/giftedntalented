@@ -304,7 +304,11 @@ export function finish(view,world,run,scores,{previous,store,practice,collection
     actions.after(breakdown);
     breakdown.before(middle);
   }
-  const item=store.explorer.roundPrize(run.id);
+  showTreasure(actions,x,run.id,{store,collection,wear});
+}
+
+function showTreasure(actions,x,runId,{store,collection,wear}){
+  const item=store.explorer.roundPrize(runId);
   const ready=store.explorer.status(store.history()).ready;
   if(ready || item){
     const label=el("span","",item&&el("strong","",x.newItem(itemName(x,item))),ready&&el("span","",x.chest));
