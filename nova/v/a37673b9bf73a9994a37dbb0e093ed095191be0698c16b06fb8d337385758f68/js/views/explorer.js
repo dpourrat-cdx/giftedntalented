@@ -28,13 +28,12 @@ export function celebration(){
   return shower;
 }
 
-function gift(t,winter,open,skip){
+function gift(t,winter,open){
   const x=t.explorer;
   const scene=el("section","gift-arrival"+(winter?" snowy":""),
     el("div","gift-text",image("images/logo.webp","Nova Quest","gift-logo"),
       title(x.gift),el("p","",x.welcome),
-      button("primary gift-open",open,x.openGift,icon("gift")),
-      button("gift-skip",skip,x.skip,icon("arrow-right"))));
+      button("primary gift-open",open,x.openGift,icon("gift"))));
   const chest=el("div","chest-hit");
   chest.addEventListener("click",open);
   scene.append(chest);
@@ -172,16 +171,13 @@ function closet(t,player,language,store,draft,done){
 // Retain only the draft for this visit. The existing editor still owns profile validation.
 export function introduction({page,player,worlds,language,store,draft,show,done,update}){
   const t=strings(language);
-  const finish=()=>{
-    if(!store.explorer.look().started)store.explorer.welcome(draft.winter);
-    done();
-  };
-  if(page==="gift")return gift(t,draft.winter,()=>show("identity"),finish);
+  if(page==="gift")return gift(t,draft.winter,()=>show("identity"));
   if(page==="closet")return closet(t,player,language,store,draft.look,done);
   const editor=profileEditor(player,worlds,language,()=>show("gift"),next=>{
     delete draft.identity;
     update(next);
-    finish();
+    if(!store.explorer.look().started)store.explorer.welcome(draft.winter);
+    done();
   },{first:true,standalone:true});
   const field=editor.querySelector(".nickname");
   const selected=()=>editor.querySelector("input:checked");

@@ -39,7 +39,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 
 ## Priority 3: Testing And Operations
 
-- [x] Add the optional welcome, 24 wardrobe items, daily chests and interactive chapter maps. Keep rewards scoped to the current local player.
+- [x] Open Winter magic by default on first visit with one gift action. Keep Sunny skies selectable, nicknames optional and returning players' saved looks intact.
+- [x] Add 24 wardrobe items, daily chests and interactive chapter maps. Keep rewards scoped to the current local player.
 - [x] Open Bookshelf first in My Collection. Link Where to next? to Passport and earned rewards to Story Only. Keep saved runs available from setup and For parents > Scores.
 
 - [x] Use a 700 ms delay for correct answers in Nova practice and adventures, with manual advance and pause protection.

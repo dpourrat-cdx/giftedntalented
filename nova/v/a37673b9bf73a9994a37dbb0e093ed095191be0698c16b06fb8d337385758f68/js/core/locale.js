@@ -42,7 +42,6 @@ function edition(language) {
       gift:pick("A gift for you!","Une surprise pour toi\u00a0!","¡Un regalo para ti!"),
       welcome:pick("Inside this chest is your passport to 25 worlds.","Dans ce coffre, ton passeport pour 25 mondes t’attend.","En este cofre te espera tu pasaporte a 25 mundos."),
       openGift:pick("Open my gift","Ouvrir mon cadeau","Abrir mi regalo"),
-      skip:pick("Skip to adventures","Passer aux aventures","Ir a las aventuras"),
       winter:pick("Winter magic","Magie de l’hiver","Magia de invierno"),
       sunny:pick("Sunny skies","Retour au soleil","Día soleado"),
       who:pick("Who’s going exploring?","Qui part à l’aventure ?","¿Quién se va de aventura?"),

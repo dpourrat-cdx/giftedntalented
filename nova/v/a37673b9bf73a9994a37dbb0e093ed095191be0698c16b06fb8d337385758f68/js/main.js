@@ -1369,8 +1369,7 @@ async function init() {
     worlds=registry.map(localize);
     if(player && !location.hash && !progress.explorer.look().started && !games().length &&
         !worlds.some(w=>completed(w.id)) && !player.nickname && !player.created && !progress.history().length){
-      const winter=new URLSearchParams(location.search).get("welcome")==="winter";
-      visit={page:"gift",draft:{winter,look:progress.explorer.look()}};
+      visit={page:"gift",draft:{winter:true,look:progress.explorer.look()}};
     }
     await render();
   } catch {
