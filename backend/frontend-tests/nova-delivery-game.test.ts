@@ -207,7 +207,7 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(requests).toHaveLength(before);
   });
 
-  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("opens Bookshelf first and puts My Look second in the collection in %s", async (lang,label) => {
+  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("pairs Bookshelf with Passport and My Look with Missions in %s", async (lang,label) => {
     language(lang);
     expect(get("header .closet-link,header .wardrobe-link")).toBeNull();
     expect(get(".mail-link")).toBeNull();
@@ -221,11 +221,23 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(get(".passport-nav button:first-child")).toBe(get(".shelf-link[aria-pressed=true]"));
     expect(get(".empty-shelf")).toBeTruthy();
     expect(get(".souvenir")).toBeNull();
-    const look = get(".passport-nav button:nth-child(2).wardrobe-link");
-    expect(look.textContent).toBe(lang==="es"?"Mi estilo":lang==="fr"?"Mon style":"My look");
+    const hints = Array.from(document.querySelectorAll(".passport-nav small"),n=>n.textContent);
+    expect(hints).toEqual({
+      en:["Read books","Unlock books","Try on items","Unlock items"],
+      fr:["Lire","Gagner des livres","Essayer","Gagner des objets"],
+      es:["Leer","Ganar libros","Probar","Ganar objetos"],
+    }[lang]);
+    click(".empty-shelf button");
+    expect(document.activeElement).toBe(get(".passport-nav button:nth-child(2).passport-link[aria-pressed=true]"));
+    expect(get(".book-goal").textContent).toMatch(/26.*32/);
+    const look = get(".passport-nav button:nth-child(3).wardrobe-link");
+    expect(look.querySelector("strong")!.textContent).toBe(lang==="es"?"Mi estilo":lang==="fr"?"Mon style":"My look");
     look.click();
     expect(look.getAttribute("aria-pressed")).toBe("true");
     expect(get("dialog .look-total").textContent).toContain("0/24");
+    click(".wardrobe .earn-items");
+    expect(document.activeElement).toBe(get(".missions-link[aria-pressed=true]"));
+    expect(get(".mission-practice")).toBeTruthy();
     click(".passport-link");
     expect(document.querySelectorAll(".souvenir")).toHaveLength(25);
     expect(document.querySelectorAll(".souvenir:not([hidden])")).toHaveLength(5);
