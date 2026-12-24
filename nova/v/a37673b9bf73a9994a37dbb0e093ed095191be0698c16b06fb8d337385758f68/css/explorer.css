@@ -15,8 +15,6 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .gift-text p{font:900 1.28rem/1.32 Nunito,sans-serif;max-width:20em;text-wrap:balance}
 .gift-open{font-size:1.3rem;padding:17px 36px;gap:15px}
 .gift-open .icon{width:28px;height:28px}
-.gift-skip{font-size:1rem;padding:0 16px;border-radius:30px;background:#efffffeb;color:#0f2850}
-.gift-skip:hover{text-decoration:underline}
 .gift-arrival.snowy{color:white}
 .snowy .gift-text h1,.snowy .gift-text p{text-shadow:0 3px #091645}
 .chest-hit{position:absolute;inset:23% 3% 10% 56%;cursor:pointer}
@@ -39,14 +37,12 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
   .gift-text p{font-size:1.09rem}
   .gift-logo{width:76%}
   .gift-open{padding:12px 26px;font-size:1.14rem}
-  .gift-skip{margin-top:4px}
   .chest-hit{position:static;flex:1;min-height:min(64vw,400px);width:92%}
 }
 @media(max-width:480px){
   .gift-text{margin-top:8px;gap:9px}
   .gift-text h1{font-size:1.87rem}
   .gift-text p{font-size:1rem}
-  .gift-skip{font-size:.9rem}
   body[data-visit] header:has(.story-language) .pill{gap:5px;font-size:.87rem;padding-inline:9px}
   .gift-arrival::after{height:min(62%,135vw);background-position:94% bottom}
 }
