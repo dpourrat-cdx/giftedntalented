@@ -267,7 +267,8 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 
 /* Collection dialog */
 dialog:has(.collection-page){width:min(730px,96%);max-width:96%;max-height:94svh;padding:18px 24px 28px}
-dialog:has(.collection-page) h2{padding-block:8px}
+dialog:has(.collection-page) h2{padding-block:8px;min-height:56px}
+.collection-page{container-type:inline-size}
 dialog:has(.collection-page) .score-owner{margin-block:6px 10px}
 dialog:has(.wardrobe) .score-owner{display:none}
 .panel-switch:has(.score-tab){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -276,10 +277,19 @@ dialog:has(.wardrobe) .score-owner{display:none}
 }
 .passport-nav,.discovery-tabs,.region-tabs{display:flex;align-items:stretch;gap:4px;justify-content:center}
 .passport-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:8px 12px}
-@media(max-width:24em){
+@container (max-width:22rem){
  .passport-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 .passport-nav button,.discovery-tabs button{flex:1;border-radius:12px;font-size:.98rem;gap:6px;padding:4px;min-width:0}
+@container (max-width:35rem){
+ .passport-nav button{font-size:.82rem;line-height:1.25;flex-direction:column;gap:2px}
+}
+@container (max-width:22rem){
+ .passport-nav button{flex-direction:row;gap:5px}
+}
+@container (max-width:14rem){
+ .passport-nav button{flex-direction:column}
+}
 .passport-nav button[aria-pressed=true],.discovery-tabs button[aria-pressed=true]{background:#d3f9ec;color:#06554c;box-shadow:inset 0 -3px #086357}
 .passport-nav button:hover,.region-tabs button:hover,.discovery-tabs button:hover{background:#edf6ff}
 .passport-pane .prizes{margin:0;border:2px solid #17375b;border-radius:18px;overflow:hidden;padding:0;background:#fff9e9;color:#122648}
@@ -340,7 +350,6 @@ dialog:has(.wardrobe) .score-owner{display:none}
 .treasure-open h3{font-size:1.5rem}
 @media(max-width:610px){
  dialog:has(.collection-page){padding:12px 10px 22px;width:96%;max-height:96svh}
- .passport-nav button{font-size:.82rem;line-height:1.25;flex-direction:column;gap:2px}
  .passport-mark{padding:13px 10px;gap:7px}
  .passport-mark>.kit{width:46px}
  .passport-mark h3{font-size:.95rem}
