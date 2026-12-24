@@ -4,7 +4,7 @@ import { coachFor } from "../core/explorer.js";
 import { asset, button, el, icon, image, starRow } from "./dom.js";
 import { journey } from "./play.js";
 import { openDialog } from "./books.js";
-import { celebration, token, regionTabs } from "./explorer.js";
+import { celebration, token, regionTabs, itemName, itemArt } from "./explorer.js";
 
 const ids=Object.keys(gradeByWorld);
 const models=ids.filter(id=>!prerequisites(id).length);
@@ -273,7 +273,7 @@ function tryNext(scores,t,practice){
     focus && button("focus-practice",()=>practice(focus),icon("zap"),x.improve(t.skills[focus]),icon("arrow-right")));
 }
 
-export function finish(view,world,run,scores,{previous,store,practice,collection}){
+export function finish(view,world,run,scores,{previous,store,practice,collection,wear}){
   const t=strings(world.lang);
   const x=t.explorer;
   const head=view.querySelector("h1");
@@ -304,8 +304,16 @@ export function finish(view,world,run,scores,{previous,store,practice,collection
     actions.after(breakdown);
     breakdown.before(middle);
   }
-  if(store.explorer.status(store.history()).ready){
-    const prize=button("result-treasure",()=>collection("missions"),token("chest"),x.chest,icon("chevron-right"));
+  showTreasure(actions,x,run.id,{store,collection,wear});
+}
+
+function showTreasure(actions,x,runId,{store,collection,wear}){
+  const item=store.explorer.roundPrize(runId);
+  const ready=store.explorer.status(store.history()).ready;
+  if(ready || item){
+    const label=el("span","",item&&el("strong","",x.newItem(itemName(x,item))),ready&&el("span","",x.chest));
+    const open=ready?()=>collection("missions"):()=>wear(item);
+    const prize=button("result-treasure",open,ready?token("chest"):itemArt(item),label,icon("chevron-right"));
     actions.after(prize);
   }
 }

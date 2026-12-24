@@ -41,21 +41,38 @@ it("keeps earned and selected items across a weekly reset without storing prior 
   vi.setSystemTime(new Date(2026,11,27,23,55));
   const store=playerStore(defaultPlayer.id);
   const done=vi.fn();
-  const practice={mode:"quick",total:8,answered:8,correct:6,day:dayStamp()};
+  const practice={id:"run-0",mode:"quick",total:8,answered:8,correct:6,day:dayStamp()};
+  const history:typeof practice[]=[];
   const openWardrobe=()=>{
     const draft={look:store.explorer.look()};
     const view=introduction({page:"closet",player:defaultPlayer,worlds,language:"en",draft,done,
-      store:{...store,history:()=>[practice]},show:vi.fn(),update:vi.fn()});
+      store:{...store,history:()=>history},show:vi.fn(),update:vi.fn()});
     document.body.replaceChildren(view);
   };
   openWardrobe();
-  expect(get(".look-total").textContent).toContain("16/24");
-  expect(document.querySelectorAll(".look-lock")).toHaveLength(8);
+  expect(get(".look-total").textContent).toContain("0/24");
+  expect(document.querySelectorAll(".look-lock")).toHaveLength(24);
+  expect(get(".claim")).toBeNull();
+  expect(store.explorer.setLook({...store.explorer.look(),sky:"reef"})).toBe(false);
+  expect(store.explorer.setLook({...store.explorer.look(),gear:"rocket"})).toBe(false);
+  click(".gear [data-item=rocket]");
+  expect(get(".gear .look-hint").textContent).toContain("9 more rounds");
+  expect(get(".gear input:checked")).toHaveProperty("value","none");
+  click(".gear [data-item=rocket]");
+  expect(get(".gear .look-hint").textContent).toBe("");
+  history.push(practice);
+  store.explorer.credit(history);
+  openWardrobe();
+  expect(get(".look-total").textContent).toContain("1/24");
   expect(get(".edit-explorer")).toBeNull();
   click(".claim");
   expect(get(".claim")).toBeNull();
-  expect(get(".look-total").textContent).toContain("17/24");
+  expect(get(".look-total").textContent).toContain("2/24");
   expect(get(".outfit .kit-crown")).toBeTruthy();
+  for(let i=1;i<9;i++)history.unshift({...practice,id:"run-"+i});
+  store.explorer.credit(history);
+  openWardrobe();
+  expect(get(".look-total").textContent).toContain("10/24");
   click(".scarf-colors [value=rainbow]");
   click(".gear [value=rocket]");
   click(".skies [value=reef]");
@@ -72,8 +89,60 @@ it("keeps earned and selected items across a weekly reset without storing prior 
   expect(returning.status([])).toMatchObject({visits:0,space:true,claimed:false,unlocked:["crown"]});
   expect(returning.look()).toMatchObject({gear:"rocket",scarf:"rainbow",sky:"reef"});
   openWardrobe();
-  expect(get(".look-total").textContent).toContain("18/24");
+  expect(get(".look-total").textContent).toContain("12/24");
   expect(get(".claim")).toBeNull();
+});
+
+it("credits a saved score once if report storage is full, but not an unfinished adventure",()=>{
+  const store=playerStore(defaultPlayer.id);
+  const put=Storage.prototype.setItem;
+  vi.spyOn(Storage.prototype,"setItem").mockImplementation(function(this:Storage,key,value){
+    if(key.includes(":learning:"))throw new DOMException("full","QuotaExceededError");
+    put.call(this,key,value);
+  });
+  const config={digest:"test",releaseId:"test"};
+  const run={grade:3,mode:"full",id:"old",state:"ending",worldId:"space-mission",total:32,
+    challenge:"standard",releaseId:"test",answers:Array(31).fill({correct:true})};
+  store.saveRun(config,run);
+  expect(store.explorer.status([])).toMatchObject({ready:false,owned:[]});
+  const quick={...run,mode:"quick",total:8,id:"practice",worldId:null,answers:run.answers.slice(0,8),state:"results"};
+  expect(store.saveRun(config,quick)).toMatchObject({last:8,pending:null});
+  store.saveRun(config,quick);
+  expect(store.history()).toEqual([]);
+  expect(store.explorer.status([])).toMatchObject({ready:true,owned:["ocean"]});
+  expect(store.explorer.claim([])).toBe("crown");
+  expect(store.forgetGames()).toBe(true);
+  expect(playerStore(defaultPlayer.id).explorer.status([]).owned).toEqual(["ocean","crown"]);
+});
+
+it.each(["en","fr","es"])("shows the reward for each mission and offers only earned items to try on in %s",lang=>{
+  const store=playerStore(defaultPlayer.id);
+  const wear=vi.fn();
+  const openMissions=()=>document.body.replaceChildren(collectionPanel(defaultPlayer,store,worlds,
+    id=>Boolean(localStorage.getItem(store.bookKey(id))),lang,{grade:3,page:"missions",wear}));
+  openMissions();
+  expect(document.querySelectorAll(".mission-prize")).toHaveLength(3);
+  expect(get(".missions").textContent).not.toMatch(/undefined|NaN|false/);
+  expect(get(".equip-prize")).toBeNull();
+  store.explorer.visit("space-mission");
+  store.explorer.visit("dinosaur-island");
+  openMissions();
+  expect(document.querySelectorAll(".milestone.won")).toHaveLength(1);
+  click(".milestone:has(.kit-compass) .equip-prize");
+  expect(wear).toHaveBeenCalledWith("compass");
+  store.explorer.visit("dragon-academy");
+  for(const w of worlds.slice(0,4))localStorage.setItem(store.bookKey(w.id),"finale-3");
+  openMissions();
+  expect(get(".milestone:has(.kit-star)").textContent).toContain("4/5");
+  expect(get(".milestone:has(.kit-star) .equip-prize")).toBeNull();
+  localStorage.setItem(store.bookKey(worlds[4].id),"finale-5");
+  openMissions();
+  expect(document.querySelectorAll(".milestone.won")).toHaveLength(3);
+  click(".milestone:has(.kit-star) .equip-prize");
+  click(".milestone:has(.swatch-space) .equip-prize");
+  expect(wear.mock.calls).toEqual([["compass"],["star"],["space"]]);
+  expect(store.explorer.setLook({...store.explorer.look(),gear:"star",sky:"space"})).toBe(true);
+  expect(playerStore(defaultPlayer.id).explorer.look()).toMatchObject({gear:"star",sky:"space"});
 });
 
 it.each(["en","fr"])("adds and switches players by keyboard in %s without sharing progress",lang=>{

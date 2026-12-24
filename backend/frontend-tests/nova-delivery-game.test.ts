@@ -294,18 +294,39 @@ if (settings.api) describe("packaged guest API app", () => {
       }
       await wait(".results");
       expect(Boolean(get(".level-up"))).toBe(passing);
+      if (!full) expect(get(".result-treasure").textContent).toContain("Ocean scarf");
+      else if (passing) expect(get(".result-treasure").textContent).toContain("Snowflake pin");
+      else expect(get(".result-treasure")).toBeNull();
       const key = "nova-quest:game:v1:3:" + (full ? "space-mission" : "practice") + ":" + challenge;
       expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({last: correct, lastTotal: count, pending: null});
       expect(document.querySelectorAll(".review-row")).toHaveLength(count - correct);
       expect(document.querySelectorAll(".read-story")).toHaveLength(Number(passing));
       expect(document.querySelectorAll(".badge-goal")).toHaveLength(Number(full && !passing));
       expect(requests.length - before).toBe(count + 1);
+      if (!full) {
+        click(".result-treasure");
+        await wait(".claim");
+        click(".claim");
+        click(".try-on");
+        await wait(".outfit .kit-crown");
+        expect(get(".look-total").textContent).toContain("2/24");
+        click(".save-look");
+        await wait(".base-camp");
+      }
     }
-    go("grades");
+    click(".result-treasure");
+    await wait(".outfit .kit-snowflake");
+    expect(get(".look-total").textContent).toContain("3/24");
+    click("header .back");
+    await wait(".player-switch .kit-crown");
+    click(".player-switch");
+    click(".pick-player");
     await wait(".grade");
     click(".scores");
     await wait("dialog[open]");
     expect(document.querySelectorAll(".book-spine")).toHaveLength(1);
+    click(".missions-link");
+    expect(get(".milestone:has(.kit-compass)").textContent).toContain("1/2");
     click(".passport-link");
     expect(document.querySelectorAll(".souvenir.earned")).toHaveLength(1);
     expect(document.querySelectorAll(".souvenir .filled")).toHaveLength(1);
