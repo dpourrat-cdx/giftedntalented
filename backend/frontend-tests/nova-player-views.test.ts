@@ -3,7 +3,8 @@ import { languageArg } from "./helpers/nova-language";
 import {afterEach,expect,it,vi} from "vitest";
 import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "@delivered/js/core/players.js";
 import {playerButton,playerLabel} from "@delivered/js/views/players.js";
-import {familyPanels,scorePanels,suggestChallenge} from "@delivered/js/views/insights.js";
+import {familyPanels,collectionPanel,suggestChallenge} from "@delivered/js/views/insights.js";
+import {introduction} from "@delivered/js/views/explorer.js";
 import {dayStamp} from "@delivered/js/core/learning.js";
 import {skills} from "@delivered/js/core/catalog.js";
 import worlds from "@delivered/data/worlds.json";
@@ -30,8 +31,49 @@ function open(player=defaultPlayer,lang="en"){
 }
 afterEach(()=>{
   document.body.replaceChildren();
+  vi.useRealTimers();
   vi.restoreAllMocks();
   localStorage.clear();
+});
+
+it("keeps earned and selected items across a weekly reset without storing prior visits",()=>{
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date(2026,11,27,23,55));
+  const store=playerStore(defaultPlayer.id);
+  const done=vi.fn();
+  const practice={mode:"quick",total:8,answered:8,correct:6,day:dayStamp()};
+  const openWardrobe=()=>{
+    const draft={look:store.explorer.look()};
+    const view=introduction({page:"closet",player:defaultPlayer,worlds,language:"en",draft,done,
+      store:{...store,history:()=>[practice]},show:vi.fn(),update:vi.fn()});
+    document.body.replaceChildren(view);
+  };
+  openWardrobe();
+  expect(get(".look-total").textContent).toContain("16/24");
+  expect(document.querySelectorAll(".look-lock")).toHaveLength(8);
+  expect(get(".edit-explorer")).toBeNull();
+  click(".claim");
+  expect(get(".claim")).toBeNull();
+  expect(get(".look-total").textContent).toContain("17/24");
+  expect(get(".outfit .kit-crown")).toBeTruthy();
+  click(".scarf-colors [value=rainbow]");
+  click(".gear [value=rocket]");
+  click(".skies [value=reef]");
+  expect(get(".outfit[data-sky=reef] .scarf-rainbow .kit-rocket")).toBeTruthy();
+  click(".save-look");
+  expect(done).toHaveBeenCalledOnce();
+  for(const id of ["dinosaur-island","space-mission","dragon-academy"])store.explorer.visit(id);
+  expect(store.explorer.status([])).toMatchObject({visits:3,space:true,claimed:true});
+  const key="nova-quest:explorer:v1:week";
+  expect(localStorage.getItem(key)).toContain("space-mission");
+  vi.setSystemTime(new Date(2026,11,28,0,5));
+  const returning=playerStore(defaultPlayer.id).explorer;
+  expect(localStorage.getItem(key)).toBeNull();
+  expect(returning.status([])).toMatchObject({visits:0,space:true,claimed:false,unlocked:["crown"]});
+  expect(returning.look()).toMatchObject({gear:"rocket",scarf:"rainbow",sky:"reef"});
+  openWardrobe();
+  expect(get(".look-total").textContent).toContain("18/24");
+  expect(get(".claim")).toBeNull();
 });
 
 it.each(["en","fr"])("adds and switches players by keyboard in %s without sharing progress",lang=>{
@@ -163,10 +205,14 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   suggestChallenge(form,store,3,languageArg(fr));
   expect(form.querySelector("input")!.checked).toBe(true);
   expect(form.querySelector(".suggested")!.textContent).toContain(fr?"Suggestion":"Suggested");
-  const scores=scorePanels(defaultPlayer,store,worlds,id=>id==="space-mission",languageArg(fr))(document.createElement("div"));
-  document.body.replaceChildren(scores);
-  click(".collection-tab");
-  expect(get(".today.achieved")).toBeTruthy();
+  const books=collectionPanel(defaultPlayer,store,worlds,id=>id==="space-mission",languageArg(fr));
+  document.body.replaceChildren(books);
+  expect(get(".panel-switch,.collection-tab,.score-tab,.score-list")).toBeNull();
+  expect(document.querySelectorAll(".passport-nav button")).toHaveLength(3);
+  expect(get(".passport-nav button:first-child")).toBe(get(".shelf-link[aria-pressed=true]"));
+  expect(get(".book-spine").getAttribute("href")).toBe("#/read/space-mission/1");
+  click(".passport-link");
+  expect(get(".today")).toBeNull();
   expect(document.querySelectorAll(".souvenir")).toHaveLength(25);
   expect(document.querySelectorAll(".souvenir img")).toHaveLength(1);
   expect(get(".souvenir:first-child").classList.contains("earned")).toBe(true);
@@ -176,6 +222,15 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
     expect(document.querySelectorAll(".souvenir .story-stars .filled")).toHaveLength(2);
     expect(get(".story-level").textContent).toBe(fr?"Avancé":"Advanced");
   }
-  click(".score-tab");
+  click(".shelf-link");
   expect(get(".prizes")).toBeNull();
+  const build=vi.fn(()=>document.createElement("ul"));
+  const family=familyPanels(defaultPlayer,store,languageArg(fr),build)(document.createElement("div"));
+  document.body.replaceChildren(family);
+  expect(build).not.toHaveBeenCalled();
+  click(".score-tab");
+  expect(build).toHaveBeenCalledOnce();
+  click(".family-settings");
+  click(".score-tab");
+  expect(build).toHaveBeenCalledTimes(2);
 });
