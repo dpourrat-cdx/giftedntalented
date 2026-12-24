@@ -4,7 +4,7 @@ import { strings } from "../core/locale.js";
 import { cover, bookCards } from "./books.js";
 export { cover, grades } from "./books.js";
 
-function unlockTask(shelf,index,missing,t){
+export function unlockTask(shelf,index,missing,t){
   if(index===2 && missing.length===2)return t.stories.finishFirstTwo;
   const number=index===2?shelf.findIndex(item=>item.id===missing[0])+1:index;
   return t.stories.finishStory(number);
@@ -52,8 +52,6 @@ export function stories(grade, worlds, go, playable=false, completed=()=>false, 
   return section;
 }
 
-const symbols={full:"map",reader:"book-open"};
-
 export function setReaderAccess(btn, unlocked) {
   btn.disabled=!unlocked;
   const t=strings(btn.lang);
@@ -61,26 +59,25 @@ export function setReaderAccess(btn, unlocked) {
   btn.lastElementChild.replaceWith(icon(unlocked?"chevron-right":"lock"));
 }
 
+export function readerChoice(world,go,unlocked){
+  const t=strings(world.lang);
+  const btn=button("mode reader",()=>go("read/"+world.id+"/1"),icon("book-open"),
+    el("span","",el("strong","",t.modes.reader),el("small")),icon("chevron-right"));
+  btn.lang=world.lang||"en";
+  btn.dataset.mode="reader";
+  setReaderAccess(btn,unlocked);
+  return btn;
+}
+
 export function modeMenu(world, go, playable, unlocked=false) {
   const t=strings(world.lang);
-  const actions = el("div","mode-list");
-  for (const [mode, symbol] of Object.entries(symbols)) {
-    const next = mode === "reader" ? "read/"+world.id+"/1" : "setup/"+world.id+"/"+mode;
-    const copy=!world.bilingual && mode==="full"?t.setup.fullEnglishPuzzles:t.setup.modeCopy[mode];
-    const btn=button("mode",()=>go(next),icon(symbol),
-      el("span","",el("strong","",t.modes[mode]),el("small","",copy)),icon("chevron-right"));
-    btn.lang=world.lang||"en";
-    btn.dataset.mode=mode;
-    if(mode==="reader"){
-      btn.classList.add("reader");
-      if(playable && !unlocked)setReaderAccess(btn,false);
-    } else if(!playable){
-      btn.disabled=true;
-      btn.querySelector("small").textContent=t.setup.inReview;
-    }
-    actions.append(btn);
-  }
-  return layout(world,world.title, actions);
+  const copy=world.bilingual?t.setup.modeCopy.full:t.setup.fullEnglishPuzzles;
+  const full=button("mode",()=>go("setup/"+world.id+"/full"),icon("map"),
+    el("span","",el("strong","",t.modes.full),el("small","",playable?copy:t.setup.inReview)),icon("chevron-right"));
+  full.lang=world.lang||"en";
+  full.dataset.mode="full";
+  full.disabled=!playable;
+  return layout(world,world.title,el("div","mode-list",full,readerChoice(world,go,!playable||unlocked)));
 }
 
 function configBody(...children) {

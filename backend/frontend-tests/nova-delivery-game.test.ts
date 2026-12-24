@@ -123,7 +123,25 @@ if (settings.api) describe("packaged guest API app", () => {
     dialog.showModal = () => { dialog.open = true; };
     dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event("close")); };
     await import(resolve(root, base, "js/main.js"));
+    await wait(".gift-arrival");
+    expect(document.querySelectorAll(".story-language option")).toHaveLength(3);
+    click(".season");
+    click(".gift-open");
+    expect(document.querySelectorAll(".portraits input")).toHaveLength(12);
+    const field = get(".nickname") as HTMLInputElement;
+    field.value = "Alex";
+    field.dispatchEvent(new Event("input", {bubbles:true}));
+    language("fr");
+    expect(get(".nickname")).toHaveProperty("value", "Alex");
+    click("header .back");
+    expect(get(".gift-arrival.snowy")).toBeTruthy();
+    language("en");
+    click(".gift-skip");
     await wait(".grade");
+    expect(document.querySelectorAll(".base-camp .grade:enabled")).toHaveLength(5);
+    expect(document.body.dataset.sky).toBe("winter");
+    expect(JSON.stringify(localStorage)).not.toContain("Alex");
+    expect(requests).toHaveLength(0);
   }, 15000);
 
   afterAll(() => {
@@ -176,18 +194,44 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(requests).toHaveLength(before);
   });
 
-  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("opens Collection first in %s", async (lang,label) => {
+  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("opens Bookshelf first and puts My Look beside the portrait in %s", async (lang,label) => {
     language(lang);
+    const look = get("header .player-switch + .closet-link");
+    expect(look.getAttribute("aria-label")).toBe(lang==="es"?"Mi estilo":lang==="fr"?"Mon style":"My look");
+    expect(look.textContent).toBe("");
+    expect(look.querySelectorAll("svg")).toHaveLength(1);
+    expect(get(".mail-link")).toBeNull();
     const control = get("header .scores");
     expect(control.textContent).toBe(label);
     expect(control.getAttribute("aria-label")).toBe(label);
     control.click();
     expect(get("#dialog-title").textContent).toBe(label);
-    expect(get(".panel-switch button:first-child")).toBe(get(".collection-tab[aria-pressed=true]"));
-    expect(get(".panel-switch button:last-child")).toBe(get(".score-tab[aria-pressed=false]"));
+    expect(get(".panel-switch,.collection-tab,.score-tab,.score-owner .score-list")).toBeNull();
+    expect(document.querySelectorAll(".passport-nav button")).toHaveLength(3);
+    expect(get(".passport-nav button:first-child")).toBe(get(".shelf-link[aria-pressed=true]"));
+    expect(get(".empty-shelf")).toBeTruthy();
+    expect(get(".souvenir")).toBeNull();
+    click(".passport-link");
     expect(document.querySelectorAll(".souvenir")).toHaveLength(25);
+    expect(document.querySelectorAll(".souvenir:not([hidden])")).toHaveLength(5);
+    expect(get(".star-total").textContent).toBe("0/75");
+    click(".shelf-link");
+    expect(get(".empty-shelf")).toBeTruthy();
+    click(".missions-link");
+    expect(get(".mission-practice")).toBeTruthy();
+    expect(get(".claim")).toBeNull();
+    click(".passport-link");
     expect(get(".souvenir a")).toBeNull();
+    expect(get(".today,.camp-resume,.camp-mission")).toBeNull();
+    document.querySelector("dialog")!.close();
+    click(".passport-shortcut");
+    expect(get(".passport-link[aria-pressed=true]")).toBeTruthy();
+    expect(get(".prizes")).toBeTruthy();
+    expect(get(".score-tab,.collection-tab,.score-list")).toBeNull();
+    document.querySelector("dialog")!.close();
+    click(".parents");
     click(".score-tab");
+    expect(get(".family-scores")).toBeTruthy();
     expect(get(".collection-page")).toBeNull();
     document.querySelector("dialog")!.close();
     language("en");
@@ -248,6 +292,8 @@ if (settings.api) describe("packaged guest API app", () => {
     await wait(".grade");
     click(".scores");
     await wait("dialog[open]");
+    expect(document.querySelectorAll(".book-spine")).toHaveLength(1);
+    click(".passport-link");
     expect(document.querySelectorAll(".souvenir.earned")).toHaveLength(1);
     expect(document.querySelectorAll(".souvenir .filled")).toHaveLength(1);
     expect(get(".star-total").textContent).toBe("1/75");
@@ -396,7 +442,7 @@ if (settings.api) describe("packaged guest API app", () => {
     await wait(".story");
     go("grades");
     await wait(".scores");
-    click(".scores");
+    click(".parents");
     click(".score-tab");
     click("dialog .resume-game");
     await wait(".feedback");
@@ -430,13 +476,16 @@ if (settings.api) describe("packaged guest API app", () => {
     await wait(".story");
   });
 
-  it("scores a single skill separately from mixed practice and shows it in My Scores", async () => {
+  it("scores a single skill separately from mixed practice and shows it in parent scores", async () => {
     go("practice/3");
     await wait(".configure select[name=focus]");
     const picker = get(".configure select[name=focus]") as HTMLSelectElement;
     expect(picker.options).toHaveLength(9);
-    picker.value = "Logic";
-    picker.dispatchEvent(new Event("change"));
+    expect(picker.hidden).toBe(true);
+    expect(document.querySelectorAll(".skill-tile")).toHaveLength(9);
+    click(".skill-tile[value=Logic]");
+    expect(picker.value).toBe("Logic");
+    expect(get(".skill-tile[aria-pressed=true]")).toHaveProperty("value", "Logic");
     click(".configure .primary");
     for (let i=0; i<8; i++) {
       await wait(".answer:enabled");
@@ -453,7 +502,7 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(JSON.parse(localStorage.getItem(key)!)).toMatchObject({focus:"Logic",last:6,best:6,pending:null});
     go("grades");
     await wait(".scores");
-    click(".scores");
+    click(".parents");
     click(".score-tab");
     await wait("dialog[open] .score-list");
     expect(get(".score-list").textContent).toContain("Logic");

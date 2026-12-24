@@ -1,5 +1,6 @@
 import { gradeByWorld, passesAdventure, starLevels } from "./catalog.js";
 import { learningStore } from "./learning.js";
+import { explorerStore } from "./explorer.js";
 import * as progress from "./progress.js";
 
 // The first player keeps the original keys. Siblings have disjoint namespaces.
@@ -138,12 +139,13 @@ export function playerStore(id){
     tabStars.set(worldId,Math.max(count,tabStars.get(worldId)??0));
   }
   const {note,clearHistory,...learning}=learningStore(scope,exists);
+  const explorer=explorerStore(scope,exists);
   return {
-    id,bookKey,stars,awardStars,exists,...learning,
+    id,bookKey,stars,awardStars,exists,explorer,...learning,
     savedGames:config=>progress.savedGames(config,scope),
     saveVersion:setup=>progress.saveVersion(setup,scope),
     canPersist:progress.canPersist,
-    forgetGames:()=>progress.forgetGames(scope) && clearHistory(),
+    forgetGames:()=>progress.forgetGames(scope) && clearHistory() && explorer.clearVisits(),
     checkpointConflict:game=>exists()?progress.checkpointConflict(game,scope):"removed",
     saveRun(config,run,expected){
       if(!exists())return null;
@@ -152,6 +154,9 @@ export function playerStore(id){
       const finished=run.state==="ending" || run.state==="results";
       if(finished && progress.checkpointConflict(expected,scope)===null)note(run,false);
       const saved=progress.saveRun(config,run,expected,scope);
+      // Count new answers after a weekly boundary, not a reopened feedback screen.
+      if(saved && run.mode==="full" && run.state==="feedback" &&
+        run.answers.length>(expected?.pending?.picks.length??0))explorer.visit(run.worldId);
       if(saved && !finished)note(run,run.receipt ? expected===undefined : expected===undefined||expected?.digest!==config.digest);
       return saved;
     },

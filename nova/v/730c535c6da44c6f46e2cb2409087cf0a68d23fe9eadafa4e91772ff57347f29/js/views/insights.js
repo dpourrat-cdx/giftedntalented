@@ -1,18 +1,19 @@
-import { skills, starLevels } from "../core/catalog.js";
+import { skills } from "../core/catalog.js";
 import { known, strings } from "../core/locale.js";
-import { missionComplete, dayStamp, summarize, suggestion } from "../core/learning.js";
+import { dayStamp, summarize, suggestion } from "../core/learning.js";
 import { playerLabel, portrait } from "./players.js";
-import { el, button, icon, image, starRow } from "./dom.js";
+import { el, button, icon } from "./dom.js";
+import { collection } from "./passport.js";
 
-function sections(first,second,t){
+function sections(items,t){
   const box=el("div","panels");
   const nav=el("div","panel-switch");
   nav.setAttribute("role","group");
   nav.setAttribute("aria-label",t.report.section);
   box.append(nav);
   const show=i=>{
-    const item=i?second:first;
-    const next=item.body;
+    const item=items[i];
+    const next=typeof item.body==="function"?item.body():item.body;
     if(box.lastChild!==nav && box.lastChild!==next)item.refresh?.();
     if(box.lastChild===nav)box.append(next);
     else if(box.lastChild!==next)box.lastChild.replaceWith(next);
@@ -20,7 +21,7 @@ function sections(first,second,t){
     const dialog=box.closest("dialog");
     if(dialog)dialog.scrollTop=0;
   };
-  for(const [i,item] of [first,second].entries()){
+  for(const [i,item] of items.entries()){
     nav.append(button(item.name,()=>show(i),icon(item.icon),el("span","",item.title)));
   }
   show(0);
@@ -138,11 +139,17 @@ function report(player,store,language){
   return {body,refresh:show};
 }
 
-export function familyPanels(player,store,language){
+export function familyPanels(player,store,language,scores){
   const t=strings(language);
   const stats=report(player,store,language);
-  return body=>sections({name:"family-report",title:t.report.progress,icon:"chart-no-axes-combined",...stats},
-    {name:"family-settings",title:t.report.settings,icon:"users-round",body},t);
+  return body=>{
+    const tabs=[{name:"family-report",title:t.report.progress,icon:"chart-no-axes-combined",...stats}];
+    // Re-read saves on entry: Settings can clear them without closing the dialog.
+    if(scores)tabs.push({name:"score-tab",title:t.report.scores,icon:"trophy",body:()=>el("div","family-scores",
+      el("div","score-owner",portrait(player.avatar),el("strong","",playerLabel(player,language))),scores())});
+    tabs.push({name:"family-settings",title:t.report.settings,icon:"users-round",body});
+    return sections(tabs,t);
+  };
 }
 
 export function suggestChallenge(section,store,grade,language){
@@ -163,52 +170,7 @@ export function suggestChallenge(section,store,grade,language){
   refresh();
 }
 
-function today(history,t){
-  const done=history.some(h=>h.day===dayStamp() && missionComplete(h));
-  return el("div","today"+(done?" achieved":""),icon(done?"badge-check":"calendar-check"),
-    el("span","",el("strong","",t.report.today),el("small","",
-      done?t.report.todayDone:t.report.todayTask)));
-}
-
-function rewardLink(world,t){
-  const art=el("div","",image("worlds/"+world.id+"/images/reward.webp"),icon("book-open"));
-  const link=el("a","reward-link",art,el("span","",world.title));
-  link.href="#/read/"+world.id+"/1";
-  link.title=t.results.readStory;
-  link.setAttribute("aria-label",t.results.readStory+": "+world.title);
-  return link;
-}
-
-function prizes(worlds,completed,store,t){
-  const list=el("ol","souvenirs");
-  let count=0,total=0;
-  const sorted=worlds.map(world=>({world,earned:completed(world.id)})).sort((a,b)=>Number(b.earned)-Number(a.earned));
-  for(const {world,earned} of sorted){
-    const item=el("li","souvenir"+(earned?" earned":""));
-    if(earned){
-      count++;
-      // Legacy books have no difficulty. Scores include timeouts, so can't fill that gap.
-      const stars=store.stars(world.id);
-      total+=stars;
-      const level=stars?t.levels[starLevels[stars-1]]:t.report.levelUnknown;
-      item.append(el("span","sr",t.report.earned),rewardLink(world,t),starRow(stars,t),el("small","story-level",level));
-    }else{
-      item.append(el("div","",icon("lock")),el("span","",el("span","sr",t.report.locked),world.title));
-    }
-    list.append(item);
-  }
-  const max=worlds.length*starLevels.length;
-  const tally=el("span","star-total",icon("star"),total+"/"+max);
-  tally.setAttribute("role","img");
-  tally.setAttribute("aria-label",t.report.starCount(total,max));
-  const title=el("h3","",t.report.keepsakes+" · "+count+"/"+worlds.length);
-  return el("section","prizes",el("div","prize-heading",title,tally),list);
-}
-
-export function scorePanels(player,store,worlds,completed,language){
-  const t=strings(language);
-  const rewards=el("div","collection-page",today(store.history(),t),prizes(worlds,completed,store,t));
-  return body=>el("div","",el("div","score-owner",portrait(player.avatar),el("strong","",playerLabel(player,language))),
-    sections({name:"collection-tab",title:t.report.collection,icon:"medal",body:rewards},
-    {name:"score-tab",title:t.report.scores,icon:"trophy",body},t));
+export function collectionPanel(player,store,worlds,completed,language,actions){
+  const owner=el("div","score-owner",actions?.portrait??portrait(player.avatar),el("strong","",playerLabel(player,language)));
+  return el("div","",owner,collection(store,worlds,completed,strings(language),actions));
 }

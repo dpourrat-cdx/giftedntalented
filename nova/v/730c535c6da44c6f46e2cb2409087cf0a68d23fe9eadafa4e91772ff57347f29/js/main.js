@@ -4,7 +4,7 @@ import { gradeByWorld, prerequisites, forGrades, passesAdventure, focusFields } 
 import { icon, button, tool, el, readJson, asset } from "./views/dom.js";
 import { libraryShelf } from "./views/books.js";
 import { openDialog, parents } from "./views/dialog.js";
-import { grades, stories, refreshShelf, modeMenu, setReaderAccess, setup } from "./views/setup.js";
+import { grades, stories, refreshShelf, unlockTask, readerChoice, modeMenu, setReaderAccess, setup } from "./views/setup.js";
 import { spread, puzzle, journey, results, updateClock, memoryPage } from "./views/play.js";
 import { play, playCue, stopSound } from "./sound.js";
 import { validateRelease } from "./release.js";
@@ -78,10 +78,12 @@ function unlockBook(id,image) {
 
 let features={}, config, worlds=[], world, run, engine;
 let progress, scoreViews, saved, requested, saveIssue;
-let roster,playerViews,player,insights;
+let roster,playerViews,player,insights,explorer,discovery;
+let visit,requestedFocus,previousScore;
 let questionApi, pendingLaunch, pendingRequest;
 
 function usePlayer(next){
+  visit=requestedFocus=previousScore=undefined;
   progress=roster.playerStore(next.id);
   player=next;
   tabBooks.clear();
@@ -146,7 +148,7 @@ window.addEventListener("storage",event=>{
 });
 
 function requestResume(game){
-  if(!canSave() || run)return;
+  if(!canSave() || (run && run.state!=="results"))return;
   requested=game;
   go(game.mode==="quick"?"practice/"+game.grade:"setup/"+game.worldId+"/full");
 }
@@ -181,7 +183,18 @@ function showSetup(mode,preferredLevel){
       bindResumeButtons(section,matching,warning,writable,t);
       notice.hidden=true;
     }
-    if(player)insights.suggestChallenge(section,progress,world.grade,language);
+    if(player){
+      insights.suggestChallenge(section,progress,world.grade,language);
+      if(mode==="quick"){
+        discovery.practiceTiles(view,language,requestedFocus);
+        requestedFocus=undefined;
+      }else{
+        view.classList.add("direct-adventure");
+        section.querySelector(".primary").dataset.mode="full";
+        discovery.customizeSetup(view,world);
+        section.append(readerChoice(world,go,canRead(world.id)));
+      }
+    }
   }
   if(preferredLevel){
     for(const radio of section.querySelectorAll("input[name=challenge]")){
@@ -377,7 +390,8 @@ function parentControl(){
     },player?playerViews.playerLabel(player,language):null);
     parents(Boolean(config.digest),tabBooks.size>0,language,books,reset,{
       bilingual:features.bilingual,online:Boolean(features.guestApi),
-      wrap:player && canSave()?insights.familyPanels(player,progress,language):undefined,
+      wrap:player && canSave()?insights.familyPanels(player,progress,language,
+        ()=>scoreViews.scoreList(games(),worlds,language,requestResume)):undefined,
     });
   },icon("users-round"),el("span","",label));
   parent.title=label;
@@ -385,12 +399,65 @@ function parentControl(){
   return parent;
 }
 
+function showCollection(page,grade){
+  if(!player)return scoreViews.showScores(games(),worlds,language,requestResume);
+  const t=strings(language);
+  const leave=path=>{modal.close();go(path);};
+  const actions={
+    page,grade:grade??games().find(g=>g.worldId && completed(g.worldId))?.grade,
+    portrait:explorer.dressed(player,progress.explorer.look()),ending:bestEnding,
+    lock(w,missing){
+      const shelf=worlds.filter(item=>item.grade===w.grade);
+      return unlockTask(shelf,shelf.indexOf(w),missing,strings(language));
+    },
+    open:w=>leave("setup/"+w.id+"/full"),
+    read:w=>leave("read/"+w.id+"/1"),
+    shelf:g=>leave("grade/"+g),
+    practice:g=>leave("practice/"+g),
+    wear:gear=>{modal.close();showExplorer("closet",gear);},
+  };
+  const body=insights.collectionPanel(player,progress,worlds,completed,language,actions);
+  openDialog(t.app.myCollection,body,null,t.back,language);
+}
+
+function showExplorer(page,gear){
+  if(!player || reading || (run && run.state!=="results"))return;
+  if(!visit){
+    const look=progress.explorer.look();
+    visit={draft:{winter:look.sky==="winter",look}};
+  }
+  if(gear)visit.draft.look.gear=gear;
+  visit.page=page;
+  if(run || location.hash && location.hash!=="#/grades")go("grades");
+  else void render();
+}
+
+function exploreNav(children,t){
+  const {draft,page}=visit;
+  if(page==="gift"){
+    children.push(button("pill season",()=>{
+      draft.winter=!draft.winter;
+      void render();
+      header.querySelector(".season")?.focus({preventScroll:true});
+    },icon(draft.winter?"sun":"snowflake"),draft.winter?t.explorer.sunny:t.explorer.winter));
+  }else{
+    children.push(button("pill back",()=>{
+      if(page==="identity")return showExplorer("gift");
+      visit=undefined;
+      go("grades",true);
+    },icon("arrow-left"),t.back));
+  }
+}
+
 function addNavigation(children,back,t){
   if(canSave() && !back && !run){
-    if(player)children.push(playerViews.playerButton(player,worlds,language,switchPlayer));
+    if(player){
+      const look=tool("shirt",t.explorer.wardrobe,()=>showExplorer("closet"));
+      look.classList.add("closet-link");
+      children.push(playerViews.playerButton(player,worlds,language,switchPlayer,explorer.dressed(player,progress.explorer.look())),look);
+    }
     const label=player?t.app.myCollection:t.app.myScores;
-    const scores=button("pill scores",()=>scoreViews.showScores(games(),worlds,language,requestResume,
-      player?insights.scorePanels(player,progress,worlds,completed,language):undefined),
+    const scores=button("pill scores",()=>showCollection(),
       icon(player?"medal":"trophy"),el("span","",label));
     scores.title=label;
     scores.setAttribute("aria-label",label);
@@ -416,11 +483,12 @@ function drawHeader(back) {
   readingBar.hidden=!reading;
   readingBar.replaceChildren();
   if(reading)readingBar.append(button("pill",()=>switchReading(false),icon("arrow-left"),t.app.backToGame));
-  addNavigation(children,back,t);
+  if(visit)exploreNav(children,t);
+  else addNavigation(children,back,t);
   children.push(el("span","push"),languagePicker(language,changeLanguage,playable()));
   if (run && run.state!=="results") {
     children.push(tool("pause",t.app.pause,()=>pauseMenu()));
-  } else {
+  } else if(!visit){
     children.push(parentControl());
   }
   if (window.AudioContext) children.push(soundButton(language,features.voice));
@@ -618,12 +686,32 @@ async function renderStory(route,signal,preferredLevel){
     drawHeader("grade/"+w.grade);
     committed(modeMenu(world,go,Boolean(config.digest),canRead(w.id)));
   } else if (route.page==="setup" && config.digest) {
-    drawHeader("story/"+w.id);
+    drawHeader(player && route.mode==="full"?"grade/"+w.grade:"story/"+w.id);
     showSetup(route.mode,preferredLevel);
   } else if (route.page==="read") {
     drawHeader(reading?"grade/"+w.grade:"story/"+w.id);
     showReader(route.chapter);
   } else go("story/"+w.id,true);
+}
+
+function home(){
+  if(visit)return explorer.introduction({...visit,player,worlds,language,store:progress,
+    show:showExplorer,update:next=>{player=next;},
+    done:()=>{visit=undefined;go("grades",true);}});
+  const view=grades(worlds,go);
+  if(!player || reading)return view;
+  return explorer.baseCamp(view,{language,store:progress,passport:()=>showCollection("passport")});
+}
+
+function shelfFor(grade){
+  if(reading)return libraryShelf(grade,worlds,go);
+  const open=path=>go(player && path.startsWith("story/")?"setup/"+path.slice(6)+"/full":path);
+  const view=stories(grade,worlds,open,Boolean(config.digest),completed,canRead);
+  if(player){
+    discovery.shelfTabs(view,worlds,grade,language,next=>go("grade/"+next));
+    discovery.showStars(view,progress,language);
+  }
+  return view;
 }
 
 async function render(preferredLevel) {
@@ -637,19 +725,24 @@ async function render(preferredLevel) {
   stopSound();
   try {
     const route=resolveRoute();
+    if(reading || route.page!=="grades")visit=undefined;
+    if(player && !reading && ["grades","grade"].includes(route.page)){
+      document.body.dataset.sky=visit?.draft.winter?"winter":progress.explorer.look().sky;
+    }else delete document.body.dataset.sky;
+    if(visit)document.body.dataset.visit=visit.page;
+    else delete document.body.dataset.visit;
     setTheme(route.mode==="quick"?null:route.world);
     if (route.page==="grades") {
       drawHeader();
-      committed(grades(worlds,go));
+      committed(home());
     } else if (route.page==="grade") {
       drawHeader("grades");
-      committed(reading?libraryShelf(route.grade,worlds,go):
-        stories(route.grade,worlds,go,Boolean(config.digest),completed,canRead));
+      committed(shelfFor(route.grade));
     } else if (route.mode==="quick") {
       // Practice needs only a grade. Keep the originating menu for Back and reload.
       world=route.world??{grade:route.grade,id:null,lang:language,bilingual:features.bilingual};
       drawHeader(world.id?"story/"+world.id:"grade/"+world.grade);
-      showSetup("quick");
+      showSetup("quick",preferredLevel);
     } else {
       await renderStory(route,signal,preferredLevel);
     }
@@ -664,21 +757,27 @@ function showReader(i,refresh,selected) {
   if(i===8 && !refresh)playCue(world,8);
   const page=(n,restart=false)=>{
     bookmarkReader("#/read/"+world.id+"/"+(n+1),restart,navigation.signal,hash=>{currentHash=hash;});
-    showReader(n);
+    showReader(n,false,restart?undefined:readerTier);
   };
   const ending=i===8;
-  const best=ending?bestEnding(world.id):null;
+  const best=bestEnding(world.id);
   readerTier=best!==null && Number.isInteger(selected) && selected>=0 && selected<=best ? selected : best;
   const selectEnding=tier=>{
     if(!mayOpenBook(world.id))return render();
-    if(tier!==readerTier)showReader(8,true,tier);
+    if(tier!==readerTier && tier>=0 && tier<=best){
+      if(ending)showReader(8,true,tier);
+      else readerTier=tier;
+    }
   };
-  committed(spread(world,i,{voice:features.voice,
+  const view=spread(world,i,{voice:features.voice,
     previous:i>0?()=>page(i-1):null,ending,
     tier:readerTier,best,selectEnding,
-    next:()=>{play(world.melody.slice(i,i+1),.2,world.wave);if(i===7) showReader(8);else page(i+1);},
+    next:()=>{play(world.melody.slice(i,i+1),.2,world.wave);if(i===7) showReader(8,false,readerTier);else page(i+1);},
     again:()=>page(0,true),exit:()=>go("grade/"+world.grade),
-  }));
+  });
+  if(player && !reading && best!==null)discovery.bookControls(view,world,i,best,readerTier,selectEnding,
+    ()=>showCollection("shelf",world.grade));
+  committed(view);
 }
 
 function matchesSetup(options,resume){
@@ -687,6 +786,8 @@ function matchesSetup(options,resume){
 }
 
 function installGame(options,resume,session,next){
+  previousScore=games().find(g=>g.grade===options.grade && g.mode===options.mode &&
+    g.challenge===options.challenge && (options.mode==="quick"?g.focus===options.focus:g.worldId===options.worldId));
   engine=session;
   run=next;
   if(run.receipt && !ensurePlayable()){endRun();return render();}
@@ -1043,7 +1144,7 @@ function showEnding(i,next,refresh){
   if(run.earned===null){
     view.setAttribute("aria-busy","true");
     view.querySelector(".primary").disabled=true;
-  }
+  }else if(player)discovery.finale(view,world,run,player);
   committed(view);
 }
 
@@ -1064,10 +1165,17 @@ function showResults(){
   };
   const scores=engine.result(run);
   const read=run.earned && mayOpenBook(world.id) && scores.unanswered===0 ? ()=>go("read/"+world.id+"/1") : null;
-  const nextStory=run.opened && canPlay(run.opened.id) ? ()=>go("story/"+run.opened.id) : null;
+  const nextStory=run.opened && canPlay(run.opened.id) ?
+    ()=>go(player?"setup/"+run.opened.id+"/full":"story/"+run.opened.id) : null;
   const levelUp=level=>go("setup/"+world.id+"/full",false,level);
-  committed(results(world,visibleRun(),replay,()=>go("grade/"+world.grade),scores,
-    {tier:engine.endingIndex(run),read,nextStory,levelUp}));
+  const view=results(world,visibleRun(),replay,()=>go("grade/"+world.grade),scores,
+    {tier:engine.endingIndex(run),read,nextStory,levelUp});
+  if(player && progress.exists())discovery.finish(view,world,run,scores,{
+    previous:saveIssue?null:previousScore,store:progress,
+    practice:focus=>{requestedFocus=focus;go("practice/"+world.grade,false,run.challenge);},
+    collection:page=>showCollection(page,world.grade),
+  });
+  committed(view);
 }
 
 function showRun(refresh=false) {
@@ -1080,23 +1188,32 @@ function showRun(refresh=false) {
   const dispatch=send.bind(null,run);
   const next=()=>dispatch("continue");
   switch (run.state) {
-    case "intro":
-      committed(spread(world,i,{voice:features.voice,next:()=>{stopSound();dispatch("begin");},intro:true}));
+    case "intro":{
+      const view=spread(world,i,{voice:features.voice,next:()=>{stopSound();dispatch("begin");},intro:true});
+      if(player)discovery.addProgress(view,world,i);
+      committed(view);
       if(!refresh)playCue(world,i);
       break;
+    }
     case "question":
-    case "feedback":
-      committed(puzzle(world,visibleRun(),dispatch,i,engine.closesChapter(run)));
+    case "feedback":{
+      const view=puzzle(world,visibleRun(),dispatch,i,engine.closesChapter(run));
+      if(player)discovery.customizePuzzle(view,world,run,i,player,()=>pauseMenu());
+      committed(view);
       lastTick=performance.now();
       scheduleAdvance();
       if(run.timed && run.state==="question" && !run.pendingAction) timer=setInterval(countTime,200);
       break;
-    case "chapter":
-      committed(journey(world,i,next,index=>{
+    }
+    case "chapter":{
+      const view=journey(world,i,next,index=>{
         stopSound();
         openDialog(world.chapters[index].heading,memoryPage(world,index),null,strings(language).app.backToAdventure,language);
-      },()=>dispatch("return")));
+      },()=>dispatch("return"));
+      if(player)discovery.decorateMap(view,world,i+1);
+      committed(view);
       break;
+    }
     case "ending":
       showEnding(i,next,refresh);
       break;
@@ -1122,12 +1239,15 @@ function updateReaderAccess(){
 // Reconcile the visible screen when another tab earns or clears a book.
 window.addEventListener("storage",event=>{
   if(!config?.digest || main.inert || run || reading)return;
-  const changed=event.key===null || worlds.some(w=>bookKey(w.id)===event.key);
+  if(player && !visit && !modal.open && main.querySelector(".base-camp") &&
+      (progress.explorer.changed(event.key)||event.key?.includes("nova-quest:game:")))return render();
+  const changed=event.key===null || event.key.includes("nova-quest:stars:") || worlds.some(w=>bookKey(w.id)===event.key);
   if(!changed)return;
   const shelf=main.querySelector(".stories");
   if(shelf){
     const grade=gradeByWorld[shelf.firstElementChild.dataset.world];
     refreshShelf(shelf,worlds.filter(w=>w.grade===grade),completed,canRead);
+    if(player)discovery.showStars(shelf,progress,language);
     return;
   }
   if(!world?.id || !main.querySelector(".configure,.spread"))return;
@@ -1146,6 +1266,7 @@ window.addEventListener("hashchange",()=>{
     return;
   }
   if (modal.open) modal.close();
+  visit=undefined;
   endRun();
   void render();
 });
@@ -1216,7 +1337,14 @@ async function init() {
     if(features.saveGames){
       [progress,scoreViews]=await Promise.all([import("./core/progress.js"),import("./views/scores.js")]);
       if(features.profiles){
-        [roster,playerViews,insights]=await Promise.all([import("./core/players.js"),import("./views/players.js"),import("./views/insights.js")]);
+        const styles=el("link");
+        styles.rel="stylesheet";
+        styles.href=asset("css/explorer.css");
+        document.head.append(styles);
+        [roster,playerViews,insights,explorer,discovery]=await Promise.all([
+          import("./core/players.js"),import("./views/players.js"),import("./views/insights.js"),
+          import("./views/explorer.js"),import("./views/discovery.js"),
+        ]);
         usePlayer(roster.activePlayer());
       }
       if(signal.aborted)return;
@@ -1225,6 +1353,11 @@ async function init() {
     registry=available;
     if(!ensurePlayable())throw new Error("No playable language");
     worlds=registry.map(localize);
+    if(player && !location.hash && !progress.explorer.look().started && !games().length &&
+        !worlds.some(w=>completed(w.id)) && !player.nickname && !player.created && !progress.history().length){
+      const winter=new URLSearchParams(location.search).get("welcome")==="winter";
+      visit={page:"gift",draft:{winter,look:progress.explorer.look()}};
+    }
     await render();
   } catch {
     if(signal.aborted)return;

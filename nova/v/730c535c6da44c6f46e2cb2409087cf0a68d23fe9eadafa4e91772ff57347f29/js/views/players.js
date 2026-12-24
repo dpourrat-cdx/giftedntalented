@@ -46,7 +46,7 @@ function removeControl(editor,player,language,cancel,select){
   },icon("trash"),t.players.remove);
 }
 
-function profileEditor(player,worlds,language,cancel,select){
+export function profileEditor(player,worlds,language,cancel,select,{first=false,standalone=false}={}){
   const t=strings(language);
   const all=players();
   const pick=player?.avatar??avatars.find(a=>!all.some(p=>p.avatar===a));
@@ -64,6 +64,10 @@ function profileEditor(player,worlds,language,cancel,select){
   message.setAttribute("role","alert");
   const submit=button("primary save-player",()=>{
     const avatar=group.querySelector(":checked")?.value;
+    if(first && player && avatar===player.avatar && field.value.trim()===player.nickname){
+      select(player);
+      return;
+    }
     try{
       select(updatePlayer({id:player?.id,avatar,nickname:field.value}));
     }catch(e){
@@ -76,13 +80,13 @@ function profileEditor(player,worlds,language,cancel,select){
         message.textContent=t.players.saveFailed;
       }
     }
-  },icon("check"),t.players.save);
+  },icon(first?"arrow-right":"check"),first?t.explorer.explore:t.players.save);
   field.addEventListener("keydown",e=>{
     if(e.key==="Enter" && !e.isComposing){e.preventDefault();submit.click();}
   });
-  const controls=el("div","actions",button("secondary",cancel,t.cancel),submit);
-  const editor=el("div","profile-editor",group,caption,field,message,controls);
-  if(player && player.id!==defaultPlayer.id)editor.append(removeControl(editor,player,language,cancel,select));
+  const controls=el("div","actions",button("secondary",cancel,standalone?t.back:t.cancel),submit);
+  const editor=el("div","profile-editor",group,caption,field,first&&el("small","name-tip",t.explorer.privacy),message,controls);
+  if(!standalone && player && player.id!==defaultPlayer.id)editor.append(removeControl(editor,player,language,cancel,select));
   return editor;
 }
 
@@ -134,9 +138,9 @@ function openPlayers(current,worlds,language,switched){
   openDialog(title,body,null,t.back,language);
 }
 
-export function playerButton(player,worlds,language,switched){
+export function playerButton(player,worlds,language,switched,picture=portrait(player.avatar)){
   const name=playerLabel(player,language);
-  const btn=button("pill player-switch",()=>openPlayers(player,worlds,language,switched),portrait(player.avatar),
+  const btn=button("pill player-switch",()=>openPlayers(player,worlds,language,switched),picture,
     el("span","",name),icon("chevron-right"));
   btn.title=strings(language).players.switchTo(name);
   btn.setAttribute("aria-label",btn.title);
