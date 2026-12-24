@@ -42,7 +42,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [x] Open Winter magic by default on first visit with one gift action. Keep Sunny skies selectable, nicknames optional and returning players' saved looks intact.
 - [x] Add 24 wardrobe items, daily chests and interactive chapter maps. Keep rewards scoped to the current local player.
 - [x] Start at 0/24 and show each unlock rule: 14 completed-practice or adventure-badge rewards, seven daily crowns, Space sky for three worlds in a week, Star pin for five stamps and Compass pin for two worlds in a visit.
-- [x] Open Bookshelf first in My Collection, followed by My Look, Passport and Missions. Remove the separate shirt shortcut from Home. Link Where to next? to Passport and earned rewards to Story Only. Keep saved runs available from setup and For parents > Scores.
+- [x] Open Bookshelf first in My Collection. Pair it with Passport for unlocking books, then My Look with Missions for unlocking items. Remove the separate shirt shortcut from Home. Link Where to next? to Passport and earned rewards to Story Only. Keep saved runs available from setup and For parents > Scores.
 
 - [x] Use a 700 ms delay for correct answers in Nova practice and adventures, with manual advance and pause protection.
 

@@ -282,7 +282,7 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   document.body.replaceChildren(books);
   expect(get(".panel-switch,.collection-tab,.score-tab,.score-list")).toBeNull();
   expect(Array.from(document.querySelectorAll<HTMLButtonElement>(".passport-nav button"),b=>b.value))
-    .toEqual(["shelf","wardrobe","passport","missions"]);
+    .toEqual(["shelf","passport","wardrobe","missions"]);
   expect(get(".passport-nav button:first-child")).toBe(get(".shelf-link[aria-pressed=true]"));
   expect(get(".book-spine").getAttribute("href")).toBe("#/read/space-mission/1");
   click(".passport-link");
@@ -291,6 +291,7 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   expect(document.querySelectorAll(".souvenir img")).toHaveLength(1);
   expect(get(".souvenir:first-child").classList.contains("earned")).toBe(true);
   expect(get(".prizes h3").textContent).toContain("1/25");
+  expect(get(".book-goal").textContent).toMatch(/26.*32/);
   if(typeof languageArg(fr)==="string"){
     expect(get(".star-total").textContent).toBe("2/75");
     expect(document.querySelectorAll(".souvenir .story-stars .filled")).toHaveLength(2);

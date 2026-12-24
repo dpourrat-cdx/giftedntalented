@@ -71,16 +71,15 @@ function passport(worlds,completed,store,t,actions,initial){
     number.textContent=x.stampsCount(rows.filter(item=>item.classList.contains("earned")).length);
   };
   show(initial);
-  const badge=store.explorer?.look().gear;
-  const mark=el("div","passport-mark",token("passport"),el("div","",heading,
-    badge&&badge!=="none"&&el("span","passport-pin",token(badge),itemName(x,badge))),tally);
-  return el("section","prizes",mark,tabs,el("div","region-heading",label,number),list);
+  const mark=el("div","passport-mark",token("passport"),heading,tally);
+  const goal=el("p","book-goal",icon("book-open"),x.bookGoal);
+  return el("section","prizes",mark,goal,tabs,el("div","region-heading",label,number),list);
 }
 
-function bookshelf(books,t,actions,grade){
+function bookshelf(books,t,actions,openPassport){
   const x=t.explorer;
   if(!books.length)return el("div","empty-shelf",token("passport"),el("p","",x.empty),
-    actions && button("secondary",()=>actions.shelf(grade),x.findStory,icon("arrow-right")));
+    button("primary",openPassport,icon("stamp"),x.openPassport,icon("arrow-right")));
   const row=el("div","bookshelf");
   for(const book of books){
     const best=actions?.ending(book.id);
@@ -159,19 +158,19 @@ export function collection(store,worlds,completed,t,actions,player,language){
   nav.setAttribute("aria-label",t.report.collection);
   const pane=el("div","passport-pane");
   let draft;
-  function wear(item){
-    show("wardrobe",item);
-    nav.querySelector(".wardrobe-link").focus({preventScroll:true});
+  function jump(page,item){
+    show(page,item);
+    nav.querySelector("button[aria-pressed=true]").focus({preventScroll:true});
   }
   const pages={
-    shelf:()=>bookshelf(books,t,actions,grade),
+    shelf:()=>bookshelf(books,t,actions,()=>jump("passport")),
+    passport:()=>passport(worlds,completed,store,t,actions,grade),
     wardrobe:item=>{
       draft??=store.explorer.look();
       if(item)tryOn(draft,item);
-      return closet(player,language,store,draft,actions?.saved);
+      return closet(player,language,store,draft,actions?.saved,()=>jump("missions"));
     },
-    passport:()=>passport(worlds,completed,store,t,actions,grade),
-    missions:()=>missions(store,t,{...actions,wear},grade),
+    missions:()=>missions(store,t,{...actions,wear:item=>jump("wardrobe",item)},grade),
   };
   function show(page,item){
     for(const b of nav.children)b.setAttribute("aria-pressed",String(b.value===page));
@@ -179,8 +178,9 @@ export function collection(store,worlds,completed,t,actions,player,language){
     const dialog=box.closest("dialog");
     if(dialog)dialog.scrollTop=0;
   }
-  for(const [page,symbol] of [["shelf","library-big"],["wardrobe","shirt"],["passport","stamp"],["missions","trophy"]]){
-    const b=button(page+"-link",()=>show(page),icon(symbol),x[page]);
+  for(const [page,symbol] of [["shelf","library-big"],["passport","stamp"],["wardrobe","shirt"],["missions","trophy"]]){
+    const b=button(page+"-link",()=>show(page),
+      el("strong","",icon(symbol),x[page]),el("small","",x.tabHints[page]));
     b.value=page;
     nav.append(b);
   }

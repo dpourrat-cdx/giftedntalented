@@ -416,7 +416,6 @@ function showCollection(page,grade,item){
     },
     open:w=>leave("setup/"+w.id+"/full"),
     read:w=>leave("read/"+w.id+"/1"),
-    shelf:g=>leave("grade/"+g),
     practice:g=>leave("practice/"+g),
     saved(){
       modal.close();

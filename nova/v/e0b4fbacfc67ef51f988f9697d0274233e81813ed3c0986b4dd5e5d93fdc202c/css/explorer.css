@@ -94,7 +94,9 @@ body[data-visit] header:has(.story-language) .pill{width:auto;padding-inline:14p
 .outfit .portrait{width:100%;height:auto;border:4px solid white;box-shadow:0 0 0 3px var(--navy)}
 .outfit figcaption{background:#fff;padding:8px 18px;border-radius:24px;border:2px solid var(--navy);font:600 1.15rem var(--round);max-width:100%;text-align:center}
 .wardrobe-choices{padding-top:12px}
-.look-heading h3{font-size:1.4rem;margin:0}
+.earn-items{font-size:.95rem;color:#703b00;gap:5px;padding:0 8px;border-radius:8px}
+.earn-items:hover{background:#fff0c4}
+.earn-items .icon{width:19px}
 .look-heading,.crown-progress{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
 .look-total{color:#03554b;background:#c9f4e9;border-radius:24px;padding:7px 12px;font-size:.87rem}
 .crown-goal,.sky-progress{border-radius:10px;padding:10px 12px;font:800 .87rem/1.3 Nunito,sans-serif}
@@ -274,30 +276,34 @@ dialog:has(.wardrobe) .score-owner{display:none}
 @media(max-width:580px){
   .panel-switch:has(.score-tab) button{flex-direction:column;font-size:.87rem;gap:3px}
 }
-.passport-nav,.discovery-tabs,.region-tabs{display:flex;align-items:stretch;gap:4px;justify-content:center}
-.passport-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-block:8px 12px}
-@container (max-width:22rem){
+.discovery-tabs,.region-tabs{display:flex;align-items:stretch;gap:4px;justify-content:center}
+.passport-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 4px;margin-block:8px 14px}
+.passport-nav button,.discovery-tabs button{flex:1;border-radius:8px;font-size:.98rem;gap:6px;padding:4px;min-width:0}
+.passport-nav button{--ink:#07584e;--wash:#e6f8f3;--active:#b8f0e1;--edge:#087262;
+  color:var(--ink);background:var(--wash);flex-direction:column;gap:4px;padding:9px 3px 11px;line-height:1.2}
+.passport-nav :is(.wardrobe-link,.missions-link){--ink:#713c06;--wash:#fff4d9;--active:#ffe096;--edge:#975309}
+.passport-nav strong{display:flex;gap:5px;align-items:center}
+.passport-nav small{font:800 .8rem/1.15 Nunito,sans-serif}
+.passport-nav button:hover{background:var(--active)}
+.passport-nav button[aria-pressed=true]{background:var(--active);box-shadow:inset 0 -4px var(--edge)}
+@container (max-width:34rem){
  .passport-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.passport-nav button,.discovery-tabs button{flex:1;border-radius:12px;font-size:.98rem;gap:6px;padding:4px;min-width:0}
-@container (max-width:35rem){
- .passport-nav button{font-size:.82rem;line-height:1.25;flex-direction:column;gap:2px}
-}
-@container (max-width:22rem){
- .passport-nav button{flex-direction:row;gap:5px}
+@container (max-width:21rem){
+ .passport-nav button{font-size:.88rem}
+ .passport-nav small{font-size:.76rem}
+ .passport-nav .icon{width:19px}
 }
 @container (max-width:14rem){
- .passport-nav button{flex-direction:column}
+ .passport-nav strong{flex-direction:column}
 }
-.passport-nav button[aria-pressed=true],.discovery-tabs button[aria-pressed=true]{background:#d3f9ec;color:#06554c;box-shadow:inset 0 -3px #086357}
-.passport-nav button:hover,.region-tabs button:hover,.discovery-tabs button:hover{background:#edf6ff}
+.discovery-tabs button[aria-pressed=true]{background:#d3f9ec;color:#06554c;box-shadow:inset 0 -3px #086357}
+.region-tabs button:hover,.discovery-tabs button:hover{background:#edf6ff}
 .passport-pane .prizes{margin:0;border:2px solid #17375b;border-radius:18px;overflow:hidden;padding:0;background:#fff9e9;color:#122648}
 .passport-mark{display:flex;align-items:center;gap:10px;background:#123a60;color:#fff;padding:15px 20px;outline:1px dashed #a7d1ec;outline-offset:-7px}
 .passport-mark>.kit{width:74px}
-.passport-mark>div{flex:1}
-.passport-mark h3{font-size:1.1rem}
-.passport-pin{display:flex;align-items:center;gap:6px;font-size:.8rem}
-.passport-pin .kit{width:29px}
+.passport-mark h3{font-size:1.1rem;flex:1}
+.book-goal{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#07584e;background:#e6f8f3;font:800 .92rem/1.3 Nunito,sans-serif}
 .passport-mark .star-total{background:#fff6bd;color:#593100;white-space:nowrap}
 .region-tabs{width:min(98%,412px);margin:14px auto 6px;gap:4px}
 .region-tabs button{font-size:.95rem;min-width:0;flex:1;gap:5px;background:white;border-radius:16px;border:1px solid #b9ab89}
@@ -323,6 +329,11 @@ dialog:has(.wardrobe) .score-owner{display:none}
 .milestone,.daily,.result-treasure{display:flex;align-items:center;text-align:left;gap:14px;padding:12px 14px}
 .empty-shelf,.treasure-open{text-align:center;display:grid;justify-items:center;gap:12px;padding:16px}
 .empty-shelf .kit,.treasure-open .kit{width:138px;animation:pop .5s ease-out}
+@media(max-height:650px){
+ .empty-shelf{gap:8px;padding:6px}
+ .empty-shelf .kit{width:72px}
+ .empty-shelf .primary{margin-top:0;font-size:1rem;padding-inline:10px}
+}
 .bookshelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px 14px;padding:10px 2px}
 .book-spine{display:flex;flex-direction:column;text-align:center;gap:7px;align-items:center;color:#162546;text-decoration:none}
 .book-spine img{width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid #14274a;border-radius:5px 14px 14px 5px;box-shadow:0 3px white,0 5px #18294b;margin-bottom:5px}
@@ -372,8 +383,6 @@ dialog:has(.wardrobe) .score-owner{display:none}
 @media(max-width:355px){
  .passport-mark>.kit{display:none}
  .region-tabs img{width:21px}
- .passport-nav{gap:2px}
- .passport-nav button{font-size:.77rem}
 }
 
 /* Progress is derived from the current chapter, never from separate unlocks. */

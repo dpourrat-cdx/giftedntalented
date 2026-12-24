@@ -175,7 +175,7 @@ export function crownProgress(x,status){
     next ? el("span","",x.nextItem(x.items[next])) : el("span","crowns-complete",x.crownLimit));
 }
 
-export function closet(player,language,store,draft,done){
+export function closet(player,language,store,draft,done,openMissions){
   const t=strings(language);
   const x=t.explorer;
   const figure=el("figure","outfit");
@@ -207,7 +207,9 @@ export function closet(player,language,store,draft,done){
       unlocked.length<treasures.length&&el("p","",x.crownTask),
       ready&&button("primary claim",claim,icon("gift"),x.chest),
       claimed&&el("small","chest-found",icon("circle-check"),x.todayCrown(x.items[status.reward])));
-    const panel=el("div","wardrobe-choices",el("div","look-heading",el("h3","",x.wardrobe),counter),
+    const earn=openMissions && status.owned.length<itemCount &&
+      button("earn-items",openMissions,icon("trophy"),x.missions,icon("arrow-right"));
+    const panel=el("div","wardrobe-choices",el("div","look-heading",counter,earn),
       playProgress(x,status),
       options("scarf-colors",x.scarf,scarves,draft.scarf,x,choose("scarf"),status),
       options("gear",x.gear,gear,draft.gear,x,choose("gear"),status),reward,
