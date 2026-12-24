@@ -23,6 +23,7 @@ const expected = new Set([
   "73c171f51d230feb2f7520ac2ebb9f27074335d79c09df0285b66ca63cc49e40", // First adventure, passport and wardrobe
   "add3e28abcc77c11b4997c27f187f01418fa90ec14bbc6181f39474cd4b60e62", // Winter welcome
   "fc0b81c46d00fbf7f21dd839d7f0877089e85d48e8c1ee16c772daa01dec2208", // Earned wardrobe
+  "9329458cbb0f94be854b31b59f56e4f207937b269b2f6fcec17d5a78b6ef5337", // Collection wardrobe
   "b913390e2e6f6fa9fc2b1012680cf460953c536088f47ede6269d75c6faf2f36", // Bilingual with beta resume
 ]);
 const inventory = {};

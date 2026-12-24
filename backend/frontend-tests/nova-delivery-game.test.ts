@@ -207,12 +207,9 @@ if (settings.api) describe("packaged guest API app", () => {
     expect(requests).toHaveLength(before);
   });
 
-  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("opens Bookshelf first and puts My Look beside the portrait in %s", async (lang,label) => {
+  it.each([["en","My Collection"],["fr","Ma collection"],["es","Mi colección"]])("opens Bookshelf first and puts My Look second in the collection in %s", async (lang,label) => {
     language(lang);
-    const look = get("header .player-switch + .closet-link");
-    expect(look.getAttribute("aria-label")).toBe(lang==="es"?"Mi estilo":lang==="fr"?"Mon style":"My look");
-    expect(look.textContent).toBe("");
-    expect(look.querySelectorAll("svg")).toHaveLength(1);
+    expect(get("header .closet-link,header .wardrobe-link")).toBeNull();
     expect(get(".mail-link")).toBeNull();
     const control = get("header .scores");
     expect(control.textContent).toBe(label);
@@ -220,10 +217,15 @@ if (settings.api) describe("packaged guest API app", () => {
     control.click();
     expect(get("#dialog-title").textContent).toBe(label);
     expect(get(".panel-switch,.collection-tab,.score-tab,.score-owner .score-list")).toBeNull();
-    expect(document.querySelectorAll(".passport-nav button")).toHaveLength(3);
+    expect(document.querySelectorAll(".passport-nav button")).toHaveLength(4);
     expect(get(".passport-nav button:first-child")).toBe(get(".shelf-link[aria-pressed=true]"));
     expect(get(".empty-shelf")).toBeTruthy();
     expect(get(".souvenir")).toBeNull();
+    const look = get(".passport-nav button:nth-child(2).wardrobe-link");
+    expect(look.textContent).toBe(lang==="es"?"Mi estilo":lang==="fr"?"Mon style":"My look");
+    look.click();
+    expect(look.getAttribute("aria-pressed")).toBe("true");
+    expect(get("dialog .look-total").textContent).toContain("0/24");
     click(".passport-link");
     expect(document.querySelectorAll(".souvenir")).toHaveLength(25);
     expect(document.querySelectorAll(".souvenir:not([hidden])")).toHaveLength(5);
@@ -317,7 +319,8 @@ if (settings.api) describe("packaged guest API app", () => {
     click(".result-treasure");
     await wait(".outfit .kit-snowflake");
     expect(get(".look-total").textContent).toContain("3/24");
-    click("header .back");
+    document.querySelector("dialog")!.close();
+    go("grades");
     await wait(".player-switch .kit-crown");
     click(".player-switch");
     click(".pick-player");

@@ -1,6 +1,6 @@
 import { prerequisites, starLevels } from "../core/catalog.js";
 import { asset, button, el, icon, image, starRow } from "./dom.js";
-import { token, celebration, regionTabs, crownProgress, itemArt, itemName, playProgress } from "./explorer.js";
+import { closet, tryOn, token, celebration, regionTabs, crownProgress, itemArt, itemName, playProgress } from "./explorer.js";
 
 function bindBook(link,world,actions){
   link.href="#/read/"+world.id+"/1";
@@ -148,7 +148,7 @@ function missions(store,t,actions,grade){
   return view;
 }
 
-export function collection(store,worlds,completed,t,actions){
+export function collection(store,worlds,completed,t,actions,player,language){
   const x=t.explorer;
   const history=store.history();
   const books=worlds.filter(w=>completed(w.id));
@@ -158,20 +158,33 @@ export function collection(store,worlds,completed,t,actions){
   nav.setAttribute("role","group");
   nav.setAttribute("aria-label",t.report.collection);
   const pane=el("div","passport-pane");
-  function show(page){
+  let draft;
+  function wear(item){
+    show("wardrobe",item);
+    nav.querySelector(".wardrobe-link").focus({preventScroll:true});
+  }
+  const pages={
+    shelf:()=>bookshelf(books,t,actions,grade),
+    wardrobe:item=>{
+      draft??=store.explorer.look();
+      if(item)tryOn(draft,item);
+      return closet(player,language,store,draft,actions?.saved);
+    },
+    passport:()=>passport(worlds,completed,store,t,actions,grade),
+    missions:()=>missions(store,t,{...actions,wear},grade),
+  };
+  function show(page,item){
     for(const b of nav.children)b.setAttribute("aria-pressed",String(b.value===page));
-    if(page==="shelf")pane.replaceChildren(bookshelf(books,t,actions,grade));
-    else if(page==="missions")pane.replaceChildren(missions(store,t,actions,grade));
-    else pane.replaceChildren(passport(worlds,completed,store,t,actions,grade));
+    pane.replaceChildren(pages[page](item));
     const dialog=box.closest("dialog");
     if(dialog)dialog.scrollTop=0;
   }
-  for(const [page,symbol] of [["shelf","library-big"],["passport","stamp"],["missions","trophy"]]){
+  for(const [page,symbol] of [["shelf","library-big"],["wardrobe","shirt"],["passport","stamp"],["missions","trophy"]]){
     const b=button(page+"-link",()=>show(page),icon(symbol),x[page]);
     b.value=page;
     nav.append(b);
   }
   box.append(nav,pane);
-  show(actions?.page??"shelf");
+  show(actions?.page??"shelf",actions?.item);
   return box;
 }

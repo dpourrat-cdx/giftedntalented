@@ -403,12 +403,12 @@ function parentControl(){
   return parent;
 }
 
-function showCollection(page,grade){
+function showCollection(page,grade,item){
   if(!player)return scoreViews.showScores(games(),worlds,language,requestResume);
   const t=strings(language);
   const leave=path=>{modal.close();go(path);};
   const actions={
-    page,grade:grade??games().find(g=>g.worldId && completed(g.worldId))?.grade,
+    page,item,grade:grade??games().find(g=>g.worldId && completed(g.worldId))?.grade,
     portrait:explorer.dressed(player,progress.explorer.look()),ending:bestEnding,
     lock(w,missing){
       const shelf=worlds.filter(item=>item.grade===w.grade);
@@ -418,22 +418,19 @@ function showCollection(page,grade){
     read:w=>leave("read/"+w.id+"/1"),
     shelf:g=>leave("grade/"+g),
     practice:g=>leave("practice/"+g),
-    wear:item=>{modal.close();showExplorer("closet",item);},
+    saved(){
+      modal.close();
+      if(run)go("grades");
+      else if(main.querySelector(".base-camp"))void render();
+    },
   };
   const body=insights.collectionPanel(player,progress,worlds,completed,language,actions);
   openDialog(t.app.myCollection,body,null,t.back,language);
 }
 
-function showExplorer(page,item){
-  if(!player || reading || (run && run.state!=="results"))return;
-  if(!visit){
-    const look=progress.explorer.look();
-    visit={draft:{winter:look.sky==="winter",look}};
-  }
-  if(item)explorer.tryOn(visit.draft.look,item);
+function showExplorer(page){
   visit.page=page;
-  if(run || location.hash && location.hash!=="#/grades")go("grades");
-  else void render();
+  void render();
 }
 
 function exploreNav(children,t){
@@ -445,20 +442,14 @@ function exploreNav(children,t){
       header.querySelector(".season")?.focus({preventScroll:true});
     },icon(draft.winter?"sun":"snowflake"),draft.winter?t.explorer.sunny:t.explorer.winter));
   }else{
-    children.push(button("pill back",()=>{
-      if(page==="identity")return showExplorer("gift");
-      visit=undefined;
-      go("grades",true);
-    },icon("arrow-left"),t.back));
+    children.push(button("pill back",()=>showExplorer("gift"),icon("arrow-left"),t.back));
   }
 }
 
 function addNavigation(children,back,t){
   if(canSave() && !back && !run){
     if(player){
-      const look=tool("shirt",t.explorer.wardrobe,()=>showExplorer("closet"));
-      look.classList.add("closet-link");
-      children.push(playerViews.playerButton(player,worlds,language,switchPlayer,explorer.dressed(player,progress.explorer.look())),look);
+      children.push(playerViews.playerButton(player,worlds,language,switchPlayer,explorer.dressed(player,progress.explorer.look())));
     }
     const label=player?t.app.myCollection:t.app.myScores;
     const scores=button("pill scores",()=>showCollection(),
@@ -1187,7 +1178,7 @@ function showResults(){
     previous:saveIssue?null:previousScore,store:progress,
     practice:focus=>{requestedFocus=focus;go("practice/"+world.grade,false,run.challenge);},
     collection:page=>showCollection(page,world.grade),
-    wear:item=>showExplorer("closet",item),
+    wear:item=>showCollection("wardrobe",world.grade,item),
   });
   committed(view);
 }
@@ -1372,7 +1363,7 @@ async function init() {
     worlds=registry.map(localize);
     if(player && !location.hash && !progress.explorer.look().started && !games().length &&
         !worlds.some(w=>completed(w.id)) && !player.nickname && !player.created && !progress.history().length){
-      visit={page:"gift",draft:{winter:true,look:progress.explorer.look()}};
+      visit={page:"gift",draft:{winter:true}};
     }
     await render();
   } catch {

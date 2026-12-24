@@ -4,7 +4,7 @@ import {afterEach,expect,it,vi} from "vitest";
 import {defaultPlayer,avatars,maxPlayers,players,activePlayer,updatePlayer,removePlayer,playerStore} from "@delivered/js/core/players.js";
 import {playerButton,playerLabel} from "@delivered/js/views/players.js";
 import {familyPanels,collectionPanel,suggestChallenge} from "@delivered/js/views/insights.js";
-import {introduction} from "@delivered/js/views/explorer.js";
+import {closet} from "@delivered/js/views/explorer.js";
 import {dayStamp} from "@delivered/js/core/learning.js";
 import {skills} from "@delivered/js/core/catalog.js";
 import worlds from "@delivered/data/worlds.json";
@@ -45,8 +45,7 @@ it("keeps earned and selected items across a weekly reset without storing prior 
   const history:typeof practice[]=[];
   const openWardrobe=()=>{
     const draft={look:store.explorer.look()};
-    const view=introduction({page:"closet",player:defaultPlayer,worlds,language:"en",draft,done,
-      store:{...store,history:()=>history},show:vi.fn(),update:vi.fn()});
+    const view=closet(defaultPlayer,"en",{...store,history:()=>history},draft.look,done);
     document.body.replaceChildren(view);
   };
   openWardrobe();
@@ -117,9 +116,9 @@ it("credits a saved score once if report storage is full, but not an unfinished 
 
 it.each(["en","fr","es"])("shows the reward for each mission and offers only earned items to try on in %s",lang=>{
   const store=playerStore(defaultPlayer.id);
-  const wear=vi.fn();
+  const saved=vi.fn();
   const openMissions=()=>document.body.replaceChildren(collectionPanel(defaultPlayer,store,worlds,
-    id=>Boolean(localStorage.getItem(store.bookKey(id))),lang,{grade:3,page:"missions",wear}));
+    id=>Boolean(localStorage.getItem(store.bookKey(id))),lang,{grade:3,page:"missions",saved}));
   openMissions();
   expect(document.querySelectorAll(".mission-prize")).toHaveLength(3);
   expect(get(".missions").textContent).not.toMatch(/undefined|NaN|false/);
@@ -129,7 +128,9 @@ it.each(["en","fr","es"])("shows the reward for each mission and offers only ear
   openMissions();
   expect(document.querySelectorAll(".milestone.won")).toHaveLength(1);
   click(".milestone:has(.kit-compass) .equip-prize");
-  expect(wear).toHaveBeenCalledWith("compass");
+  expect(get(".outfit .kit-compass")).toBeTruthy();
+  expect(document.activeElement).toBe(get(".wardrobe-link[aria-pressed=true]"));
+  expect(store.explorer.look().gear).toBe("none");
   store.explorer.visit("dragon-academy");
   for(const w of worlds.slice(0,4))localStorage.setItem(store.bookKey(w.id),"finale-3");
   openMissions();
@@ -139,9 +140,12 @@ it.each(["en","fr","es"])("shows the reward for each mission and offers only ear
   openMissions();
   expect(document.querySelectorAll(".milestone.won")).toHaveLength(3);
   click(".milestone:has(.kit-star) .equip-prize");
+  expect(get(".outfit .kit-star")).toBeTruthy();
+  click(".missions-link");
   click(".milestone:has(.swatch-space) .equip-prize");
-  expect(wear.mock.calls).toEqual([["compass"],["star"],["space"]]);
-  expect(store.explorer.setLook({...store.explorer.look(),gear:"star",sky:"space"})).toBe(true);
+  expect(get(".outfit[data-sky=space] .kit-star")).toBeTruthy();
+  click(".save-look");
+  expect(saved).toHaveBeenCalledOnce();
   expect(playerStore(defaultPlayer.id).explorer.look()).toMatchObject({gear:"star",sky:"space"});
 });
 
@@ -277,7 +281,8 @@ it.each([false,true])("shows scoped progress, suggestions, trends and earned art
   const books=collectionPanel(defaultPlayer,store,worlds,id=>id==="space-mission",languageArg(fr));
   document.body.replaceChildren(books);
   expect(get(".panel-switch,.collection-tab,.score-tab,.score-list")).toBeNull();
-  expect(document.querySelectorAll(".passport-nav button")).toHaveLength(3);
+  expect(Array.from(document.querySelectorAll<HTMLButtonElement>(".passport-nav button"),b=>b.value))
+    .toEqual(["shelf","wardrobe","passport","missions"]);
   expect(get(".passport-nav button:first-child")).toBe(get(".shelf-link[aria-pressed=true]"));
   expect(get(".book-spine").getAttribute("href")).toBe("#/read/space-mission/1");
   click(".passport-link");
