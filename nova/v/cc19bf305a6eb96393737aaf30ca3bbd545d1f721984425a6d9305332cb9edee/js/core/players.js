@@ -139,7 +139,21 @@ export function playerStore(id){
     tabStars.set(worldId,Math.max(count,tabStars.get(worldId)??0));
   }
   const {note,clearHistory,...learning}=learningStore(scope,exists);
-  const explorer=explorerStore(scope,exists);
+  function stampCount(){
+    if(!exists())return 0;
+    let count=0;
+    for(const world of Object.keys(gradeByWorld)){
+      if(tabStars.has(world)){count++;continue;}
+      try{
+        const saved=localStorage.getItem(bookKey(world));
+        if(saved==="1"||/^finale-[1-5]$/.test(saved))count++;
+      }catch{ /* Only tab awards are available without storage. */ }
+    }
+    return count;
+  }
+  const explorer=explorerStore(scope,exists,stampCount);
+  // Credit existing validated history as well as new results. Free starter items are not awards.
+  explorer.credit(learning.history());
   return {
     id,bookKey,stars,awardStars,exists,explorer,...learning,
     savedGames:config=>progress.savedGames(config,scope),
@@ -154,6 +168,11 @@ export function playerStore(id){
       const finished=run.state==="ending" || run.state==="results";
       if(finished && progress.checkpointConflict(expected,scope)===null)note(run,false);
       const saved=progress.saveRun(config,run,expected,scope);
+      if(saved && finished){
+        const entry=learning.history().find(row=>row.id===run.id);
+        if(entry)explorer.credit([entry]);
+        else explorer.creditScore(run,saved);
+      }
       // Count new answers after a weekly boundary, not a reopened feedback screen.
       if(saved && run.mode==="full" && run.state==="feedback" &&
         run.answers.length>(expected?.pending?.picks.length??0))explorer.visit(run.worldId);

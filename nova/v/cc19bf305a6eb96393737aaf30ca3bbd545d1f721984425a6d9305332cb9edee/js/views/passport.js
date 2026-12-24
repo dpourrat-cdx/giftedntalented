@@ -1,6 +1,6 @@
 import { prerequisites, starLevels } from "../core/catalog.js";
 import { asset, button, el, icon, image, starRow } from "./dom.js";
-import { token, celebration, regionTabs, crownProgress } from "./explorer.js";
+import { token, celebration, regionTabs, crownProgress, itemArt, itemName, playProgress } from "./explorer.js";
 
 function bindBook(link,world,actions){
   link.href="#/read/"+world.id+"/1";
@@ -71,9 +71,9 @@ function passport(worlds,completed,store,t,actions,initial){
     number.textContent=x.stampsCount(rows.filter(item=>item.classList.contains("earned")).length);
   };
   show(initial);
-  const pin=store.explorer?.look().pin??"compass";
+  const badge=store.explorer?.look().gear;
   const mark=el("div","passport-mark",token("passport"),el("div","",heading,
-    el("span","passport-pin",token(pin),x.items[pin])),tally);
+    badge&&badge!=="none"&&el("span","passport-pin",token(badge),itemName(x,badge))),tally);
   return el("section","prizes",mark,tabs,el("div","region-heading",label,number),list);
 }
 
@@ -92,16 +92,24 @@ function bookshelf(books,t,actions,grade){
   return row;
 }
 
-function milestone(symbol,name,message,done){
-  return el("div","milestone"+(done?" won":""),icon(symbol),el("div","",el("strong","",name),el("p","",message)),
-    done&&icon("circle-check"));
-}
-
-function missions(store,books,t,actions,grade){
+function missions(store,t,actions,grade){
   const x=t.explorer;
   const view=el("section","missions");
   const status=store.explorer.status(store.history());
-  const {visits,ready,claimed,secret,space}=status;
+  const {visits,ready,claimed,secret,space,stamps,trip}=status;
+  const milestone=(item,name,task,progress)=>{
+    const won=status.owned.includes(item);
+    const label=itemName(x,item);
+    const art=el("span","mission-art",itemArt(item),icon(won?"circle-check":"lock"));
+    const text=el("div","mission-copy",el("strong","",name+" · "+progress),
+      el("span","mission-prize",won?x.newItem(label):label),!won&&el("p","",task));
+    const wear=won&&button("secondary equip-prize",()=>actions.wear(item),icon("shirt"));
+    if(wear){
+      wear.title=x.wear+": "+label;
+      wear.setAttribute("aria-label",wear.title);
+    }
+    return el("div","milestone"+(won?" won":""),art,text,wear);
+  };
   const reward=gear=>{
     const heading=el("h3","",x.found);
     heading.tabIndex=-1;
@@ -114,7 +122,7 @@ function missions(store,books,t,actions,grade){
   function claim(){
     const gear=store.explorer.claim(store.history());
     if(gear)reward(gear);
-    else view.replaceWith(missions(store,books,t,actions,grade));
+    else view.replaceWith(missions(store,t,actions,grade));
   }
   let heading,detail,action;
   if(claimed){
@@ -133,10 +141,10 @@ function missions(store,books,t,actions,grade){
   const intro=el("div","daily",el("div","",el("strong","kicker",t.report.today),
     el("h3","",heading),el("p","",detail),crownProgress(x,status),action),
     token(claimed?status.reward:"chest"));
-  view.append(intro,
-    milestone("calendar-days",space?x.spaceWon:x.weekly+" · "+x.worldCount(visits),space?x.spaceEarned:x.weeklyTask,space),
-    milestone("trophy",x.traveller+" · "+Math.min(books.length,5)+"/5",x.five,books.length>=5),
-    milestone("sparkles",secret?x.secretName:x.secret,x.secretHint,secret));
+  view.append(intro,playProgress(x,status),
+    milestone("space",space?x.spaceWon:x.weekly,x.weeklyTask,space?"3/3":x.worldCount(visits)),
+    milestone("star",x.traveller,x.five,Math.min(stamps,5)+"/5"),
+    milestone("compass",secret?x.secretName:x.secret,x.secretHint,(secret?2:trip)+"/2"));
   return view;
 }
 
@@ -153,7 +161,7 @@ export function collection(store,worlds,completed,t,actions){
   function show(page){
     for(const b of nav.children)b.setAttribute("aria-pressed",String(b.value===page));
     if(page==="shelf")pane.replaceChildren(bookshelf(books,t,actions,grade));
-    else if(page==="missions")pane.replaceChildren(missions(store,books,t,actions,grade));
+    else if(page==="missions")pane.replaceChildren(missions(store,t,actions,grade));
     else pane.replaceChildren(passport(worlds,completed,store,t,actions,grade));
     const dialog=box.closest("dialog");
     if(dialog)dialog.scrollTop=0;

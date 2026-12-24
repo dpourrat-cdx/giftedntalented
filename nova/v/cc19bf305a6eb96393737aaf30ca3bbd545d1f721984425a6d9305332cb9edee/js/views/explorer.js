@@ -1,7 +1,7 @@
 import { button, el, icon, image, title } from "./dom.js";
 import { playerLabel, portrait, profileEditor } from "./players.js";
 import { strings } from "../core/locale.js";
-import { scarves, skies, gradePins, starterGear, treasures } from "../core/explorer.js";
+import { scarves, skies, gradePins, gear, treasures, roundPrizes, itemCount, itemSlot } from "../core/explorer.js";
 
 export function token(item){
   const pic=el("span","kit kit-"+item+(item!=="crown"&&treasures.includes(item)?" kit-crown":""));
@@ -81,30 +81,89 @@ export function baseCamp(view,{language,store,passport}){
   return view;
 }
 
-function options(group,name,items,current,t,onPick,locks=new Map()){
+export function tryOn(look,item){
+  look[itemSlot(item)]=item;
+}
+
+export function itemArt(item){
+  if(item==="none")return icon("x");
+  if(itemSlot(item)==="gear")return token(item);
+  const art=el("span","swatch swatch-"+item);
+  art.setAttribute("aria-hidden","true");
+  return art;
+}
+
+export function itemName(x,item){
+  const name=x.items[item];
+  if(skies.includes(item))return x.skyNames[item];
+  if(scarves.includes(item))return x.scarfName(name);
+  return gradePins.includes(item)?x.pinName(name):name;
+}
+
+export function playProgress(x,status){
+  const item=roundPrizes[status.count];
+  const tally=status.count+"/"+roundPrizes.length;
+  return el("div","play-progress",item?itemArt(item):icon("circle-check"),
+    el("div","",el("strong","",item?x.nextItem(itemName(x,item)):x.roundsDone),
+      item&&el("p","",x.roundTask)),el("strong","play-count",tally));
+}
+
+function unlockTask(item,x,count){
+  if(item==="space")return x.weeklyTask;
+  if(item==="compass")return x.secretHint;
+  if(item==="star")return x.five;
+  const chest=treasures.indexOf(item)+1;
+  if(chest)return x.chestNumber(chest)+". "+x.crownTask;
+  return x.roundGoal(roundPrizes.indexOf(item)+1-count)+" "+x.roundTask;
+}
+
+function options(group,name,items,current,x,onPick,status){
   const field=el("fieldset","look-group "+group,el("legend","",name));
+  const hint=el("div","look-hint");
+  hint.setAttribute("role","status");
+  hint.id="hint-"+group;
+  let active;
+  const hide=()=>{
+    active?.setAttribute("aria-expanded","false");
+    active=undefined;
+    hint.replaceChildren();
+  };
   for(const item of items){
-    const radio=el("input");
-    radio.type="radio";
-    radio.name=group;
-    radio.value=item;
-    radio.checked=item===current;
-    const lock=locks.get(item);
-    radio.disabled=Boolean(lock);
-    radio.addEventListener("change",()=>onPick(item));
-    let art;
-    if(item==="none")art=icon("x");
-    else if(group==="gear")art=token(item);
-    else art=el("span","swatch swatch-"+item);
-    const label=el("label","",radio,art,el("span","gear-name",t.items[item]));
-    if(lock){
-      label.title=lock;
-      radio.setAttribute("aria-label",t.items[item]+". "+lock);
-      const number=treasures.indexOf(item)+1;
-      label.append(el("span","look-lock",icon("lock"),number?String(number):null));
+    const home=group==="skies" && !skies.includes(item);
+    const title=home?x.homeSky:x.items[item];
+    const art=home?icon("house"):itemArt(item);
+    const label=el("span","gear-name",title);
+    const prize=item!=="none" && !home;
+    let tile;
+    if(prize && !status.owned.includes(item)){
+      const task=unlockTask(item,x,status.count);
+      const lock=el("span","look-lock",icon("lock"));
+      tile=button("locked-look",btn=>{
+        const closing=active===btn;
+        hide();
+        if(closing)return;
+        active=btn;
+        btn.setAttribute("aria-expanded","true");
+        hint.replaceChildren(itemArt(item),el("div","",el("strong","",itemName(x,item)),el("p","",task)));
+        hint.scrollIntoView?.({block:"nearest"});
+      },art,label,lock);
+      tile.title=task;
+      tile.setAttribute("aria-label",title+". "+x.locked+". "+task);
+      tile.setAttribute("aria-controls",hint.id);
+      tile.setAttribute("aria-expanded","false");
+    }else{
+      const radio=el("input");
+      radio.type="radio";
+      radio.name=group;
+      radio.value=item;
+      radio.checked=item===current;
+      radio.addEventListener("change",()=>{hide();onPick(item);});
+      tile=el("label","",radio,art,label);
     }
-    field.append(label);
+    if(prize)tile.dataset.item=item;
+    field.append(tile);
   }
+  field.append(hint);
   return field;
 }
 
@@ -113,7 +172,7 @@ export function crownProgress(x,status){
   const next=treasures[n];
   return el("div","crown-progress",
     el("strong","",icon("crown"),x.crowns+" "+n+"/"+treasures.length),
-    next ? el("span","",x.nextCrown(x.items[next])) : el("span","crowns-complete",x.crownLimit));
+    next ? el("span","",x.nextItem(x.items[next])) : el("span","crowns-complete",x.crownLimit));
 }
 
 function closet(t,player,language,store,draft,done){
@@ -141,25 +200,19 @@ function closet(t,player,language,store,draft,done){
   function refresh(){
     const status=store.explorer.status(store.history());
     const {space,visits,unlocked,ready,claimed}=status;
-    const gear=[...starterGear,...treasures];
-    const locks=new Map();
-    for(const [i,item] of treasures.entries()){
-      if(!unlocked.includes(item))locks.set(item,x.chestNumber(i+1)+". "+x.crownTask);
-    }
-    if(!space)locks.set("space",x.weeklyTask);
-    const total=[...scarves,...gear,...skies].filter(item=>item!=="none").length;
-    const counter=el("strong","look-total",x.owned((total-locks.size)+"/"+total));
+    const counter=el("strong","look-total",x.owned(status.owned.length+"/"+itemCount));
     counter.setAttribute("role","status");
     const reward=el("div","crown-goal",crownProgress(x,status),
       unlocked.length<treasures.length&&el("p","",x.crownTask),
       ready&&button("primary claim",claim,icon("gift"),x.chest),
       claimed&&el("small","chest-found",icon("circle-check"),x.todayCrown(x.items[status.reward])));
     const panel=el("div","wardrobe-choices",el("div","look-heading",title(x.wardrobe),counter),
-      options("scarf-colors",x.scarf,scarves,draft.scarf,x,choose("scarf")),
-      options("gear",x.gear,gear,draft.gear,x,choose("gear"),locks),reward,
-      options("skies",x.sky,skies,draft.sky,x,choose("sky"),locks),
+      playProgress(x,status),
+      options("scarf-colors",x.scarf,scarves,draft.scarf,x,choose("scarf"),status),
+      options("gear",x.gear,gear,draft.gear,x,choose("gear"),status),reward,
+      options("skies",x.sky,[store.explorer.homeSky(),...skies],draft.sky,x,choose("sky"),status),
       el("div","sky-progress",el("strong","",icon(space?"circle-check":"lock"),(space?3:visits)+"/3"),
-        el("span","",space?x.spaceEarned:x.weeklyTask)),
+        el("span","",space?x.spaceEarned:x.nextItem(itemName(x,"space"))+". "+x.weeklyTask)),
       store.explorer.temporary()&&el("small","temporary-look",x.tabOnly),
       message,button("primary save-look",save,icon("check"),x.saveLook));
     wardrobe.replaceChildren(figure,panel);

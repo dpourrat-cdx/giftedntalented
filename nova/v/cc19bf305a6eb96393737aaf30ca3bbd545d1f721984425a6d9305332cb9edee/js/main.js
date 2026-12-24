@@ -94,7 +94,9 @@ function usePlayer(next){
 
 function switchPlayer(next){
   if(run || reading)return;
-  usePlayer(next);
+  // Editing or reselecting the same explorer is still the same visit.
+  if(player?.id===next.id)player=next;
+  else usePlayer(next);
   go("grades",true);
 }
 
@@ -416,19 +418,19 @@ function showCollection(page,grade){
     read:w=>leave("read/"+w.id+"/1"),
     shelf:g=>leave("grade/"+g),
     practice:g=>leave("practice/"+g),
-    wear:gear=>{modal.close();showExplorer("closet",gear);},
+    wear:item=>{modal.close();showExplorer("closet",item);},
   };
   const body=insights.collectionPanel(player,progress,worlds,completed,language,actions);
   openDialog(t.app.myCollection,body,null,t.back,language);
 }
 
-function showExplorer(page,gear){
+function showExplorer(page,item){
   if(!player || reading || (run && run.state!=="results"))return;
   if(!visit){
     const look=progress.explorer.look();
     visit={draft:{winter:look.sky==="winter",look}};
   }
-  if(gear)visit.draft.look.gear=gear;
+  if(item)explorer.tryOn(visit.draft.look,item);
   visit.page=page;
   if(run || location.hash && location.hash!=="#/grades")go("grades");
   else void render();
@@ -1185,6 +1187,7 @@ function showResults(){
     previous:saveIssue?null:previousScore,store:progress,
     practice:focus=>{requestedFocus=focus;go("practice/"+world.grade,false,run.challenge);},
     collection:page=>showCollection(page,world.grade),
+    wear:item=>showExplorer("closet",item),
   });
   committed(view);
 }
