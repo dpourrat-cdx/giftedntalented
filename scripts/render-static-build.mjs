@@ -26,7 +26,7 @@ const expected = new Set([
   "03e7a9fa364322790726dd17361f099f46140c0b6a8870db3491af1b214580f3", // Collection wardrobe
   "7e219db87a9d9b7a3b5444b2c42bc6e01e8fe84a3f9fd00cbb9135fdd9240f24", // Collection reward paths
   "6558c06adb34ded74be6b976bdb6809b93349fd38a5d070df8bb4734e339b07b", // Wardrobe scrolling
-  "0c322a76f24325faf756adbe885d7df12c31f118e17a92093345aad7b5c6e101", // English story performances
+  "261fe72002ce5b69dce7b9e4aa916147a0ad8d80c01f0ae2f440804550f2aa33", // English story performances
   "b913390e2e6f6fa9fc2b1012680cf460953c536088f47ede6269d75c6faf2f36", // Bilingual with beta resume
 ]);
 const inventory = {};

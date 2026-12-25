@@ -404,6 +404,7 @@ function parentControl(){
 }
 
 function showCollection(page,grade,item){
+  features.voice?.stopNarration();
   if(!player)return scoreViews.showScores(games(),worlds,language,requestResume);
   const t=strings(language);
   const leave=path=>{modal.close();go(path);};

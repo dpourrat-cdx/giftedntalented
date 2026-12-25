@@ -97,7 +97,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 ## Priority 5: Product And Content Improvements
 
 - [ ] Question quality: [parent shortcut, read-only login, aggregate report and default-off writer](../backend/scripts/quality/README.md) tested locally. Before hosted activation: approve parent notice and SQL, verify restricted roles, daily retention, capacity, TLS proxy, credential rotation and throttling. The dashboard and collection have separate switches. No production metrics yet.
-- [ ] Narration: compare the private trilingual Captain Nova recordings with the new device controls. Confirm pronunciation, distribution rights and size before expanding the recordings; do not publish audition files.
+- [ ] Narration: finish the editorial listening pass on the 25 English casts and check physical-device media recovery. English recordings are served on demand (875 tracks, 103 MB in aggregate). Keep French and Spanish on local synthesis until localized performances are reviewed. Do not publish studio drafts or voice models.
 - [ ] Add a parent-friendly storyline selector so future story packs can be chosen without editing code.
 - [ ] Move storyline packs out of the main JS bundle into dedicated content files or JSON.
 - [ ] Add a story-content validation helper for mission text, endings, and artwork references.
