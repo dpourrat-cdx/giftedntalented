@@ -15,7 +15,9 @@ Full Adventure includes 32 minutes of answering time. Back saves the question, a
 | Backend | Node.js 22 + Express 5 + TypeScript | Render - `backend/` |
 | Database | Supabase (Postgres) | Managed service |
 
-Nova Quest is a static practice game. It loads one of 15 verified grade/difficulty banks from the same origin without calling the Classic API. Each level has 42 entries per skill across eight skills. The 5,040 English/French pairs are practice material, not validated assessments. Optional read-aloud uses available local device voices.
+Nova Quest serves the story reader and audio as static files. Full Adventure and Quick Practice use the Nova question API for selection and grading. The 5,040 questions are practice material, not validated assessments.
+
+All 25 stories have recorded AI voices and music in English, French and Spanish. Choose **Read page aloud**, **Écouter la page** or **Escuchar la página** to load just that passage. Changing language or leaving the page stops playback. If a recording fails, the game can use a matching on-device voice; it never sends the passage to a remote speech service.
 
 Up to six players can keep separate scores, unfinished rounds and books in one browser profile. Anyone with access can change players; nicknames are optional and should not be real names. The first player keeps existing guest saves. The browser remembers choice and question IDs, picks and remaining time for unfinished rounds. On resume the game checks the bank and re-scores the saved choices. Only compatible versions can resume. Completion discards individual picks. The game also stores the latest and best scores, recent question family IDs, language, unlocked titles, most recently earned endings and up to 20 game summaries per grade. Parents can print a progress report or clear that player's results without relocking earned books.
 

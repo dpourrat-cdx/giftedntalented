@@ -71,7 +71,7 @@ Claude owns this priority. Codex should stay out of that implementation track un
 - [ ] After publication, verify both entry points, missing-page recovery and returning scores on each host.
 - [x] Prepare the bilingual practice build: 15 grade/difficulty partitions, 42 entries per skill, rotation across five adventures, local players and v32 compatibility tests.
 - [ ] Record content authorization for the exact expanded catalog separately from independent English and French editorial reviews. Mechanical checks do not establish age suitability or unique reasoning.
-- [ ] Verify French and English read-aloud with installed local voices, touch behavior and returning profiles on physical phones and tablets. Test blocked storage without clearing family data.
+- [ ] Verify English, French and Spanish recording recovery and on-device fallback, touch behavior and returning profiles on physical phones and tablets. Test blocked storage without clearing family data.
 - [ ] Retain a compatible recovery route. v32 cannot see unfinished V2 games and can overwrite a matching slot. See [Nova release](nova-release.md).
 
 - [ ] Nova question backend (epic #165): US01 [baseline and follow-up](nova-question-backend-baseline.md). Open: confirm the deployed Render revision, auto-deploy, rollback controls, service limits and cost with the owner. Recheck a real next-day return on the approved candidate.
@@ -97,7 +97,8 @@ Claude owns this priority. Codex should stay out of that implementation track un
 ## Priority 5: Product And Content Improvements
 
 - [ ] Question quality: [parent shortcut, read-only login, aggregate report and default-off writer](../backend/scripts/quality/README.md) tested locally. Before hosted activation: approve parent notice and SQL, verify restricted roles, daily retention, capacity, TLS proxy, credential rotation and throttling. The dashboard and collection have separate switches. No production metrics yet.
-- [ ] Narration: finish human editorial listening for English and French and check physical-device media recovery. English and French recordings load on demand (875 tracks each, 103 MB and 113 MB respectively across all editions). Spanish remains on local synthesis. Do not publish studio drafts or voice models.
+- [x] Narration: provide on-demand recordings for all 25 worlds in English, French and Spanish (875 tracks per language), including adventure scenes, book chapters and alternate endings. Keep the studio, voice models and uncompressed masters private.
+- [ ] Finish human editorial listening in all three languages, including name pronunciation, dialogue handoffs and level consistency on phone speakers.
 - [ ] Add a parent-friendly storyline selector so future story packs can be chosen without editing code.
 - [ ] Move storyline packs out of the main JS bundle into dedicated content files or JSON.
 - [ ] Add a story-content validation helper for mission text, endings, and artwork references.
