@@ -30,21 +30,23 @@ afterEach(()=>{
   document.body.replaceChildren();
   vi.unstubAllGlobals();
 });
-it.each(["en","fr"])("binds every %s track to the right world, chapter, edition and ending",lang=>{
-  const french=lang==="fr";
-  const folder=french?"audio/fr":"audio";
+it.each([
+  ["en","audio","Read page aloud"],
+  ["fr","audio/fr","Écouter la page"],
+  ["es","audio/es","Escuchar la página"],
+])("binds every %s track to the right world, chapter, edition and ending",(lang,folder,label)=>{
   const worlds=JSON.parse(readFileSync(resolve(dir,"data/worlds.json"),"utf8"));
   expect(worlds).toHaveLength(25);
   for(const {id} of worlds){
     const path=resolve(dir,"worlds",id);
     const original=JSON.parse(readFileSync(resolve(path,"story.json"),"utf8"));
-    const story=french?{...original,...original.fr,lang,recordingLocale:lang}:original;
+    const story=lang==="en"?original:{...original,...original[lang],lang,recordingLocale:lang};
     const expected:string[]=[];
     const check=(view:HTMLElement,name:string)=>{
       const length=clips.length;
       const click=mount(view);
       expect(clips).toHaveLength(length);
-      click(french?"Écouter la page":"Read page aloud");
+      click(label);
       expect(clips).toHaveLength(length+1);
       expect(clips.at(-1)!.src.endsWith("/worlds/"+id+"/"+folder+"/"+name+".mp3")).toBe(true);
       expected.push(name+".mp3");
@@ -61,10 +63,28 @@ it.each(["en","fr"])("binds every %s track to the right world, chapter, edition 
       check(voice.pageControls(story,f.text+"\n\n"+f.after),"book-f"+i);
     }
     check(voice.pageControls(story,story.ending.text),"E");
-    if(!french)expected.push("fr");
+    if(lang==="en")expected.push("fr","es");
     expect(readdirSync(resolve(path,folder)).sort()).toEqual(expected.sort());
   }
 },15000);
+
+it("ends every Spanish passage with a complete sentence, including Glassback Whale chapter eight",()=>{
+  const worlds=JSON.parse(readFileSync(resolve(dir,"data/worlds.json"),"utf8"));
+  for(const {id} of worlds){
+    const {es}=JSON.parse(readFileSync(resolve(dir,"worlds",id,"story.json"),"utf8"));
+    const check=(text:string)=>expect(text.trimEnd(),id).toMatch(/[.!?…»]$/u);
+    for(const chapter of es.chapters){
+      check(chapter.text);
+      check(chapter.readerText);
+      check(chapter.close);
+    }
+    for(const finale of es.finales){
+      check(finale.text);
+      check(finale.after);
+    }
+    check(es.ending.text);
+  }
+});
 
 it("does not preload, duplicate, or keep playing a detached clip",async()=>{
   const click=mount(spread(world,0,{voice,next:vi.fn()}));
@@ -112,6 +132,37 @@ it("falls back to local French only, never English or a remote voice",()=>{
   expect(voice.pageControls(fr,world.chapters[0].readerText).hidden).toBe(true);
   for(const lang of ["en","es"]){
     expect(voice.narration({...fr,lang},fr.chapters[0])).toBeNull();
+  }
+});
+
+it("only falls back to on-device Spanish for the exact passage, including after a replay",()=>{
+  const speak=vi.fn(),cancel=vi.fn();
+  const local={lang:"es-MX",localService:true};
+  const voices=[{lang:"es-ES",localService:false},{lang:"fr-FR",localService:true},local];
+  vi.stubGlobal("speechSynthesis",{getVoices:()=>voices,speak,cancel});
+  vi.stubGlobal("SpeechSynthesisUtterance",class {constructor(public text:string){}});
+  const es={...world,...world.es,lang:"es",recordingLocale:"es"};
+  const click=mount(voice.closing(es,1));
+  click("Escuchar la página");
+  const late=clips[0].onerror!;
+  click("Volver a empezar la lectura");
+  late();
+  expect(speak).not.toHaveBeenCalled();
+  clips[1].onerror!();
+  expect(speak.mock.calls[0][0]).toMatchObject({text:es.chapters[1].close,lang:"es-MX",voice:local});
+  click("Detener la lectura");
+  expect(cancel).toHaveBeenCalledOnce();
+  voices.pop();
+  click("Escuchar la página");
+  clips[2].onerror!();
+  expect(speak).toHaveBeenCalledOnce();
+  expect(document.body.textContent).toContain("Lectura no disponible.");
+  expect(voice.pageControls(es,world.chapters[0].readerText).hidden).toBe(true);
+  for(const lang of ["en","fr"]){
+    expect(voice.narration({...es,lang},es.chapters[0])).toBeNull();
+  }
+  for(const lang of ["de","../es","constructor"]){
+    expect(voice.narration({...es,lang,recordingLocale:lang},es.chapters[0])).toBeNull();
   }
 });
 
