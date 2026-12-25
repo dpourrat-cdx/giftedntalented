@@ -1,0 +1,401 @@
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.actions,.chapter-label,.prize,.play-meta,.feedback h2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.actions{gap:15px;margin-top:14px}
+.listen{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.spread,.puzzle,.journey,.results{width:min(1050px,100%);min-width:0;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 5px 0 var(--rim,#1d3056),0 18px 40px #0a1c4752}
+.spread,.journey{display:grid;grid-template-columns:1.15fr 1fr}
+.scene,.map-art img{width:100%;height:100%;min-height:100%;object-fit:cover}
+.spread .scene{aspect-ratio:1;align-self:center;justify-self:center;height:auto;min-height:0;object-fit:contain}
+.narrative,.map-copy,.puzzle-copy,.results{padding:34px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.narrative h1,.map-copy h1,.results h1{font-size:2.1rem}
+.narrative p,.map-copy p{font-size:1.12rem;line-height:1.5}
+.chapter-label,.prize{font-size:.96rem;color:var(--accent);font-weight:1000;gap:7px}
+.guide{width:78px;height:78px;object-fit:contain;flex:none}
+.config-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.config-top .guide{margin-block:-16px}
+.progress-band{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:9px 16px}
+.progress-band .guide{grid-row:span 2}
+.memory .scene{height:auto;aspect-ratio:1.7;border-radius:8px}
+.prize{display:grid;grid-template-columns:90px 1fr;gap:16px;font-size:1.2rem}
+.prize img{width:90px;height:90px;animation:pop .45s ease-out}
+.prize .story-stars{justify-content:flex-start}
+.ending-tip,.ending-result{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;background:#fff4c8;color:#513405;border-radius:8px;padding:10px 13px;font:800 .98rem/1.35 Nunito,sans-serif}
+.ending-result .icon{width:20px;height:20px}
+.ending-result .level-up{flex:1 1 15rem;justify-content:space-between;background:#fff;color:#583907;border:2px solid #996400;border-radius:8px;font-size:1rem;padding:8px 12px;text-align:left}
+.ending-result .level-up:hover{background:#fffaf0;border-color:currentColor}
+.ending-choices{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.ending-choices .chapter-label{justify-self:start;align-self:center}
+.ending-choices>strong{justify-self:end;font-size:.96rem;text-align:right}
+.ending-picker{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:7px}
+.ending-picker button{min-width:0;min-height:48px;gap:3px;border:2px solid #315072;border-radius:10px;background:white;color:#152750;font-size:1.17rem}
+.ending-picker button:disabled{background:#e9eef4;color:#47586a;border-color:#acbac9}
+.ending-picker button[aria-pressed=true]{background:#17356a;color:white;box-shadow:inset 0 -5px #ffc943}
+.ending-picker button:enabled:hover{border-color:#157784;background:#d6f7f5;color:#152750}
+.ending-picker .icon{width:15px;height:15px}
+.book-page.finale{container:ending / inline-size}
+@container ending (width < 23rem){
+  .ending-choices{grid-template-columns:minmax(0,1fr);gap:9px}
+  .ending-choices>strong{justify-self:start}
+  .ending-picker{gap:4px}
+  .ending-picker button{font-size:1rem;flex-wrap:wrap}
+}
+@media(forced-colors:active){.ending-picker button[aria-pressed=true]{outline:3px solid Highlight}}
+.results .badge-goal{background:#fff6d9;padding:10px 14px;border-radius:8px;width:fit-content}
+.route-progress{display:flex;align-items:center;position:relative}
+.connection.pending{outline:3px solid var(--accent);outline-offset:2px}
+@media(forced-colors:active){
+  body[data-world] .route-progress .connection{forced-color-adjust:none;background:Canvas;border-color:CanvasText;box-shadow:none}
+  body[data-world] .route-progress .connection.done{background:CanvasText}
+  body[data-world] .route-progress .connection.pending{outline-color:Highlight}
+}
+.map-art{position:relative;aspect-ratio:1.2;align-self:center}
+.trail{position:absolute;inset:0;margin:0;padding:0;list-style:none}
+.trail li{width:42px;height:42px;border-radius:50%;position:absolute;display:grid;place-content:center;background:#152750;color:white;border:2px solid #fff;transform:translate(-50%,-50%);font-weight:900}
+.station{border-radius:inherit;font:inherit}
+.station:focus-visible{outline-offset:0}
+.trail li:has(.station:hover){background:#fff;color:#172a53}
+.trail li:focus-within{z-index:1}
+.trail li.reached{background:#ffda3e;color:#122540;border-color:#162951}
+.trail [aria-current]{outline:4px solid white;outline-offset:2px;animation:pop .45s ease}
+.puzzle{display:grid;grid-template-columns:232px minmax(0,1fr);max-width:1000px}
+.scene-strip{display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden}
+.scene-strip img{object-position:center;position:absolute;inset:0}
+.scene-strip span{position:relative;padding:18px;background:#0c203fd9;color:white;margin-top:auto;font:600 1.3rem var(--round)}
+.puzzle-copy{min-width:0;gap:16px}
+.puzzle-copy,.review-row{container-type:inline-size}
+.puzzle.practice{display:block;max-width:796px;border:3px solid var(--navy);box-shadow:0 6px var(--navy),0 22px 40px #0934713b}
+.practice .puzzle-copy{--accent:#1365ba}
+.practice .play-meta{color:#17467a}
+.practice .practice-name{font-size:1.08rem;color:var(--ink)}
+.practice .skill{margin-right:auto;color:#084b52;background:#c2f5e8;padding:4px 13px;border-radius:20px}
+.practice progress{height:12px}
+.practice-results{border:3px solid var(--navy)}
+.practice-results .kicker{color:#154c8c;font-size:.9rem}
+.practice-results .kicker .icon{fill:#ffdc4d}
+.practice-results .actions .primary{flex:1 1 auto}
+.practice-results .actions .secondary{padding-block:8px}
+.time-ending{display:grid;gap:18px;grid-template-columns:32% minmax(0,1fr);align-items:center}
+.time-ending img{border-radius:8px;aspect-ratio:1;min-height:0;height:auto}
+.time-ending h2{font-size:1.27rem;margin:4px 0 8px}
+.time-ending p{font-size:1rem}
+.play-meta{font-size:.91rem;line-height:1.3;justify-content:space-between;font-weight:900}
+time{font-variant-numeric:tabular-nums}
+progress{width:100%;height:10px;appearance:none;border:none;overflow:hidden;border-radius:8px;background:#dce5ef;accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:#dce5ef}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+.puzzle h1{font-size:1.66rem;line-height:1.24;margin:6px 0}
+.joined{white-space:pre}
+.clock-series{display:flex;flex-wrap:wrap;justify-content:center;gap:.45em 1em}
+.clock-series span{white-space:nowrap}
+.stimulus .pairing{display:grid;justify-items:center;gap:6px}
+.pairing .separator{display:none}
+.pairing .relation{max-width:100%;min-width:0;text-wrap:balance}
+.pairing .target-pair{border-top:2px solid currentColor;padding:6px 8px 0;font-weight:900}
+.stimulus{margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:1.38rem;font-family:Nunito,sans-serif;text-align:center}
+.stimulus.visual{font:700 1.58rem/1.38 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(244px,100%),1fr));gap:14px}
+.answer{min-height:68px;gap:12px;border:2px solid #5777a6;padding:12px 16px;font:900 1.13rem/1.22 Nunito,sans-serif;justify-content:flex-start;text-align:left;box-shadow:0 3px #bfd0e5;background:white;color:#152750;border-radius:12px;overflow-wrap:anywhere}
+@media(hover:hover) and (pointer:fine){.answer:enabled:hover{border-color:#1770bc;background:#effbff}}
+.answer-label.visual{font-size:1.38rem;white-space:pre-wrap}
+.answer-label.visual,.stimulus.visual{font-family:"Arial Unicode MS","Segoe UI Symbol","Apple Symbols",sans-serif;word-spacing:.09em}
+.stimulus.visual.grid-letters{font-family:ui-monospace,monospace;white-space:pre}
+.stimulus.sequence{white-space:normal;word-spacing:.38em;overflow-wrap:normal;text-wrap:balance}
+.stimulus.sequence .sr{word-spacing:normal}
+.mark-run{display:inline-flex;gap:.18em;white-space:nowrap;font-family:"Segoe UI Symbol","Apple Symbols","Arial Unicode MS",sans-serif;font-weight:400}
+.mark{display:inline-block;width:.96em;text-align:center}
+.mark-space{display:inline-block;width:.28em;white-space:normal}
+.grid-letters :is(.mark-run,.mark-space){vertical-align:top}
+.stimulus.sequence:has(.mark-run){white-space:pre-wrap;word-spacing:.1em}
+/* Leave room for five marks, the letter and the verdict even in short landscape. */
+.puzzle .answers:has(.mark-run){container-type:inline-size;grid-template-columns:repeat(auto-fit,minmax(min(calc(8rem + 122px),100%),1fr))}
+.answer-label:has(.mark-run){min-width:0}
+@container (width < calc(8rem + 122px)){
+ .answer:has(.mark-run){display:grid;grid-template-columns:max(34px,1.3rem) minmax(0,1fr)}
+ .answer:has(.mark-run) .icon{grid-area:1/2}
+ .answer:has(.mark-run) .answer-label{grid-area:2/1/3/-1;font-size:1rem}
+}
+.answer.right{background:#dcffe8;color:#135a3d;border-color:#0e7550;box-shadow:none}
+.answer.wrong{background:#fff2e8;color:#922e1b;border-color:#a74d32;box-shadow:none}
+.answer .icon{margin-left:auto}
+.letter{border-radius:50%;background:#e9f0fb;color:#142f56;display:grid;place-items:center;width:34px;height:34px;flex:none;font-size:.95rem;min-width:1.3rem;min-height:1.3rem;line-height:1}
+.feedback{display:grid;gap:9px;margin-top:5px;padding-top:16px;border-top:1px solid #cdd9ea;scroll-margin-block:18px 32px}
+.feedback h2{font-size:1.36rem}
+.feedback h2:focus{outline:none}
+.feedback .primary{justify-self:start;margin-top:4px}
+.chapter-close{border-top:1px solid #aac2ca;margin-top:4px;padding-top:12px}
+.chapter-close strong{display:flex;align-items:center;gap:7px;color:var(--accent);margin-bottom:4px}
+.feedback .actions{margin:5px 0 0}
+.feedback .actions .secondary,.journey .secondary{padding-block:8px}
+.feedback .actions .primary{margin-top:0}
+.results{max-width:700px}
+.read-story{flex:1 0 100%;min-width:0;gap:14px;padding:12px 16px;background:#e2f8ee;border:2px solid #298469;border-radius:13px;color:#124e42;text-align:left}
+.next-story{background:#fff0b4;border:2px solid #704317;box-shadow:0 3px #b87426;color:#503514;gap:12px;text-align:left;flex:1 0 100%;padding:12px;border-radius:12px}
+.next-story small{display:block;font:900 .85rem Nunito,sans-serif}
+.next-story .icon:last-child{margin-left:auto}
+.next-story:hover{background:#ffe489}
+.read-story:hover{background:#c7f3e0}
+.read-story small{display:block;font:800 .82rem/1.3 Nunito,sans-serif;margin-bottom:2px}
+.read-story .icon:first-child{width:28px;height:28px}
+.read-story .icon:last-child{margin-left:auto}
+@media screen{
+  .results:has(.read-story){container:report / inline-size}
+  @container report (width < 12rem){
+    .config-top .guide,.read-story .icon:first-child,.next-story .icon:first-child{display:none}
+    .next-story{padding-inline:8px;font-size:.93rem;gap:6px}
+    .next-story small{font-size:.75rem}
+    .config-top .kicker{font-size:.8rem}
+    .read-story{gap:6px;padding-inline:10px;font-size:1rem}
+    .read-story small{font-size:.75rem}
+  }
+}
+.summary-grid{padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;list-style:none}
+.summary-grid li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #b7c7d9;padding:9px 0}
+.counts{font-weight:900}
+.results h1,.results .kicker,.counts{text-wrap:balance}
+@media(max-width:380px){
+  .results .config-top .guide{width:42px;height:42px}
+  .results .config-top .kicker{font-size:.81rem}
+  .results .actions .secondary{flex:1;padding:8px 10px}
+  .results .actions>.primary{flex:1 0 100%}
+  .results .actions .tool{align-self:stretch}
+}
+.review summary{padding-block:16px;cursor:pointer}
+.review-row{border-top:1px solid #b7c7d9;padding:16px 0;display:grid;gap:7px}
+@media(max-width:940px){
+ .puzzle{grid-template-columns:155px minmax(0,1fr)}
+ .spread,.journey{grid-template-columns:1fr;max-width:660px}
+ .map-art{max-width:480px;width:100%;margin:auto}
+}
+@media(max-width:760px){
+ .puzzle{display:block}
+ .scene-strip{display:none}
+ .narrative,.map-copy,.puzzle-copy,.results{padding:24px 19px 26px;gap:12px}
+ .play-meta{font-size:.8rem;gap:9px}
+ .play-meta .chapter-label{font-size:.84rem}
+ .narrative h1,.map-copy h1,.results h1{font-size:1.72rem}
+ .narrative p,.map-copy p{font-size:1.03rem}
+ .puzzle h1{font-size:1.35rem}
+ .stimulus.visual,.stimulus{font-size:1.22rem}
+ .answers{gap:10px}
+ .answer{padding:9px 12px;min-height:54px}
+ .letter{width:29px;height:29px}
+ .trail li{width:34px;height:34px;font-size:.89rem}
+ .progress-band{grid-template-columns:56px minmax(0,1fr);gap:10px}
+ .guide{width:56px;height:56px}
+ .config-top .guide{margin-block:-11px}
+ .actions{gap:13px}
+ .practice .practice-name{font-size:.98rem;gap:5px}
+ .practice .play-meta{justify-content:space-between;gap:8px}
+ .practice .skill{order:3;flex-basis:100%;background:none;padding:0;color:#15529a;font-size:.97rem}
+ .practice .feedback .primary{width:100%}
+ .feedback .actions .primary{flex:1 1 auto;padding-inline:12px}
+ .feedback .actions .secondary{padding-inline:10px}
+ .time-ending{grid-template-columns:1fr;gap:10px}
+ .time-ending img{width:100%}
+}
+/* Square chapter scenes must retain both the characters and the action. */
+.spread:not(.finale){container:book / inline-size}
+@media(max-width:940px){
+ body:has(.spread:not(.finale)) header{padding-block:8px}
+ main:has(.spread:not(.finale)){padding:8px 16px 22px}
+ .spread:not(.finale){max-width:clamp(420px,51svh,645px)}
+ .spread:not(.finale) .scene{width:min(100%,max(220px,51svh))}
+ .spread:not(.finale) .narrative{padding:15px 19px 18px;gap:8px}
+ .spread:not(.finale) .narrative p{font-size:1.04rem;line-height:1.42}
+ .spread:not(.finale) .narrative h1{font-size:1.63rem}
+ .spread:not(.finale) .actions{margin-top:3px}
+}
+@media(min-width:680px) and (max-width:940px) and (orientation:landscape){
+ .spread:not(.finale){grid-template-columns:minmax(0,40%) minmax(0,1fr);max-width:910px}
+ .spread:not(.finale) .scene{width:100%}
+ .spread:not(.finale) .narrative{padding-inline:18px}
+}
+@media(min-width:520px) and (max-height:650px){
+ body:has(.spread:not(.finale)) header{padding-block:6px}
+ main:has(.spread:not(.finale)){padding:5px 16px 18px}
+ main .spread:not(.finale){--art:min(34%,71svh);grid-template-columns:minmax(0,var(--art)) minmax(0,1fr);max-width:980px}
+ .spread:not(.finale) .scene{width:100%}
+ .spread:not(.finale) .narrative{padding:9px 14px 14px;gap:6px}
+ .spread:not(.finale) .narrative p{font-size:1rem;line-height:1.33}
+ .spread:not(.finale) .narrative h1{font-size:1.38rem}
+ .spread:not(.finale) .chapter-label{padding-block:4px}
+ .spread:not(.finale) .actions{margin:3px 0 0}
+ .spread:not(.finale) .primary{padding:8px 16px}
+ .spread:not(.finale) .narrative::before{display:none}
+ @container book (width >= 33rem){
+  body:not([data-world=egyptian-pyramid]) .spread .narrative:has(.route-progress){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;align-content:center}
+  .spread .narrative:has(.route-progress)>:nth-child(n+3){grid-column:1/-1}
+  .spread .narrative:has(.route-progress) .chapter-label{align-self:center}
+ }
+}
+@media(min-width:520px) and (min-height:481px) and (max-height:650px){
+ main .spread:not(.finale){--art:min(41%,71svh)}
+ .spread:not(.finale) .narrative{padding-inline:19px;gap:10px}
+ .spread:not(.finale) .narrative p{line-height:1.45}
+ .spread:not(.finale) .narrative h1{font-size:1.55rem}
+}
+/* Let larger text take the full line even when the device is held sideways. */
+@media(min-width:520px){
+ @container book (width < 25rem){
+  .spread:not(.finale) .scene{grid-column:1/-1;width:min(100%,max(210px,44svh));order:0}
+  .spread:not(.finale) .narrative{grid-column:1/-1}
+ }
+}
+@media(max-width:980px),(max-height:480px){
+ body:has(.finale) header{padding-block:7px}
+ main:has(.finale){padding-block:8px 24px}
+ .finale .narrative{padding:15px 18px 20px;gap:8px}
+ .finale .narrative p{font-size:1.02rem;line-height:1.43}
+ .finale .narrative h1{font-size:1.6rem}
+ .finale .prize{grid-template-columns:52px 1fr;gap:10px;font-size:1.02rem}
+ .finale .prize img{width:52px;height:52px}
+ .finale .actions{margin-top:4px}
+ .finale .prize+.actions .primary{width:100%}
+}
+@media(min-width:680px) and (max-width:980px){
+ .spread.finale{max-width:900px;grid-template-columns:minmax(0,47%) minmax(0,1fr)}
+ .spread.finale .narrative{align-self:center}
+}
+@media(min-width:680px) and (max-height:480px){
+ .spread.finale{grid-template-columns:minmax(0,39%) minmax(0,1fr);max-width:850px}
+ .spread.finale .narrative{gap:6px;padding:10px 16px 16px}
+ .spread.finale .narrative:has(.prize){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .spread.finale .narrative :is(h1,p,.listen,.chapter-label){grid-column:1/-1}
+ .spread.finale .narrative :is(.prize,.prize+.actions){grid-column:auto}
+ .spread.finale .prize{font-size:.93rem;gap:7px}
+ .spread.finale .actions .primary{padding-inline:12px}
+ .spread.finale .actions{margin:0}
+}
+@media(max-width:520px){.summary-grid{grid-template-columns:1fr}}
+@media(max-height:700px){
+ body:has(.practice) header{padding-block:6px}
+ main:has(.practice){padding-block:4px 24px}
+ .practice .puzzle-copy{padding:14px;gap:9px}
+ .practice .play-meta{gap:4px 8px}
+ .practice .answers{gap:8px 12px}
+ .practice .answer{min-height:50px;padding:7px 10px;gap:8px;font-size:1rem}
+ .practice .letter{width:27px;height:27px}
+ .practice h1{font-size:1.24rem;margin:4px 0}
+ .practice progress{height:8px}
+}
+@media(max-height:460px) and (min-width:568px){
+ .practice .skill{order:0;flex-basis:auto}
+ .practice .puzzle-copy{gap:6px}
+ .practice .stimulus{font-size:1.17rem}
+ .practice .answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* The expansion titles supply their own palette, entry keyframes, route and token shapes. */
+body[data-volume]{color:var(--ink)}
+body[data-volume]::before{background:var(--rim) center/cover;box-shadow:inset 0 0 0 100vmax #10203877}
+:where(body[data-volume]) :is(.spread,.configure,.journey,.puzzle,.results){
+  border:3px solid var(--ink);border-radius:var(--edge);box-shadow:0 0 0 3px var(--foil),0 7px var(--rim),0 16px 40px #08193566;background:var(--paper)
+}
+/* A late theme must not move or clip an already pressed menu button. */
+:where(body[data-volume]) :is(.spread,.journey,.configure>.cover){animation:var(--entry) .46s var(--pace)}
+:where(body[data-volume]) :is(.guide,.prize img){border:2px solid var(--rim);border-radius:50%}
+:where(body[data-volume]) :is(.mode,.level,.answer:enabled){border-color:var(--rim);background:white}
+:where(body[data-volume]) :is(.mode:enabled:hover,.level:has(:checked),.answer:enabled:hover){background:color-mix(in srgb,var(--foil) 24%,white)}
+:where(body[data-volume]) .primary{background:var(--foil);box-shadow:0 4px var(--rim),0 6px var(--ink)}
+:where(body[data-volume]) .narrative{min-width:0}
+:where(body[data-volume]) .narrative p{white-space:pre-line}
+:where(body[data-volume]) .narrative h1{color:var(--accent)}
+:where(body[data-volume]) .route-progress{padding-inline:5px;gap:6px;min-height:24px;width:min(265px,100%)}
+:where(body[data-volume]) .connection{flex:1;height:15px;border-radius:28px;background:var(--paper);border:2px solid var(--rim)}
+:where(body[data-volume]) .connection.done{background:var(--rim)}
+:where(body[data-volume]) .connection.pending{background:var(--foil)}
+:where(body[data-volume]) .trail li{background:var(--navy)}
+:where(body[data-volume]) .trail li.reached{background:var(--foil);color:var(--ink)}
+:where(body[data-volume]) .trail li[aria-current]{background:white;color:var(--ink);box-shadow:0 0 0 6px var(--accent)}
+:where(body[data-volume]) .scene-strip span{background:var(--ink)}
+:where(body[data-volume]) .spread.finale .scene{max-width:min(100%,55svh)}
+:where(body[data-volume]) .chapter-label{line-height:1.23}
+.story-route{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:6 6;filter:drop-shadow(0 1px 2px #102038)}
+.speaker{display:block;color:var(--accent)}
+@media(min-width:941px){
+  body[data-volume] .spread:has(.speaker),body[data-volume] .spread:not(:has(.route-progress)){grid-template-columns:minmax(0,46%) minmax(0,54%)}
+  body[data-volume] .spread:not(:has(.route-progress)) .narrative{gap:11px;padding:26px}
+}
+@media(max-width:679px){
+  body[data-volume] .spread.finale .scene{width:min(100%,36svh)}
+}
+@media(forced-colors:active){
+  body[data-volume] .trail li{border:2px solid CanvasText}
+  body[data-volume] .trail li[aria-current]{outline-color:Highlight}
+}
+
+@media print{
+ header,.actions,body::before,.skip,.guide,.listen,.time-ending{display:none}
+ body,main,main .results{display:block;padding:0;background:none;box-shadow:none;color:black}
+ main .results{border:0;border-radius:0;overflow:visible}
+ .review-row{break-inside:avoid}
+}
+
+/* Chapter turns stay in the same place as the reader scrolls through the prose. */
+body main .spread.book-page{overflow:clip;max-width:1080px;grid-template-columns:minmax(0,44%) minmax(0,1fr)}
+/* In right-hand illustration themes, reserve the wider track for the text. */
+@media(min-width:941px){
+  body:is([data-world="dinosaur-island"],[data-world="dragon-academy"]) main .spread.book-page:not(.finale),
+  body[data-world="pirate-treasure"] main .spread.book-page{grid-template-columns:minmax(0,1fr) minmax(0,44%)}
+}
+body main .spread.book-page:has(.scene[hidden]) .narrative{grid-column:1/-1;width:min(100%,42rem);justify-self:center}
+body main .spread.book-page .scene{align-self:start;position:sticky;top:26px;width:min(100%,max(160px,86svh));max-width:100%}
+body main .spread.book-page .narrative{padding:12px 28px 26px;gap:12px;min-width:0;justify-content:start}
+body main .spread.book-page .narrative p{white-space:pre-line;font-size:1.1rem;line-height:1.48;overflow-wrap:anywhere}
+.book-page .page-turn{order:-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  position:sticky;top:0;z-index:1;background:var(--paper);padding:10px 0 15px;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+body main .book-page .page-turn .chapter-label{align-self:center;min-width:0;overflow-wrap:anywhere;padding-inline:10px 16px}
+body main .book-page .page-turn .actions{margin:0 0 0 auto;gap:11px;flex:none;flex-wrap:nowrap}
+body main .book-page .page-turn .primary{min-width:48px;min-height:48px;padding:8px 14px;font-size:1rem}
+body[data-world="dragon-academy"] main .book-page .page-turn .chapter-label{padding-inline-end:25px}
+@container book (width < 54rem){
+  body main .book-page .page-turn .primary{width:48px;padding:0;flex:none}
+  .page-turn .primary span{display:none}
+}
+@media(max-width:760px){
+  body main .spread.book-page{max-width:580px;grid-template-columns:minmax(0,1fr)}
+  body main .spread.book-page .scene{position:static;order:0;width:min(100%,max(156px,43svh))}
+  body main .spread.book-page .narrative{padding:4px 16px 21px;gap:12px}
+  body main .spread.book-page .narrative p{font-size:1.05rem;line-height:1.5}
+  body main .spread.book-page.finale .narrative{padding-top:18px}
+}
+@container book (width >= 14rem) and (width < 54rem){
+  .book-page .page-turn{flex-wrap:nowrap}
+  .book-page .page-turn .chapter-label{flex-shrink:1}
+}
+@container book (width < 19rem){
+  body main .book-page .page-turn .chapter-label{font-size:.9rem;padding-inline:6px 10px}
+  .page-turn .chapter-label .icon{display:none}
+  body[data-world="dragon-academy"] main .book-page .page-turn .chapter-label{padding-inline-end:18px}
+  .book-page .page-turn{gap:6px}
+}
+@container book (width < 14rem){
+  .book-page .page-turn{position:static;flex-wrap:wrap;justify-content:space-between}
+}
+@container book (width < 25rem){
+  body main .spread.book-page .scene{position:static;order:0;width:min(100%,max(156px,43svh))}
+}
+
+.listen.device-reading{gap:10px;align-items:center}
+.device-reading .tool:first-child{width:auto;font-size:.95rem;padding:6px 15px;max-width:100%;flex-shrink:1}
+.device-reading .warning:empty{display:none}
+dialog .device-reading .tool{position:static}
+.chapter-note .device-reading,.chapter-close .device-reading{margin:10px 0}
+
+/* At large text sizes, preserve the column positions and the square faces. */
+@container (width < 10rem){
+ .stimulus.visual.grid-letters{font-size:.9rem}
+}
+.stimulus.visual.cube-net{--face-size:min(1.67rem,19.9cqi);word-spacing:0;line-height:var(--face-size);font-family:ui-monospace,monospace;letter-spacing:0}
+
+.net-grid{font-size:0;display:inline-block;vertical-align:top;white-space:pre;line-height:0}
+.net-grid>span{display:inline-grid;place-items:center;vertical-align:middle;width:var(--face-size);height:var(--face-size);font:700 1rem/1 Nunito,sans-serif}
+.net-grid .hole{color:#485874}
+.net-grid .face{border:1px solid currentColor;color:#133666;background:#eaf7ff}
+@container (width >= 222px) and (width >= 11.7rem) and (width < calc(8rem + 122px)){
+ .glyphs .answer:has(.mark-run){display:flex;align-items:center}
+ .glyphs .answer:has(.mark-run) .answer-label{font-size:1.04rem}
+}
+@media(max-width:520px){
+ .puzzle h1.long-task{font-size:1.06rem;line-height:1.26;font-family:Nunito,sans-serif;font-weight:850}
+}
